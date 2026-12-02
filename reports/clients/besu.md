@@ -4,7 +4,7 @@ Start with failed-frame reporting, precompile output and inclusion, and range-fi
 
 [All clients](../README.md) · [Client fixes](../../docs/client-fixes.md) · [Source guide](../sources.md)
 
-**Progress on 26.11-develop · f58f40e2** (of 33 decisions): ✅ 20 agree (+5 since the previous capture) · 🛠️ 2 fix submitted · ⚠️ 9 with no fix yet (9 on converged decisions) · ⚪ 2 not fully measured. 1 of these agreements are not yet in 26.11.2 · 09b9e94d. Upstream fix PRs: 19 merged, 5 open ([client fixes](../../docs/client-fixes.md)).
+**Progress on 26.11-develop · f58f40e2** (of 33 decisions): ✅ 20 agree (+5 since the previous capture) · 🛠️ 2 fix submitted · ⚠️ 9 with no fix yet (9 on converged decisions) · ⚪ 2 not fully measured. 1 of these agreements are not yet in 26.11.2 · 09b9e94d. Upstream fix PRs: 21 merged, 3 open ([client fixes](../../docs/client-fixes.md)).
 
 ![Besu decisions by outcome, with fix PRs](besu-work.svg)
 

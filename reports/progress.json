@@ -31,8 +31,8 @@
       "dev_only": 1,
       "name": "Besu",
       "prs": {
-        "merged": 19,
-        "open": 5
+        "merged": 21,
+        "open": 3
       }
     },
     {
@@ -136,8 +136,8 @@
       "dev_only": 3,
       "name": "Reth",
       "prs": {
-        "merged": 25,
-        "open": 9
+        "merged": 28,
+        "open": 7
       }
     },
     {

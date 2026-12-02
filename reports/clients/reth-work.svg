@@ -66,10 +66,12 @@
 <text class="n-agree" x="427.5" y="129" text-anchor="middle">#27586</text>
 <rect class="pr edge partial" x="461" y="116" width="55" height="18" rx="4"/>
 <text class="label" x="488.5" y="129" text-anchor="middle">#27977</text>
-<rect class="pr edge partial" x="522" y="116" width="55" height="18" rx="4"/>
-<text class="label" x="549.5" y="129" text-anchor="middle">#28227</text>
-<rect class="pr" x="583" y="116" width="55" height="18" rx="4"/>
-<text class="label" x="610.5" y="129" text-anchor="middle">#28769</text>
+<rect class="pr" x="522" y="116" width="55" height="18" rx="4"/>
+<text class="label" x="549.5" y="129" text-anchor="middle">#28769</text>
+<rect class="pr edge partial" x="583" y="116" width="55" height="18" rx="4"/>
+<text class="label" x="610.5" y="129" text-anchor="middle">#28773</text>
+<rect class="b-fix" x="644" y="116" width="55" height="18" rx="4"/>
+<text class="n-fix" x="671.5" y="129" text-anchor="middle">#28774</text>
 <rect class="b-fix" x="16" y="140" width="44" height="18" rx="4"/>
 <text class="n-fix" x="38" y="153" text-anchor="middle">H20</text>
 <text class="label" x="70" y="153">vmTrace step timing and deltas</text>
@@ -91,8 +93,8 @@
 <text class="n-agree" x="427.5" y="233" text-anchor="middle">#27364</text>
 <rect class="b-agree edge partial" x="461" y="220" width="55" height="18" rx="4"/>
 <text class="n-agree" x="488.5" y="233" text-anchor="middle">#27367</text>
-<rect class="pr edge partial" x="522" y="220" width="55" height="18" rx="4"/>
-<text class="label" x="549.5" y="233" text-anchor="middle">#27378</text>
+<rect class="b-fix edge partial" x="522" y="220" width="55" height="18" rx="4"/>
+<text class="n-fix" x="549.5" y="233" text-anchor="middle">#27378</text>
 <rect class="b-agree edge partial" x="583" y="220" width="55" height="18" rx="4"/>
 <text class="n-agree" x="610.5" y="233" text-anchor="middle">#28160</text>
 <rect class="b-converged" x="16" y="244" width="44" height="18" rx="4"/>
@@ -100,10 +102,10 @@
 <text class="label" x="70" y="257">Invalid parameters and rejected calls</text>
 <rect class="b-agree edge partial" x="400" y="244" width="89" height="18" rx="4"/>
 <text class="n-agree" x="444.5" y="257" text-anchor="middle">Alloy #4257</text>
-<rect class="pr edge partial" x="495" y="244" width="55" height="18" rx="4"/>
-<text class="label" x="522.5" y="257" text-anchor="middle">#28105</text>
+<rect class="b-fix edge partial" x="495" y="244" width="55" height="18" rx="4"/>
+<text class="n-fix" x="522.5" y="257" text-anchor="middle">#28105</text>
 <rect class="pr edge partial" x="556" y="244" width="55" height="18" rx="4"/>
-<text class="label" x="583.5" y="257" text-anchor="middle">#28227</text>
+<text class="label" x="583.5" y="257" text-anchor="middle">#28773</text>
 <rect class="b-converged" x="16" y="268" width="44" height="18" rx="4"/>
 <text class="n-converged" x="38" y="281" text-anchor="middle">H32</text>
 <text class="label" x="70" y="281">Trace block tags and pending state</text>

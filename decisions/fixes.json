@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-26",
+  "checked_at": "2026-12-02",
   "repositories": {
     "alloy-rs/alloy": "Alloy",
     "alloy-rs/evm": "Alloy EVM",
@@ -174,9 +174,16 @@
       "partial": [
         "H20"
       ],
-      "state": "open",
+      "state": "merged",
       "draft": false,
-      "merged_at": null
+      "merged_at": "2026-11-27T01:50:10Z",
+      "uptake": {
+        "merge_commit": "76abde9b7e47446512c5081fdf5ee6af27d56b36",
+        "builds": {
+          "f58f40e2095db8295b780f75e01aa2108716e5d9": false,
+          "09b9e94dd585f2dc7174adcdeeac96590c0becd0": false
+        }
+      }
     },
     {
       "url": "https://github.com/besu-eth/besu/pull/11353",
@@ -188,9 +195,16 @@
       "partial": [
         "H20"
       ],
-      "state": "open",
+      "state": "merged",
       "draft": false,
-      "merged_at": null
+      "merged_at": "2026-12-01T02:41:45Z",
+      "uptake": {
+        "merge_commit": "bc6a1efdc383dec79c25564145c3850a21f643a8",
+        "builds": {
+          "f58f40e2095db8295b780f75e01aa2108716e5d9": false,
+          "09b9e94dd585f2dc7174adcdeeac96590c0becd0": false
+        }
+      }
     },
     {
       "url": "https://github.com/besu-eth/besu/pull/11360",
@@ -809,10 +823,17 @@
       "partial": [
         "H06"
       ],
-      "state": "open",
+      "state": "merged",
       "draft": false,
-      "merged_at": null,
-      "note": "pruned history surfaces as the history-unavailable error through Reth's execution wrappers, also inside evm2's DatabaseError and HandlerError::Database; ConfigureEvm::pre_block_state_changes returns the BlockExecutionError instead of a boxed error, so blocks with pre-execution system calls (EIP-4788, EIP-2935 and later) report it too, replacing alloy-evm#411"
+      "merged_at": "2026-11-26T15:39:15Z",
+      "note": "pruned history surfaces as the history-unavailable error through Reth's execution wrappers, also inside evm2's DatabaseError and HandlerError::Database; ConfigureEvm::pre_block_state_changes returns the BlockExecutionError instead of a boxed error, so blocks with pre-execution system calls (EIP-4788, EIP-2935 and later) report it too, replacing alloy-evm#411",
+      "uptake": {
+        "merge_commit": "cf9aaf3fd6398f349cb914d1c8a3a943b9b40574",
+        "builds": {
+          "7f5e740cf2e9bf83a4d9a3f48319df15aac5f89c": false,
+          "b9abbcc1b982755baa9021e6874e2e58936ca65f": false
+        }
+      }
     },
     {
       "url": "https://github.com/paradigmxyz/reth/pull/27411",
@@ -3375,10 +3396,17 @@
       "partial": [
         "H14"
       ],
-      "state": "open",
+      "state": "merged",
       "draft": false,
-      "merged_at": null,
-      "note": "trace_get indices accept only minimal lowercase hex quantities (a TraceAddressIndex param type), so [6, 0] returns -32602 as in Erigon, Nethermind and Anvil (#17308); other methods keep Alloy's Index"
+      "merged_at": "2026-11-26T15:39:15Z",
+      "note": "trace_get indices accept only minimal lowercase hex quantities (a TraceAddressIndex param type), so [6, 0] returns -32602 as in Erigon, Nethermind and Anvil (#17308); other methods keep Alloy's Index",
+      "uptake": {
+        "merge_commit": "2394f730990c1632f79babed39ef4d4857e6a463",
+        "builds": {
+          "7f5e740cf2e9bf83a4d9a3f48319df15aac5f89c": false,
+          "b9abbcc1b982755baa9021e6874e2e58936ca65f": false
+        }
+      }
     },
     {
       "url": "https://github.com/foundry-rs/foundry/pull/17777",
@@ -3445,10 +3473,27 @@
         "H14",
         "H15"
       ],
+      "state": "closed",
+      "draft": false,
+      "merged_at": null,
+      "note": "ports alloy-evm#427 to reth-rpc-convert's CallFees after the move to evm2: ensure_fees resolves execution fees without maxFeePerBlobGas, so gasPrice with a blob cap runs at gasPrice instead of the misleading -32602 conflict, and a blob cap alone prices execution at 0 (H15); eth_simulateV1 builds transactions separately and still differs; closed by the stale bot on 2026-12-01 and carried into #28773 (mattsse)"
+    },
+    {
+      "url": "https://github.com/paradigmxyz/reth/pull/28773",
+      "title": "fix(rpc): validate call fees like geth",
+      "client": "reth",
+      "decisions": [
+        "H14",
+        "H15"
+      ],
+      "partial": [
+        "H14",
+        "H15"
+      ],
       "state": "open",
       "draft": false,
       "merged_at": null,
-      "note": "ports alloy-evm#427 to reth-rpc-convert's CallFees after the move to evm2: ensure_fees resolves execution fees without maxFeePerBlobGas, so gasPrice with a blob cap runs at gasPrice instead of the misleading -32602 conflict, and a blob cap alone prices execution at 0 (H15); eth_simulateV1 builds transactions separately and still differs"
+      "note": "by mattsse, includes #28227 (blob calls priced by a legacy gasPrice): call fees follow geth's call defaults and pre-check, so an omitted fee field is zero, all-zero fees run free, and underpriced calls are rejected as transactions are"
     },
     {
       "url": "https://github.com/erigontech/erigon/pull/26090",
@@ -3499,7 +3544,26 @@
       "state": "open",
       "draft": false,
       "merged_at": null,
-      "note": "trace_callMany took only the calls and the block, and jsonrpsee dropped the positional overrides at positions three and four, so the calls ran on unmodified state and block; it now accepts both, applied once before the first call"
+      "note": "trace_callMany took only the calls and the block, and jsonrpsee dropped the positional overrides at positions three and four, so the calls ran on unmodified state and block; it now accepts both, applied once before the first call; superseded by #28774 (mattsse, merged 2026-11-26), which lands the same change with docs"
+    },
+    {
+      "url": "https://github.com/paradigmxyz/reth/pull/28774",
+      "title": "feat(rpc): accept overrides in trace_callMany",
+      "client": "reth",
+      "decisions": [
+        "H15"
+      ],
+      "state": "merged",
+      "draft": false,
+      "merged_at": "2026-11-26T16:11:17Z",
+      "note": "by mattsse, supersedes #28769 with the same change and test: trace_callMany takes a state override third and a block override fourth, both applied once before the first call, so the calls no longer run on unmodified state and block",
+      "uptake": {
+        "merge_commit": "baea004a6e41c7a6c8feacf50e75743f07c4ba91",
+        "builds": {
+          "7f5e740cf2e9bf83a4d9a3f48319df15aac5f89c": false,
+          "b9abbcc1b982755baa9021e6874e2e58936ca65f": false
+        }
+      }
     }
   ]
 }

@@ -591,17 +591,21 @@ def forks():
     assert int(genesis['alloc'][funder[2:]].get('nonce', '0x0'), 16) == 0
     address = created_address(funder, 0)
     assert address not in codes
-    # Empty calldata writes 42 to slot zero; nonempty calldata deletes the account.
-    runtime = '36156008576000ff5b602a60005500'
     base = {'from': funder, 'gas': '0x493e0', 'gasPrice': '0x77359400'}
-    bundle = [[dict(base, data='0x'+deploy(runtime)), ['trace', 'stateDiff']],
-              [dict(base, to=address, data='0x'), ['trace', 'stateDiff']],
-              [dict(base, to=address, data='0x01'), ['trace', 'stateDiff']]]
-    case(cases, 'many-write-delete-storage', 'trace_callMany', [bundle, '0x37'], probes=[
-        probe('H26', 'account', 'Before Cancun the final item deletes the account created by an earlier item.',
-              index=2, address=address, expected={'balance': {'-': '0x0'}, 'nonce': {'-': '0x1'}, 'code': {'-': '0x'+runtime}}),
-        probe('H26', 'deleted-storage', 'Account deletion wipes all storage, so the deleted account reports storage {}, although the preceding item wrote slot zero to 42.',
-              index=2, address=address)])
+    # Empty calldata writes 42 to slot zero; nonempty calldata deletes the account, in the
+    # second variant after writing 7 to slot zero in the same call.
+    for name, runtime, detail in [
+            ('many-write-delete-storage', '36156008576000ff5b602a60005500', 'the preceding item wrote slot zero to 42'),
+            ('many-rewrite-delete-storage', '3615600d5760076000556000ff5b602a60005500',
+             'the preceding item wrote slot zero to 42 and the deleting call rewrote it to 7')]:
+        bundle = [[dict(base, data='0x'+deploy(runtime)), ['trace', 'stateDiff']],
+                  [dict(base, to=address, data='0x'), ['trace', 'stateDiff']],
+                  [dict(base, to=address, data='0x01'), ['trace', 'stateDiff']]]
+        case(cases, name, 'trace_callMany', [bundle, '0x37'], probes=[
+            probe('H26', 'account', 'Before Cancun the final item deletes the account created by an earlier item.',
+                  index=2, address=address, expected={'balance': {'-': '0x0'}, 'nonce': {'-': '0x1'}, 'code': {'-': '0x'+runtime}}),
+            probe('H26', 'deleted-storage', f'Account deletion wipes all storage, so the deleted account reports storage {{}}, although {detail}.',
+                  index=2, address=address)])
     timestamp = int(headers['0x38']['timestamp'], 16)
     history = 8191  # EIP-4788 ring buffer length.
     # Block 56 wrote the ring-buffer slots: the chain state every build must show. Block 55

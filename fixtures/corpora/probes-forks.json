@@ -79,6 +79,84 @@
       }
     },
     {
+      "name": "many-rewrite-delete-storage",
+      "probes": [
+        {
+          "address": "0x8a700907005c5c3b442322abfb6bec88772ebd11",
+          "expected": {
+            "balance": {
+              "-": "0x0"
+            },
+            "code": {
+              "-": "0x3615600d5760076000556000ff5b602a60005500"
+            },
+            "nonce": {
+              "-": "0x1"
+            }
+          },
+          "index": 2,
+          "kind": "account",
+          "requirement": "Before Cancun the final item deletes the account created by an earlier item.",
+          "topic": "H26"
+        },
+        {
+          "address": "0x8a700907005c5c3b442322abfb6bec88772ebd11",
+          "index": 2,
+          "kind": "deleted-storage",
+          "requirement": "Account deletion wipes all storage, so the deleted account reports storage {}, although the preceding item wrote slot zero to 42 and the deleting call rewrote it to 7.",
+          "topic": "H26"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x601480600b6000396000f33615600d5760076000556000ff5b602a60005500",
+                "from": "0x0c2c51a0990aee1d73c1228de158688341557508",
+                "gas": "0x493e0",
+                "gasPrice": "0x77359400"
+              },
+              [
+                "trace",
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "data": "0x",
+                "from": "0x0c2c51a0990aee1d73c1228de158688341557508",
+                "gas": "0x493e0",
+                "gasPrice": "0x77359400",
+                "to": "0x8a700907005c5c3b442322abfb6bec88772ebd11"
+              },
+              [
+                "trace",
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "data": "0x01",
+                "from": "0x0c2c51a0990aee1d73c1228de158688341557508",
+                "gas": "0x493e0",
+                "gasPrice": "0x77359400",
+                "to": "0x8a700907005c5c3b442322abfb6bec88772ebd11"
+              },
+              [
+                "trace",
+                "stateDiff"
+              ]
+            ]
+          ],
+          "0x37"
+        ]
+      }
+    },
+    {
       "name": "_control/beacon-timestamp-55",
       "probes": [
         {

@@ -38,12 +38,12 @@ class VMTrailingOpTests(unittest.TestCase):
 
 
 class DeletedStorageTests(unittest.TestCase):
-    """#7 is not a bug: deletion wipes all storage and listed - entries are no enumeration (spec, H26 ledger)."""
+    """#7: deletion wipes all storage, so a deleted account lists no slots (spec, H26 ledger)."""
 
-    def test_a_partial_accurate_listing_matches(self):
+    def test_a_listed_slot_differs(self):
         case = FORKS['many-write-delete-storage']
         account = dict(copy.deepcopy(case['probes'][0]['expected']), storage={'0x'+f'{1:064x}': {'-': '0x'+'00'*32}})
-        self.assertEqual(topic_statuses(case, result([{}, {}, {'stateDiff': {case['probes'][0]['address']: account}}]), 'H26'), {'matches'})
+        self.assertIn('change_needed', topic_statuses(case, result([{}, {}, {'stateDiff': {case['probes'][0]['address']: account}}]), 'H26'))
 
 
 class DepthParentTests(unittest.TestCase):

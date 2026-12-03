@@ -600,8 +600,8 @@ def forks():
     case(cases, 'many-write-delete-storage', 'trace_callMany', [bundle, '0x37'], probes=[
         probe('H26', 'account', 'Before Cancun the final item deletes the account created by an earlier item.',
               index=2, address=address, expected={'balance': {'-': '0x0'}, 'nonce': {'-': '0x1'}, 'code': {'-': '0x'+runtime}}),
-        probe('H26', 'deleted-storage', 'Account deletion wipes all storage; optional - entries report the item\'s pre-values, including slot zero written to 42 by the preceding item.',
-              index=2, address=address, expected={'0x'+word(0): '0x'+word(42)})])
+        probe('H26', 'deleted-storage', 'Account deletion wipes all storage, so the deleted account reports storage {}, although the preceding item wrote slot zero to 42.',
+              index=2, address=address)])
     timestamp = int(headers['0x38']['timestamp'], 16)
     history = 8191  # EIP-4788 ring buffer length.
     # Block 56 wrote the ring-buffer slots: the chain state every build must show. Block 55

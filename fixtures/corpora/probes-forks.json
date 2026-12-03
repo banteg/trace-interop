@@ -23,12 +23,9 @@
         },
         {
           "address": "0x8a700907005c5c3b442322abfb6bec88772ebd11",
-          "expected": {
-            "0x0000000000000000000000000000000000000000000000000000000000000000": "0x000000000000000000000000000000000000000000000000000000000000002a"
-          },
           "index": 2,
           "kind": "deleted-storage",
-          "requirement": "Account deletion wipes all storage; optional - entries report the item's pre-values, including slot zero written to 42 by the preceding item.",
+          "requirement": "Account deletion wipes all storage, so the deleted account reports storage {}, although the preceding item wrote slot zero to 42.",
           "topic": "H26"
         }
       ],

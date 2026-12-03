@@ -87,12 +87,8 @@ def pos_check(result, transactions):
 
 
 def deleted_storage_shape(storage):
-    """Deletion wipes every slot; optional details contain only old 32-byte words."""
-    return isinstance(storage, dict) and all(
-        isinstance(slot, str) and re.fullmatch(r'0x[0-9a-fA-F]{64}', slot)
-        and isinstance(change, dict) and set(change) == {'-'}
-        and isinstance(change['-'], str) and re.fullmatch(r'0x[0-9a-fA-F]{64}', change['-'])
-        for slot, change in storage.items())
+    """Deletion wipes every slot, so a deleted account lists none."""
+    return storage == {}
 
 
 # Signed-transaction fixtures and the independent violation each one carries.
@@ -786,7 +782,7 @@ def evaluate(case, observation, peers, invalid_params=None):
     if name in ['destroy-trace-55','destroy-trace-56']:
         change=mapping(state_account(result.get('stateDiff'), params[0]['to'])) if isinstance(result,dict) else {}
         before_cancun=name.endswith('55')
-        requirement='Report the exact deleted balance, code and nonce before Cancun; optional slot deletions match the known zero pre-values. Preserve an existing account after EIP-6780.'
+        requirement='Report the exact deleted balance, code and nonce and storage {} before Cancun. Preserve an existing account after EIP-6780.'
         # This fixture account has genesis code 0x611008ff, nonce zero and no storage;
         # it is untouched by the mined fixture transactions.
         balance=mapping(mapping(context.get('_alloc')).get(params[0]['to'].lower())).get('balance')
@@ -797,8 +793,7 @@ def evaluate(case, observation, peers, invalid_params=None):
             check('H26', (change.get('code') == {'-':'0x611008ff'}
                 and change.get('nonce') == {'-':'0x0'}
                 and change.get('balance') == {'-':hex(int(balance,16))}
-                and deleted_storage_shape(change.get('storage'))
-                and all(int(slot['-'], 16) == 0 for slot in change['storage'].values())) if before_cancun else change.get('code')=='=' and change.get('nonce')=='=',
+                and deleted_storage_shape(change.get('storage'))) if before_cancun else change.get('code')=='=' and change.get('nonce')=='=',
                 requirement)
     diffs = [mapping(e).get('stateDiff') for e in ([result] if isinstance(result, dict) else sequence(result)
                                                    if method in ['trace_callMany', 'trace_replayBlockTransactions'] else [])]
@@ -806,7 +801,7 @@ def evaluate(case, observation, peers, invalid_params=None):
                if any(isinstance(mapping(account).get(k), dict) and '-' in account[k] for k in ['balance', 'nonce', 'code'])]
     if deleted:
         check('H26', all(deleted_storage_shape(mapping(account).get('storage')) for _, account in deleted),
-              'A deleted account reports storage {} or optional old-slot - entries; account deletion implies every slot is wiped.',
+              'A deleted account reports storage {}; account deletion wipes every slot.',
               '; '.join(address for address, account in deleted if not deleted_storage_shape(mapping(account).get('storage')))[:200])
     if name.startswith('filter-across-'):
         boundary=int(name.rsplit('-',1)[1]); a,b=reference('block-'+str(boundary-1)),reference('block-'+str(boundary))

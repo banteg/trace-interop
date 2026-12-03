@@ -2,7 +2,7 @@
 
 `trace_call` · forks · [All reports](../../README.md)
 
-**What this checks:** Output remains a byte string under every trace selection. Every operation names its op and has only the specified members; stack words and storage operands use minimal hex quantities at every depth. Reward and SELFDESTRUCT records carry result null. Report the exact deleted balance, code and nonce before Cancun; optional slot deletions match the known zero pre-values. Preserve an existing account after EIP-6780. A deleted account reports storage {} or optional old-slot - entries; account deletion implies every slot is wiped.
+**What this checks:** Output remains a byte string under every trace selection. Every operation names its op and has only the specified members; stack words and storage operands use minimal hex quantities at every depth. Reward and SELFDESTRUCT records carry result null. Report the exact deleted balance, code and nonce and storage {} before Cancun. Preserve an existing account after EIP-6780. A deleted account reports storage {}; account deletion wipes every slot.
 
 | Build | Returned | Compared with draft | Evidence |
 | --- | --- | --- | --- |

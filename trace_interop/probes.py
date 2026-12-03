@@ -422,10 +422,7 @@ def assess(case, observation, peers):
         elif kind == 'deleted-storage':
             diff = envelope(probe.get('index')).get('stateDiff')
             storage = mapping(mapping(diff).get(probe['address'])).get('storage')
-            ok = deleted_storage_shape(storage) and all(
-                int(change['-'], 16) == int(probe['expected'].get(slot.lower(), '0x'+'0'*64), 16)
-                for slot, change in storage.items())
-            add(topic, ok, requirement, f'Known pre-state slots {probe["expected"]}; got {storage}')
+            add(topic, deleted_storage_shape(storage), requirement, f'Expected storage {{}}; got {storage}')
         elif kind == 'account':
             diff = envelope(probe.get('index')).get('stateDiff')
             account = mapping(mapping(diff).get(probe['address']))

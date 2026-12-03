@@ -4,7 +4,7 @@ The experimental fork follows the adopted source-review stances. edbd5f17 is the
 
 [All clients](../README.md) · [Client fixes](../../docs/client-fixes.md) · [Source guide](../sources.md)
 
-**Progress on 1.17.11-unstable · edbd5f17** (of 33 decisions): ✅ 33 agree. Upstream fix PRs: 2 merged, 1 open ([client fixes](../../docs/client-fixes.md)).
+**Progress on 1.17.11-unstable · edbd5f17** (of 33 decisions): ✅ 33 agree. Upstream fix PRs: 3 merged, 0 open ([client fixes](../../docs/client-fixes.md)).
 
 ![Geth draft fork decisions by outcome, with fix PRs](geth-work.svg)
 

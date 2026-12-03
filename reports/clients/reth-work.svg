@@ -66,12 +66,10 @@
 <text class="n-agree" x="427.5" y="129" text-anchor="middle">#27586</text>
 <rect class="pr edge partial" x="461" y="116" width="55" height="18" rx="4"/>
 <text class="label" x="488.5" y="129" text-anchor="middle">#27977</text>
-<rect class="pr" x="522" y="116" width="55" height="18" rx="4"/>
-<text class="label" x="549.5" y="129" text-anchor="middle">#28769</text>
-<rect class="pr edge partial" x="583" y="116" width="55" height="18" rx="4"/>
-<text class="label" x="610.5" y="129" text-anchor="middle">#28773</text>
-<rect class="b-fix" x="644" y="116" width="55" height="18" rx="4"/>
-<text class="n-fix" x="671.5" y="129" text-anchor="middle">#28774</text>
+<rect class="pr edge partial" x="522" y="116" width="55" height="18" rx="4"/>
+<text class="label" x="549.5" y="129" text-anchor="middle">#28773</text>
+<rect class="b-fix" x="583" y="116" width="55" height="18" rx="4"/>
+<text class="n-fix" x="610.5" y="129" text-anchor="middle">#28774</text>
 <rect class="b-fix" x="16" y="140" width="44" height="18" rx="4"/>
 <text class="n-fix" x="38" y="153" text-anchor="middle">H20</text>
 <text class="label" x="70" y="153">vmTrace step timing and deltas</text>

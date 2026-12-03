@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-02",
+  "checked_at": "2026-12-03",
   "repositories": {
     "alloy-rs/alloy": "Alloy",
     "alloy-rs/evm": "Alloy EVM",
@@ -11,6 +11,7 @@
     "erigontech/silkworm": "Silkworm",
     "ethereum/execution-apis": "execution-apis",
     "ethereum/go-ethereum": "Geth",
+    "ethereum/hive": "Hive",
     "foundry-rs/foundry": "Foundry",
     "NethermindEth/nethermind": "Nethermind",
     "paradigmxyz/reth": "Reth",
@@ -90,7 +91,7 @@
         "H20"
       ],
       "state": "open",
-      "draft": true,
+      "draft": false,
       "merged_at": null
     },
     {
@@ -482,10 +483,16 @@
         "https://github.com/ethereum/go-ethereum/pull/36035",
         "https://github.com/ethereum/go-ethereum/pull/36036"
       ],
-      "state": "open",
+      "state": "merged",
       "draft": false,
-      "merged_at": null,
-      "note": "implements the nine Parity trace methods and all three output families: internal/traceapi on top of tracers.Backend, with the capture registered as the parityTracer in eth/tracers/parity; approved by lightclient on 2026-10-27 for the 1.17.11 milestone, then reworked on 2026-10-28 for rjl493456442's review (refactors split into #36035 and #36036, which merged together on 2026-11-01 and were rebased out of this PR, --rpc.evmtimeout for calls, stateDiff without a state copy); EIP-8037 two-dimensional gas waits for #35970; the 22 execution-apis#895 fixtures regenerate byte-identical"
+      "merged_at": "2026-12-03T13:15:26Z",
+      "note": "implements the nine Parity trace methods and all three output families: internal/traceapi on top of tracers.Backend, with the capture registered as the parityTracer in eth/tracers/parity; approved by lightclient on 2026-10-27 for the 1.17.11 milestone, then reworked on 2026-10-28 for rjl493456442's review (refactors split into #36035 and #36036, which merged together on 2026-11-01 and were rebased out of this PR, --rpc.evmtimeout for calls, stateDiff without a state copy); EIP-8037 two-dimensional gas waits for #35970; the 22 execution-apis#895 fixtures regenerate byte-identical; merged on 2026-12-03 as 2348149a, and execution-apis#895 now pins geth master",
+      "uptake": {
+        "merge_commit": "2348149a68f5ea60e5f6527f6c9e85e0d399a455",
+        "builds": {
+          "edbd5f17789fa31ad17a7c55a5e1072b0eee8548": false
+        }
+      }
     },
     {
       "url": "https://github.com/ethereum/go-ethereum/pull/36035",
@@ -3541,7 +3548,7 @@
       "decisions": [
         "H15"
       ],
-      "state": "open",
+      "state": "closed",
       "draft": false,
       "merged_at": null,
       "note": "trace_callMany took only the calls and the block, and jsonrpsee dropped the positional overrides at positions three and four, so the calls ran on unmodified state and block; it now accepts both, applied once before the first call; superseded by #28774 (mattsse, merged 2026-11-26), which lands the same change with docs"
@@ -3564,6 +3571,16 @@
           "b9abbcc1b982755baa9021e6874e2e58936ca65f": false
         }
       }
+    },
+    {
+      "url": "https://github.com/ethereum/hive/pull/1682",
+      "title": "clients/go-ethereum: enable the trace RPC namespace",
+      "client": null,
+      "decisions": [],
+      "state": "open",
+      "draft": false,
+      "merged_at": null,
+      "note": "by MysticRyuujin: the Hive geth wrapper left the trace namespace out of --http.api and --ws.api, so geth master (with go-ethereum#35791) answered every trace_* request with -32601; rpc-compat needs it to replay the execution-apis#895 trace fixtures against geth"
     }
   ]
 }

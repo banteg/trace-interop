@@ -1,6 +1,6 @@
 # Client fixes
 
-Upstream PRs for the measured differences, and how far each has travelled toward a verified build. Status checked **2026-12-02**. Generated from [fixes.json](../decisions/fixes.json); `uv run python scripts/refresh_fixes.py` refreshes its PR states and uptake facts.
+Upstream PRs for the measured differences, and how far each has travelled toward a verified build. Status checked **2026-12-03**. Generated from [fixes.json](../decisions/fixes.json); `uv run python scripts/refresh_fixes.py` refreshes its PR states and uptake facts.
 
 A library PR is **released** in the first tag containing it at each library hop, and **in client** from the commit where the client’s default-branch `Cargo.lock` first pins that release. Any PR is **in measured build** once a build the current reports assess contains it (its commit, or its lockfile), and **verified** once that build agrees on every decision the PR fully covers, or on its listed `verified_cases`. Until a non-partial PR is in a build, reports show 🛠️ Fix submitted instead of ⚠️, ⛔ or 🟡 for that build and decision; partial PRs are linked without replacing them. Diagrams show the remaining steps: PRs not yet in any measured build, with the prerequisites and release and bump steps they still wait on; dashed steps are pending, and a client with nothing left has none.
 
@@ -30,7 +30,7 @@ A library PR is **released** in the first tag containing it at each library hop,
 | PR | Change | Decisions | Merged | Released | In client | In measured build | Verified |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Besu #10953](https://github.com/besu-eth/besu/pull/10953) | Replay block pre-execution before tracing transactions | [H27](../reports/decisions/H27.md), [H28](../reports/decisions/H28.md) | — | — | — | — | — |
-| [Besu #11286](https://github.com/besu-eth/besu/pull/11286) (draft) | Include MCOPY memory updates in vmTrace | [H20](../reports/decisions/H20.md) (partial) | — | — | — | — | — |
+| [Besu #11286](https://github.com/besu-eth/besu/pull/11286) | Include MCOPY memory updates in vmTrace | [H20](../reports/decisions/H20.md) (partial) | — | — | — | — | — |
 | [Besu #11345](https://github.com/besu-eth/besu/pull/11345) | Keep Parity trace failures local to their call frame | [H24](../reports/decisions/H24.md) | 2026-11-10 | — | — | dev, stable | dev, stable |
 | [Besu #11346](https://github.com/besu-eth/besu/pull/11346) | Retain precompile output in Parity call frames | [H22](../reports/decisions/H22.md) | 2026-11-13 | — | — | dev, stable | dev, stable |
 | [Besu #11347](https://github.com/besu-eth/besu/pull/11347) | Retain root precompile halt reasons | [H09](../reports/decisions/H09.md) (partial) | 2026-11-24 | — | — | dev | — |
@@ -91,19 +91,19 @@ A library PR is **released** in the first tag containing it at each library hop,
 
 ```mermaid
 flowchart LR
-  Geth_35791["Geth #35791"]:::open
+  Geth_35791["Geth #35791"]:::merged
   Geth_36035["Geth #36035"]:::closed
   Geth_36036["Geth #36036"]:::in_measured_build
   Geth_36035 --> Geth_35791
   Geth_36036 --> Geth_35791
-  classDef open fill:#f6f8fa,stroke:#8c959f,color:#1f2328
+  classDef merged fill:#ddf4ff,stroke:#0969da,color:#1f2328
   classDef in_measured_build fill:#dafbe1,stroke:#1a7f37,color:#1f2328
   classDef closed fill:#ffebe9,stroke:#cf222e,color:#1f2328
 ```
 
 | PR | Change | Decisions | Merged | Released | In client | In measured build | Verified |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Geth #35791](https://github.com/ethereum/go-ethereum/pull/35791) | Add Parity trace RPC namespace; implements the nine Parity trace methods and all three output families: internal/traceapi on top of tracers.Backend, with the capture registered as the parityTracer in eth/tracers/parity; approved by lightclient on 2026-10-27 for the 1.17.11 milestone, then reworked on 2026-10-28 for rjl493456442's review (refactors split into #36035 and #36036, which merged together on 2026-11-01 and were rebased out of this PR, --rpc.evmtimeout for calls, stateDiff without a state copy); EIP-8037 two-dimensional gas waits for #35970; the 22 execution-apis#895 fixtures regenerate byte-identical · after Geth #36035 · after Geth #36036 | — | — | — | — | — | — |
+| [Geth #35791](https://github.com/ethereum/go-ethereum/pull/35791) | Add Parity trace RPC namespace; implements the nine Parity trace methods and all three output families: internal/traceapi on top of tracers.Backend, with the capture registered as the parityTracer in eth/tracers/parity; approved by lightclient on 2026-10-27 for the 1.17.11 milestone, then reworked on 2026-10-28 for rjl493456442's review (refactors split into #36035 and #36036, which merged together on 2026-11-01 and were rebased out of this PR, --rpc.evmtimeout for calls, stateDiff without a state copy); EIP-8037 two-dimensional gas waits for #35970; the 22 execution-apis#895 fixtures regenerate byte-identical; merged on 2026-12-03 as 2348149a, and execution-apis#895 now pins geth master · after Geth #36035 · after Geth #36036 | — | 2026-12-03 | — | — | — | — |
 | [Geth #36036](https://github.com/ethereum/go-ethereum/pull/36036) | Core, eth: apply the DAO fork in pre-execution and harden stateAtTransaction; needed by #35791's StateAtTransaction replays: moves the DAO fork transfers from StateProcessor.Process into PreExecution, so debug tracers and replays at the fork block see them; stateAtTransaction stops on cancellation and types missing state · after Geth #36035 | — | 2026-11-01 | — | — | fork | — |
 | [Geth #36053](https://github.com/ethereum/go-ethereum/pull/36053) | Regenerate side chain state along the block's own ancestry; StateAtBlock on a hash-scheme database regenerated a side-chain block's state by re-executing the canonical blocks above the ancestor, so debug and trace replays of a side block's parent state ran on the canonical post-state; the fix re-executes the block's own ancestry | — | 2026-11-09 | — | — | fork | — |
 
@@ -233,7 +233,6 @@ flowchart LR
 | [Reth #27977](https://github.com/paradigmxyz/reth/pull/27977) | Charge priced calls; follows mattsse's suggestion in reth#27476: prepare_call_env drops evm2's fee charge and balance check only for a zero gas price, so a priced eth_call/trace_call is funded and charged (at the effective gas price) while unpriced calls stay free; omitted-gas priced blob calls stay fundable since reth#28113 reserved the blob fee in the caller gas allowance, replacing alloy-evm#437; on OP, the operator fee of a priced call is charged like a transaction's | [H15](../reports/decisions/H15.md) (partial) | — | — | — | — | — |
 | [Reth #28105](https://github.com/paradigmxyz/reth/pull/28105) | Require hex quantities in trace_get paths; trace_get indices accept only minimal lowercase hex quantities (a TraceAddressIndex param type), so [6, 0] returns -32602 as in Erigon, Nethermind and Anvil (#17308); other methods keep Alloy's Index | [H14](../reports/decisions/H14.md) (partial) | 2026-11-26 | — | — | — | — |
 | [Reth #28160](https://github.com/paradigmxyz/reth/pull/28160) | Error on unknown block in trace_replayBlockTransactions; reopens #27478 (closed by the stale bot before review) with the same commit on current main: unknown-block replay errors like trace_block | [H06](../reports/decisions/H06.md) (partial) | 2026-10-30 | — | — | dev, stable | — |
-| [Reth #28769](https://github.com/paradigmxyz/reth/pull/28769) | Accept state and block overrides in trace_callMany; trace_callMany took only the calls and the block, and jsonrpsee dropped the positional overrides at positions three and four, so the calls ran on unmodified state and block; it now accepts both, applied once before the first call; superseded by #28774 (mattsse, merged 2026-11-26), which lands the same change with docs | [H15](../reports/decisions/H15.md) | — | — | — | — | — |
 | [Reth #28773](https://github.com/paradigmxyz/reth/pull/28773) | Validate call fees like geth; by mattsse, includes #28227 (blob calls priced by a legacy gasPrice): call fees follow geth's call defaults and pre-check, so an omitted fee field is zero, all-zero fees run free, and underpriced calls are rejected as transactions are | [H14](../reports/decisions/H14.md) (partial), [H15](../reports/decisions/H15.md) (partial) | — | — | — | — | — |
 | [Reth #28774](https://github.com/paradigmxyz/reth/pull/28774) | Accept overrides in trace_callMany; by mattsse, supersedes #28769 with the same change and test: trace_callMany takes a state override third and a block override fourth, both applied once before the first call, so the calls no longer run on unmodified state and block | [H15](../reports/decisions/H15.md) | 2026-11-26 | — | — | — | — |
 | [revm #3833](https://github.com/bluealloy/revm/pull/3833) | Preserve selfdestruct trace payload; fixes revm #3834: a post-Cancun SELFDESTRUCT to self reaches the tracer with its executing account, beneficiary and balance; reaches Reth through revm-inspectors; Anvil waits on it too, through revm-inspectors in Foundry | [H23](../reports/decisions/H23.md) (partial), [H26](../reports/decisions/H26.md) (partial) | — | — | — | — | — |
@@ -254,6 +253,7 @@ No measured build consumes these repositories.
 | PR | Change | Decisions | Merged | Released | In client | In measured build | Verified |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [execution-apis #895](https://github.com/ethereum/execution-apis/pull/895) | Parity trace methods and output schemas | — | — | — | — | — | — |
+| [Hive #1682](https://github.com/ethereum/hive/pull/1682) | Enable the trace RPC namespace; by MysticRyuujin: the Hive geth wrapper left the trace namespace out of --http.api and --ws.api, so geth master (with go-ethereum#35791) answered every trace_* request with -32601; rpc-compat needs it to replay the execution-apis#895 trace fixtures against geth | — | — | — | — | — | — |
 | [rpc-tests #604](https://github.com/erigontech/rpc-tests/pull/604) | Make trace filter union fixtures explicit | [H03](../reports/decisions/H03.md) | 2026-09-23 | — | — | — | — |
 | [rpc-tests #605](https://github.com/erigontech/rpc-tests/pull/605) | Align SELFDESTRUCT vmTrace fixtures with frame semantics; Companion mainnet fixtures for erigon#24291; draft until the client fix lands. | [H20](../reports/decisions/H20.md) | 2026-09-25 | — | — | — | — |
 | [rpc-tests #631](https://github.com/erigontech/rpc-tests/pull/631) | Drop vmTrace idx and null reward transaction fields in trace fixtures; companion to erigon#25030: removes idx from 2,991,654 vmTrace operations in 75 trace fixtures and adds the null transaction pair to 86 reward records in 35 trace_block and trace_filter fixtures; tars stay bzip2 | [H05](../reports/decisions/H05.md), [H21](../reports/decisions/H21.md) | 2026-10-20 | — | — | — | — |
@@ -270,3 +270,4 @@ No measured build consumes these repositories.
 - [Nethermind #13665](https://github.com/NethermindEth/nethermind/pull/13665): Retain output in state-only Parity traces
 - [Reth #27478](https://github.com/paradigmxyz/reth/pull/27478): Error on unknown block in trace_replayBlockTransactions; unknown-block replay errors like trace_block
 - [Reth #28227](https://github.com/paradigmxyz/reth/pull/28227): Price blob calls by a legacy gas price; ports alloy-evm#427 to reth-rpc-convert's CallFees after the move to evm2: ensure_fees resolves execution fees without maxFeePerBlobGas, so gasPrice with a blob cap runs at gasPrice instead of the misleading -32602 conflict, and a blob cap alone prices execution at 0 (H15); eth_simulateV1 builds transactions separately and still differs; closed by the stale bot on 2026-12-01 and carried into #28773 (mattsse)
+- [Reth #28769](https://github.com/paradigmxyz/reth/pull/28769): Accept state and block overrides in trace_callMany; trace_callMany took only the calls and the block, and jsonrpsee dropped the positional overrides at positions three and four, so the calls ran on unmodified state and block; it now accepts both, applied once before the first call; superseded by #28774 (mattsse, merged 2026-11-26), which lands the same change with docs

@@ -10,39 +10,39 @@
         "violated": 0
       },
       "besu_development": {
-        "held": 749,
+        "held": 752,
         "violated": 2
       },
       "besu_release": {
-        "held": 754,
+        "held": 757,
         "violated": 2
       },
       "erigon_development": {
-        "held": 757,
+        "held": 760,
         "violated": 0
       },
       "erigon_release": {
-        "held": 757,
+        "held": 760,
         "violated": 0
       },
       "go-ethereum_trace": {
-        "held": 762,
+        "held": 765,
         "violated": 0
       },
       "nethermind_development": {
-        "held": 755,
+        "held": 758,
         "violated": 0
       },
       "nethermind_release": {
-        "held": 757,
+        "held": 760,
         "violated": 0
       },
       "reth_development": {
-        "held": 900,
+        "held": 903,
         "violated": 0
       },
       "reth_release": {
-        "held": 900,
+        "held": 903,
         "violated": 0
       }
     },
@@ -56,39 +56,39 @@
         "violated": 0
       },
       "besu_development": {
-        "held": 1427,
+        "held": 1437,
         "violated": 0
       },
       "besu_release": {
-        "held": 1427,
+        "held": 1437,
         "violated": 0
       },
       "erigon_development": {
-        "held": 1431,
+        "held": 1441,
         "violated": 0
       },
       "erigon_release": {
-        "held": 1431,
+        "held": 1441,
         "violated": 0
       },
       "go-ethereum_trace": {
-        "held": 1431,
+        "held": 1441,
         "violated": 0
       },
       "nethermind_development": {
-        "held": 1431,
+        "held": 1442,
         "violated": 0
       },
       "nethermind_release": {
-        "held": 1431,
+        "held": 1442,
         "violated": 0
       },
       "reth_development": {
-        "held": 1402,
+        "held": 1406,
         "violated": 0
       },
       "reth_release": {
-        "held": 1402,
+        "held": 1406,
         "violated": 0
       }
     },
@@ -102,39 +102,39 @@
         "violated": 0
       },
       "besu_development": {
-        "held": 145,
+        "held": 147,
         "violated": 0
       },
       "besu_release": {
-        "held": 149,
+        "held": 151,
         "violated": 1
       },
       "erigon_development": {
-        "held": 151,
+        "held": 153,
         "violated": 0
       },
       "erigon_release": {
-        "held": 151,
+        "held": 153,
         "violated": 0
       },
       "go-ethereum_trace": {
-        "held": 151,
+        "held": 153,
         "violated": 0
       },
       "nethermind_development": {
-        "held": 148,
-        "violated": 0
-      },
-      "nethermind_release": {
         "held": 150,
         "violated": 0
       },
+      "nethermind_release": {
+        "held": 152,
+        "violated": 0
+      },
       "reth_development": {
-        "held": 158,
+        "held": 160,
         "violated": 0
       },
       "reth_release": {
-        "held": 158,
+        "held": 160,
         "violated": 0
       }
     },

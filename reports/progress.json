@@ -73,26 +73,26 @@
     {
       "builds": {
         "development": {
-          "agree": 32,
+          "agree": 31,
           "build": [
             "2.4.0-preview \u00b7 e2f069a6"
           ],
           "gained": 0,
-          "lost": 1
+          "lost": 2
         },
         "release": {
-          "agree": 27,
+          "agree": 26,
           "build": [
             "2.2.2 \u00b7 be201120"
           ],
           "gained": 0,
-          "lost": 0
+          "lost": 1
         }
       },
       "client": "nethermind",
       "counts": {
-        "agree": 32,
-        "converged": 1,
+        "agree": 31,
+        "converged": 2,
         "fix": 0,
         "policy": 0,
         "review": 0,

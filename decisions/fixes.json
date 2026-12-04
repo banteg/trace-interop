@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-03",
+  "checked_at": "2026-12-04",
   "repositories": {
     "alloy-rs/alloy": "Alloy",
     "alloy-rs/evm": "Alloy EVM",
@@ -3577,10 +3577,10 @@
       "title": "clients/go-ethereum: enable the trace RPC namespace",
       "client": null,
       "decisions": [],
-      "state": "open",
+      "state": "merged",
       "draft": false,
-      "merged_at": null,
-      "note": "by MysticRyuujin: the Hive geth wrapper left the trace namespace out of --http.api and --ws.api, so geth master (with go-ethereum#35791) answered every trace_* request with -32601; rpc-compat needs it to replay the execution-apis#895 trace fixtures against geth"
+      "merged_at": "2026-12-03T15:21:16Z",
+      "note": "by MysticRyuujin: merged 2026-12-03 as 3d79c094; the Hive geth wrapper had left the trace namespace out of --http.api and --ws.api, so geth master (with go-ethereum#35791) had answered every trace_* request with -32601; rpc-compat needs it to replay the execution-apis#895 trace fixtures against geth"
     }
   ]
 }

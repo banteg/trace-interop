@@ -2107,7 +2107,7 @@
       ],
       "id": "H26",
       "kind": "Reproduced stateDiff discrepancy",
-      "next_step": "Retain deletion-marker regressions. probes-forks/many-write-delete-storage deletes an account whose slot a preceding item wrote, and every build reports storage {}. The execution-apis#895 fixture trace-call-many-selfdestruct-storage also writes that slot in the deleting call, and Nethermind master then lists it as * to zero (NethermindEth/nethermind#16624); add that variant to the probes.",
+      "next_step": "Retain deletion-marker regressions. probes-forks/many-write-delete-storage deletes an account whose slot a preceding item wrote, and every build reports storage {}. In probes-forks/many-rewrite-delete-storage the deleting call also rewrites that slot, as the execution-apis#895 fixture trace-call-many-selfdestruct-storage does; Nethermind 2.2.2 and 2.4.0-preview then list it as * from 0x2a to zero (NethermindEth/nethermind#16624), and every other build reports {}. Recheck Nethermind once #16624 has a fix.",
       "question": "How does stateDiff report a deleted account, before and after EIP-6780?",
       "rationale": "Deletion and a zero balance with retained code are observably different states. Apply the rules of the selected block.",
       "recommendation": "Compare account existence before and after the execution. For present-to-absent accounts, use deletion markers for balance, nonce and code, and report storage: {}, since account deletion wipes all storage. After EIP-6780 a pre-existing contract normally survives SELFDESTRUCT, so do not report code deletion. An account absent at both endpoints has no net account diff, even if created and destroyed during execution.",

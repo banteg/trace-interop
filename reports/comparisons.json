@@ -136409,7 +136409,7 @@
             "version": "besu/v26.11-develop-f58f40e/linux-x86_64/openjdk-java-25"
           }
         ],
-        "sha256": "6b08f0bd6b46b1b082141d636e1fbe9e2e666dbbde4e151526d25ff3bbb648d8"
+        "sha256": "ebbd796fd69ad63ecccd858b101818cc421675fcb0df5cc28c27a14f1c7de4cf"
       },
       {
         "observations": [
@@ -136420,7 +136420,7 @@
             "version": "besu/v26.11.2/linux-x86_64/openjdk-java-25"
           }
         ],
-        "sha256": "5d9ac7c6e51fccc1591e1802a270d96cac464605546b2c27e3a6541d4f25bf84"
+        "sha256": "6b08f0bd6b46b1b082141d636e1fbe9e2e666dbbde4e151526d25ff3bbb648d8"
       },
       {
         "observations": [
@@ -136504,7 +136504,7 @@
             "version": "besu/v26.11-develop-f58f40e/linux-x86_64/openjdk-java-25"
           }
         ],
-        "sha256": "6b08f0bd6b46b1b082141d636e1fbe9e2e666dbbde4e151526d25ff3bbb648d8"
+        "sha256": "ebbd796fd69ad63ecccd858b101818cc421675fcb0df5cc28c27a14f1c7de4cf"
       },
       {
         "observations": [
@@ -136515,7 +136515,7 @@
             "version": "besu/v26.11.2/linux-x86_64/openjdk-java-25"
           }
         ],
-        "sha256": "5d9ac7c6e51fccc1591e1802a270d96cac464605546b2c27e3a6541d4f25bf84"
+        "sha256": "6b08f0bd6b46b1b082141d636e1fbe9e2e666dbbde4e151526d25ff3bbb648d8"
       },
       {
         "observations": [
@@ -136729,7 +136729,7 @@
             "version": "besu/v26.11-develop-f58f40e/linux-x86_64/openjdk-java-25"
           }
         ],
-        "sha256": "0a9b644ad4c176bfe6cbbaf5d33cca2be25be15db2c4324c61e83dc8d1a7a17d"
+        "sha256": "e6e193d06e63853c2ced4c66ee4a4d202cc38677c9c12f7567213befd3b76e05"
       },
       {
         "observations": [
@@ -136740,7 +136740,7 @@
             "version": "besu/v26.11.2/linux-x86_64/openjdk-java-25"
           }
         ],
-        "sha256": "e6e193d06e63853c2ced4c66ee4a4d202cc38677c9c12f7567213befd3b76e05"
+        "sha256": "0a9b644ad4c176bfe6cbbaf5d33cca2be25be15db2c4324c61e83dc8d1a7a17d"
       },
       {
         "observations": [
@@ -136824,7 +136824,7 @@
             "version": "besu/v26.11-develop-f58f40e/linux-x86_64/openjdk-java-25"
           }
         ],
-        "sha256": "0a9b644ad4c176bfe6cbbaf5d33cca2be25be15db2c4324c61e83dc8d1a7a17d"
+        "sha256": "e6e193d06e63853c2ced4c66ee4a4d202cc38677c9c12f7567213befd3b76e05"
       },
       {
         "observations": [
@@ -136835,7 +136835,7 @@
             "version": "besu/v26.11.2/linux-x86_64/openjdk-java-25"
           }
         ],
-        "sha256": "e6e193d06e63853c2ced4c66ee4a4d202cc38677c9c12f7567213befd3b76e05"
+        "sha256": "0a9b644ad4c176bfe6cbbaf5d33cca2be25be15db2c4324c61e83dc8d1a7a17d"
       },
       {
         "observations": [
@@ -137739,7 +137739,7 @@
             "version": "besu/v26.11-develop-f58f40e/linux-x86_64/openjdk-java-25"
           }
         ],
-        "sha256": "8e3b5479316f693e50a3f36a1b725e72f1b90f1ecabcdf0c50569b92273c8308"
+        "sha256": "87b4ed9c58874520263ae795e0cb11be480c676dff6ae37018bd816aea598ad3"
       },
       {
         "observations": [
@@ -137750,7 +137750,7 @@
             "version": "besu/v26.11.2/linux-x86_64/openjdk-java-25"
           }
         ],
-        "sha256": "87b4ed9c58874520263ae795e0cb11be480c676dff6ae37018bd816aea598ad3"
+        "sha256": "8e3b5479316f693e50a3f36a1b725e72f1b90f1ecabcdf0c50569b92273c8308"
       },
       {
         "observations": [
@@ -137834,7 +137834,7 @@
             "version": "besu/v26.11-develop-f58f40e/linux-x86_64/openjdk-java-25"
           }
         ],
-        "sha256": "8e3b5479316f693e50a3f36a1b725e72f1b90f1ecabcdf0c50569b92273c8308"
+        "sha256": "87b4ed9c58874520263ae795e0cb11be480c676dff6ae37018bd816aea598ad3"
       },
       {
         "observations": [
@@ -137845,7 +137845,7 @@
             "version": "besu/v26.11.2/linux-x86_64/openjdk-java-25"
           }
         ],
-        "sha256": "87b4ed9c58874520263ae795e0cb11be480c676dff6ae37018bd816aea598ad3"
+        "sha256": "8e3b5479316f693e50a3f36a1b725e72f1b90f1ecabcdf0c50569b92273c8308"
       },
       {
         "observations": [
@@ -138059,7 +138059,7 @@
             "version": "besu/v26.11-develop-f58f40e/linux-x86_64/openjdk-java-25"
           }
         ],
-        "sha256": "8e3b5479316f693e50a3f36a1b725e72f1b90f1ecabcdf0c50569b92273c8308"
+        "sha256": "87b4ed9c58874520263ae795e0cb11be480c676dff6ae37018bd816aea598ad3"
       },
       {
         "observations": [
@@ -138070,7 +138070,7 @@
             "version": "besu/v26.11.2/linux-x86_64/openjdk-java-25"
           }
         ],
-        "sha256": "87b4ed9c58874520263ae795e0cb11be480c676dff6ae37018bd816aea598ad3"
+        "sha256": "8e3b5479316f693e50a3f36a1b725e72f1b90f1ecabcdf0c50569b92273c8308"
       },
       {
         "observations": [
@@ -138154,7 +138154,7 @@
             "version": "besu/v26.11-develop-f58f40e/linux-x86_64/openjdk-java-25"
           }
         ],
-        "sha256": "8e3b5479316f693e50a3f36a1b725e72f1b90f1ecabcdf0c50569b92273c8308"
+        "sha256": "87b4ed9c58874520263ae795e0cb11be480c676dff6ae37018bd816aea598ad3"
       },
       {
         "observations": [
@@ -138165,7 +138165,7 @@
             "version": "besu/v26.11.2/linux-x86_64/openjdk-java-25"
           }
         ],
-        "sha256": "87b4ed9c58874520263ae795e0cb11be480c676dff6ae37018bd816aea598ad3"
+        "sha256": "8e3b5479316f693e50a3f36a1b725e72f1b90f1ecabcdf0c50569b92273c8308"
       },
       {
         "observations": [
@@ -139048,6 +139048,81 @@
           }
         ],
         "sha256": "0157919069c7c67969781dc254ef3bf2ee21aa2e1c818f05ff9afb5cb9715e0a"
+      }
+    ]
+  },
+  {
+    "case": "many-rewrite-delete-storage",
+    "corpus": "probes-forks",
+    "groups": [
+      {
+        "observations": [
+          {
+            "client": "besu_development",
+            "eligible": true,
+            "status": "result",
+            "version": "besu/v26.11-develop-f58f40e/linux-x86_64/openjdk-java-25"
+          },
+          {
+            "client": "besu_release",
+            "eligible": true,
+            "status": "result",
+            "version": "besu/v26.11.2/linux-x86_64/openjdk-java-25"
+          },
+          {
+            "client": "erigon_development",
+            "eligible": true,
+            "status": "result",
+            "version": "3.9.0-dev-e91aca7f"
+          },
+          {
+            "client": "erigon_release",
+            "eligible": true,
+            "status": "result",
+            "version": "3.8.2-8a3f3b2c"
+          },
+          {
+            "client": "go-ethereum_trace",
+            "eligible": true,
+            "status": "result",
+            "version": "Geth/v1.17.11-unstable-edbd5f17-2026-11-18/linux-amd64/go1.26.1"
+          }
+        ],
+        "sha256": "62cff6b2d97b7f78b94c3a198285d10a75a7239f00ccb28ed1028aefc2f5fad1"
+      },
+      {
+        "observations": [
+          {
+            "client": "nethermind_development",
+            "eligible": true,
+            "status": "result",
+            "version": "2.4.0-preview+e2f069a6"
+          },
+          {
+            "client": "nethermind_release",
+            "eligible": true,
+            "status": "result",
+            "version": "2.2.2+be201120"
+          }
+        ],
+        "sha256": "34767b2d5868488456dd0ba101df1c4aa21718b2712d55191c371f0b65ed0cc1"
+      },
+      {
+        "observations": [
+          {
+            "client": "reth_development",
+            "eligible": true,
+            "status": "result",
+            "version": "Reth Version: 2.11.0+7f5e740c"
+          },
+          {
+            "client": "reth_release",
+            "eligible": true,
+            "status": "result",
+            "version": "Reth Version: 2.11.0+b9abbcc1"
+          }
+        ],
+        "sha256": "72755fb70b03557ec10cebd63a3a9578343b54e9640d46e1ad264ce5d63914c5"
       }
     ]
   },

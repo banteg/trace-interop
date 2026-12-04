@@ -41,7 +41,7 @@ Coverage below counts all selected trace observations, including missing respons
 
 | Coverage | Observations |
 | --- | --- |
-| 🔎 Assessed | 16649 |
+| 🔎 Assessed | 16658 |
 | 🟡 Partial | 39 |
 | ⚪ Unassessed | 0 |
 | 🚧 Blocked | 0 |
@@ -621,6 +621,7 @@ These cases returned results that differ from the draft schema. The case pages r
 | [probes-forks/filter-null-toBlock](cases/probes-forks/filter-null-toBlock.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
 | [probes-forks/filter-omitted-toBlock](cases/probes-forks/filter-omitted-toBlock.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
 | [probes-forks/genesis-range-rewards](cases/probes-forks/genesis-range-rewards.md) | Nethermind 2.2.2 · be201120 |
+| [probes-forks/many-rewrite-delete-storage](cases/probes-forks/many-rewrite-delete-storage.md) | Nethermind 2.4.0-preview · e2f069a6, Nethermind 2.2.2 · be201120 |
 | [probes-forks/rewards-to](cases/probes-forks/rewards-to.md) | Nethermind 2.2.2 · be201120 |
 | [probes-forks/rewards-union](cases/probes-forks/rewards-union.md) | Nethermind 2.2.2 · be201120 |
 | [probes-forks/rewards-window](cases/probes-forks/rewards-window.md) | Nethermind 2.2.2 · be201120 |
@@ -683,7 +684,7 @@ Capture completeness records whether requests finished, not whether their result
 | [pending](../evidence/2026-11-25/eval/pending/manifest.json) | pending | ✅ Yes |
 | [raw-selector](../evidence/2026-11-25/eval/raw-selector/manifest.json) | raw-selector | ✅ Yes |
 | [probes-prague](../evidence/2026-11-26/return-ex/probes-prague/manifest.json) | probes-prague | ✅ Yes |
-| [probes-forks](../evidence/2026-11-25/eval/probes-forks/manifest.json) | probes-forks | ✅ Yes |
+| [probes-forks](../evidence/2026-12-03/h26-rewrite/probes-forks/manifest.json) | probes-forks | ✅ Yes |
 | [mined-probes](../evidence/2026-11-25/eval/mined-probes/manifest.json) | mined-probes | ✅ Yes |
 | [reorg-safe](../evidence/2026-11-25/eval/reorg-safe/manifest.json) | reorg-safe | ✅ Yes |
 | [pruned](../evidence/2026-11-25/eval/pruned/manifest.json) | pruned | ✅ Yes |

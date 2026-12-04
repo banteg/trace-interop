@@ -12,8 +12,8 @@ Each decision on the development build, grouped as in the [progress chart](../RE
 
 | Tested version | Commit | Commit date (UTC) | Tested (UTC) |
 | --- | --- | --- | --- |
-| `26.11.2` | [`09b9e94d`](https://github.com/besu-eth/besu/commit/09b9e94dd585f2dc7174adcdeeac96590c0becd0) | 2026-11-23 | [2026-11-25](../../evidence/2026-11-25/eval/initial/manifest.json)<br>[2026-11-26](../../evidence/2026-11-26/return-ex/probes-prague/manifest.json) |
-| `26.11-develop` | [`f58f40e2`](https://github.com/besu-eth/besu/commit/f58f40e2095db8295b780f75e01aa2108716e5d9) | 2026-11-25 | [2026-11-25](../../evidence/2026-11-25/eval/initial/manifest.json)<br>[2026-11-26](../../evidence/2026-11-26/return-ex/probes-prague/manifest.json) |
+| `26.11.2` | [`09b9e94d`](https://github.com/besu-eth/besu/commit/09b9e94dd585f2dc7174adcdeeac96590c0becd0) | 2026-11-23 | [2026-11-25](../../evidence/2026-11-25/eval/initial/manifest.json)<br>[2026-11-26](../../evidence/2026-11-26/return-ex/probes-prague/manifest.json)<br>[2026-12-03](../../evidence/2026-12-03/h26-rewrite/probes-forks/manifest.json) |
+| `26.11-develop` | [`f58f40e2`](https://github.com/besu-eth/besu/commit/f58f40e2095db8295b780f75e01aa2108716e5d9) | 2026-11-25 | [2026-11-25](../../evidence/2026-11-25/eval/initial/manifest.json)<br>[2026-11-26](../../evidence/2026-11-26/return-ex/probes-prague/manifest.json)<br>[2026-12-03](../../evidence/2026-12-03/h26-rewrite/probes-forks/manifest.json) |
 
 Code links use the tested development sources (or the Geth fork). These are proposed changes for the tested builds. “Checked cases agree” refers to the linked examples, not every behavior of a method. [Test status key](../technical.md#test-status-key).
 

@@ -316,8 +316,8 @@
   {
     "complete": true,
     "corpus": "probes-forks",
-    "digest": "f098e848766bc9c7793f63b9cef33830221f906e2e028d79f1cbdc8003bc5eb1",
-    "manifest": "../evidence/2026-11-25/eval/probes-forks/manifest.json",
+    "digest": "b1c22b1a9c3da9852f165f6cad37a365ab7c4c9960b4aad56e67f3e987d054c2",
+    "manifest": "../evidence/2026-12-03/h26-rewrite/probes-forks/manifest.json",
     "name": "probes-forks",
     "versions": {
       "besu_development": "besu/v26.11-develop-f58f40e/linux-x86_64/openjdk-java-25",

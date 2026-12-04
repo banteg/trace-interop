@@ -22,7 +22,7 @@ Captured check verdicts per decision and build: the current matrix (builds check
 
 ## Verdict changes
 
-36 verdicts changed for 5 clients.
+38 verdicts changed for 5 clients.
 
 ### [Anvil](clients/anvil.md)
 
@@ -75,7 +75,9 @@ Captured check verdicts per decision and build: the current matrix (builds check
 
 | Decision | Build | Previous | Current |
 | --- | --- | --- | --- |
+| [H26 · Account deletion across Cancun](decisions/H26.md) | Nethermind stable | ✅ Checked cases agree | ⚠️ Differs |
 | [H14 · Invalid parameters and rejected calls](decisions/H14.md) | Nethermind dev | ✅ Checked cases agree | ⚠️ Differs |
+| [H26 · Account deletion across Cancun](decisions/H26.md) | Nethermind dev | ✅ Checked cases agree | ⚠️ Differs |
 
 ### [Reth](clients/reth.md)
 

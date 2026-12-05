@@ -150917,7 +150917,7 @@
     "version": "besu/v26.11-develop-f58f40e/linux-x86_64/openjdk-java-25"
   },
   {
-    "assessment": "partial",
+    "assessment": "assessed",
     "build_id": "sha256:0fddc9e7026cce897f15078a6164f040040f949c99aa74b52b418ce3954bb2a4",
     "capture_eligible": true,
     "captured_at": "2026-11-25T15:21:16.177138+00:00",
@@ -150930,9 +150930,9 @@
         "topic": "H25"
       },
       {
-        "detail": "The error does not identify a validation failure: -32007 Sender account not authorized to send transactions (Sender 0x2b5ad5c4795c026514f8317c7a215e218dccd6cf has deployed code ",
+        "detail": "Expected sender; the error identifies sender; code -32007 (-32003 recommended). EIP-3607 ordinary-code sender (not delegation)",
         "requirement": "Reject a signed transaction that fails execution validity at the selected state before EVM execution, for its own violation.",
-        "status": "blocked",
+        "status": "matches",
         "topic": "H13"
       }
     ],
@@ -150948,7 +150948,7 @@
     "version": "besu/v26.11-develop-f58f40e/linux-x86_64/openjdk-java-25"
   },
   {
-    "assessment": "partial",
+    "assessment": "assessed",
     "build_id": "sha256:0fddc9e7026cce897f15078a6164f040040f949c99aa74b52b418ce3954bb2a4",
     "capture_eligible": true,
     "captured_at": "2026-11-25T15:21:16.177138+00:00",
@@ -150961,9 +150961,9 @@
         "topic": "H25"
       },
       {
-        "detail": "The error does not identify a validation failure: -32007 Sender account not authorized to send transactions (Sender 0x2b5ad5c4795c026514f8317c7a215e218dccd6cf has deployed code ",
+        "detail": "Expected sender; the error identifies sender; code -32007 (-32003 recommended). EIP-3607 ordinary-code sender (not delegation)",
         "requirement": "Reject a signed transaction that fails execution validity at the selected state before EVM execution, for its own violation.",
-        "status": "blocked",
+        "status": "matches",
         "topic": "H13"
       }
     ],
@@ -150979,7 +150979,7 @@
     "version": "besu/v26.11-develop-f58f40e/linux-x86_64/openjdk-java-25"
   },
   {
-    "assessment": "partial",
+    "assessment": "assessed",
     "build_id": "sha256:0fddc9e7026cce897f15078a6164f040040f949c99aa74b52b418ce3954bb2a4",
     "capture_eligible": true,
     "captured_at": "2026-11-25T15:21:16.177138+00:00",
@@ -150992,9 +150992,9 @@
         "topic": "H25"
       },
       {
-        "detail": "The error does not identify a validation failure: -32007 Sender account not authorized to send transactions (Sender 0x2b5ad5c4795c026514f8317c7a215e218dccd6cf has deployed code ",
+        "detail": "Expected sender; the error identifies sender; code -32007 (-32003 recommended). EIP-3607 ordinary-code sender (not delegation)",
         "requirement": "Reject a signed transaction that fails execution validity at the selected state before EVM execution, for its own violation.",
-        "status": "blocked",
+        "status": "matches",
         "topic": "H13"
       }
     ],
@@ -151010,7 +151010,7 @@
     "version": "besu/v26.11-develop-f58f40e/linux-x86_64/openjdk-java-25"
   },
   {
-    "assessment": "partial",
+    "assessment": "assessed",
     "build_id": "sha256:0fddc9e7026cce897f15078a6164f040040f949c99aa74b52b418ce3954bb2a4",
     "capture_eligible": true,
     "captured_at": "2026-11-25T15:21:16.177138+00:00",
@@ -151023,9 +151023,9 @@
         "topic": "H25"
       },
       {
-        "detail": "The error does not identify a validation failure: -32007 Sender account not authorized to send transactions (Sender 0x2b5ad5c4795c026514f8317c7a215e218dccd6cf has deployed code ",
+        "detail": "Expected sender; the error identifies sender; code -32007 (-32003 recommended). EIP-3607 ordinary-code sender (not delegation)",
         "requirement": "Reject a signed transaction that fails execution validity at the selected state before EVM execution, for its own violation.",
-        "status": "blocked",
+        "status": "matches",
         "topic": "H13"
       }
     ],
@@ -153588,7 +153588,7 @@
     "version": "besu/v26.11.2/linux-x86_64/openjdk-java-25"
   },
   {
-    "assessment": "partial",
+    "assessment": "assessed",
     "build_id": "sha256:3e14f20daffe6658fa0dbb5a14801b3ff60529dd3a5f3dc03098e581ff3da759",
     "capture_eligible": true,
     "captured_at": "2026-11-25T15:21:16.177138+00:00",
@@ -153601,9 +153601,9 @@
         "topic": "H25"
       },
       {
-        "detail": "The error does not identify a validation failure: -32007 Sender account not authorized to send transactions (Sender 0x2b5ad5c4795c026514f8317c7a215e218dccd6cf has deployed code ",
+        "detail": "Expected sender; the error identifies sender; code -32007 (-32003 recommended). EIP-3607 ordinary-code sender (not delegation)",
         "requirement": "Reject a signed transaction that fails execution validity at the selected state before EVM execution, for its own violation.",
-        "status": "blocked",
+        "status": "matches",
         "topic": "H13"
       }
     ],
@@ -153619,7 +153619,7 @@
     "version": "besu/v26.11.2/linux-x86_64/openjdk-java-25"
   },
   {
-    "assessment": "partial",
+    "assessment": "assessed",
     "build_id": "sha256:3e14f20daffe6658fa0dbb5a14801b3ff60529dd3a5f3dc03098e581ff3da759",
     "capture_eligible": true,
     "captured_at": "2026-11-25T15:21:16.177138+00:00",
@@ -153632,9 +153632,9 @@
         "topic": "H25"
       },
       {
-        "detail": "The error does not identify a validation failure: -32007 Sender account not authorized to send transactions (Sender 0x2b5ad5c4795c026514f8317c7a215e218dccd6cf has deployed code ",
+        "detail": "Expected sender; the error identifies sender; code -32007 (-32003 recommended). EIP-3607 ordinary-code sender (not delegation)",
         "requirement": "Reject a signed transaction that fails execution validity at the selected state before EVM execution, for its own violation.",
-        "status": "blocked",
+        "status": "matches",
         "topic": "H13"
       }
     ],
@@ -153650,7 +153650,7 @@
     "version": "besu/v26.11.2/linux-x86_64/openjdk-java-25"
   },
   {
-    "assessment": "partial",
+    "assessment": "assessed",
     "build_id": "sha256:3e14f20daffe6658fa0dbb5a14801b3ff60529dd3a5f3dc03098e581ff3da759",
     "capture_eligible": true,
     "captured_at": "2026-11-25T15:21:16.177138+00:00",
@@ -153663,9 +153663,9 @@
         "topic": "H25"
       },
       {
-        "detail": "The error does not identify a validation failure: -32007 Sender account not authorized to send transactions (Sender 0x2b5ad5c4795c026514f8317c7a215e218dccd6cf has deployed code ",
+        "detail": "Expected sender; the error identifies sender; code -32007 (-32003 recommended). EIP-3607 ordinary-code sender (not delegation)",
         "requirement": "Reject a signed transaction that fails execution validity at the selected state before EVM execution, for its own violation.",
-        "status": "blocked",
+        "status": "matches",
         "topic": "H13"
       }
     ],
@@ -153681,7 +153681,7 @@
     "version": "besu/v26.11.2/linux-x86_64/openjdk-java-25"
   },
   {
-    "assessment": "partial",
+    "assessment": "assessed",
     "build_id": "sha256:3e14f20daffe6658fa0dbb5a14801b3ff60529dd3a5f3dc03098e581ff3da759",
     "capture_eligible": true,
     "captured_at": "2026-11-25T15:21:16.177138+00:00",
@@ -153694,9 +153694,9 @@
         "topic": "H25"
       },
       {
-        "detail": "The error does not identify a validation failure: -32007 Sender account not authorized to send transactions (Sender 0x2b5ad5c4795c026514f8317c7a215e218dccd6cf has deployed code ",
+        "detail": "Expected sender; the error identifies sender; code -32007 (-32003 recommended). EIP-3607 ordinary-code sender (not delegation)",
         "requirement": "Reject a signed transaction that fails execution validity at the selected state before EVM execution, for its own violation.",
-        "status": "blocked",
+        "status": "matches",
         "topic": "H13"
       }
     ],
@@ -828356,6 +828356,12 @@
         "requirement": "A CALL or CREATE that fails the depth precheck has error \"Max call depth exceeded\".",
         "status": "blocked",
         "topic": "H09"
+      },
+      {
+        "detail": "2 of 1027 frames; first at depth 1: gasUsed 18446744073709526259 of 1977046 gas.",
+        "requirement": "No frame of the recursion reports more gasUsed than the gas it was given.",
+        "status": "change_needed",
+        "topic": "H09"
       }
     ],
     "client": "besu_development",
@@ -828421,6 +828427,12 @@
         "requirement": "Under the deepest executed frame, at depth 1024, the CALL that fails the depth precheck emits a failed frame, and the zero-value call to a precompile that fails the same check emits none.",
         "status": "change_needed",
         "topic": "H29"
+      },
+      {
+        "detail": "1 of 1026 frames; first at depth 1: gasUsed 18446744073709528071 of 1976632 gas.",
+        "requirement": "No frame of the recursion reports more gasUsed than the gas it was given.",
+        "status": "change_needed",
+        "topic": "H09"
       }
     ],
     "client": "besu_development",
@@ -830999,6 +831011,12 @@
         "requirement": "A CALL or CREATE that fails the depth precheck has error \"Max call depth exceeded\".",
         "status": "blocked",
         "topic": "H09"
+      },
+      {
+        "detail": "2 of 1027 frames; first at depth 1: gasUsed 18446744073709526259 of 1977046 gas.",
+        "requirement": "No frame of the recursion reports more gasUsed than the gas it was given.",
+        "status": "change_needed",
+        "topic": "H09"
       }
     ],
     "client": "besu_release",
@@ -831064,6 +831082,12 @@
         "requirement": "Under the deepest executed frame, at depth 1024, the CALL that fails the depth precheck emits a failed frame, and the zero-value call to a precompile that fails the same check emits none.",
         "status": "change_needed",
         "topic": "H29"
+      },
+      {
+        "detail": "1 of 1026 frames; first at depth 1: gasUsed 18446744073709528071 of 1976632 gas.",
+        "requirement": "No frame of the recursion reports more gasUsed than the gas it was given.",
+        "status": "change_needed",
+        "topic": "H09"
       }
     ],
     "client": "besu_release",
@@ -833588,6 +833612,12 @@
         "requirement": "A CALL or CREATE that fails the depth precheck has error \"Max call depth exceeded\".",
         "status": "matches",
         "topic": "H09"
+      },
+      {
+        "detail": "",
+        "requirement": "No frame of the recursion reports more gasUsed than the gas it was given.",
+        "status": "matches",
+        "topic": "H09"
       }
     ],
     "client": "erigon_development",
@@ -833659,6 +833689,12 @@
         "requirement": "Under the deepest executed frame, at depth 1024, the CALL that fails the depth precheck emits a failed frame, and the zero-value call to a precompile that fails the same check emits none.",
         "status": "matches",
         "topic": "H29"
+      },
+      {
+        "detail": "",
+        "requirement": "No frame of the recursion reports more gasUsed than the gas it was given.",
+        "status": "matches",
+        "topic": "H09"
       }
     ],
     "client": "erigon_development",
@@ -836171,6 +836207,12 @@
         "requirement": "A CALL or CREATE that fails the depth precheck has error \"Max call depth exceeded\".",
         "status": "matches",
         "topic": "H09"
+      },
+      {
+        "detail": "",
+        "requirement": "No frame of the recursion reports more gasUsed than the gas it was given.",
+        "status": "matches",
+        "topic": "H09"
       }
     ],
     "client": "erigon_release",
@@ -836242,6 +836284,12 @@
         "requirement": "Under the deepest executed frame, at depth 1024, the CALL that fails the depth precheck emits a failed frame, and the zero-value call to a precompile that fails the same check emits none.",
         "status": "matches",
         "topic": "H29"
+      },
+      {
+        "detail": "",
+        "requirement": "No frame of the recursion reports more gasUsed than the gas it was given.",
+        "status": "matches",
+        "topic": "H09"
       }
     ],
     "client": "erigon_release",
@@ -838754,6 +838802,12 @@
         "requirement": "A CALL or CREATE that fails the depth precheck has error \"Max call depth exceeded\".",
         "status": "matches",
         "topic": "H09"
+      },
+      {
+        "detail": "",
+        "requirement": "No frame of the recursion reports more gasUsed than the gas it was given.",
+        "status": "matches",
+        "topic": "H09"
       }
     ],
     "client": "go-ethereum_trace",
@@ -838825,6 +838879,12 @@
         "requirement": "Under the deepest executed frame, at depth 1024, the CALL that fails the depth precheck emits a failed frame, and the zero-value call to a precompile that fails the same check emits none.",
         "status": "matches",
         "topic": "H29"
+      },
+      {
+        "detail": "",
+        "requirement": "No frame of the recursion reports more gasUsed than the gas it was given.",
+        "status": "matches",
+        "topic": "H09"
       }
     ],
     "client": "go-ethereum_trace",
@@ -841342,6 +841402,12 @@
         "requirement": "A CALL or CREATE that fails the depth precheck has error \"Max call depth exceeded\".",
         "status": "matches",
         "topic": "H09"
+      },
+      {
+        "detail": "",
+        "requirement": "No frame of the recursion reports more gasUsed than the gas it was given.",
+        "status": "matches",
+        "topic": "H09"
       }
     ],
     "client": "nethermind_development",
@@ -841413,6 +841479,12 @@
         "requirement": "Under the deepest executed frame, at depth 1024, the CALL that fails the depth precheck emits a failed frame, and the zero-value call to a precompile that fails the same check emits none.",
         "status": "matches",
         "topic": "H29"
+      },
+      {
+        "detail": "",
+        "requirement": "No frame of the recursion reports more gasUsed than the gas it was given.",
+        "status": "matches",
+        "topic": "H09"
       }
     ],
     "client": "nethermind_development",
@@ -844186,6 +844258,12 @@
         "requirement": "A CALL or CREATE that fails the depth precheck has error \"Max call depth exceeded\".",
         "status": "matches",
         "topic": "H09"
+      },
+      {
+        "detail": "",
+        "requirement": "No frame of the recursion reports more gasUsed than the gas it was given.",
+        "status": "matches",
+        "topic": "H09"
       }
     ],
     "client": "nethermind_release",
@@ -844266,6 +844344,12 @@
         "requirement": "Under the deepest executed frame, at depth 1024, the CALL that fails the depth precheck emits a failed frame, and the zero-value call to a precompile that fails the same check emits none.",
         "status": "matches",
         "topic": "H29"
+      },
+      {
+        "detail": "",
+        "requirement": "No frame of the recursion reports more gasUsed than the gas it was given.",
+        "status": "matches",
+        "topic": "H09"
       }
     ],
     "client": "nethermind_release",
@@ -846926,6 +847010,12 @@
         "requirement": "A CALL or CREATE that fails the depth precheck has error \"Max call depth exceeded\".",
         "status": "matches",
         "topic": "H09"
+      },
+      {
+        "detail": "",
+        "requirement": "No frame of the recursion reports more gasUsed than the gas it was given.",
+        "status": "matches",
+        "topic": "H09"
       }
     ],
     "client": "reth_development",
@@ -846997,6 +847087,12 @@
         "requirement": "Under the deepest executed frame, at depth 1024, the CALL that fails the depth precheck emits a failed frame, and the zero-value call to a precompile that fails the same check emits none.",
         "status": "matches",
         "topic": "H29"
+      },
+      {
+        "detail": "",
+        "requirement": "No frame of the recursion reports more gasUsed than the gas it was given.",
+        "status": "matches",
+        "topic": "H09"
       }
     ],
     "client": "reth_development",
@@ -849477,6 +849573,12 @@
         "requirement": "A CALL or CREATE that fails the depth precheck has error \"Max call depth exceeded\".",
         "status": "matches",
         "topic": "H09"
+      },
+      {
+        "detail": "",
+        "requirement": "No frame of the recursion reports more gasUsed than the gas it was given.",
+        "status": "matches",
+        "topic": "H09"
       }
     ],
     "client": "reth_release",
@@ -849548,6 +849650,12 @@
         "requirement": "Under the deepest executed frame, at depth 1024, the CALL that fails the depth precheck emits a failed frame, and the zero-value call to a precompile that fails the same check emits none.",
         "status": "matches",
         "topic": "H29"
+      },
+      {
+        "detail": "",
+        "requirement": "No frame of the recursion reports more gasUsed than the gas it was given.",
+        "status": "matches",
+        "topic": "H09"
       }
     ],
     "client": "reth_release",

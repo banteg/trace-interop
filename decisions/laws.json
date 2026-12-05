@@ -1,6 +1,6 @@
 {
   "L01": {
-    "besu_development": "Found by this law. At the call depth limit (`probes-forks/depth-limit`) the successful CREATE at depth 1 reports gasUsed 2^64 − 25357 and the phantom CREATE at depth 1025 reports 2^64 − 22239: negative gas wrapped to unsigned. The H29 depth probe records the phantom frame but no assertion checks its gas.",
+    "besu_development": "Found by this law. At the call depth limit (`probes-forks/depth-limit`) the successful CREATE at depth 1 reports gasUsed 2^64 − 25357 and the phantom CREATE at depth 1025 reports 2^64 − 22239: negative gas wrapped to unsigned. H09 asserts the bound on these probes since 2026-12-05.",
     "besu_release": "The same wrapped gasUsed as the development build."
   },
   "L03": {

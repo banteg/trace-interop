@@ -1472,6 +1472,11 @@
           ],
           "requirement": "A CALL or CREATE that fails the depth precheck has error \"Max call depth exceeded\".",
           "topic": "H09"
+        },
+        {
+          "kind": "gas-bound",
+          "requirement": "No frame of the recursion reports more gasUsed than the gas it was given.",
+          "topic": "H09"
         }
       ],
       "request": {
@@ -1503,6 +1508,11 @@
           "kind": "depth",
           "requirement": "Under the deepest executed frame, at depth 1024, the CALL that fails the depth precheck emits a failed frame, and the zero-value call to a precompile that fails the same check emits none.",
           "topic": "H29"
+        },
+        {
+          "kind": "gas-bound",
+          "requirement": "No frame of the recursion reports more gasUsed than the gas it was given.",
+          "topic": "H09"
         }
       ],
       "request": {

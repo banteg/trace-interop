@@ -2,7 +2,7 @@
 
 `trace_call` · probes-forks · [All reports](../../README.md)
 
-**What this checks:** Unrequested vmTrace is null. Unrequested stateDiff is null. Output remains a byte string under every trace selection. Every creation names its creationMethod; a successful one uses address, code and gasUsed. Explicit zero-fee unsigned execution is accepted; fee environment and accounting are checked separately. Under the deepest executed frame, at depth 1024, the CALL that fails the depth precheck emits a failed frame, and the zero-value call to a precompile that fails the same check emits none. Failed frames have an error string; an exceptional halt carries result null.
+**What this checks:** Unrequested vmTrace is null. Unrequested stateDiff is null. Output remains a byte string under every trace selection. Every creation names its creationMethod; a successful one uses address, code and gasUsed. Explicit zero-fee unsigned execution is accepted; fee environment and accounting are checked separately. Under the deepest executed frame, at depth 1024, the CALL that fails the depth precheck emits a failed frame, and the zero-value call to a precompile that fails the same check emits none. No frame of the recursion reports more gasUsed than the gas it was given. Failed frames have an error string; an exceptional halt carries result null.
 
 | Build | Returned | Compared with draft | Evidence |
 | --- | --- | --- | --- |
@@ -41,10 +41,12 @@
 **Besu · 26.11-develop · f58f40e2** (`besu/v26.11-develop-f58f40e/linux-x86_64/openjdk-java-25`)
 
 - [H29](../../decisions/H29.md): Under the deepest executed frame, at depth 1024, the CALL that fails the depth precheck emits a failed frame, and the zero-value call to a precompile that fails the same check emits none. Deepest executed frame at depth 1024 with subtraces 0; attempts beyond it (type, error, result, subtraces): [].
+- [H09](../../decisions/H09.md): No frame of the recursion reports more gasUsed than the gas it was given. 1 of 1026 frames; first at depth 1: gasUsed 18446744073709528071 of 1976632 gas.
 
 **Besu · 26.11.2 · 09b9e94d** (`besu/v26.11.2/linux-x86_64/openjdk-java-25`)
 
 - [H29](../../decisions/H29.md): Under the deepest executed frame, at depth 1024, the CALL that fails the depth precheck emits a failed frame, and the zero-value call to a precompile that fails the same check emits none. Deepest executed frame at depth 1024 with subtraces 0; attempts beyond it (type, error, result, subtraces): [].
+- [H09](../../decisions/H09.md): No frame of the recursion reports more gasUsed than the gas it was given. 1 of 1026 frames; first at depth 1: gasUsed 18446744073709528071 of 1976632 gas.
 
 **Nethermind · 2.2.2 · be201120** (`2.2.2+be201120`)
 

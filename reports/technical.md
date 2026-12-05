@@ -41,14 +41,14 @@ Coverage below counts all selected trace observations, including missing respons
 
 | Coverage | Observations |
 | --- | --- |
-| 🔎 Assessed | 16658 |
-| 🟡 Partial | 39 |
+| 🔎 Assessed | 16666 |
+| 🟡 Partial | 31 |
 | ⚪ Unassessed | 0 |
 | 🚧 Blocked | 0 |
 | 🔎 Control | 29 |
 
 
-Of the partial observations, 31 already have a differing assertion; 8 have only support or evidence gaps alongside their checked assertions. Result-schema validation is reported separately.
+Of the partial observations, 31 already have a differing assertion; 0 have only support or evidence gaps alongside their checked assertions. Result-schema validation is reported separately.
 
 
 ### Unevaluated properties
@@ -65,7 +65,6 @@ Each row names the reason; controls and inapplicable properties do not count as 
 | H09 | blocked | No failed attempts ['call', 'create'] under the deepest executed frame at depth 1025. | 2 |
 | H09 | blocked | No frame matches {'action': {'value': '0x1'}, 'traceAddress': [0], 'type': 'call'}. | 2 |
 | H09 | blocked | No frame matches {'action': {'value': '0x1'}, 'traceAddress': [0], 'type': 'create'}. | 2 |
-| H13 | blocked | The error does not identify a validation failure: -32007 Sender account not authorized to send transactions (Sender 0x2b5ad5c4795c026514f8317c7a215e218dccd6cf has deployed code  | 8 |
 | H14 | control | Ledger reference; executable requirements are assessed by the linked topic cases. | 40 |
 | H14 | not_applicable | H03 owns this request’s rejection. 'garbage' is not valid under any of the given schemas | 11 |
 | H14 | not_applicable | H32 owns this request’s rejection. '0xf5de2a84c954882baa45ac90c79baa2a966ddf7d8ea14d8a87e1e17c449d123e' is not valid under any of the given schemas; '0xf5de2a84c954882baa45ac90c79baa2a966ddf7d8ea14d8a87e1e17c449d123e' is not valid under any of the given schemas | 11 |

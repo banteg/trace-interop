@@ -3,30 +3,30 @@
     {
       "builds": {
         "development": {
-          "agree": 20,
+          "agree": 21,
           "build": [
             "26.11-develop \u00b7 f58f40e2"
           ],
-          "gained": 6,
+          "gained": 7,
           "lost": 0
         },
         "release": {
-          "agree": 19,
+          "agree": 20,
           "build": [
             "26.11.2 \u00b7 09b9e94d"
           ],
-          "gained": 11,
+          "gained": 12,
           "lost": 0
         }
       },
       "client": "besu",
       "counts": {
-        "agree": 20,
+        "agree": 21,
         "converged": 9,
         "fix": 2,
         "policy": 0,
         "review": 0,
-        "unmeasured": 2
+        "unmeasured": 1
       },
       "dev_only": 1,
       "name": "Besu",

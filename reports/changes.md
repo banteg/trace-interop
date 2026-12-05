@@ -47,7 +47,7 @@ Captured check verdicts per decision and build: the current matrix (builds check
 | [H07 · Replay transactionHash field](decisions/H07.md) | Besu stable | 🟡 Partially assessed | ✅ Checked cases agree |
 | [H08 · Empty output and unrequested components](decisions/H08.md) | Besu stable | 🟡 Partially assessed | ✅ Checked cases agree |
 | [H10 · Creation result field names](decisions/H10.md) | Besu stable | ⚠️ Differs | ✅ Checked cases agree |
-| [H13 · Signed transaction execution validity](decisions/H13.md) | Besu stable | ⚠️ Differs | 🟡 Partially assessed |
+| [H13 · Signed transaction execution validity](decisions/H13.md) | Besu stable | ⚠️ Differs | ✅ Checked cases agree |
 | [H15 · Unsigned simulation fees and block environment](decisions/H15.md) | Besu stable | 🟡 Partially assessed | ⚠️ Differs |
 | [H17 · New-account stateDiff encoding](decisions/H17.md) | Besu stable | 🟡 Partially assessed | ✅ Checked cases agree |
 | [H18 · EIP-7702 code changes in stateDiff](decisions/H18.md) | Besu stable | 🟡 Partially assessed | ✅ Checked cases agree |
@@ -57,7 +57,7 @@ Captured check verdicts per decision and build: the current matrix (builds check
 | [H26 · Account deletion across Cancun](decisions/H26.md) | Besu stable | ⚠️ Differs | ✅ Checked cases agree |
 | [H32 · Trace block tags and pending state](decisions/H32.md) | Besu stable | ⚠️ Differs | ✅ Checked cases agree |
 | [H10 · Creation result field names](decisions/H10.md) | Besu dev | ⚠️ Differs | ✅ Checked cases agree |
-| [H13 · Signed transaction execution validity](decisions/H13.md) | Besu dev | ⚠️ Differs | 🟡 Partially assessed |
+| [H13 · Signed transaction execution validity](decisions/H13.md) | Besu dev | ⚠️ Differs | ✅ Checked cases agree |
 | [H14 · Invalid parameters and rejected calls](decisions/H14.md) | Besu dev | 🟡 Partially assessed | ✅ Checked cases agree |
 | [H17 · New-account stateDiff encoding](decisions/H17.md) | Besu dev | 🟡 Partially assessed | ✅ Checked cases agree |
 | [H22 · Precompile return bytes](decisions/H22.md) | Besu dev | ⚠️ Differs | ✅ Checked cases agree |

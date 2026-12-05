@@ -419,6 +419,13 @@ def assess(case, observation, peers):
                     f'Expected labels {probe["labels"]}; got {[f.get("error") for f in attempts]}.')
             else:
                 add(topic, ok, requirement, f'Deepest executed frame at depth {depth} with subtraces {deepest.get("subtraces") if deepest else None}; attempts beyond it (type, error, result, subtraces): {shapes}.')
+        elif kind == 'gas-bound':
+            # A frame spends at most the gas it was given; a larger gasUsed is negative gas wrapped to unsigned.
+            frames = [f for f in sequence(envelope(probe.get('index')).get('trace')) if isinstance(f, dict)]
+            spent = [(sequence(f.get('traceAddress')), quantity(mapping(f.get('action')).get('gas')), quantity(mapping(f.get('result')).get('gasUsed'))) for f in frames]
+            over = [(len(path), gas, used) for path, gas, used in spent if gas is not None and used is not None and used > gas]
+            add(topic, bool(frames) and not over, requirement,
+                f'{len(over)} of {len(frames)} frames; first at depth {over[0][0]}: gasUsed {over[0][2]} of {over[0][1]} gas.' if over else '')
         elif kind == 'deleted-storage':
             diff = envelope(probe.get('index')).get('stateDiff')
             storage = mapping(mapping(diff).get(probe['address'])).get('storage')

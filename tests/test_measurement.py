@@ -55,7 +55,8 @@ class RuleSafetyTests(unittest.TestCase):
         from trace_interop.cli import ROOT, read
         cases = {c['name']: c for c in read(ROOT/'fixtures/corpora/raw-validation.json')['cases']}
         case = dict(cases['raw-validation-code-sender-trace'], context={})
-        for message in ['sender not an eoa', 'sender has deployed code']:
+        for message in ['sender not an eoa', 'sender has deployed code',
+                        'Sender account not authorized to send transactions (Sender 0x2b5ad5c4795c026514f8317c7a215e218dccd6cf has deployed code 0x00)']:
             observation = {'status': 'rpc_error', 'response': {'error': {'code': -32000, 'message': message}}}
             self.assertEqual([c['status'] for c in evaluate(case, observation, {}) if c['topic'] == 'H13'], ['matches'], message)
 

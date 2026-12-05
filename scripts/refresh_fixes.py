@@ -1,6 +1,6 @@
 """Refresh PR states and uptake facts in decisions/fixes.json from GitHub; report generation stays offline.
 
-Editorial fields (client, decisions, partial, depends_on, conflicts_with, verified_cases, note) are kept as
+Editorial fields (client, decisions, partial, depends_on, conflicts_with, verified_cases, backports, note) are kept as
 written. `uptake` is rewritten for every merged PR with a client, from these facts:
 
 - merge_commit: the PR's merge commit, and `via`, the PR whose branch it merged into, if any: its changes reach
@@ -11,9 +11,11 @@ written. `uptake` is rewritten for every merged PR with a client, from these fac
   one whose Cargo.toml requirement admits the upstream release.
 - client (library PRs): the client default-branch commit whose Cargo.lock first pins every release, kept
   from earlier refreshes once seen; null while the default branch does not pin them.
+- backports: {url: merge commit} of the PR's listed `backports` that have merged: cherry-picks of it onto
+  release branches, whose history a release build has in place of the original merge commit.
 - builds: {commit: bool} for the measured builds of the PR's client (the latest build per client captured
-  by the runs in reports.lock.json): whether the merge commit is in the build's history or, for a library
-  PR, whether the build's Cargo.lock pins every release.
+  by the runs in reports.lock.json): whether the merge commit or a backport is in the build's history or,
+  for a library PR, whether the build's Cargo.lock pins every release.
 """
 from datetime import datetime, timezone
 import json
@@ -193,7 +195,9 @@ def uptake(gh, pr, commit, libraries, builds, previous=None):
     if commit is None or repo in libraries and not own:
         return ({'releases': [], 'client': None} if repo in libraries else {}) | {'builds': {ref['commit']: False for ref in own}}
     if repo not in libraries:
-        return {'builds': {ref['commit']: gh.contains(repo, commit, ref['commit']) for ref in own}}
+        backports = {url: info['mergeCommit']['oid'] for url in pr.get('backports', []) if (info := gh.pr(url))['mergeCommit']}
+        return ({'backports': backports} if backports else {}) | {
+            'builds': {ref['commit']: any(gh.contains(repo, c, ref['commit']) for c in [commit, *backports.values()]) for ref in own}}
     target, = {ref['repository'].removeprefix('https://github.com/') for ref in own}
     chain = library_chain(libraries, repo, target)[:-1]
     releases = []

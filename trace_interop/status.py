@@ -100,12 +100,12 @@ def decision_status(decision, records, position):
     return POLICY_LABELS[policy]
 
 
-POSITIONS = {'agree': '👍 Agrees', 'scoped': '◐ Scoped support', 'conditional': '✋ Conditional', 'object': '👎 Objects', 'previous': '◷ Earlier proposal'}
+POSITIONS = {'agree': '👍 Agrees', 'implemented': '🔧 Implemented', 'scoped': '◐ Scoped support', 'conditional': '✋ Conditional', 'object': '👎 Objects', 'previous': '◷ Earlier proposal'}
 NO_POSITION = '· No response'
 POSITION_LEGEND = (
-    '**Client order:** Besu → Erigon → Nethermind → Reth. 👍 agrees · ◐ supports the named part only · ✋ agrees on conditions · 👎 objects · ◷ earlier proposal · `·` no response. '
-    'A position is a client team’s stated view of the recommendation, or a maintainer-merged fix that implements it '
-    '(a complete, non-partial PR in [client fixes](../docs/client-fixes.md)). Private feedback is explicitly marked with its provenance and has no public evidence link. Positions are separate from the policy status and from the captured checks.'
+    '**Client order:** Besu → Erigon → Nethermind → Reth. 👍 agrees · 🔧 implemented · ◐ supports the named part only · ✋ agrees on conditions · 👎 objects · ◷ earlier proposal · `·` no response. '
+    'A position is a client team’s stated view of the recommendation. 🔧 marks a client with no stated view whose maintainers merged a fix implementing it '
+    '(a complete, non-partial PR in [client fixes](../docs/client-fixes.md)): evidence of implementation at the time of the merge, not an endorsement of the current text. Private feedback is explicitly marked with its provenance and has no public evidence link. Positions are separate from the policy status and from the captured checks.'
 )
 
 
@@ -143,10 +143,10 @@ def check_positions(status, decisions):
 
 
 def client_positions(recorded, merged):
-    """Recorded positions, plus agreement by implementation from merged (client, source) fixes; a recorded position wins."""
+    """Recorded positions, plus implementation without a stated view from merged (client, source) fixes; a recorded position wins."""
     positions = {}
     for client, source in merged:
-        positions.setdefault(client, {'position': 'agree', 'note': 'Merged a fix implementing the recommendation.', 'sources': []})['sources'].append(source)
+        positions.setdefault(client, {'position': 'implemented', 'note': 'Merged a fix implementing the recommendation; no stated position.', 'sources': []})['sources'].append(source)
     for client, position in recorded.items():
         known = {s['url'] for s in position['sources'] if s.get('url')}
         positions[client] = dict(position, sources=position['sources'] + [s for s in positions.get(client, {}).get('sources', []) if s['url'] not in known])

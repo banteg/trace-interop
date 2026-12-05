@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-04",
+  "checked_at": "2026-12-05",
   "repositories": {
     "alloy-rs/alloy": "Alloy",
     "alloy-rs/evm": "Alloy EVM",
@@ -23,7 +23,8 @@
         "alloy-rpc-types-trace"
       ],
       "consumers": [
-        "paradigmxyz/reth"
+        "paradigmxyz/reth",
+        "foundry-rs/foundry"
       ]
     },
     "alloy-rs/evm": {
@@ -32,6 +33,16 @@
       ],
       "consumers": [
         "paradigmxyz/reth"
+      ]
+    },
+    "alloy-rs/evm2": {
+      "crates": [
+        "evm2",
+        "evm2-inspectors"
+      ],
+      "consumers": [
+        "paradigmxyz/reth",
+        "foundry-rs/foundry"
       ]
     },
     "bluealloy/revm": {
@@ -3391,7 +3402,10 @@
       "state": "open",
       "draft": false,
       "merged_at": null,
-      "note": "TraceFilter fromBlock/toBlock become Option<BlockNumberOrTag>, so earliest, latest, safe and finalized deserialize; block_option() rejects pending. Reth and Anvil both reject tags today because they parse trace_filter params into this type; each then needs a handler that resolves the tags, Anvil included"
+      "note": "TraceFilter fromBlock/toBlock become Option<BlockNumberOrTag>, so earliest, latest, safe and finalized deserialize; block_option() rejects pending. Reth and Anvil both reject tags today because they parse trace_filter params into this type; each then needs a handler that resolves the tags, Anvil included",
+      "conflicts_with": [
+        "https://github.com/alloy-rs/alloy/pull/4588"
+      ]
     },
     {
       "url": "https://github.com/paradigmxyz/reth/pull/28105",
@@ -3466,7 +3480,7 @@
       "state": "open",
       "draft": false,
       "merged_at": null,
-      "note": "evm2#744 (mattsse, merged 2026-10-29) made the step cost follow geth: CALL costs include the forwarded gas, CREATE costs leave it out in both struct logs and vmTrace; reworked on 2026-11-01 so the parity builder adds the child gas limit to a CREATE/CREATE2 cost (also after a failed precheck) and pairs steps only with children of their kind; Reth 2.10.1's pinned evm2 does not include #744, so its root CALL still costs 9,396 instead of 71,624; the Reth nightly 5efe80f5 takes evm2 past #744 and reports 71,624, while its CREATE still costs 32,002 instead of 480,269"
+      "note": "evm2#744 (mattsse, merged 2026-10-29) made the step cost follow geth: CALL costs include the forwarded gas, CREATE costs leave it out in both struct logs and vmTrace; reworked on 2026-11-01 so the parity builder adds the child gas limit to a CREATE/CREATE2 cost (also after a failed precheck) and pairs steps only with children of their kind; Reth 2.10.1's pinned evm2 does not include #744, so its root CALL still costs 9,396 instead of 71,624; the Reth nightly 5efe80f5 takes evm2 past #744 and reports 71,624, while its CREATE still costs 32,002 instead of 480,269; Anvil consumes the same evm2 inspectors through Foundry, so the fix reaches both"
     },
     {
       "url": "https://github.com/paradigmxyz/reth/pull/28227",
@@ -3533,8 +3547,14 @@
       "draft": false,
       "merged_at": "2026-11-26T12:25:44Z",
       "note": "by lupin012, citing the #895 draft: a positional state override map decoded into an empty TraceConfig, so the call ran on unmodified state without an error; it now applies the map, keeps the stateOverrides wrapper, and rejects a map mixed with wrapper members with -32602. Positional block overrides and unknown wrapper members are left out",
+      "backports": [
+        "https://github.com/erigontech/erigon/pull/26957"
+      ],
       "uptake": {
         "merge_commit": "77d0cfbaeef1b12e71016ee64c78cf35a2bb163e",
+        "backports": {
+          "https://github.com/erigontech/erigon/pull/26957": "4aab147f182ee90e8664026e528b3dfec3062e1a"
+        },
         "builds": {
           "e91aca7f9bfd776d4986b770e3914fe0e997f383": false,
           "8a3f3b2c7a34429f101e9a9d05b861120c8e4d77": false
@@ -3560,10 +3580,13 @@
       "decisions": [
         "H15"
       ],
+      "partial": [
+        "H15"
+      ],
       "state": "merged",
       "draft": false,
       "merged_at": "2026-11-26T16:11:17Z",
-      "note": "by mattsse, supersedes #28769 with the same change and test: trace_callMany takes a state override third and a block override fourth, both applied once before the first call, so the calls no longer run on unmodified state and block",
+      "note": "by mattsse, supersedes #28769 with the same change and test: trace_callMany takes a state override third and a block override fourth, both applied once before the first call, so the calls no longer run on unmodified state and block; covers the override arguments only: fee pricing and funding of priced calls are reth#27977 and reth#28773",
       "uptake": {
         "merge_commit": "baea004a6e41c7a6c8feacf50e75743f07c4ba91",
         "builds": {
@@ -3581,6 +3604,89 @@
       "draft": false,
       "merged_at": "2026-12-03T15:21:16Z",
       "note": "by MysticRyuujin: merged 2026-12-03 as 3d79c094; the Hive geth wrapper had left the trace namespace out of --http.api and --ws.api, so geth master (with go-ethereum#35791) had answered every trace_* request with -32601; rpc-compat needs it to replay the execution-apis#895 trace fixtures against geth"
+    },
+    {
+      "url": "https://github.com/besu-eth/besu/pull/12048",
+      "title": "Omit precompile halt bytes from trace output and revertReason",
+      "client": "besu",
+      "decisions": [
+        "H09"
+      ],
+      "partial": [
+        "H09"
+      ],
+      "state": "open",
+      "draft": false,
+      "merged_at": null,
+      "note": "by Xander-AJ: a root transaction that halts in an alt_bn128 or BLS precompile no longer reports the precompile error bytes as output or revertReason (besu#12036)"
+    },
+    {
+      "url": "https://github.com/besu-eth/besu/pull/12082",
+      "title": "fix(trace): finish open flat-trace contexts from tx result",
+      "client": "besu",
+      "decisions": [],
+      "state": "open",
+      "draft": false,
+      "merged_at": null,
+      "note": "by shubham5080, fixes besu#11941: when --rpc-max-trace-steps cuts a trace inside a CREATE, the open frames are closed from the transaction result; the response is still a truncated trace returned as a success, which the draft does not allow"
+    },
+    {
+      "url": "https://github.com/alloy-rs/alloy/pull/4588",
+      "title": "feat(rpc-types-trace): add TraceFilterRequest for tagged bounds",
+      "client": "reth",
+      "decisions": [
+        "H32"
+      ],
+      "partial": [
+        "H32"
+      ],
+      "state": "open",
+      "draft": false,
+      "merged_at": null,
+      "note": "by mattsse: a non-breaking alternative to alloy#4442 that adds a request type with tagged bounds and leaves TraceFilter unchanged",
+      "conflicts_with": [
+        "https://github.com/alloy-rs/alloy/pull/4442"
+      ]
+    },
+    {
+      "url": "https://github.com/paradigmxyz/reth/pull/28776",
+      "title": "feat(rpc): accept block tags in trace_filter bounds",
+      "client": "reth",
+      "decisions": [
+        "H32"
+      ],
+      "partial": [
+        "H32"
+      ],
+      "state": "open",
+      "draft": false,
+      "merged_at": null,
+      "note": "by mattsse: resolves earliest, latest, safe and finalized bounds in the server without the alloy#4442 type change"
+    },
+    {
+      "url": "https://github.com/foundry-rs/foundry/pull/18753",
+      "title": "feat(anvil): resolve block tags in trace_filter bounds",
+      "client": "anvil",
+      "decisions": [
+        "H32"
+      ],
+      "partial": [
+        "H32"
+      ],
+      "state": "open",
+      "draft": true,
+      "merged_at": null,
+      "note": "by mattsse: does not compile until a tagged-bounds type ships in Alloy (alloy#4442 or alloy#4588)"
+    },
+    {
+      "url": "https://github.com/erigontech/erigon/pull/27346",
+      "title": "rpc/jsonrpc, docs: report stateGasReservoir on Amsterdam call trace actions",
+      "client": "erigon",
+      "decisions": [],
+      "state": "open",
+      "draft": false,
+      "merged_at": null,
+      "note": "by naman1402, fixes erigon#27285: the Amsterdam two-dimensional gas members of the draft; no decision or captured chain measures Amsterdam yet"
     }
   ]
 }

@@ -32,7 +32,7 @@
       "name": "Besu",
       "prs": {
         "merged": 21,
-        "open": 3
+        "open": 5
       }
     },
     {
@@ -67,7 +67,7 @@
       "name": "Erigon",
       "prs": {
         "merged": 28,
-        "open": 0
+        "open": 1
       }
     },
     {
@@ -127,8 +127,8 @@
       "client": "reth",
       "counts": {
         "agree": 28,
-        "converged": 3,
-        "fix": 2,
+        "converged": 4,
+        "fix": 1,
         "policy": 0,
         "review": 0,
         "unmeasured": 0
@@ -137,7 +137,7 @@
       "name": "Reth",
       "prs": {
         "merged": 28,
-        "open": 6
+        "open": 8
       }
     },
     {
@@ -172,7 +172,7 @@
       "name": "Anvil",
       "prs": {
         "merged": 16,
-        "open": 0
+        "open": 1
       }
     }
   ],

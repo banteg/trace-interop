@@ -27,7 +27,7 @@ SOURCE_GROUPS = {
 }
 BAD = {'change_needed', 'unsupported'}
 PR_FIELDS = {'url', 'title', 'client', 'decisions', 'partial', 'state', 'draft', 'merged_at', 'note',
-             'depends_on', 'conflicts_with', 'verified_cases', 'uptake'}
+             'depends_on', 'conflicts_with', 'verified_cases', 'backports', 'uptake'}
 STAGES = ['open', 'merged', 'released', 'in client', 'in measured build', 'verified']
 CHANNELS = {'release': 'stable', 'development': 'dev', 'trace': 'fork'}
 STAGE_STYLES = {
@@ -188,7 +188,8 @@ def check_fixes(fixes, decisions, families):
                 or not set(pr) <= PR_FIELDS or ('uptake' in pr and pr['state'] != 'merged')
                 or any(len(values) != len(set(values)) for values in lists.values())
                 or not set(edges) <= set(urls) or pr['url'] in edges
-                or not all(re.fullmatch(r'[\w.-]+/[\w.-]+', case) for case in lists['verified_cases'])):
+                or not all(re.fullmatch(r'[\w.-]+/[\w.-]+', case) for case in lists['verified_cases'])
+                or any(not other.startswith(f'https://github.com/{match[1]}/pull/') for other in pr.get('backports', []))):
             raise ValueError(f'invalid fix PR: {pr["url"]}')
         pr['repository'] = match[1]
         pr['label'] = f'{fixes["repositories"][match[1]]} #{match[2]}'
@@ -287,6 +288,11 @@ def fix_change(pr, prs):
     return change[:1].upper() + change[1:] + (f'; {pr["note"]}' if pr.get('note') else '') + ''.join(f' · {r}' for r in relations)
 
 
+def verifiable(pr):
+    """Whether a build can confirm this PR: it lists `verified_cases` or fully covers a decision."""
+    return 'verified_cases' in pr or any(t not in pr.get('partial', []) for t in pr['decisions'])
+
+
 def stage_cells(pr, names):
     """Merged, Released, In client, In measured build and Verified cells; — where a stage is not reached or does not apply."""
     facts = pr.get('uptake', {})
@@ -295,7 +301,7 @@ def stage_cells(pr, names):
     channels = lambda clients: ', '.join(CHANNELS[c.rsplit('_', 1)[1]] for c in clients) or '—'
     return [utc_date(pr['merged_at']) if pr['merged_at'] else '—', released or '—',
             f'[{utc_date(client["date"])}](https://github.com/{pr["chain"][-1]}/commit/{client["commit"]})' if client else '—',
-            channels(pr['builds']), channels(pr['verified'])]
+            channels(pr['builds']), channels(pr['verified']) if verifiable(pr) or pr['state'] != 'merged' else 'no cases' if pr['decisions'] else 'n/a']
 
 
 def fixes_graph(section, prs, names):
@@ -349,7 +355,9 @@ def fixes_page(fixes, root, parent, clients):
             f'Upstream PRs for the measured differences, and how far each has travelled toward a verified build. Status checked **{fixes["checked_at"]}**. '
             'Generated from [fixes.json](../decisions/fixes.json); `uv run python scripts/refresh_fixes.py` refreshes its PR states and uptake facts.\n\n'
             'A library PR is **released** in the first tag containing it at each library hop, and **in client** from the commit where the client’s default-branch `Cargo.lock` first pins that release. '
-            'Any PR is **in measured build** once a build the current reports assess contains it (its commit, or its lockfile), and **verified** once that build agrees on every decision the PR fully covers, or on its listed `verified_cases`. '
+            'Any PR is **in measured build** once a build the current reports assess contains it (its commit, a listed backport of it, or its lockfile), and **verified** once that build agrees on every decision the PR fully covers, or on its listed `verified_cases`. '
+            f'A PR that covers only part of its decisions needs `verified_cases` to be confirmed: **{sum(pr["state"] == "merged" and bool(pr["decisions"]) and not verifiable(pr) for pr in fixes["prs"])}** merged PRs list none yet and show **no cases**; '
+            'a PR with no decision (tests, tooling, refactors) shows **n/a**. '
             'Until a non-partial PR is in a build, reports show 🛠️ Fix submitted instead of ⚠️, ⛔ or 🟡 for that build and decision; partial PRs are linked without replacing them. '
             'Diagrams show the remaining steps: PRs not yet in any measured build, with the prerequisites and release and bump steps they still wait on; '
             'dashed steps are pending, and a client with nothing left has none.\n\n')
@@ -907,7 +915,11 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
                     values.append(labels[0] if len(set(labels)) == 1 else '<br>'.join(f'{label(c)}: {value}' for c,value in zip(selected,labels)))
                 method_rows.append([f'`{method}`', *values])
             text += table(['Method', *[editorial['clients'][f]['name'] for f in families]], method_rows)
-            text += 'Besu needs individual transaction replay or an agreed exclusion from the profile; the [block replay implementation](' + source_url(sources['besu']['replay']) + ') is a starting point.\n\n'
+            missing = {editorial['clients'][f]['name']: [m for m in sorted(availability) if m.startswith('trace_')
+                                                         and any(method_status(m, c).startswith('⛔') for c in selected)]
+                       for f, selected in by_family.items()}
+            text += (''.join(f'{name} does not serve {", ".join(f"`{m}`" for m in methods)} on a measured build.\n\n' for name, methods in missing.items() if methods)
+                     or 'Every measured build serves all nine methods.\n\n')
         else:
             text += table(['Client', 'Tested builds', 'Impact', 'Examples and code'], rows)
         text += f'## Decision needed\n\n{d["next_step"]}\n'

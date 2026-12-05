@@ -94,7 +94,7 @@ class ClientPositionTests(unittest.TestCase):
             with self.subTest(status=status), self.assertRaises(ValueError):
                 check_positions(status, {'H03'})
 
-    def test_merged_complete_fixes_imply_agreement(self):
+    def test_merged_complete_fixes_show_implementation(self):
         prs = [dict(url=f'https://github.com/paradigmxyz/reth/pull/{n}', title='fix: trace', client=client, decisions=['H03'],
                     state=state, draft=False, merged_at='2026-09-22T00:00:00Z' if state == 'merged' else None, **extra)
                for n, (client, state, extra) in enumerate([('reth', 'merged', {}), ('reth', 'open', {}), ('reth', 'merged', {'partial': ['H03']}),
@@ -108,7 +108,7 @@ class ClientPositionTests(unittest.TestCase):
         fix = {'label': 'Erigon #1', 'url': 'https://example.org/fix'}
         positions = client_positions({'erigon': self.entry(position='conditional')}, [('erigon', fix), ('reth', fix)])
         self.assertEqual(positions['erigon'], self.entry(position='conditional', sources=[self.source, fix]))
-        self.assertEqual(positions['reth']['position'], 'agree')
+        self.assertEqual(positions['reth']['position'], 'implemented')
         self.assertEqual(positions['reth']['sources'], [fix])
         self.assertEqual(client_positions({}, []), {})
 
@@ -149,9 +149,9 @@ class ClientPositionTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         page = (root/'reports/decisions/H03.md').read_text()
         self.assertIn('| Erigon | 👍 Agrees |', page)
-        # Besu merged #11436, so its position derives from the merged fix.
-        self.assertIn('| Besu | 👍 Agrees |', page)
+        # Besu merged #11436 without a stated view, so it shows as implemented, not as agreeing.
+        self.assertIn('| Besu | 🔧 Implemented |', page)
         self.assertIn('[Alloy #4216](https://github.com/alloy-rs/alloy/pull/4216)', page)
         index = (root/'decisions/README.md').read_text()
-        self.assertTrue(any('[H03]' in line and '| 👍👍👍👍 |' in line for line in index.splitlines()))
+        self.assertTrue(any('[H03]' in line and '| 🔧👍🔧🔧 |' in line for line in index.splitlines()))
         self.assertIn('### Client positions', index)

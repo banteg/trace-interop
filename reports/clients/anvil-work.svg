@@ -53,6 +53,8 @@
 <text class="label" x="70" y="153">Trace block tags and pending state</text>
 <rect class="b-agree edge partial" x="400" y="140" width="109" height="18" rx="4"/>
 <text class="n-agree" x="454.5" y="153" text-anchor="middle">Foundry #17309</text>
+<rect class="pr edge partial" x="515" y="140" width="109" height="18" rx="4"/>
+<text class="label" x="569.5" y="153" text-anchor="middle">Foundry #18753</text>
 <rect class="b-converged" x="16" y="164" width="44" height="18" rx="4"/>
 <text class="n-converged" x="38" y="177" text-anchor="middle">H33</text>
 <text class="label" x="70" y="177">Single-block hash selection in trace_filter</text>

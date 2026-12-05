@@ -7,7 +7,7 @@
           "build": [
             "26.11-develop \u00b7 f58f40e2"
           ],
-          "gained": 5,
+          "gained": 6,
           "lost": 0
         },
         "release": {
@@ -38,30 +38,30 @@
     {
       "builds": {
         "development": {
-          "agree": 31,
+          "agree": 30,
           "build": [
             "3.9.0-dev \u00b7 e91aca7f"
           ],
-          "gained": 0,
-          "lost": 1
+          "gained": 1,
+          "lost": 0
         },
         "release": {
-          "agree": 31,
+          "agree": 30,
           "build": [
             "3.8.2 \u00b7 8a3f3b2c"
           ],
           "gained": 3,
-          "lost": 1
+          "lost": 0
         }
       },
       "client": "erigon",
       "counts": {
-        "agree": 31,
+        "agree": 30,
         "converged": 2,
         "fix": 0,
         "policy": 0,
         "review": 0,
-        "unmeasured": 0
+        "unmeasured": 1
       },
       "dev_only": 0,
       "name": "Erigon",
@@ -73,32 +73,32 @@
     {
       "builds": {
         "development": {
-          "agree": 31,
+          "agree": 30,
           "build": [
             "2.4.0-preview \u00b7 e2f069a6"
           ],
-          "gained": 0,
-          "lost": 2
+          "gained": 2,
+          "lost": 1
         },
         "release": {
           "agree": 26,
           "build": [
             "2.2.2 \u00b7 be201120"
           ],
-          "gained": 0,
+          "gained": 2,
           "lost": 1
         }
       },
       "client": "nethermind",
       "counts": {
-        "agree": 31,
+        "agree": 30,
         "converged": 2,
         "fix": 0,
         "policy": 0,
         "review": 0,
-        "unmeasured": 0
+        "unmeasured": 1
       },
-      "dev_only": 5,
+      "dev_only": 4,
       "name": "Nethermind",
       "prs": {
         "merged": 51,
@@ -143,30 +143,30 @@
     {
       "builds": {
         "development": {
-          "agree": 30,
+          "agree": 20,
           "build": [
             "1.10.1-nightly \u00b7 50d75f19"
           ],
-          "gained": 3,
-          "lost": 1
+          "gained": 2,
+          "lost": 0
         },
         "release": {
-          "agree": 30,
+          "agree": 20,
           "build": [
             "1.10.0 \u00b7 083e2299"
           ],
-          "gained": 3,
-          "lost": 1
+          "gained": 2,
+          "lost": 0
         }
       },
       "client": "anvil",
       "counts": {
-        "agree": 30,
+        "agree": 20,
         "converged": 3,
         "fix": 0,
         "policy": 0,
         "review": 0,
-        "unmeasured": 0
+        "unmeasured": 10
       },
       "dev_only": 0,
       "name": "Anvil",

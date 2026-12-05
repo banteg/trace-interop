@@ -13,51 +13,78 @@ LEGEND = (
     '\n- 🧪 **Harmonized · dev:** converged and all declared cases pass on the captured development builds of Besu, Erigon, Nethermind and Reth. '
     '\n- ✅ **Harmonized · stable:** the same is also verified on their captured releases. '
     '\n\nMissing cases, ineligible runs, unsupported methods, unchecked assertions and invalid result schemas prevent harmonization. '
+    'A declared case that another decision’s rule governs for that request is not applicable: it neither blocks nor counts as evidence. Each decision page lists what still blocks it. '
     'Each client/channel uses its most recently captured immutable build; evidence from different builds is never combined. These are milestones for the declared cases at the linked revisions, not full conformance or a claim about the latest builds. '
     'The experimental Geth fork and Foundry’s Anvil development node are reported separately and are not policy votes.'
 )
 
 
-def channel_harmonized(decision, records, channel):
+BLOCKERS = {
+    'uncaptured': 'declared case not captured',
+    'ineligible': 'capture not eligible',
+    'unchecked': 'no assertion evaluated',
+    'change_needed': 'differs',
+    'unsupported': 'method unavailable',
+    'blocked': 'check blocked',
+    'unassessed': 'not assessed',
+    'schema': 'schema-invalid result',
+    'build': 'no single newest build with provenance',
+    'scope': 'no declared cases',
+}
+
+
+def harmonization_blockers(decision, records, channel):
+    """What keeps a channel from harmonizing a decision, as (client, corpus/case or None, BLOCKERS key) rows.
+
+    A declared case whose checks for this decision are all not applicable belongs to another decision's
+    rule for that request: it neither blocks nor counts as assessed evidence.
+    """
     required = set(decision['cases'])
     if not required:
-        return False
+        return [(None, None, 'scope')]
     topic = decision['id']
+    blockers = []
     for family in NATIVE_CLIENTS:
         captured = [r for r in records if r['client'] == f'{family}_{channel}']
-        if not captured or any(not r.get('build_id') or not r.get('captured_at') for r in captured):
-            return False
         try:
             times = [datetime.fromisoformat(r['captured_at']) for r in captured]
-            if any(t.tzinfo is None for t in times):
-                return False
-            newest = max(times)
         except (ValueError, TypeError):
-            return False
-        builds = {r['build_id'] for r,t in zip(captured,times) if t == newest}
-        if len(builds) != 1:
-            return False
+            times = []
+        builds = {r['build_id'] for r, t in zip(captured, times) if t == max(times)} if times else set()
+        if (not captured or len(times) != len(captured) or any(not r.get('build_id') for r in captured)
+                or any(t.tzinfo is None for t in times) or len(builds) != 1):
+            blockers.append((family, None, 'build'))
+            continue
         current = next(iter(builds))
         relevant = [r for r in captured if r['build_id'] == current
                     and (r['corpus']+'/'+r['case'] in required
                          or any(c['topic'] == topic for c in r['checks']))]
-        if not required <= {r['corpus']+'/'+r['case'] for r in relevant}:
-            return False
+        found = [(family, case, 'uncaptured') for case in sorted(required - {r['corpus']+'/'+r['case'] for r in relevant})]
         assessed = False
         for record in relevant:
+            case = record['corpus']+'/'+record['case']
             topical = [c for c in record['checks'] if c['topic'] == topic]
             checks = [c for c in topical if c['status'] not in ['control','not_applicable','observation']]
-            if not checks and (record['corpus']+'/'+record['case'] not in required
-                               or record['eligible'] and any(c['status'] == 'observation' for c in topical)):
+            if not checks and (case not in required
+                               or record['eligible'] and any(c['status'] in ['observation','not_applicable'] for c in topical)):
                 continue
-            if not record['eligible'] or not checks or any(c['status'] != 'matches' for c in checks):
-                return False
-            if record.get('schema', {}).get('status') == 'invalid':
-                return False
-            assessed = True
-        if not assessed:
-            return False
-    return True
+            if not record['eligible']:
+                found.append((family, case, 'ineligible'))
+            elif not checks:
+                found.append((family, case, 'unchecked'))
+            else:
+                found += [(family, case, status) for status in sorted({c['status'] for c in checks} - {'matches'})]
+                if record.get('schema', {}).get('status') == 'invalid':
+                    found.append((family, case, 'schema'))
+                assessed = True
+        if not assessed and not found:
+            found.append((family, None, 'unchecked'))
+        blockers += found
+    return blockers
+
+
+def channel_harmonized(decision, records, channel):
+    return not harmonization_blockers(decision, records, channel)
 
 
 def decision_status(decision, records, position):

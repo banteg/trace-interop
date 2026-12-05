@@ -22,20 +22,22 @@ Captured check verdicts per decision and build: the current matrix (builds check
 
 ## Verdict changes
 
-38 verdicts changed for 5 clients.
+50 verdicts changed for 6 clients.
 
 ### [Anvil](clients/anvil.md)
 
 | Decision | Build | Previous | Current |
 | --- | --- | --- | --- |
 | [H04 · Empty address lists](decisions/H04.md) | Anvil stable | ⚠️ Differs | ✅ Checked cases agree |
-| [H20 · vmTrace step timing and deltas](decisions/H20.md) | Anvil stable | ✅ Checked cases agree | ⚠️ Differs |
-| [H23 · Special-action address matching](decisions/H23.md) | Anvil stable | ⚠️ Differs | ✅ Checked cases agree |
-| [H26 · Account deletion across Cancun](decisions/H26.md) | Anvil stable | ⚠️ Differs | ✅ Checked cases agree |
+| [H15 · Unsigned simulation fees and block environment](decisions/H15.md) | Anvil stable | 🟡 Partially assessed | ✅ Checked cases agree |
+| [H20 · vmTrace step timing and deltas](decisions/H20.md) | Anvil stable | 🟡 Partially assessed | ⚠️ Differs |
+| [H23 · Special-action address matching](decisions/H23.md) | Anvil stable | ⚠️ Differs | 🟡 Partially assessed |
+| [H26 · Account deletion across Cancun](decisions/H26.md) | Anvil stable | ⚠️ Differs | 🟡 Partially assessed |
 | [H04 · Empty address lists](decisions/H04.md) | Anvil dev | ⚠️ Differs | ✅ Checked cases agree |
-| [H20 · vmTrace step timing and deltas](decisions/H20.md) | Anvil dev | ✅ Checked cases agree | ⚠️ Differs |
-| [H23 · Special-action address matching](decisions/H23.md) | Anvil dev | ⚠️ Differs | ✅ Checked cases agree |
-| [H26 · Account deletion across Cancun](decisions/H26.md) | Anvil dev | ⚠️ Differs | ✅ Checked cases agree |
+| [H15 · Unsigned simulation fees and block environment](decisions/H15.md) | Anvil dev | 🟡 Partially assessed | ✅ Checked cases agree |
+| [H20 · vmTrace step timing and deltas](decisions/H20.md) | Anvil dev | 🟡 Partially assessed | ⚠️ Differs |
+| [H23 · Special-action address matching](decisions/H23.md) | Anvil dev | ⚠️ Differs | 🟡 Partially assessed |
+| [H26 · Account deletion across Cancun](decisions/H26.md) | Anvil dev | ⚠️ Differs | 🟡 Partially assessed |
 
 ### [Besu](clients/besu.md)
 
@@ -56,6 +58,7 @@ Captured check verdicts per decision and build: the current matrix (builds check
 | [H32 · Trace block tags and pending state](decisions/H32.md) | Besu stable | ⚠️ Differs | ✅ Checked cases agree |
 | [H10 · Creation result field names](decisions/H10.md) | Besu dev | ⚠️ Differs | ✅ Checked cases agree |
 | [H13 · Signed transaction execution validity](decisions/H13.md) | Besu dev | ⚠️ Differs | 🟡 Partially assessed |
+| [H14 · Invalid parameters and rejected calls](decisions/H14.md) | Besu dev | 🟡 Partially assessed | ✅ Checked cases agree |
 | [H17 · New-account stateDiff encoding](decisions/H17.md) | Besu dev | 🟡 Partially assessed | ✅ Checked cases agree |
 | [H22 · Precompile return bytes](decisions/H22.md) | Besu dev | ⚠️ Differs | ✅ Checked cases agree |
 | [H24 · Sibling failure isolation](decisions/H24.md) | Besu dev | ⚠️ Differs | ✅ Checked cases agree |
@@ -66,17 +69,31 @@ Captured check verdicts per decision and build: the current matrix (builds check
 | Decision | Build | Previous | Current |
 | --- | --- | --- | --- |
 | [H05 · Post-merge reward records](decisions/H05.md) | Erigon stable | ⚠️ Differs | ✅ Checked cases agree |
-| [H06 · Missing transactions and paths](decisions/H06.md) | Erigon stable | ⚠️ Differs | ✅ Checked cases agree |
-| [H15 · Unsigned simulation fees and block environment](decisions/H15.md) | Erigon stable | ✅ Checked cases agree | ⚠️ Differs |
+| [H06 · Missing transactions and paths](decisions/H06.md) | Erigon stable | ⚠️ Differs | 🟡 Partially assessed |
+| [H15 · Unsigned simulation fees and block environment](decisions/H15.md) | Erigon stable | 🟡 Partially assessed | ⚠️ Differs |
+| [H20 · vmTrace step timing and deltas](decisions/H20.md) | Erigon stable | 🟡 Partially assessed | ✅ Checked cases agree |
 | [H21 · vmTrace numeric and optional metadata encoding](decisions/H21.md) | Erigon stable | ⚠️ Differs | ✅ Checked cases agree |
-| [H15 · Unsigned simulation fees and block environment](decisions/H15.md) | Erigon dev | ✅ Checked cases agree | ⚠️ Differs |
+| [H15 · Unsigned simulation fees and block environment](decisions/H15.md) | Erigon dev | 🟡 Partially assessed | ⚠️ Differs |
+| [H20 · vmTrace step timing and deltas](decisions/H20.md) | Erigon dev | 🟡 Partially assessed | ✅ Checked cases agree |
+
+### [Geth draft fork](clients/geth.md)
+
+| Decision | Build | Previous | Current |
+| --- | --- | --- | --- |
+| [H14 · Invalid parameters and rejected calls](decisions/H14.md) | Geth draft fork | 🟡 Partially assessed | ✅ Checked cases agree |
+| [H15 · Unsigned simulation fees and block environment](decisions/H15.md) | Geth draft fork | 🟡 Partially assessed | ✅ Checked cases agree |
+| [H20 · vmTrace step timing and deltas](decisions/H20.md) | Geth draft fork | 🟡 Partially assessed | ✅ Checked cases agree |
 
 ### [Nethermind](clients/nethermind.md)
 
 | Decision | Build | Previous | Current |
 | --- | --- | --- | --- |
+| [H15 · Unsigned simulation fees and block environment](decisions/H15.md) | Nethermind stable | 🟡 Partially assessed | ✅ Checked cases agree |
+| [H20 · vmTrace step timing and deltas](decisions/H20.md) | Nethermind stable | 🟡 Partially assessed | ✅ Checked cases agree |
 | [H26 · Account deletion across Cancun](decisions/H26.md) | Nethermind stable | ✅ Checked cases agree | ⚠️ Differs |
-| [H14 · Invalid parameters and rejected calls](decisions/H14.md) | Nethermind dev | ✅ Checked cases agree | ⚠️ Differs |
+| [H14 · Invalid parameters and rejected calls](decisions/H14.md) | Nethermind dev | 🟡 Partially assessed | ⚠️ Differs |
+| [H15 · Unsigned simulation fees and block environment](decisions/H15.md) | Nethermind dev | 🟡 Partially assessed | ✅ Checked cases agree |
+| [H20 · vmTrace step timing and deltas](decisions/H20.md) | Nethermind dev | 🟡 Partially assessed | ✅ Checked cases agree |
 | [H26 · Account deletion across Cancun](decisions/H26.md) | Nethermind dev | ✅ Checked cases agree | ⚠️ Differs |
 
 ### [Reth](clients/reth.md)

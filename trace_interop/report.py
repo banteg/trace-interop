@@ -157,6 +157,18 @@ def generate(root, runs, output):
     print(f'Generated {len(records)} observation assessments and {len(decisions)} decision pages in {output}')
 
 
+def mark_uncaptured(records, by_client, decisions):
+    """A declared case a build never ran is a gap in that build's evidence for the decision, not agreement."""
+    captured = defaultdict(set)
+    for record in records:
+        captured[record['client']].add(record['corpus']+'/'+record['case'])
+    for client, cases in captured.items():
+        for topic, decision in decisions.items():
+            for corpus, name in (declared.split('/', 1) for declared in decision['cases'] if declared not in cases):
+                by_client[client][topic].append(dict(topic=topic, status='unassessed', requirement='Capture the declared case.',
+                                                     detail='Declared case not captured for this build.', case=name, corpus=corpus))
+
+
 def assess_runs(root, runs, output, decisions, pinned):
     """Records, per-client checks, case pages, run rows and consistency-law instances for captured runs;
     `pinned` is (spec lock, methods, result validators, memoized result shapes), or None without a pinned draft."""
@@ -224,4 +236,5 @@ def assess_runs(root, runs, output, decisions, pinned):
                     by_client[client][check['topic']].append(dict(check,case=name,run=folder.name,corpus=manifest['corpus'],lock=lock_link,evidence=evidence_link))
                 records.append(record)
                 case_pages[(manifest['corpus'],name)].append({'record':record,'request':case['request'],'observation':observation,'raw':observations_file(folder)})
+    mark_uncaptured(records, by_client, decisions)
     return records, by_client, case_pages, run_rows, laws

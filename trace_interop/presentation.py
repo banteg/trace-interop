@@ -9,7 +9,7 @@ import re
 from .cli import write
 from .progress import BUCKETS, bucket, pr_counts, svg, work_svg
 from .versions import lagging_development
-from .status import decision_status, LEGEND, NATIVE_CLIENTS, REPORTED_CLIENTS, POSITIONS, NO_POSITION, POSITION_LEGEND, check_positions, client_positions, position_source
+from .status import decision_status, harmonization_blockers, BLOCKERS, LEGEND, NATIVE_CLIENTS, REPORTED_CLIENTS, POSITIONS, NO_POSITION, POSITION_LEGEND, check_positions, client_positions, position_source
 
 
 SOURCE_GROUPS = {
@@ -123,6 +123,28 @@ def display_verdict(checks, fixes=()):
         return f'{icon} {label}'
     links = ' · '.join(f'[{pr["label"]}]({pr["url"]})' + (' (partial fix)' if partial else '') for pr, partial in fixes)
     return f'{icon} {label} · {links}' if all(partial for _, partial in fixes) else f'🛠️ Fix submitted: {links}'
+
+
+def blocker_summary(decision, records, names, limit=3):
+    """What still blocks harmonization: the development builds first, then the stable releases."""
+    for channel, label in (('development', 'development builds'), ('release', 'stable releases')):
+        blockers = harmonization_blockers(decision, records, channel)
+        if not blockers:
+            continue
+        grouped = defaultdict(lambda: defaultdict(list))
+        for client, case, reason in blockers:
+            grouped[client][reason].append(case)
+        lines = []
+        for client, reasons in grouped.items():
+            parts = []
+            for reason, cases in reasons.items():
+                cases = [c for c in cases if c]
+                shown = ', '.join(f'[{c.split("/", 1)[1]}](../cases/{c}.md)' for c in cases[:limit])
+                more = f' and {len(cases) - limit} more' if len(cases) > limit else ''
+                parts.append(BLOCKERS[reason] + (f' in {len(cases)} {"case" if len(cases) == 1 else "cases"} ({shown}{more})' if cases else ''))
+            lines.append(f'- **{names.get(client, "All clients")}:** ' + '; '.join(parts))
+        return f'Blocking harmonization on the {label}:\n\n' + '\n'.join(lines) + '\n\n'
+    return ''
 
 
 def placements(selected, by_client, topics):
@@ -826,6 +848,7 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
         position = positions.get(topic, {})
         text += f'**Status: {statuses[topic]}** · [Status definitions](../../decisions/README.md#status-key)\n\n'
         text += position.get('note', 'No policy conclusion has been recorded. Implementation observations below do not establish client-team agreement.') + '\n\n'
+        text += blocker_summary(d, records, {f: editorial['clients'][f]['name'] for f in NATIVE_CLIENTS})
         if position.get('sources'):
             text += 'Policy evidence: ' + ' · '.join(position_source(source) for source in position['sources']) + '.\n\n'
         key = '[Client positions](../../decisions/README.md#client-positions)'
@@ -994,6 +1017,19 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
     text += '\n### Unevaluated properties\n\nEach row names the reason; controls and inapplicable properties do not count as passes. Counts are topic obligations, so one response may appear more than once.\n\n'
     text += table(['Topic','Disposition','Reason','Observations'], [[topic,kind,detail,sum(counts.values())] for (topic,kind,detail),counts in sorted(property_gaps.items())])
     text += 'Eligibility is recomputed from the frozen head and independent scenario controls. `capture_eligible` in checks.json preserves the original capture decision; original summaries and wire observations are unchanged.\n\n'
+    uncaptured = defaultdict(lambda: (set(), set()))
+    for c in clients:
+        for topic, checks in by_client[c].items():
+            for q in checks:
+                if q.get('requirement') == 'Capture the declared case.':
+                    cases, builds = uncaptured[topic, q['corpus']]
+                    cases.add(q['case']); builds.add(c)
+    text += ('## Uncaptured declared cases\n\nA decision declares the cases that are its evidence. A build that never ran one of them is not fully measured on that decision, '
+             'whatever its other cases show, and the decision cannot harmonize until every native build has run them.\n\n')
+    text += table(['Decision', 'Scenario', 'Cases', 'Builds without a capture'], [
+        [f'[{topic}](decisions/{topic}.md)', corpus, ', '.join(f'[{case}](cases/{corpus}/{case}.md)' for case in sorted(cases)),
+         ', '.join(names[c] + ' ' + label(c) for c in sorted(builds))]
+        for (topic, corpus), (cases, builds) in sorted(uncaptured.items())]) if uncaptured else 'Every build ran every declared case.\n\n'
     text += '## Setup gaps\n\n'
     text += table(['Build', 'Scenario', 'Run evidence'], [[names[c]+' · '+label(c), corpus, f'[{run}]({relative(run_manifests[run].parent/"summary.json", output)})'] for c,run,corpus in gaps]) if gaps else 'All selected runs passed their scenario eligibility checks.\n\n'
     text += '## Result-shape checks\n\nThese cases returned results that differ from the draft schema. The case pages retain the validation details; an unclassified schema failure is not silently counted as agreement.\n\n'

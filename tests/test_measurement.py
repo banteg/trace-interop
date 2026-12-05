@@ -490,6 +490,20 @@ class PublishedAssessmentTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertEqual(hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),digest)
 
+    def test_every_decision_can_harmonize(self):
+        """With every assertion passing and every result schema-valid, only an uncaptured or ineligible capture may still block a decision."""
+        from trace_interop.status import harmonization_blockers
+        records = json.loads((ROOT/'reports/checks.json').read_text())
+        for record in records:
+            record.pop('schema', None)
+            for check in record['checks']:
+                if check['status'] not in ('control', 'not_applicable', 'observation'):
+                    check['status'] = 'matches'
+        for decision in json.loads((ROOT/'decisions/ledger.json').read_text())['items']:
+            for channel in ('development', 'release'):
+                with self.subTest(decision=decision['id'], channel=channel):
+                    self.assertLessEqual({reason for _, _, reason in harmonization_blockers(decision, records, channel)}, {'uncaptured', 'ineligible'})
+
     def test_current_reports_retain_full_controlled_coverage(self):
         records = json.loads((ROOT/'reports/checks.json').read_text())
         from trace_interop.versions import NAMES

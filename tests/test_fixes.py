@@ -261,6 +261,8 @@ class FixesPageTests(unittest.TestCase):
         for r in records:
             for check in r['checks']:
                 by_client[r['client']][check['topic']].append(check | {'corpus': r['corpus'], 'case': r['case']})
+        from trace_interop.report import mark_uncaptured
+        mark_uncaptured(records, by_client, {d['id']: d for d in json.loads((ROOT/'decisions/ledger.json').read_text())['items']})
         fixes = check_fixes(json.loads((ROOT/'decisions/fixes.json').read_text()), DECISIONS, FAMILIES)
         fix_progress(fixes, measured_builds({(r['client'], r['version']) for r in records}, revisions), by_client)
         with tempfile.TemporaryDirectory() as tmp:

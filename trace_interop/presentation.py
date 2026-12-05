@@ -605,25 +605,37 @@ def changes_page(previous, records, by_client, decisions, editorial, revisions, 
     text += (f'Captured check verdicts per decision and build: the current matrix (builds checked at **{checked["current"]}**, [preflight]({relative(matrix/"preflight.json", output)})) '
              f'against the previous one (checked at **{checked["previous"]}**, [preflight]({relative(previous["matrix"]/"preflight.json", output)})). '
              'The same code, ledger, corpus expectations and pinned draft assess both, so a change comes from the captured builds and evidence, not from a reassessment. '
+             'Each change names its cause: **client build** when the verdict differs on the cases both matrices captured, **test coverage** when it differs only through cases one of them '
+             'did not capture, and **same build** when an unchanged build answered a shared case differently. '
              'Builds are paired by client and update channel. Submitted-fix markers (🛠️) are not compared; see [client fixes](../docs/client-fixes.md).\n\n')
     status = lambda c: ('New' if c not in labels['previous'] else 'Removed' if c not in labels['current']
                         else 'Updated' if labels['previous'][c] != labels['current'][c] else 'Unchanged')
     text += '## Builds\n\n' + table(['Client', 'Previous', 'Current', 'Change'], [
         [name(c), labels['previous'].get(c, '—'), labels['current'].get(c, '—'), status(c)] for c in clients])
-    flips = defaultdict(list)
+    flips, causes = defaultdict(list), Counter()
+    captured = {side: defaultdict(set) for side in builds}
+    for side, rows in [('previous', previous['records']), ('current', records)]:
+        for r in rows:
+            captured[side][r['client']].add((r.get('corpus'), r.get('case')))
     for c in clients:
         if c in labels['previous'] and c in labels['current']:
+            shared = captured['previous'][c] & captured['current'][c]
             for topic, d in decisions.items():
-                before, after = (display_verdict(checks.get(c, {}).get(topic, [])) for checks in (previous['by_client'], by_client))
+                sides = [checks.get(c, {}).get(topic, []) for checks in (previous['by_client'], by_client)]
+                before, after = map(display_verdict, sides)
                 if before != after:
-                    flips[family(c)].append([f'[{topic} · {d["title"]}](decisions/{topic}.md)', name(c), before, after])
+                    common = [display_verdict([q for q in checks if (q.get('corpus'), q.get('case')) in shared]) for checks in sides]
+                    cause = 'Test coverage' if common[0] == common[1] else 'Same build' if status(c) == 'Unchanged' else 'Client build'
+                    causes[cause] += 1
+                    flips[family(c)].append([f'[{topic} · {d["title"]}](decisions/{topic}.md)', name(c), before, after, cause])
     text += '## Verdict changes\n\n'
     if not flips:
         return text + 'No captured verdict changed.\n'
     count = sum(map(len, flips.values()))
-    text += f'{count} {"verdict" if count == 1 else "verdicts"} changed for {len(flips)} {"client" if len(flips) == 1 else "clients"}.\n\n'
+    text += (f'{count} {"verdict" if count == 1 else "verdicts"} changed for {len(flips)} {"client" if len(flips) == 1 else "clients"}: '
+             + ', '.join(f'{n} by {cause.lower()}' for cause, n in sorted(causes.items())) + '.\n\n')
     for f in sorted(flips):
-        text += f'### [{editorial["clients"][f]["name"]}](clients/{f}.md)\n\n' + table(['Decision', 'Build', 'Previous', 'Current'], flips[f])
+        text += f'### [{editorial["clients"][f]["name"]}](clients/{f}.md)\n\n' + table(['Decision', 'Build', 'Previous', 'Current', 'Cause'], flips[f])
     return text
 
 

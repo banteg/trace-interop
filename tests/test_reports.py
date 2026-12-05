@@ -192,13 +192,13 @@ class ChangesPageTests(unittest.TestCase):
             text = changes_page({'matrix': root/'old', 'records': before[0], 'by_client': before[1]}, *after,
                                 decisions, editorial, {}, root/'new', root/'reports')
         rows = [line for line in text.splitlines() if line.startswith('| [')]
-        self.assertEqual(rows, ['| [H02 · Lookup](decisions/H02.md) | Besu dev | ⚠️ Differs | ✅ Checked cases agree |'])
+        self.assertEqual(rows, ['| [H02 · Lookup](decisions/H02.md) | Besu dev | ⚠️ Differs | ✅ Checked cases agree | Client build |'])
         self.assertIn('### [Besu](clients/besu.md)', text)
         self.assertNotIn('### [Reth]', text)
         for row in ['| Besu stable | — | s · commit not recorded | New |', '| Besu dev | a · commit not recorded | b · commit not recorded | Updated |',
                     '| Geth | g · commit not recorded | — | Removed |', '| Reth stable | r · commit not recorded | r · commit not recorded | Unchanged |']:
             self.assertIn(row, text)
-        self.assertIn('1 verdict changed for 1 client.', text)
+        self.assertIn('1 verdict changed for 1 client: 1 by client build.', text)
 
     def test_published_changes_page_is_linked(self):
         root = Path(__file__).resolve().parents[1]

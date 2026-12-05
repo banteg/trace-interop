@@ -18,11 +18,11 @@
         "violated": 2
       },
       "erigon_development": {
-        "held": 760,
+        "held": 761,
         "violated": 0
       },
       "erigon_release": {
-        "held": 760,
+        "held": 759,
         "violated": 0
       },
       "go-ethereum_trace": {
@@ -34,7 +34,7 @@
         "violated": 0
       },
       "nethermind_release": {
-        "held": 760,
+        "held": 758,
         "violated": 0
       },
       "reth_development": {
@@ -110,11 +110,11 @@
         "violated": 1
       },
       "erigon_development": {
-        "held": 153,
+        "held": 152,
         "violated": 0
       },
       "erigon_release": {
-        "held": 153,
+        "held": 152,
         "violated": 0
       },
       "go-ethereum_trace": {
@@ -126,7 +126,7 @@
         "violated": 0
       },
       "nethermind_release": {
-        "held": 152,
+        "held": 150,
         "violated": 0
       },
       "reth_development": {
@@ -222,7 +222,7 @@
         "violated": 0
       },
       "reth_development": {
-        "held": 9,
+        "held": 8,
         "violated": 0
       },
       "reth_release": {
@@ -310,8 +310,8 @@
         "violated": 0
       },
       "nethermind_release": {
-        "held": 64,
-        "violated": 18
+        "held": 82,
+        "violated": 0
       },
       "reth_development": {
         "held": 82,
@@ -462,11 +462,11 @@
     },
     "L11": {
       "anvil_development": {
-        "held": 11,
+        "held": 10,
         "violated": 0
       },
       "anvil_release": {
-        "held": 11,
+        "held": 10,
         "violated": 0
       },
       "besu_development": {
@@ -625,7 +625,7 @@
       "detail": "[0] (create) reports gasUsed 18446744073709526259 of 1977046 gas; [1, \u2026 1025 deep] (create) reports gasUsed 18446744073709529377 of 1401257 gas",
       "law": "L01",
       "run": "probes-forks",
-      "version": "besu/v26.11-develop-f58f40e/linux-x86_64/openjdk-java-25"
+      "version": "besu/v26.12-develop-affbd0b/linux-x86_64/openjdk-java-25"
     },
     {
       "cases": [
@@ -636,7 +636,7 @@
       "detail": "[0] (create) reports gasUsed 18446744073709528071 of 1976632 gas",
       "law": "L01",
       "run": "probes-forks",
-      "version": "besu/v26.11-develop-f58f40e/linux-x86_64/openjdk-java-25"
+      "version": "besu/v26.12-develop-affbd0b/linux-x86_64/openjdk-java-25"
     },
     {
       "cases": [
@@ -647,7 +647,7 @@
       "detail": "[0] (create) reports gasUsed 18446744073709526259 of 1977046 gas; [1, \u2026 1025 deep] (create) reports gasUsed 18446744073709529377 of 1401257 gas",
       "law": "L01",
       "run": "probes-forks",
-      "version": "besu/v26.11.2/linux-x86_64/openjdk-java-25"
+      "version": "besu/v26.11.3/linux-x86_64/openjdk-java-25"
     },
     {
       "cases": [
@@ -658,7 +658,7 @@
       "detail": "[0] (create) reports gasUsed 18446744073709528071 of 1976632 gas",
       "law": "L01",
       "run": "probes-forks",
-      "version": "besu/v26.11.2/linux-x86_64/openjdk-java-25"
+      "version": "besu/v26.11.3/linux-x86_64/openjdk-java-25"
     },
     {
       "cases": [
@@ -669,223 +669,7 @@
       "detail": "root output 0x vs envelope \"0x6572726f72\"",
       "law": "L03",
       "run": "precompiles",
-      "version": "besu/v26.11.2/linux-x86_64/openjdk-java-25"
-    },
-    {
-      "cases": [
-        "block-36",
-        "replay-36"
-      ],
-      "client": "nethermind_release",
-      "corpus": "forks",
-      "detail": "[8].result present on one side only",
-      "law": "L07",
-      "run": "forks",
-      "version": "2.2.2+be201120"
-    },
-    {
-      "cases": [
-        "block-51",
-        "replay-51"
-      ],
-      "client": "nethermind_release",
-      "corpus": "forks",
-      "detail": "[8].result present on one side only",
-      "law": "L07",
-      "run": "forks",
-      "version": "2.2.2+be201120"
-    },
-    {
-      "cases": [
-        "block-tree",
-        "replay-block-tree"
-      ],
-      "client": "nethermind_release",
-      "corpus": "initial",
-      "detail": "[8].result present on one side only",
-      "law": "L07",
-      "run": "initial",
-      "version": "2.2.2+be201120"
-    },
-    {
-      "cases": [
-        "block-tree",
-        "replay-tree-trace"
-      ],
-      "client": "nethermind_release",
-      "corpus": "initial",
-      "detail": "[8].result present on one side only",
-      "law": "L07",
-      "run": "initial",
-      "version": "2.2.2+be201120"
-    },
-    {
-      "cases": [
-        "transaction-tree",
-        "replay-block-tree"
-      ],
-      "client": "nethermind_release",
-      "corpus": "initial",
-      "detail": "[8].result present on one side only",
-      "law": "L07",
-      "run": "initial",
-      "version": "2.2.2+be201120"
-    },
-    {
-      "cases": [
-        "transaction-tree",
-        "replay-tree-trace"
-      ],
-      "client": "nethermind_release",
-      "corpus": "initial",
-      "detail": "[8].result present on one side only",
-      "law": "L07",
-      "run": "initial",
-      "version": "2.2.2+be201120"
-    },
-    {
-      "cases": [
-        "block-4",
-        "replay-block-4"
-      ],
-      "client": "nethermind_release",
-      "corpus": "mined-probes",
-      "detail": "[1].result present on one side only",
-      "law": "L07",
-      "run": "mined-probes",
-      "version": "2.2.2+be201120"
-    },
-    {
-      "cases": [
-        "block-4",
-        "replay-block-4"
-      ],
-      "client": "nethermind_release",
-      "corpus": "mined-probes",
-      "detail": "[2].result present on one side only",
-      "law": "L07",
-      "run": "mined-probes",
-      "version": "2.2.2+be201120"
-    },
-    {
-      "cases": [
-        "block-4",
-        "replay-block-4"
-      ],
-      "client": "nethermind_release",
-      "corpus": "mined-probes",
-      "detail": "[2].result present on one side only",
-      "law": "L07",
-      "run": "mined-probes",
-      "version": "2.2.2+be201120"
-    },
-    {
-      "cases": [
-        "block-4",
-        "replay-create-destroy-absent"
-      ],
-      "client": "nethermind_release",
-      "corpus": "mined-probes",
-      "detail": "[2].result present on one side only",
-      "law": "L07",
-      "run": "mined-probes",
-      "version": "2.2.2+be201120"
-    },
-    {
-      "cases": [
-        "block-4",
-        "replay-create-destroy-prefunded"
-      ],
-      "client": "nethermind_release",
-      "corpus": "mined-probes",
-      "detail": "[2].result present on one side only",
-      "law": "L07",
-      "run": "mined-probes",
-      "version": "2.2.2+be201120"
-    },
-    {
-      "cases": [
-        "block-4",
-        "replay-selfdestruct-self"
-      ],
-      "client": "nethermind_release",
-      "corpus": "mined-probes",
-      "detail": "[1].result present on one side only",
-      "law": "L07",
-      "run": "mined-probes",
-      "version": "2.2.2+be201120"
-    },
-    {
-      "cases": [
-        "transaction-create-destroy-absent",
-        "replay-block-4"
-      ],
-      "client": "nethermind_release",
-      "corpus": "mined-probes",
-      "detail": "[2].result present on one side only",
-      "law": "L07",
-      "run": "mined-probes",
-      "version": "2.2.2+be201120"
-    },
-    {
-      "cases": [
-        "transaction-create-destroy-absent",
-        "replay-create-destroy-absent"
-      ],
-      "client": "nethermind_release",
-      "corpus": "mined-probes",
-      "detail": "[2].result present on one side only",
-      "law": "L07",
-      "run": "mined-probes",
-      "version": "2.2.2+be201120"
-    },
-    {
-      "cases": [
-        "transaction-create-destroy-prefunded",
-        "replay-block-4"
-      ],
-      "client": "nethermind_release",
-      "corpus": "mined-probes",
-      "detail": "[2].result present on one side only",
-      "law": "L07",
-      "run": "mined-probes",
-      "version": "2.2.2+be201120"
-    },
-    {
-      "cases": [
-        "transaction-create-destroy-prefunded",
-        "replay-create-destroy-prefunded"
-      ],
-      "client": "nethermind_release",
-      "corpus": "mined-probes",
-      "detail": "[2].result present on one side only",
-      "law": "L07",
-      "run": "mined-probes",
-      "version": "2.2.2+be201120"
-    },
-    {
-      "cases": [
-        "transaction-selfdestruct-self",
-        "replay-block-4"
-      ],
-      "client": "nethermind_release",
-      "corpus": "mined-probes",
-      "detail": "[1].result present on one side only",
-      "law": "L07",
-      "run": "mined-probes",
-      "version": "2.2.2+be201120"
-    },
-    {
-      "cases": [
-        "transaction-selfdestruct-self",
-        "replay-selfdestruct-self"
-      ],
-      "client": "nethermind_release",
-      "corpus": "mined-probes",
-      "detail": "[1].result present on one side only",
-      "law": "L07",
-      "run": "mined-probes",
-      "version": "2.2.2+be201120"
+      "version": "besu/v26.11.3/linux-x86_64/openjdk-java-25"
     },
     {
       "cases": [
@@ -898,7 +682,7 @@
       "detail": "list has 8 vs 16 entries",
       "law": "L10",
       "run": "forks",
-      "version": "besu/v26.11-develop-f58f40e/linux-x86_64/openjdk-java-25"
+      "version": "besu/v26.12-develop-affbd0b/linux-x86_64/openjdk-java-25"
     },
     {
       "cases": [
@@ -911,7 +695,7 @@
       "detail": "[3].action.gas present on one side only",
       "law": "L10",
       "run": "forks",
-      "version": "besu/v26.11-develop-f58f40e/linux-x86_64/openjdk-java-25"
+      "version": "besu/v26.12-develop-affbd0b/linux-x86_64/openjdk-java-25"
     },
     {
       "cases": [
@@ -924,7 +708,7 @@
       "detail": "[4].action.gas present on one side only",
       "law": "L10",
       "run": "forks",
-      "version": "besu/v26.11-develop-f58f40e/linux-x86_64/openjdk-java-25"
+      "version": "besu/v26.12-develop-affbd0b/linux-x86_64/openjdk-java-25"
     },
     {
       "cases": [
@@ -939,7 +723,7 @@
       "detail": "record 8, call at 0xc70e083ed6a62ac7edb4cfb179bddcdbe6110531183e00b5b1935a5ac7d2bea7 [], is not the next block record",
       "law": "L10",
       "run": "probes-forks",
-      "version": "besu/v26.11-develop-f58f40e/linux-x86_64/openjdk-java-25"
+      "version": "besu/v26.12-develop-affbd0b/linux-x86_64/openjdk-java-25"
     },
     {
       "cases": [
@@ -954,7 +738,7 @@
       "detail": "record 2, call at 0xc70e083ed6a62ac7edb4cfb179bddcdbe6110531183e00b5b1935a5ac7d2bea7 [], is not the next block record",
       "law": "L10",
       "run": "probes-forks",
-      "version": "besu/v26.11-develop-f58f40e/linux-x86_64/openjdk-java-25"
+      "version": "besu/v26.12-develop-affbd0b/linux-x86_64/openjdk-java-25"
     },
     {
       "cases": [
@@ -967,7 +751,7 @@
       "detail": "list has 8 vs 16 entries",
       "law": "L10",
       "run": "forks",
-      "version": "besu/v26.11.2/linux-x86_64/openjdk-java-25"
+      "version": "besu/v26.11.3/linux-x86_64/openjdk-java-25"
     },
     {
       "cases": [
@@ -980,7 +764,7 @@
       "detail": "[3].action.gas present on one side only",
       "law": "L10",
       "run": "forks",
-      "version": "besu/v26.11.2/linux-x86_64/openjdk-java-25"
+      "version": "besu/v26.11.3/linux-x86_64/openjdk-java-25"
     },
     {
       "cases": [
@@ -993,7 +777,7 @@
       "detail": "[4].action.gas present on one side only",
       "law": "L10",
       "run": "forks",
-      "version": "besu/v26.11.2/linux-x86_64/openjdk-java-25"
+      "version": "besu/v26.11.3/linux-x86_64/openjdk-java-25"
     },
     {
       "cases": [
@@ -1008,7 +792,7 @@
       "detail": "record 8, call at 0xc70e083ed6a62ac7edb4cfb179bddcdbe6110531183e00b5b1935a5ac7d2bea7 [], is not the next block record",
       "law": "L10",
       "run": "probes-forks",
-      "version": "besu/v26.11.2/linux-x86_64/openjdk-java-25"
+      "version": "besu/v26.11.3/linux-x86_64/openjdk-java-25"
     },
     {
       "cases": [
@@ -1023,7 +807,7 @@
       "detail": "record 2, call at 0xc70e083ed6a62ac7edb4cfb179bddcdbe6110531183e00b5b1935a5ac7d2bea7 [], is not the next block record",
       "law": "L10",
       "run": "probes-forks",
-      "version": "besu/v26.11.2/linux-x86_64/openjdk-java-25"
+      "version": "besu/v26.11.3/linux-x86_64/openjdk-java-25"
     }
   ]
 }

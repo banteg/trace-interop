@@ -6,9 +6,6 @@
   "L03": {
     "besu_release": "H22: a root call to a precompile reports empty frame output while the envelope carries the precompile’s return bytes."
   },
-  "L07": {
-    "nethermind_release": "The same suicide serialization as the development build."
-  },
   "L10": {
     "besu_development": "H27: range filters across a fork boundary (blocks 35–36, 55–56 and 59–60, and 2–5 across the Homestead transition at block 4) differ from the same blocks’ traces.",
     "besu_release": "H27, as in the development build."

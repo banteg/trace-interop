@@ -15,7 +15,7 @@ LEGEND = (
     '\n\nMissing cases, ineligible runs, unsupported methods, unchecked assertions and invalid result schemas prevent harmonization. '
     'A declared case that another decision’s rule governs for that request is not applicable: it neither blocks nor counts as evidence. Each decision page lists what still blocks it. '
     'Each client/channel uses its most recently captured immutable build; evidence from different builds is never combined. These are milestones for the declared cases at the linked revisions, not full conformance or a claim about the latest builds. '
-    'The experimental Geth fork and Foundry’s Anvil development node are reported separately and are not policy votes.'
+    'Geth, built from master because no release has the namespace yet, and Foundry’s Anvil development node are reported separately and are not policy votes.'
 )
 
 

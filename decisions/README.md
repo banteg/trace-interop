@@ -4,7 +4,7 @@
 
 The target is a useful, precise contract. Historical implementations explain compatibility costs, but do not decide the recommendation. Intentional departures need a concrete benefit and an explicit migration cost; observed agreement alone does not establish correctness.
 
-Across the Besu, Erigon, Nethermind, Reth and Anvil development builds, **129 of 165** client decisions agree with the draft (+14 since the previous capture). 3 more have a submitted fix, and **20 differ with no fix yet**: 20 on converged decisions and 0 on decisions still under review. 8 agreements are in development builds but not yet in a stable release. [Progress by client](../reports/README.md#progress).
+Across the Besu, Erigon, Nethermind, Reth and Anvil development builds, **132 of 165** client decisions agree with the draft (+4 since the previous capture). 3 more have a submitted fix, and **16 differ with no fix yet**: 16 on converged decisions and 0 on decisions still under review. 6 agreements are in development builds but not yet in a stable release. [Progress by client](../reports/README.md#progress).
 
 | Decision | Status | Positions | Question | Stable | Dev |
 | --- | --- | --- | --- | --- | --- |
@@ -12,23 +12,23 @@ Across the Besu, Erigon, Nethermind, Reth and Anvil development builds, **129 of
 | [H02](../reports/decisions/H02.md) | 🤝 Converged | ··🔧🔧 | **trace_get selector and return shape**<br>What does trace_get's path argument select, and does it return one trace or a list? | ✅✅✅✅—✅ | ✅✅✅✅✅✅ |
 | [H03](../reports/decisions/H03.md) | 🤝 Converged | 🔧👍🔧🔧 | **Filter composition and mode**<br>How do fromAddress and toAddress combine in trace_filter, and what does `mode` change? | ✅✅✅✅—🟡 | ✅✅✅✅✅🟡 |
 | [H04](../reports/decisions/H04.md) | 🤝 Converged | ·🔧🔧🔧 | **Empty address lists**<br>Does an empty address list in trace_filter match every record or none? | ✅✅✅🛠️—✅ | ✅✅✅✅✅✅ |
-| [H05](../reports/decisions/H05.md) | 🤝 Converged | ·🔧🔧🔧 | **Post-merge reward records**<br>Which reward records does a block produce after the Merge and at genesis, and do system operations or withdrawals produce any? | ⚠️✅🛠️✅—🟡 | ⚠️✅✅✅✅🟡 |
-| [H06](../reports/decisions/H06.md) | 🤝 Converged | ·👍👍👍 | **Missing transactions and paths**<br>When a transaction, block or trace path does not exist, does a method return null, [] or an error? | ⚠️🛠️🛠️⚠️—🟡 | ⚠️🟡🟡⚠️🟡🟡 |
+| [H05](../reports/decisions/H05.md) | 🤝 Converged | ·🔧🔧🔧 | **Post-merge reward records**<br>Which reward records does a block produce after the Merge and at genesis, and do system operations or withdrawals produce any? | ⚠️✅✅✅—🟡 | ⚠️✅✅✅✅🟡 |
+| [H06](../reports/decisions/H06.md) | 🤝 Converged | ·👍👍👍 | **Missing transactions and paths**<br>When a transaction, block or trace path does not exist, does a method return null, [] or an error? | ⚠️🛠️🟡⚠️—🟡 | ⚠️🟡🟡✅🟡🟡 |
 | [H07](../reports/decisions/H07.md) | 🤝 Converged | ···🔧 | **Replay transactionHash field**<br>Which replay results carry `transactionHash`? | ✅✅✅✅—✅ | ✅✅✅✅✅✅ |
 | [H08](../reports/decisions/H08.md) | 🤝 Converged | ···· | **Empty output and unrequested components**<br>What do `output`, `trace`, `stateDiff` and `vmTrace` hold when they are empty or not requested? | ✅✅✅✅—✅ | ✅✅✅✅✅✅ |
-| [H09](../reports/decisions/H09.md) | 🤝 Converged | ·👍🔧🔧 | **Failed frame results and error labels**<br>How does a failed frame report its failure: which `result` fields remain, and which `error` labels are allowed? | ⚠️✅🛠️✅—🟡 | ⚠️✅✅✅✅🟡 |
+| [H09](../reports/decisions/H09.md) | 🤝 Converged | ·👍🔧🔧 | **Failed frame results and error labels**<br>How does a failed frame report its failure: which `result` fields remain, and which `error` labels are allowed? | ⚠️✅✅✅—🟡 | ⚠️✅✅✅✅🟡 |
 | [H10](../reports/decisions/H10.md) | 🤝 Converged | ···· | **Creation result field names**<br>Which fields and values describe a creation result and a call action? | ✅✅✅✅—✅ | ✅✅✅✅✅✅ |
 | [H11](../reports/decisions/H11.md) | ✅ Harmonized · stable | ··🔧· | **Empty trace-type selection**<br>What happens when the trace-type list is empty? | ✅✅✅✅—✅ | ✅✅✅✅✅✅ |
 | [H12](../reports/decisions/H12.md) | ✅ Harmonized · stable | ···· | **Raw-transaction block argument**<br>Does trace_rawTransaction take a block argument, and which state does it run against? | ✅✅✅✅—✅ | ✅✅✅✅✅✅ |
 | [H13](../reports/decisions/H13.md) | 🤝 Converged | ·👍👍· | **Signed transaction execution validity**<br>Which validity checks does trace_rawTransaction apply to a signed transaction before tracing it? | ✅✅✅✅—✅ | ✅✅✅✅✅✅ |
-| [H14](../reports/decisions/H14.md) | 🤝 Converged | ·👍◐· | **Invalid parameters and rejected calls**<br>How do malformed parameters and rejected unsigned calls fail, and which error codes are recommended? | ⚠️🛠️🛠️⚠️—🟡 | ✅⚠️⚠️⚠️✅🟡 |
-| [H15](../reports/decisions/H15.md) | 🤝 Converged | ·👍👍· | **Unsigned simulation fees and block environment**<br>Which fee defaults and block environment do unsigned trace_call and trace_callMany use? | ⚠️⚠️✅⚠️—✅ | 🟡⚠️✅⚠️✅✅ |
+| [H14](../reports/decisions/H14.md) | 🤝 Converged | ·👍◐· | **Invalid parameters and rejected calls**<br>How do malformed parameters and rejected unsigned calls fail, and which error codes are recommended? | ⚠️🛠️⚠️⚠️—🟡 | ✅✅⚠️⚠️✅🟡 |
+| [H15](../reports/decisions/H15.md) | 🤝 Converged | ·👍👍· | **Unsigned simulation fees and block environment**<br>Which fee defaults and block environment do unsigned trace_call and trace_callMany use? | ⚠️✅✅⚠️—✅ | 🟡✅✅⚠️✅✅ |
 | [H16](../reports/decisions/H16.md) | 🤝 Converged | ·👍·· | **Fee accounting and sequential state diffs**<br>Which fee payments does a transaction's stateDiff report, and where do block-level balance changes go? | ⚠️✅✅✅—✅ | ⚠️✅✅✅✅✅ |
 | [H17](../reports/decisions/H17.md) | 🤝 Converged | ··🔧🔧 | **New-account stateDiff encoding**<br>How does stateDiff mark an account that is created or deleted? | ✅✅✅✅—✅ | ✅✅✅✅✅✅ |
 | [H18](../reports/decisions/H18.md) | 🤝 Converged | ···🔧 | **EIP-7702 code changes in stateDiff**<br>How does stateDiff report EIP-7702 delegation code changes? | ✅✅✅✅—✅ | ✅✅✅✅✅✅ |
 | [H19](../reports/decisions/H19.md) | 🤝 Converged | ···🔧 | **vmTrace executing bytecode**<br>Which bytecode does a vmTrace frame's `code` hold? | ✅✅✅✅—✅ | ✅✅✅✅✅✅ |
 | [H20](../reports/decisions/H20.md) | 🤝 Converged | ·👍·🔧 | **vmTrace step timing and deltas**<br>What do a vmTrace step's `mem`, `cost` and `used` contain, and at which point are they measured? | ⚠️✅✅🛠️—⚠️ | ⚠️✅✅🛠️✅⚠️ |
-| [H21](../reports/decisions/H21.md) | 🤝 Converged | ·🔧🔧· | **vmTrace numeric and optional metadata encoding**<br>How are vmTrace numbers encoded, and which step fields are optional? | ⚠️✅🛠️✅—✅ | ⚠️✅✅✅✅✅ |
+| [H21](../reports/decisions/H21.md) | 🤝 Converged | ·🔧🔧· | **vmTrace numeric and optional metadata encoding**<br>How are vmTrace numbers encoded, and which step fields are optional? | ⚠️✅✅✅—✅ | ⚠️✅✅✅✅✅ |
 | [H22](../reports/decisions/H22.md) | ✅ Harmonized · stable | 🔧··· | **Precompile return bytes**<br>What output does a successful precompile call frame report? | ✅✅✅✅—✅ | ✅✅✅✅✅✅ |
 | [H23](../reports/decisions/H23.md) | 🤝 Converged | ·👍🔧🔧 | **Special-action address matching**<br>Which addresses of a CREATE, SELFDESTRUCT or reward record do trace_filter address lists match? | ⚠️✅✅🛠️—🟡 | ⚠️✅✅✅✅🟡 |
 | [H24](../reports/decisions/H24.md) | 🤝 Converged | 🔧··· | **Sibling failure isolation**<br>Can a failure in one call frame change another frame's reported status? | ✅✅✅✅—✅ | ✅✅✅✅✅✅ |
@@ -40,13 +40,13 @@ Across the Besu, Erigon, Nethermind, Reth and Anvil development builds, **129 of
 | [H30](../reports/decisions/H30.md) | ✅ Harmonized · stable | ·🔧🔧🔧 | **Omitted trace_filter range bounds**<br>Which range does trace_filter use when fromBlock or toBlock is omitted? | ✅✅✅✅—✅ | ✅✅✅✅✅✅ |
 | [H31](../reports/decisions/H31.md) | ✅ Harmonized · stable | 🔧··· | **Omitted trace_callMany block**<br>Is trace_callMany's block argument optional, and what is its default? | ✅✅✅✅—✅ | ✅✅✅✅✅✅ |
 | [H32](../reports/decisions/H32.md) | 🤝 Converged | ·👍👍· | **Trace block tags and pending state**<br>Which block tags do the trace methods accept, and how is `pending` handled? | ✅✅✅⚠️—⚠️ | ✅✅✅⚠️✅⚠️ |
-| [H33](../reports/decisions/H33.md) | 🤝 Converged | 🔧👍👍· | **Single-block hash selection in trace_filter**<br>Can trace_filter select exactly one block by hash, and what does a hash that is unknown or not canonical return? | ⚠️✅🛠️⚠️—⚠️ | ⚠️✅✅✅✅⚠️ |
+| [H33](../reports/decisions/H33.md) | 🤝 Converged | 🔧👍👍· | **Single-block hash selection in trace_filter**<br>Can trace_filter select exactly one block by hash, and what does a hash that is unknown or not canonical return? | ⚠️✅✅⚠️—🟡 | ⚠️✅✅✅✅🟡 |
 
 ## Status key
 
 ### Client checks
 
-**Client order:** [Besu](../reports/clients/besu.md) → [Erigon](../reports/clients/erigon.md) → [Nethermind](../reports/clients/nethermind.md) → [Reth](../reports/clients/reth.md) → [Geth draft fork](../reports/clients/geth.md) → [Anvil](../reports/clients/anvil.md). Geth is the experimental draft fork, dev only; — marks its absent stable build. Anvil is Foundry’s development node, reported alongside but outside harmonization and positions.
+**Client order:** [Besu](../reports/clients/besu.md) → [Erigon](../reports/clients/erigon.md) → [Nethermind](../reports/clients/nethermind.md) → [Reth](../reports/clients/reth.md) → [Geth](../reports/clients/geth.md) → [Anvil](../reports/clients/anvil.md). Geth is built from master, where the namespace is merged and unreleased; — marks its absent stable build. Anvil is Foundry’s development node, reported alongside but outside harmonization and positions.
 
 Stable/dev symbols describe captured checks: ✅ agree · ⚠️ differ · 🛠️ fix submitted · ⛔ unavailable · 🟡 partial · ⚪ unassessed · 🚧 blocked · ❔ policy open · 🔎 control/N/A. 🛠️ replaces ⚠️, ⛔ or 🟡 while [related PRs](../docs/client-fixes.md) for that client and decision cover the measured difference and are not yet in the build; partial fixes leave ⚠️, ⛔ or 🟡 in place. The captured checks are unchanged. [Outcome details](../reports/technical.md#test-status-key).
 
@@ -58,7 +58,7 @@ Stable/dev symbols describe captured checks: ✅ agree · ⚠️ differ · 🛠�
 - 🧪 **Harmonized · dev:** converged and all declared cases pass on the captured development builds of Besu, Erigon, Nethermind and Reth.
 - ✅ **Harmonized · stable:** the same is also verified on their captured releases.
 
-Missing cases, ineligible runs, unsupported methods, unchecked assertions and invalid result schemas prevent harmonization. A declared case that another decision’s rule governs for that request is not applicable: it neither blocks nor counts as evidence. Each decision page lists what still blocks it. Each client/channel uses its most recently captured immutable build; evidence from different builds is never combined. These are milestones for the declared cases at the linked revisions, not full conformance or a claim about the latest builds. The experimental Geth fork and Foundry’s Anvil development node are reported separately and are not policy votes.
+Missing cases, ineligible runs, unsupported methods, unchecked assertions and invalid result schemas prevent harmonization. A declared case that another decision’s rule governs for that request is not applicable: it neither blocks nor counts as evidence. Each decision page lists what still blocks it. Each client/channel uses its most recently captured immutable build; evidence from different builds is never combined. These are milestones for the declared cases at the linked revisions, not full conformance or a claim about the latest builds. Geth, built from master because no release has the namespace yet, and Foundry’s Anvil development node are reported separately and are not policy votes.
 
 ### Client positions
 

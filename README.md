@@ -29,7 +29,7 @@ Join the [trace working group on Telegram](https://t.me/+2jfwc-YvwkliMzIy) to di
 - [Decision ledger](decisions/README.md): every open question, its policy status and per-client verdicts.
 - [Source review](docs/source-review/README.md): the draft compared with Parity, current client source and the sibling `eth_*` methods; its recommendations are adopted in the ledger and draft.
 - [Upstream acceptance](docs/upstream-acceptance.md): what execution-apis requires to accept the proposal, and lessons from recent reviews.
-- [Geth draft implementation](docs/geth.md): an experimental fork implementing the draft, evaluated separately from the native clients.
+- [Geth implementation](docs/geth.md): the implementation written against the draft and merged upstream, evaluated separately from the native clients.
 
 **Contributors**
 
@@ -40,7 +40,7 @@ Join the [trace working group on Telegram](https://t.me/+2jfwc-YvwkliMzIy) to di
 ## How it works
 
 1. **Fixtures.** Frozen generated chains ([`fixtures/chains`](fixtures/chains)) and request corpora ([`fixtures/corpora`](fixtures/corpora)) define each case, its setup controls and its independent expectations.
-2. **Capture.** Hive runs the corpora against the latest release and development builds of Besu, Erigon, Nethermind and Reth, plus the Geth draft fork, after a freshness preflight. Foundry's Anvil, which has no Engine API, is captured on the same chains by [replaying them block by block](docs/usage.md#replica-captures). [Stateful scenarios](docs/scenarios.md) cover reorg restoration and pruned history.
+2. **Capture.** Hive runs the corpora against the latest release and development builds of Besu, Erigon, Nethermind and Reth, plus Geth's master, after a freshness preflight. Foundry's Anvil, which has no Engine API, is captured on the same chains by [replaying them block by block](docs/usage.md#replica-captures). [Stateful scenarios](docs/scenarios.md) cover reorg restoration and pruned history.
 3. **Evidence.** Each run keeps its requests, raw responses, client logs and build lock under [`evidence/`](evidence), checksummed and never rewritten.
 4. **Assessment.** Responses are checked against the pinned draft schemas and against independent models of execution, gas, fees and state. [Assertion models](docs/assertion-models.md) explain what each status means and what remains unassessed. [Consistency laws](reports/laws.md) compare each client with itself across methods that project one execution, and [decision tables](reports/spec-tables.md) enumerate the draft's clauses to find cases it leaves undecided or decides twice.
 5. **Reports.** [`scripts/build_reports.py`](scripts/build_reports.py) regenerates the client reports, decision pages and verdict matrix from the evidence selected by [`reports.lock.json`](reports.lock.json).
@@ -56,7 +56,7 @@ uv run python scripts/build_reports.py
 
 `scripts/check.sh` runs the whole CI check; see [usage](docs/usage.md#check-before-pushing) for optional prek hooks.
 
-On Linux with Docker, capture a current comparison of the latest stable releases, development images and Geth draft head:
+On Linux with Docker, capture a current comparison of the latest stable releases, development images and Geth's master:
 
 ```sh
 uv run python scripts/run_matrix.py --output runs/current-matrix
@@ -66,7 +66,7 @@ uv run python scripts/run_matrix.py --output runs/current-matrix
 
 All nine traditional methods are covered: `trace_call`, `trace_callMany`, `trace_rawTransaction`, `trace_replayTransaction`, `trace_replayBlockTransactions`, `trace_block`, `trace_transaction`, `trace_get` and `trace_filter`, with the call-trace, `stateDiff` and `vmTrace` output families.
 
-The [Geth fork](https://github.com/banteg/go-ethereum/tree/feat/trace) is a candidate implementation of the draft, reported as `go-ethereum_trace`. It is not upstream Geth support or an independent vote for the proposal.
+Geth merged the namespace in [#35791](https://github.com/ethereum/go-ethereum/pull/35791) and has not released it, so its `master` is built from source and reported as `go-ethereum_trace`. The implementation was written against the draft, so it is not an independent vote for the proposal. Matrices before 2026-12-05 measured the draft branch [`banteg/go-ethereum` `feat/trace`](https://github.com/banteg/go-ethereum/tree/feat/trace) instead.
 
 This is not a public testnet, performance benchmark, general EVM fuzzer or client ranking. Tests use disposable generated chains, and no mainnet synchronization is required.
 
@@ -91,4 +91,4 @@ Supporters fund the work; spec decisions stay public.
 
 **Reviews and audits:** [source review](docs/source-review/README.md) · [divergent decisions review](docs/reviews/2026-09-26-divergent-decisions/README.md) · historical records: [harness assertion audit](docs/harness-audit.md) · [H17 assessment audit](docs/h17-assessment-audit.md) · [measurement and draft review corrections](docs/review-corrections.md)
 
-**Upstream work:** [client fixes](docs/client-fixes.md) · [upstream acceptance](docs/upstream-acceptance.md) · [Geth draft implementation](docs/geth.md) · [tech tree](https://trace.banteg.xyz/)
+**Upstream work:** [client fixes](docs/client-fixes.md) · [upstream acceptance](docs/upstream-acceptance.md) · [Geth implementation](docs/geth.md) · [tech tree](https://trace.banteg.xyz/)

@@ -1,0 +1,74 @@
+[
+  {
+    "build_args": {
+      "baseimage": "trace-interop/besu",
+      "tag": "d40b8456cfca65420410debd29a3d13a6f09c676195bbca9452f758b17b0f8dd"
+    },
+    "client": "besu",
+    "nametag": "development"
+  },
+  {
+    "build_args": {
+      "baseimage": "trace-interop/besu",
+      "tag": "20b0ca0b583ad8f4ff57bbb4ce1c802bf844b0aa3b709a8cf689d2151d9e0dd2"
+    },
+    "client": "besu",
+    "nametag": "release"
+  },
+  {
+    "build_args": {
+      "baseimage": "trace-interop/erigon",
+      "tag": "9a9ef5c0b04a235e144b9aa4d6aeac115323dc9d1527b3b752b6b2815aec6289"
+    },
+    "client": "erigon",
+    "nametag": "development"
+  },
+  {
+    "build_args": {
+      "baseimage": "trace-interop/erigon",
+      "tag": "30c4004b6a0d696273aeeaec64060f6ee21ff8a38b176fcecbcfcf8c3b99ece0"
+    },
+    "client": "erigon",
+    "nametag": "release"
+  },
+  {
+    "build_args": {
+      "baseimage": "trace-interop/go-ethereum",
+      "tag": "bc55bdb4d03aa18f684d3467c154becf94e5f1e2056e0d52db31ea1ed8b47bab"
+    },
+    "client": "go-ethereum",
+    "nametag": "trace"
+  },
+  {
+    "build_args": {
+      "baseimage": "trace-interop/nethermind",
+      "tag": "1b1b104ecf5481f1437332783eba7a3ba3445681dcc646d3ac2299c3bf188ce2"
+    },
+    "client": "nethermind",
+    "nametag": "development"
+  },
+  {
+    "build_args": {
+      "baseimage": "trace-interop/nethermind",
+      "tag": "5f6dd5d051292ee23a6d427e9a9a5a2af707a2e67549241269141bd1b3ce3377"
+    },
+    "client": "nethermind",
+    "nametag": "release"
+  },
+  {
+    "build_args": {
+      "baseimage": "trace-interop/reth",
+      "tag": "bba77e235d7104fa60570ca4fedd216269ef54d7bec7dba64dd9fe1a7964ad44"
+    },
+    "client": "reth",
+    "nametag": "development"
+  },
+  {
+    "build_args": {
+      "baseimage": "trace-interop/reth",
+      "tag": "92a28f95f976f9010d7cce0e22ee43c4530cf2c0de60942e04c4e747c467547f"
+    },
+    "client": "reth",
+    "nametag": "release"
+  }
+]

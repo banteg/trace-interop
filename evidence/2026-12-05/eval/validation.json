@@ -1,0 +1,17 @@
+{
+  "host": "Darwin arm64",
+  "capture_host": "Fedora x86_64",
+  "capture_source": "4f859061723ee117cd809909521b1c5bf31f1416",
+  "assessment_source": "16462979 plus this commit's Geth wording and data updates",
+  "check": {
+    "command": "bash scripts/check.sh",
+    "exit_code": 0,
+    "tests": 468,
+    "schemas": 9,
+    "generated_reports_stable": true
+  },
+  "report_assessment_sha256": "92f9a4fcfbe6215617b4fc4fdd1f4c1e53c36435dd57b11106b7409e4d3813c3",
+  "files": {
+    "check.log.gz": "e1b55a05bb6e78789aa90d764b4a932bd0da6dd17faf75c7999c4b5eca742e2c"
+  }
+}

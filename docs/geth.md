@@ -1,4 +1,9 @@
-# Geth draft implementation
+# Geth implementation
+
+> **Since 2026-12-05** the matrix builds upstream Geth `master`, which carries this implementation as
+> [#35791](https://github.com/ethereum/go-ethereum/pull/35791) (merged 2026-12-03, in no release yet). The text below
+> describes the draft branch as measured in September 2026 and is kept for the history of the design. For current
+> verdicts see the [Geth report](../reports/clients/geth.md).
 
 The experimental [Geth fork](https://github.com/banteg/go-ethereum/tree/feat/trace)
 implements all nine `trace_*` methods and the `trace`, `stateDiff` and `vmTrace`

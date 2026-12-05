@@ -709,7 +709,7 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
     families = sorted({family(c) for c in clients})
     names = {c: editorial['clients'][family(c)]['name'] for c in clients}
 
-    # Progress is measured on each client's development build (the draft fork for Geth).
+    # Progress is measured on each client's development build (master for Geth, its only build).
     converged = {t for t in decisions if positions.get(t, {}).get('policy') == 'converged'}
     progress_build = lambda f: 'go-ethereum_trace' if f == 'geth' else f + '_development'
     agreed = lambda checks: {t for t in decisions if verdict(checks.get(t, [])) == 'Checked cases agree'}
@@ -815,7 +815,7 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
         for build_note in profile.get('build_notes', []):
             if versions and versions <= set(build_note['versions']):
                 text += build_note['text'] + '\n\n'
-        text += 'Code links use the tested development sources (or the Geth fork). These are proposed changes for the tested builds. “Checked cases agree” refers to the linked examples, not every behavior of a method. [Test status key](../technical.md#test-status-key).\n\n'
+        text += 'Code links use the tested development sources (master for Geth). These are proposed changes for the tested builds. “Checked cases agree” refers to the linked examples, not every behavior of a method. [Test status key](../technical.md#test-status-key).\n\n'
         rows = []
         placed = placements(selected, by_client, decisions)
         observations, partial, matched, untested = (placed[s] for s in ('observations', 'gaps', 'agree', 'unchecked'))
@@ -978,7 +978,7 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
             for f in shown])
         text += ('Each client has one outcome per decision on its development build. A difference with no submitted fix is the rough measure of pending work; '
                  'one decision can need several changes, and a PR can cover part of a decision or several. “Converged” and “under review” refer to the decision’s policy status. “In dev, not stable” counts agreements that the stable release does not share yet. '
-                 'Fix PRs are upstream PRs attributed to the client, including its libraries; closed PRs are excluded. The Geth draft fork implements the proposal and is not counted. Anvil, Foundry’s development node, is captured by replaying the fixture chains, so its fork-transition and reorg scenarios stay unmeasured. '
+                 'Fix PRs are upstream PRs attributed to the client, including its libraries; closed PRs are excluded. Geth is built from master, where the namespace is merged and unreleased; it was written against the draft and is not counted. Anvil, Foundry’s development node, is captured by replaying the fixture chains, so its fork-transition and reorg scenarios stay unmeasured. '
                  '[Status key](technical.md#test-status-key) · [Policy status](../decisions/README.md#status-key)\n\n')
     else:
         (output/'progress.svg').unlink(missing_ok=True)
@@ -1020,7 +1020,7 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
     else:
         (output/'changes.md').unlink(missing_ok=True)
 
-    text = '# Client source guide\n\nEntry points for reviewing the proposed changes. Links are pinned to the tested development revisions (or the experimental Geth fork), so line numbers remain stable. They identify relevant code, not necessarily the full fix.\n\n'
+    text = '# Client source guide\n\nEntry points for reviewing the proposed changes. Links are pinned to the tested development revisions (master for Geth), so line numbers remain stable. They identify relevant code, not necessarily the full fix.\n\n'
     for f in families:
         text += f'## {editorial["clients"][f]["name"]}\n\n'
         text += table(['Area', 'Source', 'Revision'], [[group.capitalize(), f'[{ref["label"]}]({source_url(ref)})', f'`{ref["commit"][:12]}`'] for group, ref in sources[f].items()])
@@ -1030,7 +1030,7 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
     text = '# Technical appendix\n\n[Back to the maintainer overview](README.md)\n\n'
     text += freshness
     text += 'The human reports summarize selected assertions against a proposed specification. Agreement is not full conformance, and an RPC error can be the correct result for an invalid-input case. Setup failures are excluded from semantic assessment. Version and commit labels identify captured builds; channel identifiers in raw artifacts describe how updates are discovered.\n\n'
-    text += 'The experimental Geth fork implements the draft and is not an independent vote for its decisions. No verified pruning scenario is included for that fork.\n\n'
+    text += 'Geth’s implementation was written against the draft, so its agreement is not an independent vote for the decisions. No verified pruning scenario is included for Geth.\n\n'
     text += ('Anvil has no Engine API, so it is captured by [replaying each chain](../docs/usage.md#replica-captures) rather than through Hive. '
              'Every replayed block is compared with the fixture header; chains whose forks activate after genesis, reorgs and pruning are not captured for it.\n\n')
     text += ('## Test status key\n\n'
@@ -1110,7 +1110,7 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
              f'**{d["title"]}**<br>{d["question"]}', channel_symbols(t, 'release'), channel_symbols(t, 'development')]
             for t,d in decisions.items()])
         text += '## Status key\n\n### Client checks\n\n'
-        text += '**Client order:** ' + ' → '.join(f'[{editorial["clients"][f]["name"]}](../reports/clients/{f}.md)' for f in index_families) + '. Geth is the experimental draft fork, dev only; — marks its absent stable build. Anvil is Foundry’s development node, reported alongside but outside harmonization and positions.\n\n'
+        text += '**Client order:** ' + ' → '.join(f'[{editorial["clients"][f]["name"]}](../reports/clients/{f}.md)' for f in index_families) + '. Geth is built from master, where the namespace is merged and unreleased; — marks its absent stable build. Anvil is Foundry’s development node, reported alongside but outside harmonization and positions.\n\n'
         text += ('Stable/dev symbols describe captured checks: ✅ agree · ⚠️ differ · 🛠️ fix submitted · ⛔ unavailable · '
                  '🟡 partial · ⚪ unassessed · 🚧 blocked · ❔ policy open · 🔎 control/N/A. '
                  '🛠️ replaces ⚠️, ⛔ or 🟡 while [related PRs](../docs/client-fixes.md) for that client and decision cover the measured difference '

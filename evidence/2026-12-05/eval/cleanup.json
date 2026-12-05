@@ -1,0 +1,17 @@
+{
+ "host": "fedora",
+ "task_workspace": "/home/banteg/dev/trace-eval-1205",
+ "workspace_removed": true,
+ "task_log_removed": true,
+ "dangling_images_removed": "docker image prune: 8.666GB reclaimed, including the 2026-11-25 eval's superseded development and release images; builder cache older than 24h pruned (225.5MB); tagged trace-interop/* source builds kept",
+ "task_client_containers_remaining": 0,
+ "containers_before": 4,
+ "containers_after": 4,
+ "volumes_before": 12,
+ "volumes_after": 4,
+ "volumes_removed": "eight anonymous dangling volumes created by the manual Hive replay of 2026-12-03; this eval's captures left none",
+ "docker_images_bytes_before": "80.27GB",
+ "docker_images_bytes_after": "71.6GB",
+ "root_filesystem_used_before": 343798702080,
+ "root_filesystem_used_after": 333097152512
+}

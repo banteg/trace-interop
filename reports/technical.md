@@ -2,11 +2,11 @@
 
 [Back to the maintainer overview](README.md)
 
-Published builds checked at **2026-11-25T15:07:31.009461+00:00**. [Freshness preflight](../evidence/2026-11-25/eval/preflight.json) · [Build lock](../evidence/2026-11-25/eval/clients.lock.json). All corpora use this snapshot; later upstream changes require a new capture.
+Published builds checked at **2026-12-05T19:30:15.031907+00:00**. [Freshness preflight](../evidence/2026-12-05/eval/preflight.json) · [Build lock](../evidence/2026-12-05/eval/clients.lock.json). All corpora use this snapshot; later upstream changes require a new capture.
 
 The human reports summarize selected assertions against a proposed specification. Agreement is not full conformance, and an RPC error can be the correct result for an invalid-input case. Setup failures are excluded from semantic assessment. Version and commit labels identify captured builds; channel identifiers in raw artifacts describe how updates are discovered.
 
-The experimental Geth fork implements the draft and is not an independent vote for its decisions. No verified pruning scenario is included for that fork.
+Geth’s implementation was written against the draft, so its agreement is not an independent vote for the decisions. No verified pruning scenario is included for Geth.
 
 Anvil has no Engine API, so it is captured by [replaying each chain](../docs/usage.md#replica-captures) rather than through Hive. Every replayed block is compared with the fixture header; chains whose forks activate after genesis, reorgs and pruning are not captured for it.
 
@@ -103,21 +103,21 @@ A decision declares the cases that are its evidence. A build that never ran one 
 
 | Decision | Scenario | Cases | Builds without a capture |
 | --- | --- | --- | --- |
-| [H03](decisions/H03.md) | probes-forks | [rewards-window](cases/probes-forks/rewards-window.md), [sender-skip](cases/probes-forks/sender-skip.md) | Anvil 1.10.1-nightly · 50d75f19, Anvil 1.10.0 · 083e2299 |
-| [H05](decisions/H05.md) | fork-followup | [withdrawal-filter-52](cases/fork-followup/withdrawal-filter-52.md) | Anvil 1.10.1-nightly · 50d75f19, Anvil 1.10.0 · 083e2299 |
-| [H05](decisions/H05.md) | probes-forks | [genesis-block](cases/probes-forks/genesis-block.md), [genesis-filter](cases/probes-forks/genesis-filter.md), [genesis-range-rewards](cases/probes-forks/genesis-range-rewards.md), [genesis-replay](cases/probes-forks/genesis-replay.md) | Anvil 1.10.1-nightly · 50d75f19, Anvil 1.10.0 · 083e2299 |
-| [H06](decisions/H06.md) | probes-forks | [range-reversed](cases/probes-forks/range-reversed.md) | Anvil 1.10.1-nightly · 50d75f19, Anvil 1.10.0 · 083e2299 |
-| [H06](decisions/H06.md) | pruned | [old-block](cases/pruned/old-block.md), [old-filter](cases/pruned/old-filter.md), [old-replay](cases/pruned/old-replay.md), [old-transaction](cases/pruned/old-transaction.md) | Anvil 1.10.1-nightly · 50d75f19, Anvil 1.10.0 · 083e2299, Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Erigon 3.9.0-dev · e91aca7f, Erigon 3.8.2 · 8a3f3b2c, Geth draft fork 1.17.11-unstable · edbd5f17, Nethermind 2.4.0-preview · e2f069a6, Nethermind 2.2.2 · be201120 |
-| [H09](decisions/H09.md) | probes-forks | [depth-limit](cases/probes-forks/depth-limit.md) | Anvil 1.10.1-nightly · 50d75f19, Anvil 1.10.0 · 083e2299 |
-| [H14](decisions/H14.md) | probes-forks | [filter-case-variant-member](cases/probes-forks/filter-case-variant-member.md), [filter-null-fromBlock](cases/probes-forks/filter-null-fromBlock.md), [filter-null-members](cases/probes-forks/filter-null-members.md), [filter-null-toBlock](cases/probes-forks/filter-null-toBlock.md), [fork-access-list-at](cases/probes-forks/fork-access-list-at.md), [fork-access-list-before](cases/probes-forks/fork-access-list-before.md), [fork-authorization-at](cases/probes-forks/fork-authorization-at.md), [fork-authorization-before](cases/probes-forks/fork-authorization-before.md), [fork-blob-at](cases/probes-forks/fork-blob-at.md), [fork-blob-before](cases/probes-forks/fork-blob-before.md), [fork-blob-empty-at](cases/probes-forks/fork-blob-empty-at.md), [fork-blob-empty-before](cases/probes-forks/fork-blob-empty-before.md), [fork-blob-fee-only-at](cases/probes-forks/fork-blob-fee-only-at.md), [fork-blob-fee-only-before](cases/probes-forks/fork-blob-fee-only-before.md), [fork-dynamic-fees-at](cases/probes-forks/fork-dynamic-fees-at.md), [fork-dynamic-fees-before](cases/probes-forks/fork-dynamic-fees-before.md), [fork-dynamic-fees-priced-at](cases/probes-forks/fork-dynamic-fees-priced-at.md), [fork-dynamic-fees-priced-before](cases/probes-forks/fork-dynamic-fees-priced-before.md), [fork-type1-before](cases/probes-forks/fork-type1-before.md), [fork-type2-before](cases/probes-forks/fork-type2-before.md), [fork-type3-before](cases/probes-forks/fork-type3-before.md), [fork-type4-before](cases/probes-forks/fork-type4-before.md) | Anvil 1.10.1-nightly · 50d75f19, Anvil 1.10.0 · 083e2299 |
-| [H23](decisions/H23.md) | probes-forks | [rewards-intersection](cases/probes-forks/rewards-intersection.md), [rewards-intersection-default](cases/probes-forks/rewards-intersection-default.md), [rewards-to](cases/probes-forks/rewards-to.md), [rewards-union](cases/probes-forks/rewards-union.md) | Anvil 1.10.1-nightly · 50d75f19, Anvil 1.10.0 · 083e2299 |
-| [H26](decisions/H26.md) | fork-followup | [destroy-trace-55](cases/fork-followup/destroy-trace-55.md), [destroy-trace-56](cases/fork-followup/destroy-trace-56.md) | Anvil 1.10.1-nightly · 50d75f19, Anvil 1.10.0 · 083e2299 |
-| [H27](decisions/H27.md) | forks | [filter-across-36](cases/forks/filter-across-36.md), [filter-across-56](cases/forks/filter-across-56.md), [filter-across-60](cases/forks/filter-across-60.md) | Anvil 1.10.1-nightly · 50d75f19, Anvil 1.10.0 · 083e2299 |
-| [H28](decisions/H28.md) | fork-followup | [beacon-call-55](cases/fork-followup/beacon-call-55.md), [beacon-call-56](cases/fork-followup/beacon-call-56.md) | Anvil 1.10.1-nightly · 50d75f19, Anvil 1.10.0 · 083e2299 |
-| [H28](decisions/H28.md) | probes-forks | [_control/beacon-root-55](cases/probes-forks/_control/beacon-root-55.md), [_control/beacon-timestamp-55](cases/probes-forks/_control/beacon-timestamp-55.md), [beacon-many-55](cases/probes-forks/beacon-many-55.md), [beacon-many-56](cases/probes-forks/beacon-many-56.md), [beacon-trace-55](cases/probes-forks/beacon-trace-55.md), [beacon-trace-56](cases/probes-forks/beacon-trace-56.md) | Anvil 1.10.1-nightly · 50d75f19, Anvil 1.10.0 · 083e2299 |
-| [H29](decisions/H29.md) | probes-forks | [depth-limit](cases/probes-forks/depth-limit.md) | Anvil 1.10.1-nightly · 50d75f19, Anvil 1.10.0 · 083e2299 |
-| [H32](decisions/H32.md) | pending | [trace/block](cases/pending/trace/block.md), [trace/replay](cases/pending/trace/replay.md) | Anvil 1.10.1-nightly · 50d75f19, Anvil 1.10.0 · 083e2299 |
-| [H33](decisions/H33.md) | reorg-safe | [after/filter-hash-a](cases/reorg-safe/after/filter-hash-a.md), [after/filter-hash-b](cases/reorg-safe/after/filter-hash-b.md), [before/filter-hash-a](cases/reorg-safe/before/filter-hash-a.md), [before/filter-hash-b](cases/reorg-safe/before/filter-hash-b.md), [restored/filter-hash-a](cases/reorg-safe/restored/filter-hash-a.md), [restored/filter-hash-b](cases/reorg-safe/restored/filter-hash-b.md) | Anvil 1.10.1-nightly · 50d75f19, Anvil 1.10.0 · 083e2299 |
+| [H03](decisions/H03.md) | probes-forks | [rewards-window](cases/probes-forks/rewards-window.md), [sender-skip](cases/probes-forks/sender-skip.md) | Anvil 1.10.2-nightly · ff1ee578, Anvil 1.10.1 · 7c15a1dd |
+| [H05](decisions/H05.md) | fork-followup | [withdrawal-filter-52](cases/fork-followup/withdrawal-filter-52.md) | Anvil 1.10.2-nightly · ff1ee578, Anvil 1.10.1 · 7c15a1dd |
+| [H05](decisions/H05.md) | probes-forks | [genesis-block](cases/probes-forks/genesis-block.md), [genesis-filter](cases/probes-forks/genesis-filter.md), [genesis-range-rewards](cases/probes-forks/genesis-range-rewards.md), [genesis-replay](cases/probes-forks/genesis-replay.md) | Anvil 1.10.2-nightly · ff1ee578, Anvil 1.10.1 · 7c15a1dd |
+| [H06](decisions/H06.md) | probes-forks | [range-reversed](cases/probes-forks/range-reversed.md) | Anvil 1.10.2-nightly · ff1ee578, Anvil 1.10.1 · 7c15a1dd |
+| [H06](decisions/H06.md) | pruned | [old-block](cases/pruned/old-block.md), [old-filter](cases/pruned/old-filter.md), [old-replay](cases/pruned/old-replay.md), [old-transaction](cases/pruned/old-transaction.md) | Anvil 1.10.2-nightly · ff1ee578, Anvil 1.10.1 · 7c15a1dd, Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4, Erigon 3.10.0-dev · b7164237, Erigon 3.8.3 · 0c8ba465, Geth 1.17.12-unstable · 91bc0a94, Nethermind 2.4.0-preview · 7f868247, Nethermind 2.3.0 · 8b187c8c |
+| [H09](decisions/H09.md) | probes-forks | [depth-limit](cases/probes-forks/depth-limit.md) | Anvil 1.10.2-nightly · ff1ee578, Anvil 1.10.1 · 7c15a1dd |
+| [H14](decisions/H14.md) | probes-forks | [filter-case-variant-member](cases/probes-forks/filter-case-variant-member.md), [filter-null-fromBlock](cases/probes-forks/filter-null-fromBlock.md), [filter-null-members](cases/probes-forks/filter-null-members.md), [filter-null-toBlock](cases/probes-forks/filter-null-toBlock.md), [fork-access-list-at](cases/probes-forks/fork-access-list-at.md), [fork-access-list-before](cases/probes-forks/fork-access-list-before.md), [fork-authorization-at](cases/probes-forks/fork-authorization-at.md), [fork-authorization-before](cases/probes-forks/fork-authorization-before.md), [fork-blob-at](cases/probes-forks/fork-blob-at.md), [fork-blob-before](cases/probes-forks/fork-blob-before.md), [fork-blob-empty-at](cases/probes-forks/fork-blob-empty-at.md), [fork-blob-empty-before](cases/probes-forks/fork-blob-empty-before.md), [fork-blob-fee-only-at](cases/probes-forks/fork-blob-fee-only-at.md), [fork-blob-fee-only-before](cases/probes-forks/fork-blob-fee-only-before.md), [fork-dynamic-fees-at](cases/probes-forks/fork-dynamic-fees-at.md), [fork-dynamic-fees-before](cases/probes-forks/fork-dynamic-fees-before.md), [fork-dynamic-fees-priced-at](cases/probes-forks/fork-dynamic-fees-priced-at.md), [fork-dynamic-fees-priced-before](cases/probes-forks/fork-dynamic-fees-priced-before.md), [fork-type1-before](cases/probes-forks/fork-type1-before.md), [fork-type2-before](cases/probes-forks/fork-type2-before.md), [fork-type3-before](cases/probes-forks/fork-type3-before.md), [fork-type4-before](cases/probes-forks/fork-type4-before.md) | Anvil 1.10.2-nightly · ff1ee578, Anvil 1.10.1 · 7c15a1dd |
+| [H23](decisions/H23.md) | probes-forks | [rewards-intersection](cases/probes-forks/rewards-intersection.md), [rewards-intersection-default](cases/probes-forks/rewards-intersection-default.md), [rewards-to](cases/probes-forks/rewards-to.md), [rewards-union](cases/probes-forks/rewards-union.md) | Anvil 1.10.2-nightly · ff1ee578, Anvil 1.10.1 · 7c15a1dd |
+| [H26](decisions/H26.md) | fork-followup | [destroy-trace-55](cases/fork-followup/destroy-trace-55.md), [destroy-trace-56](cases/fork-followup/destroy-trace-56.md) | Anvil 1.10.2-nightly · ff1ee578, Anvil 1.10.1 · 7c15a1dd |
+| [H27](decisions/H27.md) | forks | [filter-across-36](cases/forks/filter-across-36.md), [filter-across-56](cases/forks/filter-across-56.md), [filter-across-60](cases/forks/filter-across-60.md) | Anvil 1.10.2-nightly · ff1ee578, Anvil 1.10.1 · 7c15a1dd |
+| [H28](decisions/H28.md) | fork-followup | [beacon-call-55](cases/fork-followup/beacon-call-55.md), [beacon-call-56](cases/fork-followup/beacon-call-56.md) | Anvil 1.10.2-nightly · ff1ee578, Anvil 1.10.1 · 7c15a1dd |
+| [H28](decisions/H28.md) | probes-forks | [_control/beacon-root-55](cases/probes-forks/_control/beacon-root-55.md), [_control/beacon-timestamp-55](cases/probes-forks/_control/beacon-timestamp-55.md), [beacon-many-55](cases/probes-forks/beacon-many-55.md), [beacon-many-56](cases/probes-forks/beacon-many-56.md), [beacon-trace-55](cases/probes-forks/beacon-trace-55.md), [beacon-trace-56](cases/probes-forks/beacon-trace-56.md) | Anvil 1.10.2-nightly · ff1ee578, Anvil 1.10.1 · 7c15a1dd |
+| [H29](decisions/H29.md) | probes-forks | [depth-limit](cases/probes-forks/depth-limit.md) | Anvil 1.10.2-nightly · ff1ee578, Anvil 1.10.1 · 7c15a1dd |
+| [H32](decisions/H32.md) | pending | [trace/block](cases/pending/trace/block.md), [trace/replay](cases/pending/trace/replay.md) | Anvil 1.10.2-nightly · ff1ee578, Anvil 1.10.1 · 7c15a1dd |
+| [H33](decisions/H33.md) | reorg-safe | [after/filter-hash-a](cases/reorg-safe/after/filter-hash-a.md), [after/filter-hash-b](cases/reorg-safe/after/filter-hash-b.md), [before/filter-hash-a](cases/reorg-safe/before/filter-hash-a.md), [before/filter-hash-b](cases/reorg-safe/before/filter-hash-b.md), [restored/filter-hash-a](cases/reorg-safe/restored/filter-hash-a.md), [restored/filter-hash-b](cases/reorg-safe/restored/filter-hash-b.md) | Anvil 1.10.2-nightly · ff1ee578, Anvil 1.10.1 · 7c15a1dd |
 
 ## Setup gaps
 
@@ -129,559 +129,526 @@ These cases returned results that differ from the draft schema. The case pages r
 
 | Case | Affected builds |
 | --- | --- |
-| [a/auth-replace](cases/a/auth-replace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [a/auth-set](cases/a/auth-set.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [a/auth-set-revert](cases/a/auth-set-revert.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [a/block-2](cases/a/block-2.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [a/call-destroy](cases/a/call-destroy.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [a/call-gas7400](cases/a/call-gas7400.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [a/call-mcopy](cases/a/call-mcopy.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [a/call-mixed-create](cases/a/call-mixed-create.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [a/call-return42](cases/a/call-return42.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [a/call-siblings-ok-revert](cases/a/call-siblings-ok-revert.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [a/call-siblings-revert-ok](cases/a/call-siblings-revert-ok.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [a/filter-all](cases/a/filter-all.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [a/filter-both-null](cases/a/filter-both-null.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [a/filter-creator-from](cases/a/filter-creator-from.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [a/filter-from-empty-to-set](cases/a/filter-from-empty-to-set.md) | Nethermind 2.2.2 · be201120 |
-| [a/filter-from-null](cases/a/filter-from-null.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [a/filter-from-only-intersection](cases/a/filter-from-only-intersection.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [a/filter-from-only-union](cases/a/filter-from-only-union.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [a/filter-page-0](cases/a/filter-page-0.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [a/filter-page-1](cases/a/filter-page-1.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [a/filter-page-2](cases/a/filter-page-2.md) | Nethermind 2.2.2 · be201120 |
-| [a/filter-snapshot](cases/a/filter-snapshot.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [a/filter-suicide-beneficiary](cases/a/filter-suicide-beneficiary.md) | Nethermind 2.2.2 · be201120 |
-| [a/filter-suicide-from](cases/a/filter-suicide-from.md) | Nethermind 2.2.2 · be201120 |
-| [a/filter-to-empty-from-set](cases/a/filter-to-empty-from-set.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [a/filter-to-null](cases/a/filter-to-null.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [a/filter-to-only-intersection](cases/a/filter-to-only-intersection.md) | Nethermind 2.2.2 · be201120 |
-| [a/filter-to-only-union](cases/a/filter-to-only-union.md) | Nethermind 2.2.2 · be201120 |
-| [a/filter-two-blocks](cases/a/filter-two-blocks.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [a/get-nested-positive](cases/a/get-nested-positive.md) | Nethermind 2.2.2 · be201120 |
-| [a/many-storage-write-revert-read](cases/a/many-storage-write-revert-read.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [a/transaction-tree](cases/a/transaction-tree.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [a/vm-only-nonempty-output](cases/a/vm-only-nonempty-output.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [callmany-isolation/write-revert-read/many-storage-write-revert-read](cases/callmany-isolation/write-revert-read/many-storage-write-revert-read.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [coverage/model-empty-runtime](cases/coverage/model-empty-runtime.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [coverage/model-environment](cases/coverage/model-environment.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [coverage/model-environment-free](cases/coverage/model-environment-free.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [coverage/model-mcopy](cases/coverage/model-mcopy.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [coverage/model-mcopy-overlap](cases/coverage/model-mcopy-overlap.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [coverage/model-mcopy-zero](cases/coverage/model-mcopy-zero.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [coverage/model-mload-existing](cases/coverage/model-mload-existing.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [coverage/model-mload-expansion](cases/coverage/model-mload-expansion.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [coverage/model-return42](cases/coverage/model-return42.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [coverage/model-revert](cases/coverage/model-revert.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/defaults-cap-only-positive/trace/stateDiff-vmTrace](cases/fee-compat/defaults-cap-only-positive/trace/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/defaults-cap-only-positive/trace/trace-stateDiff-vmTrace](cases/fee-compat/defaults-cap-only-positive/trace/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/defaults-cap-only-positive/trace/trace-vmTrace](cases/fee-compat/defaults-cap-only-positive/trace/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/defaults-cap-only-positive/trace/vmTrace](cases/fee-compat/defaults-cap-only-positive/trace/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/defaults-cap-only-zero/trace/stateDiff-vmTrace](cases/fee-compat/defaults-cap-only-zero/trace/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/defaults-cap-only-zero/trace/trace-stateDiff-vmTrace](cases/fee-compat/defaults-cap-only-zero/trace/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/defaults-cap-only-zero/trace/trace-vmTrace](cases/fee-compat/defaults-cap-only-zero/trace/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/defaults-cap-only-zero/trace/vmTrace](cases/fee-compat/defaults-cap-only-zero/trace/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/defaults-omitted/trace/stateDiff-vmTrace](cases/fee-compat/defaults-omitted/trace/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/defaults-omitted/trace/trace-stateDiff-vmTrace](cases/fee-compat/defaults-omitted/trace/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/defaults-omitted/trace/trace-vmTrace](cases/fee-compat/defaults-omitted/trace/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/defaults-omitted/trace/vmTrace](cases/fee-compat/defaults-omitted/trace/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/defaults-tip-only-zero/trace/stateDiff-vmTrace](cases/fee-compat/defaults-tip-only-zero/trace/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/defaults-tip-only-zero/trace/trace-stateDiff-vmTrace](cases/fee-compat/defaults-tip-only-zero/trace/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/defaults-tip-only-zero/trace/trace-vmTrace](cases/fee-compat/defaults-tip-only-zero/trace/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/defaults-tip-only-zero/trace/vmTrace](cases/fee-compat/defaults-tip-only-zero/trace/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/empty-sender-free/trace/stateDiff-vmTrace](cases/fee-compat/empty-sender-free/trace/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/empty-sender-free/trace/trace-stateDiff-vmTrace](cases/fee-compat/empty-sender-free/trace/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/empty-sender-free/trace/trace-vmTrace](cases/fee-compat/empty-sender-free/trace/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/empty-sender-free/trace/vmTrace](cases/fee-compat/empty-sender-free/trace/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/funding-free-exact/trace/stateDiff-vmTrace](cases/fee-compat/funding-free-exact/trace/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/funding-free-exact/trace/trace-stateDiff-vmTrace](cases/fee-compat/funding-free-exact/trace/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/funding-free-exact/trace/trace-vmTrace](cases/fee-compat/funding-free-exact/trace/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/funding-free-exact/trace/vmTrace](cases/fee-compat/funding-free-exact/trace/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/funding-legacy-exact/trace/stateDiff-vmTrace](cases/fee-compat/funding-legacy-exact/trace/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/funding-legacy-exact/trace/trace-stateDiff-vmTrace](cases/fee-compat/funding-legacy-exact/trace/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/funding-legacy-exact/trace/trace-vmTrace](cases/fee-compat/funding-legacy-exact/trace/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/funding-legacy-exact/trace/vmTrace](cases/fee-compat/funding-legacy-exact/trace/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/funding-typed-exact/trace/stateDiff-vmTrace](cases/fee-compat/funding-typed-exact/trace/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/funding-typed-exact/trace/trace-stateDiff-vmTrace](cases/fee-compat/funding-typed-exact/trace/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/funding-typed-exact/trace/trace-vmTrace](cases/fee-compat/funding-typed-exact/trace/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/funding-typed-exact/trace/vmTrace](cases/fee-compat/funding-typed-exact/trace/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/funding-typed-free-exact/trace/stateDiff-vmTrace](cases/fee-compat/funding-typed-free-exact/trace/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/funding-typed-free-exact/trace/trace-stateDiff-vmTrace](cases/fee-compat/funding-typed-free-exact/trace/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/funding-typed-free-exact/trace/trace-vmTrace](cases/fee-compat/funding-typed-free-exact/trace/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/funding-typed-free-exact/trace/vmTrace](cases/fee-compat/funding-typed-free-exact/trace/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/legacy-above-base/trace/stateDiff-vmTrace](cases/fee-compat/legacy-above-base/trace/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/legacy-above-base/trace/trace-stateDiff-vmTrace](cases/fee-compat/legacy-above-base/trace/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/legacy-above-base/trace/trace-vmTrace](cases/fee-compat/legacy-above-base/trace/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/legacy-above-base/trace/vmTrace](cases/fee-compat/legacy-above-base/trace/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/legacy-at-base/trace/stateDiff-vmTrace](cases/fee-compat/legacy-at-base/trace/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/legacy-at-base/trace/trace-stateDiff-vmTrace](cases/fee-compat/legacy-at-base/trace/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/legacy-at-base/trace/trace-vmTrace](cases/fee-compat/legacy-at-base/trace/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/legacy-at-base/trace/vmTrace](cases/fee-compat/legacy-at-base/trace/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/legacy-zero/trace/stateDiff-vmTrace](cases/fee-compat/legacy-zero/trace/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/legacy-zero/trace/trace-stateDiff-vmTrace](cases/fee-compat/legacy-zero/trace/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/legacy-zero/trace/trace-vmTrace](cases/fee-compat/legacy-zero/trace/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/legacy-zero/trace/vmTrace](cases/fee-compat/legacy-zero/trace/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/typed-at-base/trace/stateDiff-vmTrace](cases/fee-compat/typed-at-base/trace/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/typed-at-base/trace/trace-stateDiff-vmTrace](cases/fee-compat/typed-at-base/trace/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/typed-at-base/trace/trace-vmTrace](cases/fee-compat/typed-at-base/trace/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/typed-at-base/trace/vmTrace](cases/fee-compat/typed-at-base/trace/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/typed-cap-limited/trace/stateDiff-vmTrace](cases/fee-compat/typed-cap-limited/trace/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/typed-cap-limited/trace/trace-stateDiff-vmTrace](cases/fee-compat/typed-cap-limited/trace/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/typed-cap-limited/trace/trace-vmTrace](cases/fee-compat/typed-cap-limited/trace/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/typed-cap-limited/trace/vmTrace](cases/fee-compat/typed-cap-limited/trace/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/typed-tip-equals-cap/trace/stateDiff-vmTrace](cases/fee-compat/typed-tip-equals-cap/trace/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/typed-tip-equals-cap/trace/trace-stateDiff-vmTrace](cases/fee-compat/typed-tip-equals-cap/trace/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/typed-tip-equals-cap/trace/trace-vmTrace](cases/fee-compat/typed-tip-equals-cap/trace/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/typed-tip-equals-cap/trace/vmTrace](cases/fee-compat/typed-tip-equals-cap/trace/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/typed-tip-limited/trace/stateDiff-vmTrace](cases/fee-compat/typed-tip-limited/trace/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/typed-tip-limited/trace/trace-stateDiff-vmTrace](cases/fee-compat/typed-tip-limited/trace/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/typed-tip-limited/trace/trace-vmTrace](cases/fee-compat/typed-tip-limited/trace/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/typed-tip-limited/trace/vmTrace](cases/fee-compat/typed-tip-limited/trace/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/typed-zero-tip/trace/stateDiff-vmTrace](cases/fee-compat/typed-zero-tip/trace/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/typed-zero-tip/trace/trace-stateDiff-vmTrace](cases/fee-compat/typed-zero-tip/trace/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/typed-zero-tip/trace/trace-vmTrace](cases/fee-compat/typed-zero-tip/trace/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/typed-zero-tip/trace/vmTrace](cases/fee-compat/typed-zero-tip/trace/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/typed-zero/trace/stateDiff-vmTrace](cases/fee-compat/typed-zero/trace/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/typed-zero/trace/trace-stateDiff-vmTrace](cases/fee-compat/typed-zero/trace/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/typed-zero/trace/trace-vmTrace](cases/fee-compat/typed-zero/trace/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-compat/typed-zero/trace/vmTrace](cases/fee-compat/typed-zero/trace/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-cap-only-positive/call/stateDiff-vmTrace](cases/fee-policy/defaults-cap-only-positive/call/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-cap-only-positive/call/trace-stateDiff-vmTrace](cases/fee-policy/defaults-cap-only-positive/call/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-cap-only-positive/call/trace-vmTrace](cases/fee-policy/defaults-cap-only-positive/call/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-cap-only-positive/call/vmTrace](cases/fee-policy/defaults-cap-only-positive/call/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-cap-only-positive/many/stateDiff-vmTrace](cases/fee-policy/defaults-cap-only-positive/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-cap-only-positive/many/trace-stateDiff-vmTrace](cases/fee-policy/defaults-cap-only-positive/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-cap-only-positive/many/trace-vmTrace](cases/fee-policy/defaults-cap-only-positive/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-cap-only-positive/many/vmTrace](cases/fee-policy/defaults-cap-only-positive/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-cap-only-zero/call/stateDiff-vmTrace](cases/fee-policy/defaults-cap-only-zero/call/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-cap-only-zero/call/trace-stateDiff-vmTrace](cases/fee-policy/defaults-cap-only-zero/call/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-cap-only-zero/call/trace-vmTrace](cases/fee-policy/defaults-cap-only-zero/call/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-cap-only-zero/call/vmTrace](cases/fee-policy/defaults-cap-only-zero/call/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-cap-only-zero/many/stateDiff-vmTrace](cases/fee-policy/defaults-cap-only-zero/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-cap-only-zero/many/trace-stateDiff-vmTrace](cases/fee-policy/defaults-cap-only-zero/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-cap-only-zero/many/trace-vmTrace](cases/fee-policy/defaults-cap-only-zero/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-cap-only-zero/many/vmTrace](cases/fee-policy/defaults-cap-only-zero/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-omitted/call/stateDiff-vmTrace](cases/fee-policy/defaults-omitted/call/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-omitted/call/trace-stateDiff-vmTrace](cases/fee-policy/defaults-omitted/call/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-omitted/call/trace-vmTrace](cases/fee-policy/defaults-omitted/call/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-omitted/call/vmTrace](cases/fee-policy/defaults-omitted/call/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-omitted/many/stateDiff-vmTrace](cases/fee-policy/defaults-omitted/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-omitted/many/trace-stateDiff-vmTrace](cases/fee-policy/defaults-omitted/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-omitted/many/trace-vmTrace](cases/fee-policy/defaults-omitted/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-omitted/many/vmTrace](cases/fee-policy/defaults-omitted/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-tip-only-zero/call/stateDiff-vmTrace](cases/fee-policy/defaults-tip-only-zero/call/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-tip-only-zero/call/trace-stateDiff-vmTrace](cases/fee-policy/defaults-tip-only-zero/call/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-tip-only-zero/call/trace-vmTrace](cases/fee-policy/defaults-tip-only-zero/call/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-tip-only-zero/call/vmTrace](cases/fee-policy/defaults-tip-only-zero/call/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-tip-only-zero/many/stateDiff-vmTrace](cases/fee-policy/defaults-tip-only-zero/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-tip-only-zero/many/trace-stateDiff-vmTrace](cases/fee-policy/defaults-tip-only-zero/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-tip-only-zero/many/trace-vmTrace](cases/fee-policy/defaults-tip-only-zero/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/defaults-tip-only-zero/many/vmTrace](cases/fee-policy/defaults-tip-only-zero/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/empty-sender-free/call/stateDiff-vmTrace](cases/fee-policy/empty-sender-free/call/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/empty-sender-free/call/trace-stateDiff-vmTrace](cases/fee-policy/empty-sender-free/call/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/empty-sender-free/call/trace-vmTrace](cases/fee-policy/empty-sender-free/call/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/empty-sender-free/call/vmTrace](cases/fee-policy/empty-sender-free/call/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/empty-sender-free/many/stateDiff-vmTrace](cases/fee-policy/empty-sender-free/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/empty-sender-free/many/trace-stateDiff-vmTrace](cases/fee-policy/empty-sender-free/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/empty-sender-free/many/trace-vmTrace](cases/fee-policy/empty-sender-free/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/empty-sender-free/many/vmTrace](cases/fee-policy/empty-sender-free/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-free-exact/call/stateDiff-vmTrace](cases/fee-policy/funding-free-exact/call/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-free-exact/call/trace-stateDiff-vmTrace](cases/fee-policy/funding-free-exact/call/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-free-exact/call/trace-vmTrace](cases/fee-policy/funding-free-exact/call/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-free-exact/call/vmTrace](cases/fee-policy/funding-free-exact/call/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-free-exact/many/stateDiff-vmTrace](cases/fee-policy/funding-free-exact/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-free-exact/many/trace-stateDiff-vmTrace](cases/fee-policy/funding-free-exact/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-free-exact/many/trace-vmTrace](cases/fee-policy/funding-free-exact/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-free-exact/many/vmTrace](cases/fee-policy/funding-free-exact/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-legacy-exact/call/stateDiff-vmTrace](cases/fee-policy/funding-legacy-exact/call/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-legacy-exact/call/trace-stateDiff-vmTrace](cases/fee-policy/funding-legacy-exact/call/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-legacy-exact/call/trace-vmTrace](cases/fee-policy/funding-legacy-exact/call/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-legacy-exact/call/vmTrace](cases/fee-policy/funding-legacy-exact/call/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-legacy-exact/many/stateDiff-vmTrace](cases/fee-policy/funding-legacy-exact/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-legacy-exact/many/trace-stateDiff-vmTrace](cases/fee-policy/funding-legacy-exact/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-legacy-exact/many/trace-vmTrace](cases/fee-policy/funding-legacy-exact/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-legacy-exact/many/vmTrace](cases/fee-policy/funding-legacy-exact/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-typed-exact/call/stateDiff-vmTrace](cases/fee-policy/funding-typed-exact/call/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-typed-exact/call/trace-stateDiff-vmTrace](cases/fee-policy/funding-typed-exact/call/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-typed-exact/call/trace-vmTrace](cases/fee-policy/funding-typed-exact/call/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-typed-exact/call/vmTrace](cases/fee-policy/funding-typed-exact/call/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-typed-exact/many/stateDiff-vmTrace](cases/fee-policy/funding-typed-exact/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-typed-exact/many/trace-stateDiff-vmTrace](cases/fee-policy/funding-typed-exact/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-typed-exact/many/trace-vmTrace](cases/fee-policy/funding-typed-exact/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-typed-exact/many/vmTrace](cases/fee-policy/funding-typed-exact/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-typed-free-exact/call/stateDiff-vmTrace](cases/fee-policy/funding-typed-free-exact/call/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-typed-free-exact/call/trace-stateDiff-vmTrace](cases/fee-policy/funding-typed-free-exact/call/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-typed-free-exact/call/trace-vmTrace](cases/fee-policy/funding-typed-free-exact/call/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-typed-free-exact/call/vmTrace](cases/fee-policy/funding-typed-free-exact/call/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-typed-free-exact/many/stateDiff-vmTrace](cases/fee-policy/funding-typed-free-exact/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-typed-free-exact/many/trace-stateDiff-vmTrace](cases/fee-policy/funding-typed-free-exact/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-typed-free-exact/many/trace-vmTrace](cases/fee-policy/funding-typed-free-exact/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/funding-typed-free-exact/many/vmTrace](cases/fee-policy/funding-typed-free-exact/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-above-base/call/stateDiff-vmTrace](cases/fee-policy/legacy-above-base/call/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-above-base/call/trace-stateDiff-vmTrace](cases/fee-policy/legacy-above-base/call/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-above-base/call/trace-vmTrace](cases/fee-policy/legacy-above-base/call/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-above-base/call/vmTrace](cases/fee-policy/legacy-above-base/call/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-above-base/many/stateDiff-vmTrace](cases/fee-policy/legacy-above-base/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-above-base/many/trace-stateDiff-vmTrace](cases/fee-policy/legacy-above-base/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-above-base/many/trace-vmTrace](cases/fee-policy/legacy-above-base/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-above-base/many/vmTrace](cases/fee-policy/legacy-above-base/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-at-base/call/stateDiff-vmTrace](cases/fee-policy/legacy-at-base/call/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-at-base/call/trace-stateDiff-vmTrace](cases/fee-policy/legacy-at-base/call/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-at-base/call/trace-vmTrace](cases/fee-policy/legacy-at-base/call/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-at-base/call/vmTrace](cases/fee-policy/legacy-at-base/call/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-at-base/many/stateDiff-vmTrace](cases/fee-policy/legacy-at-base/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-at-base/many/trace-stateDiff-vmTrace](cases/fee-policy/legacy-at-base/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-at-base/many/trace-vmTrace](cases/fee-policy/legacy-at-base/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-at-base/many/vmTrace](cases/fee-policy/legacy-at-base/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-out-of-gas-then-observe/many/stateDiff-vmTrace](cases/fee-policy/legacy-out-of-gas-then-observe/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-out-of-gas-then-observe/many/trace](cases/fee-policy/legacy-out-of-gas-then-observe/many/trace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-out-of-gas-then-observe/many/trace-stateDiff](cases/fee-policy/legacy-out-of-gas-then-observe/many/trace-stateDiff.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-out-of-gas-then-observe/many/trace-stateDiff-vmTrace](cases/fee-policy/legacy-out-of-gas-then-observe/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-out-of-gas-then-observe/many/trace-vmTrace](cases/fee-policy/legacy-out-of-gas-then-observe/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-out-of-gas-then-observe/many/vmTrace](cases/fee-policy/legacy-out-of-gas-then-observe/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-out-of-gas/call/stateDiff-vmTrace](cases/fee-policy/legacy-out-of-gas/call/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-out-of-gas/call/trace](cases/fee-policy/legacy-out-of-gas/call/trace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-out-of-gas/call/trace-stateDiff](cases/fee-policy/legacy-out-of-gas/call/trace-stateDiff.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-out-of-gas/call/trace-stateDiff-vmTrace](cases/fee-policy/legacy-out-of-gas/call/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-out-of-gas/call/trace-vmTrace](cases/fee-policy/legacy-out-of-gas/call/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-out-of-gas/call/vmTrace](cases/fee-policy/legacy-out-of-gas/call/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-out-of-gas/many/stateDiff-vmTrace](cases/fee-policy/legacy-out-of-gas/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-out-of-gas/many/trace](cases/fee-policy/legacy-out-of-gas/many/trace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-out-of-gas/many/trace-stateDiff](cases/fee-policy/legacy-out-of-gas/many/trace-stateDiff.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-out-of-gas/many/trace-stateDiff-vmTrace](cases/fee-policy/legacy-out-of-gas/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-out-of-gas/many/trace-vmTrace](cases/fee-policy/legacy-out-of-gas/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-out-of-gas/many/vmTrace](cases/fee-policy/legacy-out-of-gas/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-refund-then-observe/many/stateDiff-vmTrace](cases/fee-policy/legacy-refund-then-observe/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-refund-then-observe/many/trace-stateDiff-vmTrace](cases/fee-policy/legacy-refund-then-observe/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-refund-then-observe/many/trace-vmTrace](cases/fee-policy/legacy-refund-then-observe/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-refund-then-observe/many/vmTrace](cases/fee-policy/legacy-refund-then-observe/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-refund/call/stateDiff-vmTrace](cases/fee-policy/legacy-refund/call/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-refund/call/trace-stateDiff-vmTrace](cases/fee-policy/legacy-refund/call/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-refund/call/trace-vmTrace](cases/fee-policy/legacy-refund/call/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-refund/call/vmTrace](cases/fee-policy/legacy-refund/call/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-refund/many/stateDiff-vmTrace](cases/fee-policy/legacy-refund/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-refund/many/trace-stateDiff-vmTrace](cases/fee-policy/legacy-refund/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-refund/many/trace-vmTrace](cases/fee-policy/legacy-refund/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-refund/many/vmTrace](cases/fee-policy/legacy-refund/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-revert-then-observe/many/stateDiff-vmTrace](cases/fee-policy/legacy-revert-then-observe/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-revert-then-observe/many/trace](cases/fee-policy/legacy-revert-then-observe/many/trace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [fee-policy/legacy-revert-then-observe/many/trace-stateDiff](cases/fee-policy/legacy-revert-then-observe/many/trace-stateDiff.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [fee-policy/legacy-revert-then-observe/many/trace-stateDiff-vmTrace](cases/fee-policy/legacy-revert-then-observe/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-revert-then-observe/many/trace-vmTrace](cases/fee-policy/legacy-revert-then-observe/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-revert-then-observe/many/vmTrace](cases/fee-policy/legacy-revert-then-observe/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-revert/call/stateDiff-vmTrace](cases/fee-policy/legacy-revert/call/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-revert/call/trace](cases/fee-policy/legacy-revert/call/trace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [fee-policy/legacy-revert/call/trace-stateDiff](cases/fee-policy/legacy-revert/call/trace-stateDiff.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [fee-policy/legacy-revert/call/trace-stateDiff-vmTrace](cases/fee-policy/legacy-revert/call/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-revert/call/trace-vmTrace](cases/fee-policy/legacy-revert/call/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-revert/call/vmTrace](cases/fee-policy/legacy-revert/call/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-revert/many/stateDiff-vmTrace](cases/fee-policy/legacy-revert/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-revert/many/trace](cases/fee-policy/legacy-revert/many/trace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [fee-policy/legacy-revert/many/trace-stateDiff](cases/fee-policy/legacy-revert/many/trace-stateDiff.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [fee-policy/legacy-revert/many/trace-stateDiff-vmTrace](cases/fee-policy/legacy-revert/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-revert/many/trace-vmTrace](cases/fee-policy/legacy-revert/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-revert/many/vmTrace](cases/fee-policy/legacy-revert/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-zero/call/stateDiff-vmTrace](cases/fee-policy/legacy-zero/call/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-zero/call/trace-stateDiff-vmTrace](cases/fee-policy/legacy-zero/call/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-zero/call/trace-vmTrace](cases/fee-policy/legacy-zero/call/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-zero/call/vmTrace](cases/fee-policy/legacy-zero/call/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-zero/many/stateDiff-vmTrace](cases/fee-policy/legacy-zero/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-zero/many/trace-stateDiff-vmTrace](cases/fee-policy/legacy-zero/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-zero/many/trace-vmTrace](cases/fee-policy/legacy-zero/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/legacy-zero/many/vmTrace](cases/fee-policy/legacy-zero/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-legacy-free-priced-free/many/stateDiff-vmTrace](cases/fee-policy/mixed-legacy-free-priced-free/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-legacy-free-priced-free/many/trace-stateDiff-vmTrace](cases/fee-policy/mixed-legacy-free-priced-free/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-legacy-free-priced-free/many/trace-vmTrace](cases/fee-policy/mixed-legacy-free-priced-free/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-legacy-free-priced-free/many/vmTrace](cases/fee-policy/mixed-legacy-free-priced-free/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-legacy-priced-free-priced/many/stateDiff-vmTrace](cases/fee-policy/mixed-legacy-priced-free-priced/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-legacy-priced-free-priced/many/trace-stateDiff-vmTrace](cases/fee-policy/mixed-legacy-priced-free-priced/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-legacy-priced-free-priced/many/trace-vmTrace](cases/fee-policy/mixed-legacy-priced-free-priced/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-legacy-priced-free-priced/many/vmTrace](cases/fee-policy/mixed-legacy-priced-free-priced/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-legacy-selections/many/stateDiff](cases/fee-policy/mixed-legacy-selections/many/stateDiff.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-legacy-selections/many/stateDiff-vmTrace](cases/fee-policy/mixed-legacy-selections/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-legacy-selections/many/trace](cases/fee-policy/mixed-legacy-selections/many/trace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-legacy-selections/many/trace-stateDiff](cases/fee-policy/mixed-legacy-selections/many/trace-stateDiff.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-legacy-selections/many/trace-stateDiff-vmTrace](cases/fee-policy/mixed-legacy-selections/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-legacy-selections/many/trace-vmTrace](cases/fee-policy/mixed-legacy-selections/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-legacy-selections/many/vmTrace](cases/fee-policy/mixed-legacy-selections/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-typed-free-priced-free/many/stateDiff-vmTrace](cases/fee-policy/mixed-typed-free-priced-free/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-typed-free-priced-free/many/trace-stateDiff-vmTrace](cases/fee-policy/mixed-typed-free-priced-free/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-typed-free-priced-free/many/trace-vmTrace](cases/fee-policy/mixed-typed-free-priced-free/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-typed-free-priced-free/many/vmTrace](cases/fee-policy/mixed-typed-free-priced-free/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-typed-priced-free-priced/many/stateDiff-vmTrace](cases/fee-policy/mixed-typed-priced-free-priced/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-typed-priced-free-priced/many/trace-stateDiff-vmTrace](cases/fee-policy/mixed-typed-priced-free-priced/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-typed-priced-free-priced/many/trace-vmTrace](cases/fee-policy/mixed-typed-priced-free-priced/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-typed-priced-free-priced/many/vmTrace](cases/fee-policy/mixed-typed-priced-free-priced/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-typed-selections/many/stateDiff](cases/fee-policy/mixed-typed-selections/many/stateDiff.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-typed-selections/many/stateDiff-vmTrace](cases/fee-policy/mixed-typed-selections/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-typed-selections/many/trace](cases/fee-policy/mixed-typed-selections/many/trace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-typed-selections/many/trace-stateDiff](cases/fee-policy/mixed-typed-selections/many/trace-stateDiff.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-typed-selections/many/trace-stateDiff-vmTrace](cases/fee-policy/mixed-typed-selections/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-typed-selections/many/trace-vmTrace](cases/fee-policy/mixed-typed-selections/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/mixed-typed-selections/many/vmTrace](cases/fee-policy/mixed-typed-selections/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-at-base/call/stateDiff-vmTrace](cases/fee-policy/typed-at-base/call/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-at-base/call/trace-stateDiff-vmTrace](cases/fee-policy/typed-at-base/call/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-at-base/call/trace-vmTrace](cases/fee-policy/typed-at-base/call/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-at-base/call/vmTrace](cases/fee-policy/typed-at-base/call/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-at-base/many/stateDiff-vmTrace](cases/fee-policy/typed-at-base/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-at-base/many/trace-stateDiff-vmTrace](cases/fee-policy/typed-at-base/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-at-base/many/trace-vmTrace](cases/fee-policy/typed-at-base/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-at-base/many/vmTrace](cases/fee-policy/typed-at-base/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-cap-limited/call/stateDiff-vmTrace](cases/fee-policy/typed-cap-limited/call/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-cap-limited/call/trace-stateDiff-vmTrace](cases/fee-policy/typed-cap-limited/call/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-cap-limited/call/trace-vmTrace](cases/fee-policy/typed-cap-limited/call/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-cap-limited/call/vmTrace](cases/fee-policy/typed-cap-limited/call/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-cap-limited/many/stateDiff-vmTrace](cases/fee-policy/typed-cap-limited/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-cap-limited/many/trace-stateDiff-vmTrace](cases/fee-policy/typed-cap-limited/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-cap-limited/many/trace-vmTrace](cases/fee-policy/typed-cap-limited/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-cap-limited/many/vmTrace](cases/fee-policy/typed-cap-limited/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-out-of-gas-then-observe/many/stateDiff-vmTrace](cases/fee-policy/typed-out-of-gas-then-observe/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-out-of-gas-then-observe/many/trace](cases/fee-policy/typed-out-of-gas-then-observe/many/trace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-out-of-gas-then-observe/many/trace-stateDiff](cases/fee-policy/typed-out-of-gas-then-observe/many/trace-stateDiff.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-out-of-gas-then-observe/many/trace-stateDiff-vmTrace](cases/fee-policy/typed-out-of-gas-then-observe/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-out-of-gas-then-observe/many/trace-vmTrace](cases/fee-policy/typed-out-of-gas-then-observe/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-out-of-gas-then-observe/many/vmTrace](cases/fee-policy/typed-out-of-gas-then-observe/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-out-of-gas/call/stateDiff-vmTrace](cases/fee-policy/typed-out-of-gas/call/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-out-of-gas/call/trace](cases/fee-policy/typed-out-of-gas/call/trace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-out-of-gas/call/trace-stateDiff](cases/fee-policy/typed-out-of-gas/call/trace-stateDiff.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-out-of-gas/call/trace-stateDiff-vmTrace](cases/fee-policy/typed-out-of-gas/call/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-out-of-gas/call/trace-vmTrace](cases/fee-policy/typed-out-of-gas/call/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-out-of-gas/call/vmTrace](cases/fee-policy/typed-out-of-gas/call/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-out-of-gas/many/stateDiff-vmTrace](cases/fee-policy/typed-out-of-gas/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-out-of-gas/many/trace](cases/fee-policy/typed-out-of-gas/many/trace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-out-of-gas/many/trace-stateDiff](cases/fee-policy/typed-out-of-gas/many/trace-stateDiff.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-out-of-gas/many/trace-stateDiff-vmTrace](cases/fee-policy/typed-out-of-gas/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-out-of-gas/many/trace-vmTrace](cases/fee-policy/typed-out-of-gas/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-out-of-gas/many/vmTrace](cases/fee-policy/typed-out-of-gas/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-refund-then-observe/many/stateDiff-vmTrace](cases/fee-policy/typed-refund-then-observe/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-refund-then-observe/many/trace-stateDiff-vmTrace](cases/fee-policy/typed-refund-then-observe/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-refund-then-observe/many/trace-vmTrace](cases/fee-policy/typed-refund-then-observe/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-refund-then-observe/many/vmTrace](cases/fee-policy/typed-refund-then-observe/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-refund/call/stateDiff-vmTrace](cases/fee-policy/typed-refund/call/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-refund/call/trace-stateDiff-vmTrace](cases/fee-policy/typed-refund/call/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-refund/call/trace-vmTrace](cases/fee-policy/typed-refund/call/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-refund/call/vmTrace](cases/fee-policy/typed-refund/call/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-refund/many/stateDiff-vmTrace](cases/fee-policy/typed-refund/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-refund/many/trace-stateDiff-vmTrace](cases/fee-policy/typed-refund/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-refund/many/trace-vmTrace](cases/fee-policy/typed-refund/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-refund/many/vmTrace](cases/fee-policy/typed-refund/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-revert-then-observe/many/stateDiff-vmTrace](cases/fee-policy/typed-revert-then-observe/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-revert-then-observe/many/trace](cases/fee-policy/typed-revert-then-observe/many/trace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [fee-policy/typed-revert-then-observe/many/trace-stateDiff](cases/fee-policy/typed-revert-then-observe/many/trace-stateDiff.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [fee-policy/typed-revert-then-observe/many/trace-stateDiff-vmTrace](cases/fee-policy/typed-revert-then-observe/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-revert-then-observe/many/trace-vmTrace](cases/fee-policy/typed-revert-then-observe/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-revert-then-observe/many/vmTrace](cases/fee-policy/typed-revert-then-observe/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-revert/call/stateDiff-vmTrace](cases/fee-policy/typed-revert/call/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-revert/call/trace](cases/fee-policy/typed-revert/call/trace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [fee-policy/typed-revert/call/trace-stateDiff](cases/fee-policy/typed-revert/call/trace-stateDiff.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [fee-policy/typed-revert/call/trace-stateDiff-vmTrace](cases/fee-policy/typed-revert/call/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-revert/call/trace-vmTrace](cases/fee-policy/typed-revert/call/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-revert/call/vmTrace](cases/fee-policy/typed-revert/call/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-revert/many/stateDiff-vmTrace](cases/fee-policy/typed-revert/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-revert/many/trace](cases/fee-policy/typed-revert/many/trace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [fee-policy/typed-revert/many/trace-stateDiff](cases/fee-policy/typed-revert/many/trace-stateDiff.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [fee-policy/typed-revert/many/trace-stateDiff-vmTrace](cases/fee-policy/typed-revert/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-revert/many/trace-vmTrace](cases/fee-policy/typed-revert/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-revert/many/vmTrace](cases/fee-policy/typed-revert/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-tip-equals-cap/call/stateDiff-vmTrace](cases/fee-policy/typed-tip-equals-cap/call/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-tip-equals-cap/call/trace-stateDiff-vmTrace](cases/fee-policy/typed-tip-equals-cap/call/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-tip-equals-cap/call/trace-vmTrace](cases/fee-policy/typed-tip-equals-cap/call/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-tip-equals-cap/call/vmTrace](cases/fee-policy/typed-tip-equals-cap/call/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-tip-equals-cap/many/stateDiff-vmTrace](cases/fee-policy/typed-tip-equals-cap/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-tip-equals-cap/many/trace-stateDiff-vmTrace](cases/fee-policy/typed-tip-equals-cap/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-tip-equals-cap/many/trace-vmTrace](cases/fee-policy/typed-tip-equals-cap/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-tip-equals-cap/many/vmTrace](cases/fee-policy/typed-tip-equals-cap/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-tip-limited/call/stateDiff-vmTrace](cases/fee-policy/typed-tip-limited/call/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-tip-limited/call/trace-stateDiff-vmTrace](cases/fee-policy/typed-tip-limited/call/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-tip-limited/call/trace-vmTrace](cases/fee-policy/typed-tip-limited/call/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-tip-limited/call/vmTrace](cases/fee-policy/typed-tip-limited/call/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-tip-limited/many/stateDiff-vmTrace](cases/fee-policy/typed-tip-limited/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-tip-limited/many/trace-stateDiff-vmTrace](cases/fee-policy/typed-tip-limited/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-tip-limited/many/trace-vmTrace](cases/fee-policy/typed-tip-limited/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-tip-limited/many/vmTrace](cases/fee-policy/typed-tip-limited/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-zero-tip/call/stateDiff-vmTrace](cases/fee-policy/typed-zero-tip/call/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-zero-tip/call/trace-stateDiff-vmTrace](cases/fee-policy/typed-zero-tip/call/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-zero-tip/call/trace-vmTrace](cases/fee-policy/typed-zero-tip/call/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-zero-tip/call/vmTrace](cases/fee-policy/typed-zero-tip/call/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-zero-tip/many/stateDiff-vmTrace](cases/fee-policy/typed-zero-tip/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-zero-tip/many/trace-stateDiff-vmTrace](cases/fee-policy/typed-zero-tip/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-zero-tip/many/trace-vmTrace](cases/fee-policy/typed-zero-tip/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-zero-tip/many/vmTrace](cases/fee-policy/typed-zero-tip/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-zero/call/stateDiff-vmTrace](cases/fee-policy/typed-zero/call/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-zero/call/trace-stateDiff-vmTrace](cases/fee-policy/typed-zero/call/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-zero/call/trace-vmTrace](cases/fee-policy/typed-zero/call/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-zero/call/vmTrace](cases/fee-policy/typed-zero/call/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-zero/many/stateDiff-vmTrace](cases/fee-policy/typed-zero/many/stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-zero/many/trace-stateDiff-vmTrace](cases/fee-policy/typed-zero/many/trace-stateDiff-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-zero/many/trace-vmTrace](cases/fee-policy/typed-zero/many/trace-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fee-policy/typed-zero/many/vmTrace](cases/fee-policy/typed-zero/many/vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fork-followup/_reference/block/0x33](cases/fork-followup/_reference/block/0x33.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fork-followup/_reference/block/0x35](cases/fork-followup/_reference/block/0x35.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [fork-followup/beacon-call-55](cases/fork-followup/beacon-call-55.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [fork-followup/destroy-trace-55](cases/fork-followup/destroy-trace-55.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [fork-followup/destroy-trace-56](cases/fork-followup/destroy-trace-56.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [forks/block-35](cases/forks/block-35.md) | Nethermind 2.2.2 · be201120 |
-| [forks/block-36](cases/forks/block-36.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [forks/block-47](cases/forks/block-47.md) | Nethermind 2.2.2 · be201120 |
-| [forks/block-48](cases/forks/block-48.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [forks/block-51](cases/forks/block-51.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [forks/block-60](cases/forks/block-60.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [forks/destroy-trace-55](cases/forks/destroy-trace-55.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [forks/destroy-trace-56](cases/forks/destroy-trace-56.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [forks/filter-35](cases/forks/filter-35.md) | Nethermind 2.2.2 · be201120 |
-| [forks/filter-36](cases/forks/filter-36.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [forks/filter-47](cases/forks/filter-47.md) | Nethermind 2.2.2 · be201120 |
-| [forks/filter-48](cases/forks/filter-48.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [forks/filter-51](cases/forks/filter-51.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [forks/filter-60](cases/forks/filter-60.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [forks/filter-across-36](cases/forks/filter-across-36.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [forks/filter-across-48](cases/forks/filter-across-48.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [forks/filter-across-52](cases/forks/filter-across-52.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [forks/filter-across-56](cases/forks/filter-across-56.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [forks/filter-across-60](cases/forks/filter-across-60.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [forks/mcopy-trace-55](cases/forks/mcopy-trace-55.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [forks/mcopy-trace-56](cases/forks/mcopy-trace-56.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [forks/replay-36](cases/forks/replay-36.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [forks/replay-48](cases/forks/replay-48.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [forks/replay-51](cases/forks/replay-51.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [forks/replay-60](cases/forks/replay-60.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [h30/_reference/block/0x2](cases/h30/_reference/block/0x2.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [h30/filter-block-2](cases/h30/filter-block-2.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [h30/filter-block-2-address-from](cases/h30/filter-block-2-address-from.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [h30/filter-block-2-address-to](cases/h30/filter-block-2-address-to.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [h30/filter-block-2-union](cases/h30/filter-block-2-union.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [h30/filter-blockhash](cases/h30/filter-blockhash.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [h30/filter-blockhash-address-from](cases/h30/filter-blockhash-address-from.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [h30/filter-blockhash-address-to](cases/h30/filter-blockhash-address-to.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [h30/filter-blockhash-null](cases/h30/filter-blockhash-null.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [h30/filter-blockhash-null-bounds](cases/h30/filter-blockhash-null-bounds.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [h30/filter-blockhash-union](cases/h30/filter-blockhash-union.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [initial/block-tree](cases/initial/block-tree.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [initial/call-constructor](cases/initial/call-constructor.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [initial/call-constructor-priced](cases/initial/call-constructor-priced.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [initial/call-many](cases/initial/call-many.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [initial/call-many-priced](cases/initial/call-many-priced.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [initial/call-tree-trace](cases/initial/call-tree-trace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [initial/call-tree-trace-priced](cases/initial/call-tree-trace-priced.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [initial/call-tree-vmTrace](cases/initial/call-tree-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [initial/call-tree-vmTrace-priced](cases/initial/call-tree-vmTrace-priced.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [initial/filter-all](cases/initial/filter-all.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [initial/filter-empty](cases/initial/filter-empty.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [initial/filter-from](cases/initial/filter-from.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [initial/filter-to](cases/initial/filter-to.md) | Nethermind 2.2.2 · be201120 |
-| [initial/filter-union](cases/initial/filter-union.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [initial/get-one](cases/initial/get-one.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [initial/replay-block-tree](cases/initial/replay-block-tree.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [initial/replay-revert-trace](cases/initial/replay-revert-trace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [initial/replay-revert-vmTrace](cases/initial/replay-revert-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [initial/replay-tree-trace](cases/initial/replay-tree-trace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [initial/replay-tree-vmTrace](cases/initial/replay-tree-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [initial/transaction-revert](cases/initial/transaction-revert.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [initial/transaction-tree](cases/initial/transaction-tree.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [mined-probes/block-2](cases/mined-probes/block-2.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [mined-probes/block-3](cases/mined-probes/block-3.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [mined-probes/block-4](cases/mined-probes/block-4.md) | Nethermind 2.2.2 · be201120 |
-| [mined-probes/filter-destroyed-recipient](cases/mined-probes/filter-destroyed-recipient.md) | Nethermind 2.2.2 · be201120 |
-| [mined-probes/filter-failed-create-creator](cases/mined-probes/filter-failed-create-creator.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [mined-probes/filter-failed-create-union](cases/mined-probes/filter-failed-create-union.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [mined-probes/filter-failed-nested-create-creator](cases/mined-probes/filter-failed-nested-create-creator.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [mined-probes/filter-self-destruct-from](cases/mined-probes/filter-self-destruct-from.md) | Nethermind 2.2.2 · be201120 |
-| [mined-probes/filter-self-destruct-to](cases/mined-probes/filter-self-destruct-to.md) | Nethermind 2.2.2 · be201120 |
-| [mined-probes/replay-authorizations](cases/mined-probes/replay-authorizations.md) | Nethermind 2.2.2 · be201120 |
-| [mined-probes/replay-beacon-root-read](cases/mined-probes/replay-beacon-root-read.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [mined-probes/replay-block-2](cases/mined-probes/replay-block-2.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [mined-probes/replay-block-3](cases/mined-probes/replay-block-3.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [mined-probes/replay-create-destroy-absent](cases/mined-probes/replay-create-destroy-absent.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [mined-probes/replay-create-destroy-prefunded](cases/mined-probes/replay-create-destroy-prefunded.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [mined-probes/replay-create-revert](cases/mined-probes/replay-create-revert.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [mined-probes/replay-factory-create-revert](cases/mined-probes/replay-factory-create-revert.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [mined-probes/replay-history-read](cases/mined-probes/replay-history-read.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [mined-probes/replay-refund-capped](cases/mined-probes/replay-refund-capped.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [mined-probes/replay-refund-clear](cases/mined-probes/replay-refund-clear.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [mined-probes/replay-selfdestruct-self](cases/mined-probes/replay-selfdestruct-self.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [mined-probes/transaction-beacon-root-read](cases/mined-probes/transaction-beacon-root-read.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [mined-probes/transaction-create-destroy-absent](cases/mined-probes/transaction-create-destroy-absent.md) | Nethermind 2.2.2 · be201120 |
-| [mined-probes/transaction-create-destroy-prefunded](cases/mined-probes/transaction-create-destroy-prefunded.md) | Nethermind 2.2.2 · be201120 |
-| [mined-probes/transaction-create-revert](cases/mined-probes/transaction-create-revert.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [mined-probes/transaction-factory-create-revert](cases/mined-probes/transaction-factory-create-revert.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [mined-probes/transaction-selfdestruct-self](cases/mined-probes/transaction-selfdestruct-self.md) | Nethermind 2.2.2 · be201120 |
-| [precompile-values/nested-call-outer0-value1-failed](cases/precompile-values/nested-call-outer0-value1-failed.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [precompile-values/nested-call-outer0-value1-success](cases/precompile-values/nested-call-outer0-value1-success.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [precompile-values/nested-call-outer1-value0-failed](cases/precompile-values/nested-call-outer1-value0-failed.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [precompile-values/nested-call-outer1-value0-success](cases/precompile-values/nested-call-outer1-value0-success.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [precompile-values/nested-callcode-outer0-value1-failed](cases/precompile-values/nested-callcode-outer0-value1-failed.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [precompile-values/nested-callcode-outer0-value1-success](cases/precompile-values/nested-callcode-outer0-value1-success.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [precompile-values/nested-callcode-outer1-value0-failed](cases/precompile-values/nested-callcode-outer1-value0-failed.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [precompile-values/nested-callcode-outer1-value0-success](cases/precompile-values/nested-callcode-outer1-value0-success.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [precompiles/nested-call-value0-failed](cases/precompiles/nested-call-value0-failed.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [precompiles/nested-call-value0-success](cases/precompiles/nested-call-value0-success.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [precompiles/nested-call-value1-failed](cases/precompiles/nested-call-value1-failed.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [precompiles/nested-call-value1-success](cases/precompiles/nested-call-value1-success.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [precompiles/nested-callcode-value0-failed](cases/precompiles/nested-callcode-value0-failed.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [precompiles/nested-callcode-value0-success](cases/precompiles/nested-callcode-value0-success.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [precompiles/nested-callcode-value1-failed](cases/precompiles/nested-callcode-value1-failed.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [precompiles/nested-callcode-value1-success](cases/precompiles/nested-callcode-value1-success.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [precompiles/nested-delegatecall-value0-failed](cases/precompiles/nested-delegatecall-value0-failed.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [precompiles/nested-delegatecall-value0-success](cases/precompiles/nested-delegatecall-value0-success.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [precompiles/nested-delegatecall-value1-failed](cases/precompiles/nested-delegatecall-value1-failed.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [precompiles/nested-delegatecall-value1-success](cases/precompiles/nested-delegatecall-value1-success.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [precompiles/nested-staticcall-value0-failed](cases/precompiles/nested-staticcall-value0-failed.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [precompiles/nested-staticcall-value0-success](cases/precompiles/nested-staticcall-value0-success.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [precompiles/root-failed](cases/precompiles/root-failed.md) | Besu 26.11-develop · f58f40e2, Nethermind 2.2.2 · be201120 |
-| [probes-forks/_reference/block/0x1](cases/probes-forks/_reference/block/0x1.md) | Nethermind 2.2.2 · be201120 |
-| [probes-forks/_reference/block/0x2](cases/probes-forks/_reference/block/0x2.md) | Nethermind 2.2.2 · be201120 |
-| [probes-forks/_reference/block/0x3](cases/probes-forks/_reference/block/0x3.md) | Nethermind 2.2.2 · be201120 |
-| [probes-forks/_reference/block/0x4](cases/probes-forks/_reference/block/0x4.md) | Nethermind 2.2.2 · be201120 |
-| [probes-forks/_reference/block/0x5](cases/probes-forks/_reference/block/0x5.md) | Nethermind 2.2.2 · be201120 |
-| [probes-forks/beacon-many-55](cases/probes-forks/beacon-many-55.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [probes-forks/beacon-trace-55](cases/probes-forks/beacon-trace-55.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [probes-forks/depth-limit](cases/probes-forks/depth-limit.md) | Nethermind 2.2.2 · be201120 |
-| [probes-forks/depth-limit-precompile](cases/probes-forks/depth-limit-precompile.md) | Nethermind 2.2.2 · be201120 |
-| [probes-forks/filter-case-variant-member](cases/probes-forks/filter-case-variant-member.md) | Nethermind 2.2.2 · be201120 |
-| [probes-forks/filter-null-members](cases/probes-forks/filter-null-members.md) | Nethermind 2.2.2 · be201120 |
-| [probes-forks/filter-null-toBlock](cases/probes-forks/filter-null-toBlock.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [probes-forks/filter-omitted-toBlock](cases/probes-forks/filter-omitted-toBlock.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [probes-forks/genesis-range-rewards](cases/probes-forks/genesis-range-rewards.md) | Nethermind 2.2.2 · be201120 |
-| [probes-forks/many-rewrite-delete-storage](cases/probes-forks/many-rewrite-delete-storage.md) | Nethermind 2.4.0-preview · e2f069a6, Nethermind 2.2.2 · be201120 |
-| [probes-forks/rewards-to](cases/probes-forks/rewards-to.md) | Nethermind 2.2.2 · be201120 |
-| [probes-forks/rewards-union](cases/probes-forks/rewards-union.md) | Nethermind 2.2.2 · be201120 |
-| [probes-forks/rewards-window](cases/probes-forks/rewards-window.md) | Nethermind 2.2.2 · be201120 |
-| [probes-prague/create-code-deposit-oog](cases/probes-prague/create-code-deposit-oog.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [probes-prague/create-code-size-limit](cases/probes-prague/create-code-size-limit.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [probes-prague/create-ef-prefix](cases/probes-prague/create-ef-prefix.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [probes-prague/create-reverted](cases/probes-prague/create-reverted.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
-| [probes-prague/create2-collision](cases/probes-prague/create2-collision.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [probes-prague/precheck-call-value](cases/probes-prague/precheck-call-value.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [probes-prague/precheck-create-value](cases/probes-prague/precheck-create-value.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [probes-prague/vm-mcopy-deposit-oog](cases/probes-prague/vm-mcopy-deposit-oog.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [probes-prague/vm-mcopy-deposit-oog-nested](cases/probes-prague/vm-mcopy-deposit-oog-nested.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [probes-prague/vm-off-end](cases/probes-prague/vm-off-end.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [probes-prague/vm-push-order](cases/probes-prague/vm-push-order.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [probes-prague/vm-return-deposit-oog](cases/probes-prague/vm-return-deposit-oog.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [probes-prague/vm-return-deposit-oog-nested](cases/probes-prague/vm-return-deposit-oog-nested.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [probes-prague/vm-return-oog](cases/probes-prague/vm-return-oog.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [probes-prague/vm-return-oog-nested](cases/probes-prague/vm-return-oog-nested.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [probes-prague/vm-store](cases/probes-prague/vm-store.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [probes-prague/vm-store-vm-only](cases/probes-prague/vm-store-vm-only.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [raw-validation/raw-validation-create-valid-all](cases/raw-validation/raw-validation-create-valid-all.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [raw-validation/raw-validation-create-valid-vmTrace](cases/raw-validation/raw-validation-create-valid-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [raw-validation/raw-validation-delegated-sender-valid-all](cases/raw-validation/raw-validation-delegated-sender-valid-all.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [raw-validation/raw-validation-delegated-sender-valid-vmTrace](cases/raw-validation/raw-validation-delegated-sender-valid-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [raw-validation/raw-validation-execution-oog-valid-all](cases/raw-validation/raw-validation-execution-oog-valid-all.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [raw-validation/raw-validation-execution-oog-valid-trace](cases/raw-validation/raw-validation-execution-oog-valid-trace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [raw-validation/raw-validation-execution-oog-valid-vmTrace](cases/raw-validation/raw-validation-execution-oog-valid-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [raw-validation/raw-validation-valid-all](cases/raw-validation/raw-validation-valid-all.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [raw-validation/raw-validation-valid-vmTrace](cases/raw-validation/raw-validation-valid-vmTrace.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [reorg-safe/before/filter-tail](cases/reorg-safe/before/filter-tail.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [reorg-safe/restored/filter-tail](cases/reorg-safe/restored/filter-tail.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [repeat/auth-set-revert](cases/repeat/auth-set-revert.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [repeat/call-gas7400](cases/repeat/call-gas7400.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [repeat/call-mcopy](cases/repeat/call-mcopy.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [repeat/call-mixed-create](cases/repeat/call-mixed-create.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [repeat/call-return42](cases/repeat/call-return42.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [repeat/call-siblings-revert-ok](cases/repeat/call-siblings-revert-ok.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [repeat/constructor](cases/repeat/constructor.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d, Nethermind 2.2.2 · be201120 |
-| [repeat/many-storage-write-revert-read](cases/repeat/many-storage-write-revert-read.md) | Besu 26.11-develop · f58f40e2, Besu 26.11.2 · 09b9e94d |
+| [a/auth-replace](cases/a/auth-replace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [a/auth-set](cases/a/auth-set.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [a/auth-set-revert](cases/a/auth-set-revert.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [a/block-2](cases/a/block-2.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [a/call-destroy](cases/a/call-destroy.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [a/call-gas7400](cases/a/call-gas7400.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [a/call-mcopy](cases/a/call-mcopy.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [a/call-mixed-create](cases/a/call-mixed-create.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [a/call-return42](cases/a/call-return42.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [a/call-siblings-ok-revert](cases/a/call-siblings-ok-revert.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [a/call-siblings-revert-ok](cases/a/call-siblings-revert-ok.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [a/filter-all](cases/a/filter-all.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [a/filter-both-null](cases/a/filter-both-null.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [a/filter-creator-from](cases/a/filter-creator-from.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [a/filter-from-null](cases/a/filter-from-null.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [a/filter-from-only-intersection](cases/a/filter-from-only-intersection.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [a/filter-from-only-union](cases/a/filter-from-only-union.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [a/filter-page-0](cases/a/filter-page-0.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [a/filter-page-1](cases/a/filter-page-1.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [a/filter-snapshot](cases/a/filter-snapshot.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [a/filter-to-empty-from-set](cases/a/filter-to-empty-from-set.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [a/filter-to-null](cases/a/filter-to-null.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [a/filter-two-blocks](cases/a/filter-two-blocks.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [a/many-storage-write-revert-read](cases/a/many-storage-write-revert-read.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [a/transaction-tree](cases/a/transaction-tree.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [a/vm-only-nonempty-output](cases/a/vm-only-nonempty-output.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [callmany-isolation/write-revert-read/many-storage-write-revert-read](cases/callmany-isolation/write-revert-read/many-storage-write-revert-read.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [coverage/model-empty-runtime](cases/coverage/model-empty-runtime.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [coverage/model-environment](cases/coverage/model-environment.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [coverage/model-environment-free](cases/coverage/model-environment-free.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [coverage/model-mcopy](cases/coverage/model-mcopy.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [coverage/model-mcopy-overlap](cases/coverage/model-mcopy-overlap.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [coverage/model-mcopy-zero](cases/coverage/model-mcopy-zero.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [coverage/model-mload-existing](cases/coverage/model-mload-existing.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [coverage/model-mload-expansion](cases/coverage/model-mload-expansion.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [coverage/model-return42](cases/coverage/model-return42.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [coverage/model-revert](cases/coverage/model-revert.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/defaults-cap-only-positive/trace/stateDiff-vmTrace](cases/fee-compat/defaults-cap-only-positive/trace/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/defaults-cap-only-positive/trace/trace-stateDiff-vmTrace](cases/fee-compat/defaults-cap-only-positive/trace/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/defaults-cap-only-positive/trace/trace-vmTrace](cases/fee-compat/defaults-cap-only-positive/trace/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/defaults-cap-only-positive/trace/vmTrace](cases/fee-compat/defaults-cap-only-positive/trace/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/defaults-cap-only-zero/trace/stateDiff-vmTrace](cases/fee-compat/defaults-cap-only-zero/trace/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/defaults-cap-only-zero/trace/trace-stateDiff-vmTrace](cases/fee-compat/defaults-cap-only-zero/trace/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/defaults-cap-only-zero/trace/trace-vmTrace](cases/fee-compat/defaults-cap-only-zero/trace/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/defaults-cap-only-zero/trace/vmTrace](cases/fee-compat/defaults-cap-only-zero/trace/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/defaults-omitted/trace/stateDiff-vmTrace](cases/fee-compat/defaults-omitted/trace/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/defaults-omitted/trace/trace-stateDiff-vmTrace](cases/fee-compat/defaults-omitted/trace/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/defaults-omitted/trace/trace-vmTrace](cases/fee-compat/defaults-omitted/trace/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/defaults-omitted/trace/vmTrace](cases/fee-compat/defaults-omitted/trace/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/defaults-tip-only-zero/trace/stateDiff-vmTrace](cases/fee-compat/defaults-tip-only-zero/trace/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/defaults-tip-only-zero/trace/trace-stateDiff-vmTrace](cases/fee-compat/defaults-tip-only-zero/trace/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/defaults-tip-only-zero/trace/trace-vmTrace](cases/fee-compat/defaults-tip-only-zero/trace/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/defaults-tip-only-zero/trace/vmTrace](cases/fee-compat/defaults-tip-only-zero/trace/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/empty-sender-free/trace/stateDiff-vmTrace](cases/fee-compat/empty-sender-free/trace/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/empty-sender-free/trace/trace-stateDiff-vmTrace](cases/fee-compat/empty-sender-free/trace/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/empty-sender-free/trace/trace-vmTrace](cases/fee-compat/empty-sender-free/trace/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/empty-sender-free/trace/vmTrace](cases/fee-compat/empty-sender-free/trace/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/funding-free-exact/trace/stateDiff-vmTrace](cases/fee-compat/funding-free-exact/trace/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/funding-free-exact/trace/trace-stateDiff-vmTrace](cases/fee-compat/funding-free-exact/trace/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/funding-free-exact/trace/trace-vmTrace](cases/fee-compat/funding-free-exact/trace/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/funding-free-exact/trace/vmTrace](cases/fee-compat/funding-free-exact/trace/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/funding-legacy-exact/trace/stateDiff-vmTrace](cases/fee-compat/funding-legacy-exact/trace/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/funding-legacy-exact/trace/trace-stateDiff-vmTrace](cases/fee-compat/funding-legacy-exact/trace/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/funding-legacy-exact/trace/trace-vmTrace](cases/fee-compat/funding-legacy-exact/trace/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/funding-legacy-exact/trace/vmTrace](cases/fee-compat/funding-legacy-exact/trace/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/funding-typed-exact/trace/stateDiff-vmTrace](cases/fee-compat/funding-typed-exact/trace/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/funding-typed-exact/trace/trace-stateDiff-vmTrace](cases/fee-compat/funding-typed-exact/trace/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/funding-typed-exact/trace/trace-vmTrace](cases/fee-compat/funding-typed-exact/trace/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/funding-typed-exact/trace/vmTrace](cases/fee-compat/funding-typed-exact/trace/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/funding-typed-free-exact/trace/stateDiff-vmTrace](cases/fee-compat/funding-typed-free-exact/trace/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/funding-typed-free-exact/trace/trace-stateDiff-vmTrace](cases/fee-compat/funding-typed-free-exact/trace/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/funding-typed-free-exact/trace/trace-vmTrace](cases/fee-compat/funding-typed-free-exact/trace/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/funding-typed-free-exact/trace/vmTrace](cases/fee-compat/funding-typed-free-exact/trace/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/legacy-above-base/trace/stateDiff-vmTrace](cases/fee-compat/legacy-above-base/trace/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/legacy-above-base/trace/trace-stateDiff-vmTrace](cases/fee-compat/legacy-above-base/trace/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/legacy-above-base/trace/trace-vmTrace](cases/fee-compat/legacy-above-base/trace/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/legacy-above-base/trace/vmTrace](cases/fee-compat/legacy-above-base/trace/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/legacy-at-base/trace/stateDiff-vmTrace](cases/fee-compat/legacy-at-base/trace/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/legacy-at-base/trace/trace-stateDiff-vmTrace](cases/fee-compat/legacy-at-base/trace/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/legacy-at-base/trace/trace-vmTrace](cases/fee-compat/legacy-at-base/trace/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/legacy-at-base/trace/vmTrace](cases/fee-compat/legacy-at-base/trace/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/legacy-zero/trace/stateDiff-vmTrace](cases/fee-compat/legacy-zero/trace/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/legacy-zero/trace/trace-stateDiff-vmTrace](cases/fee-compat/legacy-zero/trace/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/legacy-zero/trace/trace-vmTrace](cases/fee-compat/legacy-zero/trace/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/legacy-zero/trace/vmTrace](cases/fee-compat/legacy-zero/trace/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/typed-at-base/trace/stateDiff-vmTrace](cases/fee-compat/typed-at-base/trace/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/typed-at-base/trace/trace-stateDiff-vmTrace](cases/fee-compat/typed-at-base/trace/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/typed-at-base/trace/trace-vmTrace](cases/fee-compat/typed-at-base/trace/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/typed-at-base/trace/vmTrace](cases/fee-compat/typed-at-base/trace/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/typed-cap-limited/trace/stateDiff-vmTrace](cases/fee-compat/typed-cap-limited/trace/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/typed-cap-limited/trace/trace-stateDiff-vmTrace](cases/fee-compat/typed-cap-limited/trace/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/typed-cap-limited/trace/trace-vmTrace](cases/fee-compat/typed-cap-limited/trace/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/typed-cap-limited/trace/vmTrace](cases/fee-compat/typed-cap-limited/trace/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/typed-tip-equals-cap/trace/stateDiff-vmTrace](cases/fee-compat/typed-tip-equals-cap/trace/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/typed-tip-equals-cap/trace/trace-stateDiff-vmTrace](cases/fee-compat/typed-tip-equals-cap/trace/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/typed-tip-equals-cap/trace/trace-vmTrace](cases/fee-compat/typed-tip-equals-cap/trace/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/typed-tip-equals-cap/trace/vmTrace](cases/fee-compat/typed-tip-equals-cap/trace/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/typed-tip-limited/trace/stateDiff-vmTrace](cases/fee-compat/typed-tip-limited/trace/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/typed-tip-limited/trace/trace-stateDiff-vmTrace](cases/fee-compat/typed-tip-limited/trace/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/typed-tip-limited/trace/trace-vmTrace](cases/fee-compat/typed-tip-limited/trace/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/typed-tip-limited/trace/vmTrace](cases/fee-compat/typed-tip-limited/trace/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/typed-zero-tip/trace/stateDiff-vmTrace](cases/fee-compat/typed-zero-tip/trace/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/typed-zero-tip/trace/trace-stateDiff-vmTrace](cases/fee-compat/typed-zero-tip/trace/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/typed-zero-tip/trace/trace-vmTrace](cases/fee-compat/typed-zero-tip/trace/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/typed-zero-tip/trace/vmTrace](cases/fee-compat/typed-zero-tip/trace/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/typed-zero/trace/stateDiff-vmTrace](cases/fee-compat/typed-zero/trace/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/typed-zero/trace/trace-stateDiff-vmTrace](cases/fee-compat/typed-zero/trace/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/typed-zero/trace/trace-vmTrace](cases/fee-compat/typed-zero/trace/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-compat/typed-zero/trace/vmTrace](cases/fee-compat/typed-zero/trace/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-cap-only-positive/call/stateDiff-vmTrace](cases/fee-policy/defaults-cap-only-positive/call/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-cap-only-positive/call/trace-stateDiff-vmTrace](cases/fee-policy/defaults-cap-only-positive/call/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-cap-only-positive/call/trace-vmTrace](cases/fee-policy/defaults-cap-only-positive/call/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-cap-only-positive/call/vmTrace](cases/fee-policy/defaults-cap-only-positive/call/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-cap-only-positive/many/stateDiff-vmTrace](cases/fee-policy/defaults-cap-only-positive/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-cap-only-positive/many/trace-stateDiff-vmTrace](cases/fee-policy/defaults-cap-only-positive/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-cap-only-positive/many/trace-vmTrace](cases/fee-policy/defaults-cap-only-positive/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-cap-only-positive/many/vmTrace](cases/fee-policy/defaults-cap-only-positive/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-cap-only-zero/call/stateDiff-vmTrace](cases/fee-policy/defaults-cap-only-zero/call/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-cap-only-zero/call/trace-stateDiff-vmTrace](cases/fee-policy/defaults-cap-only-zero/call/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-cap-only-zero/call/trace-vmTrace](cases/fee-policy/defaults-cap-only-zero/call/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-cap-only-zero/call/vmTrace](cases/fee-policy/defaults-cap-only-zero/call/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-cap-only-zero/many/stateDiff-vmTrace](cases/fee-policy/defaults-cap-only-zero/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-cap-only-zero/many/trace-stateDiff-vmTrace](cases/fee-policy/defaults-cap-only-zero/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-cap-only-zero/many/trace-vmTrace](cases/fee-policy/defaults-cap-only-zero/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-cap-only-zero/many/vmTrace](cases/fee-policy/defaults-cap-only-zero/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-omitted/call/stateDiff-vmTrace](cases/fee-policy/defaults-omitted/call/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-omitted/call/trace-stateDiff-vmTrace](cases/fee-policy/defaults-omitted/call/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-omitted/call/trace-vmTrace](cases/fee-policy/defaults-omitted/call/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-omitted/call/vmTrace](cases/fee-policy/defaults-omitted/call/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-omitted/many/stateDiff-vmTrace](cases/fee-policy/defaults-omitted/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-omitted/many/trace-stateDiff-vmTrace](cases/fee-policy/defaults-omitted/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-omitted/many/trace-vmTrace](cases/fee-policy/defaults-omitted/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-omitted/many/vmTrace](cases/fee-policy/defaults-omitted/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-tip-only-zero/call/stateDiff-vmTrace](cases/fee-policy/defaults-tip-only-zero/call/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-tip-only-zero/call/trace-stateDiff-vmTrace](cases/fee-policy/defaults-tip-only-zero/call/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-tip-only-zero/call/trace-vmTrace](cases/fee-policy/defaults-tip-only-zero/call/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-tip-only-zero/call/vmTrace](cases/fee-policy/defaults-tip-only-zero/call/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-tip-only-zero/many/stateDiff-vmTrace](cases/fee-policy/defaults-tip-only-zero/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-tip-only-zero/many/trace-stateDiff-vmTrace](cases/fee-policy/defaults-tip-only-zero/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-tip-only-zero/many/trace-vmTrace](cases/fee-policy/defaults-tip-only-zero/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/defaults-tip-only-zero/many/vmTrace](cases/fee-policy/defaults-tip-only-zero/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/empty-sender-free/call/stateDiff-vmTrace](cases/fee-policy/empty-sender-free/call/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/empty-sender-free/call/trace-stateDiff-vmTrace](cases/fee-policy/empty-sender-free/call/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/empty-sender-free/call/trace-vmTrace](cases/fee-policy/empty-sender-free/call/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/empty-sender-free/call/vmTrace](cases/fee-policy/empty-sender-free/call/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/empty-sender-free/many/stateDiff-vmTrace](cases/fee-policy/empty-sender-free/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/empty-sender-free/many/trace-stateDiff-vmTrace](cases/fee-policy/empty-sender-free/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/empty-sender-free/many/trace-vmTrace](cases/fee-policy/empty-sender-free/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/empty-sender-free/many/vmTrace](cases/fee-policy/empty-sender-free/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-free-exact/call/stateDiff-vmTrace](cases/fee-policy/funding-free-exact/call/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-free-exact/call/trace-stateDiff-vmTrace](cases/fee-policy/funding-free-exact/call/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-free-exact/call/trace-vmTrace](cases/fee-policy/funding-free-exact/call/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-free-exact/call/vmTrace](cases/fee-policy/funding-free-exact/call/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-free-exact/many/stateDiff-vmTrace](cases/fee-policy/funding-free-exact/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-free-exact/many/trace-stateDiff-vmTrace](cases/fee-policy/funding-free-exact/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-free-exact/many/trace-vmTrace](cases/fee-policy/funding-free-exact/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-free-exact/many/vmTrace](cases/fee-policy/funding-free-exact/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-legacy-exact/call/stateDiff-vmTrace](cases/fee-policy/funding-legacy-exact/call/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-legacy-exact/call/trace-stateDiff-vmTrace](cases/fee-policy/funding-legacy-exact/call/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-legacy-exact/call/trace-vmTrace](cases/fee-policy/funding-legacy-exact/call/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-legacy-exact/call/vmTrace](cases/fee-policy/funding-legacy-exact/call/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-legacy-exact/many/stateDiff-vmTrace](cases/fee-policy/funding-legacy-exact/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-legacy-exact/many/trace-stateDiff-vmTrace](cases/fee-policy/funding-legacy-exact/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-legacy-exact/many/trace-vmTrace](cases/fee-policy/funding-legacy-exact/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-legacy-exact/many/vmTrace](cases/fee-policy/funding-legacy-exact/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-typed-exact/call/stateDiff-vmTrace](cases/fee-policy/funding-typed-exact/call/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-typed-exact/call/trace-stateDiff-vmTrace](cases/fee-policy/funding-typed-exact/call/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-typed-exact/call/trace-vmTrace](cases/fee-policy/funding-typed-exact/call/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-typed-exact/call/vmTrace](cases/fee-policy/funding-typed-exact/call/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-typed-exact/many/stateDiff-vmTrace](cases/fee-policy/funding-typed-exact/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-typed-exact/many/trace-stateDiff-vmTrace](cases/fee-policy/funding-typed-exact/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-typed-exact/many/trace-vmTrace](cases/fee-policy/funding-typed-exact/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-typed-exact/many/vmTrace](cases/fee-policy/funding-typed-exact/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-typed-free-exact/call/stateDiff-vmTrace](cases/fee-policy/funding-typed-free-exact/call/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-typed-free-exact/call/trace-stateDiff-vmTrace](cases/fee-policy/funding-typed-free-exact/call/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-typed-free-exact/call/trace-vmTrace](cases/fee-policy/funding-typed-free-exact/call/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-typed-free-exact/call/vmTrace](cases/fee-policy/funding-typed-free-exact/call/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-typed-free-exact/many/stateDiff-vmTrace](cases/fee-policy/funding-typed-free-exact/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-typed-free-exact/many/trace-stateDiff-vmTrace](cases/fee-policy/funding-typed-free-exact/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-typed-free-exact/many/trace-vmTrace](cases/fee-policy/funding-typed-free-exact/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/funding-typed-free-exact/many/vmTrace](cases/fee-policy/funding-typed-free-exact/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-above-base/call/stateDiff-vmTrace](cases/fee-policy/legacy-above-base/call/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-above-base/call/trace-stateDiff-vmTrace](cases/fee-policy/legacy-above-base/call/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-above-base/call/trace-vmTrace](cases/fee-policy/legacy-above-base/call/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-above-base/call/vmTrace](cases/fee-policy/legacy-above-base/call/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-above-base/many/stateDiff-vmTrace](cases/fee-policy/legacy-above-base/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-above-base/many/trace-stateDiff-vmTrace](cases/fee-policy/legacy-above-base/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-above-base/many/trace-vmTrace](cases/fee-policy/legacy-above-base/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-above-base/many/vmTrace](cases/fee-policy/legacy-above-base/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-at-base/call/stateDiff-vmTrace](cases/fee-policy/legacy-at-base/call/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-at-base/call/trace-stateDiff-vmTrace](cases/fee-policy/legacy-at-base/call/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-at-base/call/trace-vmTrace](cases/fee-policy/legacy-at-base/call/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-at-base/call/vmTrace](cases/fee-policy/legacy-at-base/call/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-at-base/many/stateDiff-vmTrace](cases/fee-policy/legacy-at-base/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-at-base/many/trace-stateDiff-vmTrace](cases/fee-policy/legacy-at-base/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-at-base/many/trace-vmTrace](cases/fee-policy/legacy-at-base/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-at-base/many/vmTrace](cases/fee-policy/legacy-at-base/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-out-of-gas-then-observe/many/stateDiff-vmTrace](cases/fee-policy/legacy-out-of-gas-then-observe/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-out-of-gas-then-observe/many/trace](cases/fee-policy/legacy-out-of-gas-then-observe/many/trace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-out-of-gas-then-observe/many/trace-stateDiff](cases/fee-policy/legacy-out-of-gas-then-observe/many/trace-stateDiff.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-out-of-gas-then-observe/many/trace-stateDiff-vmTrace](cases/fee-policy/legacy-out-of-gas-then-observe/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-out-of-gas-then-observe/many/trace-vmTrace](cases/fee-policy/legacy-out-of-gas-then-observe/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-out-of-gas-then-observe/many/vmTrace](cases/fee-policy/legacy-out-of-gas-then-observe/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-out-of-gas/call/stateDiff-vmTrace](cases/fee-policy/legacy-out-of-gas/call/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-out-of-gas/call/trace](cases/fee-policy/legacy-out-of-gas/call/trace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-out-of-gas/call/trace-stateDiff](cases/fee-policy/legacy-out-of-gas/call/trace-stateDiff.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-out-of-gas/call/trace-stateDiff-vmTrace](cases/fee-policy/legacy-out-of-gas/call/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-out-of-gas/call/trace-vmTrace](cases/fee-policy/legacy-out-of-gas/call/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-out-of-gas/call/vmTrace](cases/fee-policy/legacy-out-of-gas/call/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-out-of-gas/many/stateDiff-vmTrace](cases/fee-policy/legacy-out-of-gas/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-out-of-gas/many/trace](cases/fee-policy/legacy-out-of-gas/many/trace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-out-of-gas/many/trace-stateDiff](cases/fee-policy/legacy-out-of-gas/many/trace-stateDiff.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-out-of-gas/many/trace-stateDiff-vmTrace](cases/fee-policy/legacy-out-of-gas/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-out-of-gas/many/trace-vmTrace](cases/fee-policy/legacy-out-of-gas/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-out-of-gas/many/vmTrace](cases/fee-policy/legacy-out-of-gas/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-refund-then-observe/many/stateDiff-vmTrace](cases/fee-policy/legacy-refund-then-observe/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-refund-then-observe/many/trace-stateDiff-vmTrace](cases/fee-policy/legacy-refund-then-observe/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-refund-then-observe/many/trace-vmTrace](cases/fee-policy/legacy-refund-then-observe/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-refund-then-observe/many/vmTrace](cases/fee-policy/legacy-refund-then-observe/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-refund/call/stateDiff-vmTrace](cases/fee-policy/legacy-refund/call/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-refund/call/trace-stateDiff-vmTrace](cases/fee-policy/legacy-refund/call/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-refund/call/trace-vmTrace](cases/fee-policy/legacy-refund/call/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-refund/call/vmTrace](cases/fee-policy/legacy-refund/call/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-refund/many/stateDiff-vmTrace](cases/fee-policy/legacy-refund/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-refund/many/trace-stateDiff-vmTrace](cases/fee-policy/legacy-refund/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-refund/many/trace-vmTrace](cases/fee-policy/legacy-refund/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-refund/many/vmTrace](cases/fee-policy/legacy-refund/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-revert-then-observe/many/stateDiff-vmTrace](cases/fee-policy/legacy-revert-then-observe/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-revert-then-observe/many/trace](cases/fee-policy/legacy-revert-then-observe/many/trace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-revert-then-observe/many/trace-stateDiff](cases/fee-policy/legacy-revert-then-observe/many/trace-stateDiff.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-revert-then-observe/many/trace-stateDiff-vmTrace](cases/fee-policy/legacy-revert-then-observe/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-revert-then-observe/many/trace-vmTrace](cases/fee-policy/legacy-revert-then-observe/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-revert-then-observe/many/vmTrace](cases/fee-policy/legacy-revert-then-observe/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-revert/call/stateDiff-vmTrace](cases/fee-policy/legacy-revert/call/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-revert/call/trace](cases/fee-policy/legacy-revert/call/trace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-revert/call/trace-stateDiff](cases/fee-policy/legacy-revert/call/trace-stateDiff.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-revert/call/trace-stateDiff-vmTrace](cases/fee-policy/legacy-revert/call/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-revert/call/trace-vmTrace](cases/fee-policy/legacy-revert/call/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-revert/call/vmTrace](cases/fee-policy/legacy-revert/call/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-revert/many/stateDiff-vmTrace](cases/fee-policy/legacy-revert/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-revert/many/trace](cases/fee-policy/legacy-revert/many/trace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-revert/many/trace-stateDiff](cases/fee-policy/legacy-revert/many/trace-stateDiff.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-revert/many/trace-stateDiff-vmTrace](cases/fee-policy/legacy-revert/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-revert/many/trace-vmTrace](cases/fee-policy/legacy-revert/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-revert/many/vmTrace](cases/fee-policy/legacy-revert/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-zero/call/stateDiff-vmTrace](cases/fee-policy/legacy-zero/call/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-zero/call/trace-stateDiff-vmTrace](cases/fee-policy/legacy-zero/call/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-zero/call/trace-vmTrace](cases/fee-policy/legacy-zero/call/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-zero/call/vmTrace](cases/fee-policy/legacy-zero/call/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-zero/many/stateDiff-vmTrace](cases/fee-policy/legacy-zero/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-zero/many/trace-stateDiff-vmTrace](cases/fee-policy/legacy-zero/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-zero/many/trace-vmTrace](cases/fee-policy/legacy-zero/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/legacy-zero/many/vmTrace](cases/fee-policy/legacy-zero/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-legacy-free-priced-free/many/stateDiff-vmTrace](cases/fee-policy/mixed-legacy-free-priced-free/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-legacy-free-priced-free/many/trace-stateDiff-vmTrace](cases/fee-policy/mixed-legacy-free-priced-free/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-legacy-free-priced-free/many/trace-vmTrace](cases/fee-policy/mixed-legacy-free-priced-free/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-legacy-free-priced-free/many/vmTrace](cases/fee-policy/mixed-legacy-free-priced-free/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-legacy-priced-free-priced/many/stateDiff-vmTrace](cases/fee-policy/mixed-legacy-priced-free-priced/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-legacy-priced-free-priced/many/trace-stateDiff-vmTrace](cases/fee-policy/mixed-legacy-priced-free-priced/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-legacy-priced-free-priced/many/trace-vmTrace](cases/fee-policy/mixed-legacy-priced-free-priced/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-legacy-priced-free-priced/many/vmTrace](cases/fee-policy/mixed-legacy-priced-free-priced/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-legacy-selections/many/stateDiff](cases/fee-policy/mixed-legacy-selections/many/stateDiff.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-legacy-selections/many/stateDiff-vmTrace](cases/fee-policy/mixed-legacy-selections/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-legacy-selections/many/trace](cases/fee-policy/mixed-legacy-selections/many/trace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-legacy-selections/many/trace-stateDiff](cases/fee-policy/mixed-legacy-selections/many/trace-stateDiff.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-legacy-selections/many/trace-stateDiff-vmTrace](cases/fee-policy/mixed-legacy-selections/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-legacy-selections/many/trace-vmTrace](cases/fee-policy/mixed-legacy-selections/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-legacy-selections/many/vmTrace](cases/fee-policy/mixed-legacy-selections/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-typed-free-priced-free/many/stateDiff-vmTrace](cases/fee-policy/mixed-typed-free-priced-free/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-typed-free-priced-free/many/trace-stateDiff-vmTrace](cases/fee-policy/mixed-typed-free-priced-free/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-typed-free-priced-free/many/trace-vmTrace](cases/fee-policy/mixed-typed-free-priced-free/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-typed-free-priced-free/many/vmTrace](cases/fee-policy/mixed-typed-free-priced-free/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-typed-priced-free-priced/many/stateDiff-vmTrace](cases/fee-policy/mixed-typed-priced-free-priced/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-typed-priced-free-priced/many/trace-stateDiff-vmTrace](cases/fee-policy/mixed-typed-priced-free-priced/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-typed-priced-free-priced/many/trace-vmTrace](cases/fee-policy/mixed-typed-priced-free-priced/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-typed-priced-free-priced/many/vmTrace](cases/fee-policy/mixed-typed-priced-free-priced/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-typed-selections/many/stateDiff](cases/fee-policy/mixed-typed-selections/many/stateDiff.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-typed-selections/many/stateDiff-vmTrace](cases/fee-policy/mixed-typed-selections/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-typed-selections/many/trace](cases/fee-policy/mixed-typed-selections/many/trace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-typed-selections/many/trace-stateDiff](cases/fee-policy/mixed-typed-selections/many/trace-stateDiff.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-typed-selections/many/trace-stateDiff-vmTrace](cases/fee-policy/mixed-typed-selections/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-typed-selections/many/trace-vmTrace](cases/fee-policy/mixed-typed-selections/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/mixed-typed-selections/many/vmTrace](cases/fee-policy/mixed-typed-selections/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-at-base/call/stateDiff-vmTrace](cases/fee-policy/typed-at-base/call/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-at-base/call/trace-stateDiff-vmTrace](cases/fee-policy/typed-at-base/call/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-at-base/call/trace-vmTrace](cases/fee-policy/typed-at-base/call/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-at-base/call/vmTrace](cases/fee-policy/typed-at-base/call/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-at-base/many/stateDiff-vmTrace](cases/fee-policy/typed-at-base/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-at-base/many/trace-stateDiff-vmTrace](cases/fee-policy/typed-at-base/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-at-base/many/trace-vmTrace](cases/fee-policy/typed-at-base/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-at-base/many/vmTrace](cases/fee-policy/typed-at-base/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-cap-limited/call/stateDiff-vmTrace](cases/fee-policy/typed-cap-limited/call/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-cap-limited/call/trace-stateDiff-vmTrace](cases/fee-policy/typed-cap-limited/call/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-cap-limited/call/trace-vmTrace](cases/fee-policy/typed-cap-limited/call/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-cap-limited/call/vmTrace](cases/fee-policy/typed-cap-limited/call/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-cap-limited/many/stateDiff-vmTrace](cases/fee-policy/typed-cap-limited/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-cap-limited/many/trace-stateDiff-vmTrace](cases/fee-policy/typed-cap-limited/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-cap-limited/many/trace-vmTrace](cases/fee-policy/typed-cap-limited/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-cap-limited/many/vmTrace](cases/fee-policy/typed-cap-limited/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-out-of-gas-then-observe/many/stateDiff-vmTrace](cases/fee-policy/typed-out-of-gas-then-observe/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-out-of-gas-then-observe/many/trace](cases/fee-policy/typed-out-of-gas-then-observe/many/trace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-out-of-gas-then-observe/many/trace-stateDiff](cases/fee-policy/typed-out-of-gas-then-observe/many/trace-stateDiff.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-out-of-gas-then-observe/many/trace-stateDiff-vmTrace](cases/fee-policy/typed-out-of-gas-then-observe/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-out-of-gas-then-observe/many/trace-vmTrace](cases/fee-policy/typed-out-of-gas-then-observe/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-out-of-gas-then-observe/many/vmTrace](cases/fee-policy/typed-out-of-gas-then-observe/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-out-of-gas/call/stateDiff-vmTrace](cases/fee-policy/typed-out-of-gas/call/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-out-of-gas/call/trace](cases/fee-policy/typed-out-of-gas/call/trace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-out-of-gas/call/trace-stateDiff](cases/fee-policy/typed-out-of-gas/call/trace-stateDiff.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-out-of-gas/call/trace-stateDiff-vmTrace](cases/fee-policy/typed-out-of-gas/call/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-out-of-gas/call/trace-vmTrace](cases/fee-policy/typed-out-of-gas/call/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-out-of-gas/call/vmTrace](cases/fee-policy/typed-out-of-gas/call/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-out-of-gas/many/stateDiff-vmTrace](cases/fee-policy/typed-out-of-gas/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-out-of-gas/many/trace](cases/fee-policy/typed-out-of-gas/many/trace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-out-of-gas/many/trace-stateDiff](cases/fee-policy/typed-out-of-gas/many/trace-stateDiff.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-out-of-gas/many/trace-stateDiff-vmTrace](cases/fee-policy/typed-out-of-gas/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-out-of-gas/many/trace-vmTrace](cases/fee-policy/typed-out-of-gas/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-out-of-gas/many/vmTrace](cases/fee-policy/typed-out-of-gas/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-refund-then-observe/many/stateDiff-vmTrace](cases/fee-policy/typed-refund-then-observe/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-refund-then-observe/many/trace-stateDiff-vmTrace](cases/fee-policy/typed-refund-then-observe/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-refund-then-observe/many/trace-vmTrace](cases/fee-policy/typed-refund-then-observe/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-refund-then-observe/many/vmTrace](cases/fee-policy/typed-refund-then-observe/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-refund/call/stateDiff-vmTrace](cases/fee-policy/typed-refund/call/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-refund/call/trace-stateDiff-vmTrace](cases/fee-policy/typed-refund/call/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-refund/call/trace-vmTrace](cases/fee-policy/typed-refund/call/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-refund/call/vmTrace](cases/fee-policy/typed-refund/call/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-refund/many/stateDiff-vmTrace](cases/fee-policy/typed-refund/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-refund/many/trace-stateDiff-vmTrace](cases/fee-policy/typed-refund/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-refund/many/trace-vmTrace](cases/fee-policy/typed-refund/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-refund/many/vmTrace](cases/fee-policy/typed-refund/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-revert-then-observe/many/stateDiff-vmTrace](cases/fee-policy/typed-revert-then-observe/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-revert-then-observe/many/trace](cases/fee-policy/typed-revert-then-observe/many/trace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-revert-then-observe/many/trace-stateDiff](cases/fee-policy/typed-revert-then-observe/many/trace-stateDiff.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-revert-then-observe/many/trace-stateDiff-vmTrace](cases/fee-policy/typed-revert-then-observe/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-revert-then-observe/many/trace-vmTrace](cases/fee-policy/typed-revert-then-observe/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-revert-then-observe/many/vmTrace](cases/fee-policy/typed-revert-then-observe/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-revert/call/stateDiff-vmTrace](cases/fee-policy/typed-revert/call/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-revert/call/trace](cases/fee-policy/typed-revert/call/trace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-revert/call/trace-stateDiff](cases/fee-policy/typed-revert/call/trace-stateDiff.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-revert/call/trace-stateDiff-vmTrace](cases/fee-policy/typed-revert/call/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-revert/call/trace-vmTrace](cases/fee-policy/typed-revert/call/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-revert/call/vmTrace](cases/fee-policy/typed-revert/call/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-revert/many/stateDiff-vmTrace](cases/fee-policy/typed-revert/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-revert/many/trace](cases/fee-policy/typed-revert/many/trace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-revert/many/trace-stateDiff](cases/fee-policy/typed-revert/many/trace-stateDiff.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-revert/many/trace-stateDiff-vmTrace](cases/fee-policy/typed-revert/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-revert/many/trace-vmTrace](cases/fee-policy/typed-revert/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-revert/many/vmTrace](cases/fee-policy/typed-revert/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-tip-equals-cap/call/stateDiff-vmTrace](cases/fee-policy/typed-tip-equals-cap/call/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-tip-equals-cap/call/trace-stateDiff-vmTrace](cases/fee-policy/typed-tip-equals-cap/call/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-tip-equals-cap/call/trace-vmTrace](cases/fee-policy/typed-tip-equals-cap/call/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-tip-equals-cap/call/vmTrace](cases/fee-policy/typed-tip-equals-cap/call/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-tip-equals-cap/many/stateDiff-vmTrace](cases/fee-policy/typed-tip-equals-cap/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-tip-equals-cap/many/trace-stateDiff-vmTrace](cases/fee-policy/typed-tip-equals-cap/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-tip-equals-cap/many/trace-vmTrace](cases/fee-policy/typed-tip-equals-cap/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-tip-equals-cap/many/vmTrace](cases/fee-policy/typed-tip-equals-cap/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-tip-limited/call/stateDiff-vmTrace](cases/fee-policy/typed-tip-limited/call/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-tip-limited/call/trace-stateDiff-vmTrace](cases/fee-policy/typed-tip-limited/call/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-tip-limited/call/trace-vmTrace](cases/fee-policy/typed-tip-limited/call/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-tip-limited/call/vmTrace](cases/fee-policy/typed-tip-limited/call/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-tip-limited/many/stateDiff-vmTrace](cases/fee-policy/typed-tip-limited/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-tip-limited/many/trace-stateDiff-vmTrace](cases/fee-policy/typed-tip-limited/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-tip-limited/many/trace-vmTrace](cases/fee-policy/typed-tip-limited/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-tip-limited/many/vmTrace](cases/fee-policy/typed-tip-limited/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-zero-tip/call/stateDiff-vmTrace](cases/fee-policy/typed-zero-tip/call/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-zero-tip/call/trace-stateDiff-vmTrace](cases/fee-policy/typed-zero-tip/call/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-zero-tip/call/trace-vmTrace](cases/fee-policy/typed-zero-tip/call/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-zero-tip/call/vmTrace](cases/fee-policy/typed-zero-tip/call/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-zero-tip/many/stateDiff-vmTrace](cases/fee-policy/typed-zero-tip/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-zero-tip/many/trace-stateDiff-vmTrace](cases/fee-policy/typed-zero-tip/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-zero-tip/many/trace-vmTrace](cases/fee-policy/typed-zero-tip/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-zero-tip/many/vmTrace](cases/fee-policy/typed-zero-tip/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-zero/call/stateDiff-vmTrace](cases/fee-policy/typed-zero/call/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-zero/call/trace-stateDiff-vmTrace](cases/fee-policy/typed-zero/call/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-zero/call/trace-vmTrace](cases/fee-policy/typed-zero/call/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-zero/call/vmTrace](cases/fee-policy/typed-zero/call/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-zero/many/stateDiff-vmTrace](cases/fee-policy/typed-zero/many/stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-zero/many/trace-stateDiff-vmTrace](cases/fee-policy/typed-zero/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-zero/many/trace-vmTrace](cases/fee-policy/typed-zero/many/trace-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fee-policy/typed-zero/many/vmTrace](cases/fee-policy/typed-zero/many/vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fork-followup/_reference/block/0x33](cases/fork-followup/_reference/block/0x33.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fork-followup/_reference/block/0x35](cases/fork-followup/_reference/block/0x35.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fork-followup/beacon-call-55](cases/fork-followup/beacon-call-55.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fork-followup/destroy-trace-55](cases/fork-followup/destroy-trace-55.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [fork-followup/destroy-trace-56](cases/fork-followup/destroy-trace-56.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [forks/block-36](cases/forks/block-36.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [forks/block-48](cases/forks/block-48.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [forks/block-51](cases/forks/block-51.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [forks/block-60](cases/forks/block-60.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [forks/destroy-trace-55](cases/forks/destroy-trace-55.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [forks/destroy-trace-56](cases/forks/destroy-trace-56.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [forks/filter-36](cases/forks/filter-36.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [forks/filter-48](cases/forks/filter-48.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [forks/filter-51](cases/forks/filter-51.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [forks/filter-60](cases/forks/filter-60.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [forks/filter-across-36](cases/forks/filter-across-36.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [forks/filter-across-48](cases/forks/filter-across-48.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [forks/filter-across-52](cases/forks/filter-across-52.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [forks/filter-across-56](cases/forks/filter-across-56.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [forks/filter-across-60](cases/forks/filter-across-60.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [forks/mcopy-trace-55](cases/forks/mcopy-trace-55.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [forks/mcopy-trace-56](cases/forks/mcopy-trace-56.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [forks/replay-36](cases/forks/replay-36.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [forks/replay-48](cases/forks/replay-48.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [forks/replay-51](cases/forks/replay-51.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [forks/replay-60](cases/forks/replay-60.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [h30/_reference/block/0x2](cases/h30/_reference/block/0x2.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [h30/filter-block-2](cases/h30/filter-block-2.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [h30/filter-block-2-address-from](cases/h30/filter-block-2-address-from.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [h30/filter-block-2-address-to](cases/h30/filter-block-2-address-to.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [h30/filter-block-2-union](cases/h30/filter-block-2-union.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [h30/filter-blockhash](cases/h30/filter-blockhash.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [h30/filter-blockhash-address-from](cases/h30/filter-blockhash-address-from.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [h30/filter-blockhash-address-to](cases/h30/filter-blockhash-address-to.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [h30/filter-blockhash-null](cases/h30/filter-blockhash-null.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [h30/filter-blockhash-null-bounds](cases/h30/filter-blockhash-null-bounds.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [h30/filter-blockhash-union](cases/h30/filter-blockhash-union.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [initial/block-tree](cases/initial/block-tree.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [initial/call-constructor](cases/initial/call-constructor.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [initial/call-constructor-priced](cases/initial/call-constructor-priced.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [initial/call-many](cases/initial/call-many.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [initial/call-many-priced](cases/initial/call-many-priced.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [initial/call-tree-trace](cases/initial/call-tree-trace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [initial/call-tree-trace-priced](cases/initial/call-tree-trace-priced.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [initial/call-tree-vmTrace](cases/initial/call-tree-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [initial/call-tree-vmTrace-priced](cases/initial/call-tree-vmTrace-priced.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [initial/filter-all](cases/initial/filter-all.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [initial/filter-empty](cases/initial/filter-empty.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [initial/filter-from](cases/initial/filter-from.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [initial/filter-union](cases/initial/filter-union.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [initial/get-one](cases/initial/get-one.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [initial/replay-block-tree](cases/initial/replay-block-tree.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [initial/replay-revert-trace](cases/initial/replay-revert-trace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [initial/replay-revert-vmTrace](cases/initial/replay-revert-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [initial/replay-tree-trace](cases/initial/replay-tree-trace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [initial/replay-tree-vmTrace](cases/initial/replay-tree-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [initial/transaction-revert](cases/initial/transaction-revert.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [initial/transaction-tree](cases/initial/transaction-tree.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [mined-probes/block-2](cases/mined-probes/block-2.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [mined-probes/block-3](cases/mined-probes/block-3.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [mined-probes/filter-failed-create-creator](cases/mined-probes/filter-failed-create-creator.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [mined-probes/filter-failed-create-union](cases/mined-probes/filter-failed-create-union.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [mined-probes/filter-failed-nested-create-creator](cases/mined-probes/filter-failed-nested-create-creator.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [mined-probes/replay-beacon-root-read](cases/mined-probes/replay-beacon-root-read.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [mined-probes/replay-block-2](cases/mined-probes/replay-block-2.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [mined-probes/replay-block-3](cases/mined-probes/replay-block-3.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [mined-probes/replay-create-destroy-absent](cases/mined-probes/replay-create-destroy-absent.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [mined-probes/replay-create-destroy-prefunded](cases/mined-probes/replay-create-destroy-prefunded.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [mined-probes/replay-create-revert](cases/mined-probes/replay-create-revert.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [mined-probes/replay-factory-create-revert](cases/mined-probes/replay-factory-create-revert.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [mined-probes/replay-history-read](cases/mined-probes/replay-history-read.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [mined-probes/replay-refund-capped](cases/mined-probes/replay-refund-capped.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [mined-probes/replay-refund-clear](cases/mined-probes/replay-refund-clear.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [mined-probes/replay-selfdestruct-self](cases/mined-probes/replay-selfdestruct-self.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [mined-probes/transaction-beacon-root-read](cases/mined-probes/transaction-beacon-root-read.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [mined-probes/transaction-create-revert](cases/mined-probes/transaction-create-revert.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [mined-probes/transaction-factory-create-revert](cases/mined-probes/transaction-factory-create-revert.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [precompile-values/nested-call-outer0-value1-failed](cases/precompile-values/nested-call-outer0-value1-failed.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [precompile-values/nested-call-outer0-value1-success](cases/precompile-values/nested-call-outer0-value1-success.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [precompile-values/nested-call-outer1-value0-failed](cases/precompile-values/nested-call-outer1-value0-failed.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [precompile-values/nested-call-outer1-value0-success](cases/precompile-values/nested-call-outer1-value0-success.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [precompile-values/nested-callcode-outer0-value1-failed](cases/precompile-values/nested-callcode-outer0-value1-failed.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [precompile-values/nested-callcode-outer0-value1-success](cases/precompile-values/nested-callcode-outer0-value1-success.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [precompile-values/nested-callcode-outer1-value0-failed](cases/precompile-values/nested-callcode-outer1-value0-failed.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [precompile-values/nested-callcode-outer1-value0-success](cases/precompile-values/nested-callcode-outer1-value0-success.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [precompiles/nested-call-value0-failed](cases/precompiles/nested-call-value0-failed.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [precompiles/nested-call-value0-success](cases/precompiles/nested-call-value0-success.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [precompiles/nested-call-value1-failed](cases/precompiles/nested-call-value1-failed.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [precompiles/nested-call-value1-success](cases/precompiles/nested-call-value1-success.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [precompiles/nested-callcode-value0-failed](cases/precompiles/nested-callcode-value0-failed.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [precompiles/nested-callcode-value0-success](cases/precompiles/nested-callcode-value0-success.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [precompiles/nested-callcode-value1-failed](cases/precompiles/nested-callcode-value1-failed.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [precompiles/nested-callcode-value1-success](cases/precompiles/nested-callcode-value1-success.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [precompiles/nested-delegatecall-value0-failed](cases/precompiles/nested-delegatecall-value0-failed.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [precompiles/nested-delegatecall-value0-success](cases/precompiles/nested-delegatecall-value0-success.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [precompiles/nested-delegatecall-value1-failed](cases/precompiles/nested-delegatecall-value1-failed.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [precompiles/nested-delegatecall-value1-success](cases/precompiles/nested-delegatecall-value1-success.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [precompiles/nested-staticcall-value0-failed](cases/precompiles/nested-staticcall-value0-failed.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [precompiles/nested-staticcall-value0-success](cases/precompiles/nested-staticcall-value0-success.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [precompiles/root-failed](cases/precompiles/root-failed.md) | Besu 26.12-develop · affbd0b3 |
+| [probes-forks/beacon-many-55](cases/probes-forks/beacon-many-55.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [probes-forks/beacon-trace-55](cases/probes-forks/beacon-trace-55.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [probes-forks/filter-null-toBlock](cases/probes-forks/filter-null-toBlock.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [probes-forks/filter-omitted-toBlock](cases/probes-forks/filter-omitted-toBlock.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [probes-forks/many-rewrite-delete-storage](cases/probes-forks/many-rewrite-delete-storage.md) | Nethermind 2.4.0-preview · 7f868247, Nethermind 2.3.0 · 8b187c8c |
+| [probes-prague/create-code-deposit-oog](cases/probes-prague/create-code-deposit-oog.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [probes-prague/create-code-size-limit](cases/probes-prague/create-code-size-limit.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [probes-prague/create-ef-prefix](cases/probes-prague/create-ef-prefix.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [probes-prague/create-reverted](cases/probes-prague/create-reverted.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [probes-prague/create2-collision](cases/probes-prague/create2-collision.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [probes-prague/precheck-call-value](cases/probes-prague/precheck-call-value.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [probes-prague/precheck-create-value](cases/probes-prague/precheck-create-value.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [probes-prague/vm-mcopy-deposit-oog](cases/probes-prague/vm-mcopy-deposit-oog.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [probes-prague/vm-mcopy-deposit-oog-nested](cases/probes-prague/vm-mcopy-deposit-oog-nested.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [probes-prague/vm-off-end](cases/probes-prague/vm-off-end.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [probes-prague/vm-push-order](cases/probes-prague/vm-push-order.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [probes-prague/vm-return-deposit-oog](cases/probes-prague/vm-return-deposit-oog.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [probes-prague/vm-return-deposit-oog-nested](cases/probes-prague/vm-return-deposit-oog-nested.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [probes-prague/vm-return-oog](cases/probes-prague/vm-return-oog.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [probes-prague/vm-return-oog-nested](cases/probes-prague/vm-return-oog-nested.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [probes-prague/vm-store](cases/probes-prague/vm-store.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [probes-prague/vm-store-vm-only](cases/probes-prague/vm-store-vm-only.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [raw-validation/raw-validation-create-valid-all](cases/raw-validation/raw-validation-create-valid-all.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [raw-validation/raw-validation-create-valid-vmTrace](cases/raw-validation/raw-validation-create-valid-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [raw-validation/raw-validation-delegated-sender-valid-all](cases/raw-validation/raw-validation-delegated-sender-valid-all.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [raw-validation/raw-validation-delegated-sender-valid-vmTrace](cases/raw-validation/raw-validation-delegated-sender-valid-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [raw-validation/raw-validation-execution-oog-valid-all](cases/raw-validation/raw-validation-execution-oog-valid-all.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [raw-validation/raw-validation-execution-oog-valid-trace](cases/raw-validation/raw-validation-execution-oog-valid-trace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [raw-validation/raw-validation-execution-oog-valid-vmTrace](cases/raw-validation/raw-validation-execution-oog-valid-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [raw-validation/raw-validation-valid-all](cases/raw-validation/raw-validation-valid-all.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [raw-validation/raw-validation-valid-vmTrace](cases/raw-validation/raw-validation-valid-vmTrace.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [reorg-safe/before/filter-tail](cases/reorg-safe/before/filter-tail.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [reorg-safe/restored/filter-tail](cases/reorg-safe/restored/filter-tail.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [repeat/auth-set-revert](cases/repeat/auth-set-revert.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [repeat/call-gas7400](cases/repeat/call-gas7400.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [repeat/call-mcopy](cases/repeat/call-mcopy.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [repeat/call-mixed-create](cases/repeat/call-mixed-create.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [repeat/call-return42](cases/repeat/call-return42.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [repeat/call-siblings-revert-ok](cases/repeat/call-siblings-revert-ok.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [repeat/constructor](cases/repeat/constructor.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| [repeat/many-storage-write-revert-read](cases/repeat/many-storage-write-revert-read.md) | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
 
 ## Runs
 
@@ -689,23 +656,23 @@ Capture completeness records whether requests finished, not whether their result
 
 | Run | Corpus | Capture complete |
 | --- | --- | --- |
-| [initial](../evidence/2026-11-25/eval/initial/manifest.json) | initial | ✅ Yes |
-| [a](../evidence/2026-11-25/eval/a/manifest.json) | a | ✅ Yes |
-| [repeat](../evidence/2026-11-25/eval/repeat/manifest.json) | repeat | ✅ Yes |
-| [forks](../evidence/2026-11-25/eval/forks/manifest.json) | forks | ✅ Yes |
-| [fork-followup](../evidence/2026-11-25/eval/fork-followup/manifest.json) | fork-followup | ✅ Yes |
-| [precompiles](../evidence/2026-11-25/eval/precompiles/manifest.json) | precompiles | ✅ Yes |
-| [precompile-values](../evidence/2026-11-25/eval/precompile-values/manifest.json) | precompile-values | ✅ Yes |
-| [raw-validation](../evidence/2026-11-25/eval/raw-validation/manifest.json) | raw-validation | ✅ Yes |
-| [coverage](../evidence/2026-11-25/eval/coverage/manifest.json) | coverage | ✅ Yes |
-| [fee-policy](../evidence/2026-11-25/eval/fee-policy/manifest.json) | fee-policy | ✅ Yes |
-| [fee-compat](../evidence/2026-11-25/eval/fee-compat/manifest.json) | fee-compat | ✅ Yes |
-| [callmany-isolation](../evidence/2026-11-25/eval/callmany-isolation/manifest.json) | callmany-isolation | ✅ Yes |
-| [h30](../evidence/2026-11-25/eval/h30/manifest.json) | h30 | ✅ Yes |
-| [pending](../evidence/2026-11-25/eval/pending/manifest.json) | pending | ✅ Yes |
-| [raw-selector](../evidence/2026-11-25/eval/raw-selector/manifest.json) | raw-selector | ✅ Yes |
-| [probes-prague](../evidence/2026-11-26/return-ex/probes-prague/manifest.json) | probes-prague | ✅ Yes |
-| [probes-forks](../evidence/2026-12-03/h26-rewrite/probes-forks/manifest.json) | probes-forks | ✅ Yes |
-| [mined-probes](../evidence/2026-11-25/eval/mined-probes/manifest.json) | mined-probes | ✅ Yes |
-| [reorg-safe](../evidence/2026-11-25/eval/reorg-safe/manifest.json) | reorg-safe | ✅ Yes |
-| [pruned](../evidence/2026-11-25/eval/pruned/manifest.json) | pruned | ✅ Yes |
+| [initial](../evidence/2026-12-05/eval/initial/manifest.json) | initial | ✅ Yes |
+| [a](../evidence/2026-12-05/eval/a/manifest.json) | a | ✅ Yes |
+| [repeat](../evidence/2026-12-05/eval/repeat/manifest.json) | repeat | ✅ Yes |
+| [forks](../evidence/2026-12-05/eval/forks/manifest.json) | forks | ✅ Yes |
+| [fork-followup](../evidence/2026-12-05/eval/fork-followup/manifest.json) | fork-followup | ✅ Yes |
+| [precompiles](../evidence/2026-12-05/eval/precompiles/manifest.json) | precompiles | ✅ Yes |
+| [precompile-values](../evidence/2026-12-05/eval/precompile-values/manifest.json) | precompile-values | ✅ Yes |
+| [raw-validation](../evidence/2026-12-05/eval/raw-validation/manifest.json) | raw-validation | ✅ Yes |
+| [coverage](../evidence/2026-12-05/eval/coverage/manifest.json) | coverage | ✅ Yes |
+| [fee-policy](../evidence/2026-12-05/eval/fee-policy/manifest.json) | fee-policy | ✅ Yes |
+| [fee-compat](../evidence/2026-12-05/eval/fee-compat/manifest.json) | fee-compat | ✅ Yes |
+| [callmany-isolation](../evidence/2026-12-05/eval/callmany-isolation/manifest.json) | callmany-isolation | ✅ Yes |
+| [h30](../evidence/2026-12-05/eval/h30/manifest.json) | h30 | ✅ Yes |
+| [pending](../evidence/2026-12-05/eval/pending/manifest.json) | pending | ✅ Yes |
+| [raw-selector](../evidence/2026-12-05/eval/raw-selector/manifest.json) | raw-selector | ✅ Yes |
+| [probes-prague](../evidence/2026-12-05/eval/probes-prague/manifest.json) | probes-prague | ✅ Yes |
+| [probes-forks](../evidence/2026-12-05/eval/probes-forks/manifest.json) | probes-forks | ✅ Yes |
+| [mined-probes](../evidence/2026-12-05/eval/mined-probes/manifest.json) | mined-probes | ✅ Yes |
+| [reorg-safe](../evidence/2026-12-05/eval/reorg-safe/manifest.json) | reorg-safe | ✅ Yes |
+| [pruned](../evidence/2026-12-05/eval/pruned/manifest.json) | pruned | ✅ Yes |

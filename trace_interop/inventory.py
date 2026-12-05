@@ -22,7 +22,7 @@ def report_runs(root):
         from .versions import NAMES
         from .cli import compatible
         if set(builds) != set(NAMES)|{'go-ethereum_trace'}:
-            raise ValueError('current report matrix requires every native build and the Geth fork')
+            raise ValueError('current report matrix requires every native build and Geth')
         if preflight.get('status') != 'current' or preflight.get('clients') != builds or not preflight.get('checked_at'):
             raise ValueError('current report matrix lacks a matching freshness preflight')
         # A focused capture outside the matrix directory, with the matrix's builds, adds a corpus the

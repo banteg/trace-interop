@@ -5,17 +5,17 @@
         "development": {
           "agree": 21,
           "build": [
-            "26.11-develop \u00b7 f58f40e2"
+            "26.12-develop \u00b7 affbd0b3"
           ],
-          "gained": 7,
+          "gained": 0,
           "lost": 0
         },
         "release": {
           "agree": 20,
           "build": [
-            "26.11.2 \u00b7 09b9e94d"
+            "26.11.3 \u00b7 88978bb4"
           ],
-          "gained": 12,
+          "gained": 0,
           "lost": 0
         }
       },
@@ -38,32 +38,32 @@
     {
       "builds": {
         "development": {
-          "agree": 30,
+          "agree": 32,
           "build": [
-            "3.9.0-dev \u00b7 e91aca7f"
+            "3.10.0-dev \u00b7 b7164237"
           ],
-          "gained": 1,
+          "gained": 3,
           "lost": 0
         },
         "release": {
-          "agree": 30,
+          "agree": 31,
           "build": [
-            "3.8.2 \u00b7 8a3f3b2c"
+            "3.8.3 \u00b7 0c8ba465"
           ],
-          "gained": 3,
+          "gained": 2,
           "lost": 0
         }
       },
       "client": "erigon",
       "counts": {
-        "agree": 30,
-        "converged": 2,
+        "agree": 32,
+        "converged": 0,
         "fix": 0,
         "policy": 0,
         "review": 0,
         "unmeasured": 1
       },
-      "dev_only": 0,
+      "dev_only": 1,
       "name": "Erigon",
       "prs": {
         "merged": 28,
@@ -75,17 +75,17 @@
         "development": {
           "agree": 30,
           "build": [
-            "2.4.0-preview \u00b7 e2f069a6"
+            "2.4.0-preview \u00b7 7f868247"
           ],
-          "gained": 2,
+          "gained": 1,
           "lost": 1
         },
         "release": {
-          "agree": 26,
+          "agree": 30,
           "build": [
-            "2.2.2 \u00b7 be201120"
+            "2.3.0 \u00b7 8b187c8c"
           ],
-          "gained": 2,
+          "gained": 5,
           "lost": 1
         }
       },
@@ -98,7 +98,7 @@
         "review": 0,
         "unmeasured": 1
       },
-      "dev_only": 4,
+      "dev_only": 0,
       "name": "Nethermind",
       "prs": {
         "merged": 51,
@@ -108,11 +108,11 @@
     {
       "builds": {
         "development": {
-          "agree": 28,
+          "agree": 29,
           "build": [
-            "2.11.0 \u00b7 7f5e740c"
+            "2.11.0 \u00b7 e8dbfd2f"
           ],
-          "gained": 3,
+          "gained": 1,
           "lost": 0
         },
         "release": {
@@ -126,14 +126,14 @@
       },
       "client": "reth",
       "counts": {
-        "agree": 28,
-        "converged": 4,
+        "agree": 29,
+        "converged": 3,
         "fix": 1,
         "policy": 0,
         "review": 0,
         "unmeasured": 0
       },
-      "dev_only": 3,
+      "dev_only": 4,
       "name": "Reth",
       "prs": {
         "merged": 28,
@@ -145,33 +145,33 @@
         "development": {
           "agree": 20,
           "build": [
-            "1.10.1-nightly \u00b7 50d75f19"
+            "1.10.2-nightly \u00b7 ff1ee578"
           ],
-          "gained": 2,
+          "gained": 0,
           "lost": 0
         },
         "release": {
           "agree": 20,
           "build": [
-            "1.10.0 \u00b7 083e2299"
+            "1.10.1 \u00b7 7c15a1dd"
           ],
-          "gained": 2,
+          "gained": 0,
           "lost": 0
         }
       },
       "client": "anvil",
       "counts": {
         "agree": 20,
-        "converged": 3,
+        "converged": 2,
         "fix": 0,
         "policy": 0,
         "review": 0,
-        "unmeasured": 10
+        "unmeasured": 11
       },
       "dev_only": 0,
       "name": "Anvil",
       "prs": {
-        "merged": 16,
+        "merged": 17,
         "open": 1
       }
     }

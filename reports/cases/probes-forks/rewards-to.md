@@ -6,15 +6,15 @@
 
 | Build | Returned | Compared with draft | Evidence |
 | --- | --- | --- | --- |
-| [Besu · 26.11.2 · 09b9e94d](../../clients/besu_release.md) | 8 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-03/h26-rewrite/probes-forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-03/h26-rewrite/probes-forks/manifest.json) |
-| [Besu · 26.11-develop · f58f40e2](../../clients/besu_development.md) | 8 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-03/h26-rewrite/probes-forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-03/h26-rewrite/probes-forks/manifest.json) |
-| [Erigon · 3.8.2 · 8a3f3b2c](../../clients/erigon_release.md) | 8 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-03/h26-rewrite/probes-forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-03/h26-rewrite/probes-forks/manifest.json) |
-| [Erigon · 3.9.0-dev · e91aca7f](../../clients/erigon_development.md) | 8 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-03/h26-rewrite/probes-forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-03/h26-rewrite/probes-forks/manifest.json) |
-| [Geth draft fork · 1.17.11-unstable · edbd5f17](../../clients/go-ethereum_trace.md) | 8 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-03/h26-rewrite/probes-forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-03/h26-rewrite/probes-forks/manifest.json) |
-| [Nethermind · 2.2.2 · be201120](../../clients/nethermind_release.md) | 8 records | ⚠️ Differs; ⚠️ result shape differs | [Response](../../../evidence/2026-12-03/h26-rewrite/probes-forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-03/h26-rewrite/probes-forks/manifest.json) |
-| [Nethermind · 2.4.0-preview · e2f069a6](../../clients/nethermind_development.md) | 8 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-03/h26-rewrite/probes-forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-03/h26-rewrite/probes-forks/manifest.json) |
-| [Reth · 2.11.0 · b9abbcc1](../../clients/reth_release.md) | 8 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-03/h26-rewrite/probes-forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-03/h26-rewrite/probes-forks/manifest.json) |
-| [Reth · 2.11.0 · 7f5e740c](../../clients/reth_development.md) | 8 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-03/h26-rewrite/probes-forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-03/h26-rewrite/probes-forks/manifest.json) |
+| [Besu · 26.11.3 · 88978bb4](../../clients/besu_release.md) | 8 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-05/eval/probes-forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-05/eval/probes-forks/manifest.json) |
+| [Besu · 26.12-develop · affbd0b3](../../clients/besu_development.md) | 8 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-05/eval/probes-forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-05/eval/probes-forks/manifest.json) |
+| [Erigon · 3.8.3 · 0c8ba465](../../clients/erigon_release.md) | 8 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-05/eval/probes-forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-05/eval/probes-forks/manifest.json) |
+| [Erigon · 3.10.0-dev · b7164237](../../clients/erigon_development.md) | 8 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-05/eval/probes-forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-05/eval/probes-forks/manifest.json) |
+| [Geth · 1.17.12-unstable · 91bc0a94](../../clients/go-ethereum_trace.md) | 8 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-05/eval/probes-forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-05/eval/probes-forks/manifest.json) |
+| [Nethermind · 2.3.0 · 8b187c8c](../../clients/nethermind_release.md) | 8 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-05/eval/probes-forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-05/eval/probes-forks/manifest.json) |
+| [Nethermind · 2.4.0-preview · 7f868247](../../clients/nethermind_development.md) | 8 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-05/eval/probes-forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-05/eval/probes-forks/manifest.json) |
+| [Reth · 2.11.0 · b9abbcc1](../../clients/reth_release.md) | 8 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-05/eval/probes-forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-05/eval/probes-forks/manifest.json) |
+| [Reth · 2.11.0 · e8dbfd2f](../../clients/reth_development.md) | 8 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-05/eval/probes-forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-05/eval/probes-forks/manifest.json) |
 
 <details><summary>Request and assertion details</summary>
 
@@ -34,18 +34,5 @@
   ]
 }
 ```
-
-**Nethermind · 2.2.2 · be201120** (`2.2.2+be201120`)
-
-- [H09](../../decisions/H09.md): Reward and SELFDESTRUCT records carry result null. First at traceAddress []: error None, result null.
-- [H05](../../decisions/H05.md): Reward records carry null transactionHash and transactionPosition. First at traceAddress []: error None, result null.
-- Result shape at `0`: {'action': {'author': '0x0000000000000000000000000000000000000000', 'rewardType': 'block', 'value': '0x4563918244f40000'}, 'blockHash': '0x395e712438dd92dc5d88276418e20a940d2ce71bd6a5c28cc62dab41acdd6436', 'blockNumber': 2, 'subtraces': 0, 'traceAddress': [], 'type': 'reward'} is not valid under any
-- Result shape at `0`: 'transactionHash' is a required property
-- Result shape at `0`: 'transactionPosition' is a required property
-- Result shape at `1`: {'action': {'author': '0x0000000000000000000000000000000000000000', 'rewardType': 'block', 'value': '0x49b9ca9a69434000'}, 'blockHash': '0x2cd37cf31e57ceb56e7d009ffda233a84acf52ae9a630ee91600b0f17099d092', 'blockNumber': 3, 'subtraces': 0, 'traceAddress': [], 'type': 'reward'} is not valid under any
-- Result shape at `1`: 'transactionHash' is a required property
-- Result shape at `1`: 'transactionPosition' is a required property
-- Result shape at `2`: {'action': {'author': '0x0000000000000000000000000000000000000000', 'rewardType': 'uncle', 'value': '0x3cb71f51fc558000'}, 'blockHash': '0x2cd37cf31e57ceb56e7d009ffda233a84acf52ae9a630ee91600b0f17099d092', 'blockNumber': 3, 'subtraces': 0, 'traceAddress': [], 'type': 'reward'} is not valid under any
-- Result shape at `2`: 'transactionHash' is a required property
 
 </details>

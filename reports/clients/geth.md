@@ -1,20 +1,20 @@
-# Geth draft fork: changes to review
+# Geth: changes to review
 
-The experimental fork follows the adopted source-review stances. edbd5f17 is the #35791 rework for review (the capture as a registered parityTracer, StateAtTransaction replays, --rpc.evmtimeout calls), rebased on master with the DAO fork applied in pre-execution (#36036), EIP-8024 stack effects traced and Amsterdam execution and state gas reported through the EIP-8037 hooks (#35970); its checked cases agree on all 33 decisions, including positional state and block overrides in trace_call and trace_callMany, pending simulations and pending block traces, which it runs in a real pending environment that holds pooled transactions; one H14 input policy is open, and it rejects the H12 raw-transaction block argument, an extension outside the baseline. It is not upstream Geth support or a consensus vote. Filtering remains a bounded scan; pruning still needs runtime coverage.
+Built from upstream master, which merged the namespace as #35791 on 2026-12-03 and has not released it. Matrices before 2026-12-05 measured the draft branch banteg/go-ethereum feat/trace, whose trace code master carries unchanged. 91bc0a94 agrees on 32 decisions and passes all 25 of the draft’s fixtures in upstream Hive; H06 is partially assessed because the pruned-history scenario has a Reth adapter only. It applies positional state and block overrides in trace_call and trace_callMany, runs pending simulations and pending block traces in a real pending environment that holds pooled transactions, and rejects the H12 raw-transaction block argument, an extension outside the baseline. The implementation was written against the draft, so its agreement is not an independent vote. Filtering remains a bounded scan.
 
 [All clients](../README.md) · [Client fixes](../../docs/client-fixes.md) · [Source guide](../sources.md)
 
-**Progress on 1.17.11-unstable · edbd5f17** (of 33 decisions): ✅ 32 agree (+3 since the previous capture) · ⚪ 1 not fully measured. Upstream fix PRs: 3 merged, 0 open ([client fixes](../../docs/client-fixes.md)).
+**Progress on 1.17.12-unstable · 91bc0a94** (of 33 decisions): ✅ 32 agree (+1 since the previous capture) · ⚪ 1 not fully measured. Upstream fix PRs: 3 merged, 0 open ([client fixes](../../docs/client-fixes.md)).
 
-![Geth draft fork decisions by outcome, with fix PRs](geth-work.svg)
+![Geth decisions by outcome, with fix PRs](geth-work.svg)
 
 Each decision on the development build, grouped as in the [progress chart](../README.md#progress), with the client’s fix PRs ([client fixes](../../docs/client-fixes.md)), styled by stage as its legend shows: in the measured development build, merged but not in that build yet, or open, with a dashed edge when a PR covers only part of the decision.
 
 | Tested version | Commit | Commit date (UTC) | Tested (UTC) |
 | --- | --- | --- | --- |
-| `1.17.11-unstable` | [`edbd5f17`](https://github.com/banteg/go-ethereum/commit/edbd5f17789fa31ad17a7c55a5e1072b0eee8548) | 2026-11-17 | [2026-11-25](../../evidence/2026-11-25/eval/initial/manifest.json)<br>[2026-11-26](../../evidence/2026-11-26/return-ex/probes-prague/manifest.json)<br>[2026-12-03](../../evidence/2026-12-03/h26-rewrite/probes-forks/manifest.json) |
+| `1.17.12-unstable` | [`91bc0a94`](https://github.com/ethereum/go-ethereum/commit/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1) | 2026-12-05 | [2026-12-05](../../evidence/2026-12-05/eval/initial/manifest.json) |
 
-Code links use the tested development sources (or the Geth fork). These are proposed changes for the tested builds. “Checked cases agree” refers to the linked examples, not every behavior of a method. [Test status key](../technical.md#test-status-key).
+Code links use the tested development sources (master for Geth). These are proposed changes for the tested builds. “Checked cases agree” refers to the linked examples, not every behavior of a method. [Test status key](../technical.md#test-status-key).
 
 ## Changes to discuss
 
@@ -26,13 +26,13 @@ These results record behavior whose policy is unresolved. Passing a checked part
 
 | Build | Decision | Observed | Example |
 | --- | --- | --- | --- |
-| 1.17.11-unstable · edbd5f17 | [Raw-transaction block argument](../decisions/H12.md) | 6 extension cases. Selector block 0x0 by number: rejected as invalid params (-32602: too many arguments, want at most 2). Selector latest: rejected as invalid params (-32602: too many arguments, want at most 2). Selector block 0x19 by number: rejected as invalid params (-32602: too many arguments, want at most 2). Selector block 0x19 by hash: rejected as invalid params (-32602: too many arguments, want at most 2). Selector block 0x19 as an EIP-1898 object: rejected as invalid params (-32602: too many arguments, want at most 2). Selector pending: rejected as invalid params (-32602: too many arguments, want at most 2). | [Raw valid](../cases/initial/raw-valid.md) · [Raw state hash](../cases/raw-selector/raw-state-hash.md) |
+| 1.17.12-unstable · 91bc0a94 | [Raw-transaction block argument](../decisions/H12.md) | 6 extension cases. Selector block 0x0 by number: rejected as invalid params (-32602: too many arguments, want at most 2). Selector latest: rejected as invalid params (-32602: too many arguments, want at most 2). Selector block 0x19 by number: rejected as invalid params (-32602: too many arguments, want at most 2). Selector block 0x19 by hash: rejected as invalid params (-32602: too many arguments, want at most 2). Selector block 0x19 as an EIP-1898 object: rejected as invalid params (-32602: too many arguments, want at most 2). Selector pending: rejected as invalid params (-32602: too many arguments, want at most 2). | [Raw valid](../cases/initial/raw-valid.md) · [Raw state hash](../cases/raw-selector/raw-state-hash.md) |
 
 ## Assessment gaps
 
 | Decision | Build | Reason | Example |
 | --- | --- | --- | --- |
-| [Missing transactions and paths](../decisions/H06.md) | 1.17.11-unstable · edbd5f17 | 4 unassessed cases: Declared case not captured for this build. | [Old block](../cases/pruned/old-block.md) · [Old filter](../cases/pruned/old-filter.md) |
+| [Missing transactions and paths](../decisions/H06.md) | 1.17.12-unstable · 91bc0a94 | 4 unassessed cases: Declared case not captured for this build. | [Old block](../cases/pruned/old-block.md) · [Old filter](../cases/pruned/old-filter.md) |
 
 <details><summary>✅ Behaviors with no difference in the checked cases</summary>
 

@@ -59,6 +59,27 @@ class AuditRegressions(unittest.TestCase):
                 diff[sender]['balance'] = {'*': {'from': '0x2', 'to': '0x1'}}
             self.assertEqual([c['status'] for c in accounting(changed)], ['change_needed'])
 
+    def test_a_root_without_gas_is_priced_by_the_independent_model(self):
+        _, _, case, observation, peers, _ = capture('a', 'many-storage-write-revert-read', 'erigon_development')
+        accounting = lambda obs: [c for c in assess(case, obs, peers, {'H16'}) if c['topic'] == 'H15']
+        witnessed = accounting(observation)
+        self.assertEqual([c['status'] for c in witnessed], ['matches']*3)
+        # A reverted root reported with a null result carries no gas: the model executes its program.
+        silent = deepcopy(observation)
+        root = silent['response']['result'][1]['trace'][0]
+        self.assertEqual(root['error'], 'Reverted')
+        root['result'] = None
+        modelled = accounting(silent)
+        self.assertEqual([c['status'] for c in modelled], ['matches']*3)
+        self.assertIn('independently modelled execution gas', modelled[1]['detail'])
+        gas = lambda check: check['detail'].split(' ')[0]
+        self.assertEqual(gas(modelled[1]), gas(witnessed[1]))
+        # The modelled gas still convicts a wrong fee.
+        sender = case['request']['params'][0][1][0]['from']
+        balance = silent['response']['result'][1]['stateDiff'][sender]['balance']['*']
+        balance['to'] = hex(int(balance['to'], 16)-1)
+        self.assertEqual(accounting(silent)[1]['status'], 'change_needed')
+
     def test_priced_accounting_retains_unproved_refund_gap(self):
         _, _, case, observation, peers, _ = capture(
             'initial', 'call-tree-stateDiff-priced', 'anvil_release')

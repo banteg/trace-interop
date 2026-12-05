@@ -3,7 +3,7 @@
     {
       "builds": {
         "development": {
-          "agree": 19,
+          "agree": 20,
           "build": [
             "26.12-develop \u00b7 affbd0b3"
           ],
@@ -21,14 +21,14 @@
       },
       "client": "besu",
       "counts": {
-        "agree": 19,
+        "agree": 20,
         "converged": 11,
         "fix": 2,
         "policy": 0,
         "review": 0,
-        "unmeasured": 1
+        "unmeasured": 0
       },
-      "dev_only": 1,
+      "dev_only": 2,
       "name": "Besu",
       "prs": {
         "merged": 21,

@@ -26,10 +26,10 @@
     "repeat.json": "30cd3ef3f6a587ed14dd498dd825ffeb5142612801c604736807c751f0d5edab"
   },
   "coverage": {
-    "assessed": 17488,
+    "assessed": 17492,
     "blocked": 0,
     "control": 29,
-    "partial": 34,
+    "partial": 30,
     "unassessed": 0
   },
   "evidence": {
@@ -67,9 +67,9 @@
   },
   "sources": {
     "decisions/fixes.json": "2374621c8a2a2d6eca3613c3073b437186f18cc30bb735b395a7a02672bc8130",
-    "decisions/impact.json": "5df8d560ae8500768153d99164d66c0fc3d8ee393dce166327eef63fce7abe6d",
+    "decisions/impact.json": "8f439a86d1eeec13d08e90d49e1e03522d769b73941e016c90444a4d356b217e",
     "decisions/laws.json": "c79e14e5b6df5261788461f231f8e8a66f803356a8b76026b8df52c89ee016ff",
-    "decisions/ledger.json": "24d5bf4ca3837c2a735d674a286cd95a90c7127e6101b2fc36a8a5bfde809b9a",
+    "decisions/ledger.json": "2f3f7436d28bd77547164d047dad6a916bb28d70fbeffb9965b457914fb322e6",
     "decisions/sources.json": "0cda5f476f14524982b070e5ca53afb0803e227c8605e58187bb5679194df176",
     "decisions/status.json": "10460e6f795d72626749e1cd8c0d7d9105d37d30381b3abc73c920eddb2059ba",
     "fixtures/checksums.json": "723a6171091d2a8af71a77daad6a1f671192aa15f2e3235ab0b01ebef8606d17",
@@ -80,7 +80,7 @@
     "spec.lock.json": "c2d222a34b9f96d60b7a2aaeffdf92d34f4df6870b3d1511be5e749fde875ee0",
     "trace_interop/chain_model.py": "1a7e63616e5ab0d63269ecad668d1e279d2397485f84e0e85f22fc0a3d5cad08",
     "trace_interop/coverage.py": "b80cf5ce1d42f4dcd8dee11240e8306df43e80fd32e8fecb126abdcf0e21f768",
-    "trace_interop/execution_models.py": "93c8fa7e684779052e080f450cb0ba05339fcb3f6aaaddf7e69c124e4affde40",
+    "trace_interop/execution_models.py": "ffd8d2887379b32510083bae5c8fd0dde66d473afc27062e99b3ae74c99f7fe6",
     "trace_interop/fee_policy.py": "fa410c06400948bcbf33aec835345525680d1f00c6cb07099d2fb72c475ea835",
     "trace_interop/inventory.py": "b9bb37ad4ec077679877391fe80755e0d2326e9c3811ac02ecb4b5d9201c72fa",
     "trace_interop/isolation.py": "cae71595fdfdb194e394179e134a0d4a899885e96d840c2ec39dd2f597ed69f6",

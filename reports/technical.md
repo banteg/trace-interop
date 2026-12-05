@@ -41,14 +41,14 @@ Coverage below counts all selected trace observations, including missing respons
 
 | Coverage | Observations |
 | --- | --- |
-| 🔎 Assessed | 17488 |
-| 🟡 Partial | 34 |
+| 🔎 Assessed | 17492 |
+| 🟡 Partial | 30 |
 | ⚪ Unassessed | 0 |
 | 🚧 Blocked | 0 |
 | 🔎 Control | 29 |
 
 
-Of the partial observations, 34 already have a differing assertion; 0 have only support or evidence gaps alongside their checked assertions. Result-schema validation is reported separately.
+Of the partial observations, 30 already have a differing assertion; 0 have only support or evidence gaps alongside their checked assertions. Result-schema validation is reported separately.
 
 
 ### Unevaluated properties
@@ -75,7 +75,6 @@ Each row names the reason; controls and inapplicable properties do not count as 
 | H14 | not_applicable | H33 owns this request’s rejection. '0x2' is not of type 'null' | 11 |
 | H14 | not_applicable | H33 owns this request’s rejection. '0xf5de2a84' is not valid under any of the given schemas | 11 |
 | H14 | not_applicable | H33 owns this request’s rejection. {'blockHash': '0xf5de2a84c954882baa45ac90c79baa2a966ddf7d8ea14d8a87e1e17c449d123e'} is not valid under any of the given schemas | 11 |
-| H15 | blocked | No receipt gas or execution-gas witness was captured. | 4 |
 | H15 | blocked | eth_call: funds execution halt; trace_call: No root trace was returned to distinguish an execution halt from empty output. | 16 |
 | H15 | not_applicable | Rejected for funds, so there is no executed result to judge: rpc_error -32004 Upfront gas cost exceeds account balance (transaction up-front gas cost 0x1b1ae4d6e2ef500000 exceeds transaction sender. | 4 |
 | H15 | not_applicable | Rejected for funds, so there is no executed result to judge: rpc_error -38014 call 0: insufficient funds for gas * price + value: address 0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf have 100000000000. | 1 |

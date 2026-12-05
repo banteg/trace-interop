@@ -9,10 +9,10 @@ were evaluated and could not conclude, and the declared cases a build never ran.
 | Area | Draft rule | Measured today | Still missing |
 | --- | --- | --- | --- |
 | Amsterdam gas | Two-dimensional gas from Amsterdam (EIP-8037) | Unsigned calls and one mined call on the draft's own chain, on both sides of the fork | A signed transaction with a reservoir, nested calls, negative consumption |
-| Pruned history | Unavailable history is an error, 4444 recommended | Besu, Erigon, Nethermind and Reth | A Geth adapter |
+| Pruned history | Unavailable history is an error, 4444 recommended | Besu, Erigon, Nethermind and Reth | Geth, which needs a longer chain |
 | Reorgs | Noncanonical selection, `requireCanonical`, one chain view | Simulation selectors and transaction lookups on both branches in every phase | Re-inclusion on the new branch, a moving head |
 | Response integrity | One complete error, or an explicit abort | A bundle that fails after its first call has output | A result that crosses a resource limit |
-| Simulation fees | Fee charge and gas of priced calls | Blocked without a gas witness or a root frame | Part of H15 for Besu and Reth |
+| Simulation fees | Fee charge and gas of priced calls | Every priced call that returns a root frame | Part of H15 for Reth |
 
 ## Amsterdam gas
 
@@ -45,8 +45,13 @@ Client work is tracked as [Erigon #27346](https://github.com/erigontech/erigon/p
 
 The `pruned` scenario makes state before block 44 unavailable and asks for old traces. Besu,
 Erigon, Nethermind and Reth each have a
-[verified retention adapter](scenarios.md#unavailable-historical-state). Geth has none, so H06
-stays partially assessed for it.
+[verified retention adapter](scenarios.md#unavailable-historical-state).
+
+Geth has none, so H06 stays partially assessed for it. The 48-block chain cannot put a trace out of
+Geth's reach: in the path scheme it holds the newest 128 states, and in the hash scheme it refuses
+an old nonce ("state not available") but still traces the old block, by executing forward from the
+nearest state it holds, here genesis. That is a correct result, not unavailable history. A Geth
+case needs a chain that leaves the pruned state more than 128 blocks behind the head.
 
 ## Reorgs
 
@@ -74,9 +79,10 @@ bundle has no failure to report, and the acceptance is H15's. Missing:
 
 ## Simulation fees
 
-Two kinds of priced-call check cannot conclude. For Besu, two cases per build have no independent
-gas to compare the fee accounting with ("No receipt gas or execution-gas witness was captured"): the
-model derives gas from a receipt, the root frame or a simple transfer, and these calls offer none.
 For Reth, eight cases per build return no root frame, so an execution halt cannot be told from
-empty output. They count as unassessed, not as agreement. The Besu cases need a gas source the
-model accepts; the Reth cases conclude once the build returns the root frame.
+empty output. They count as unassessed, not as agreement, and conclude once the build returns the
+root frame.
+
+Besu reports a reverted root with a null result (H09), which leaves the fee accounting of that call
+without the root's gas. The accounting then takes the gas from the bounded VM model, which gives
+the gas the other clients' roots report.

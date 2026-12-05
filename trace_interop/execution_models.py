@@ -259,9 +259,9 @@ def opcodes(code):
         i+=1+(raw[i]-0x5f if 0x60<=raw[i]<=0x7f else 0)
 
 
-def modelled_refund(tx, block, context, method, code, storage=None):
-    """The refund counter of an independently executable root program, or None. `storage`, when
-    known, is the root account's complete storage at the transaction's start."""
+def modelled_execution(tx, block, context, method, code, storage=None):
+    """The execution gas and the refund counter of an independently executable root program, or
+    None. `storage`, when known, is the root account's complete storage at the transaction's start."""
     if not isinstance(code,str) or code in ['0x',''] or tx['gas'] is None:
         return None  # Omitted gas takes the client's default (H15): no independent budget.
     env=root_environment(tx,block,context,method)
@@ -272,7 +272,13 @@ def modelled_refund(tx, block, context, method, code, storage=None):
         steps,_,_=execute(code,gas,'0x' if tx['to'] is None else tx['data'],env)
     except (UnsupportedProgram,ValueError,KeyError):
         return None
-    return steps['refund']
+    return gas-steps['ops'][-1]['ex']['used'],steps['refund']
+
+
+def modelled_refund(tx, block, context, method, code, storage=None):
+    """The refund counter of an independently executable root program, or None."""
+    modelled=modelled_execution(tx,block,context,method,code,storage)
+    return None if modelled is None else modelled[1]
 
 
 def genesis_storage(context, address):
@@ -628,6 +634,18 @@ def assess(case, observation, peers, topics):
                 else:
                     gas,low=max(spent,floor),max(spent-spent//5 if refundable else spent,floor)
                     source='root execution gas plus independently calculated Prague intrinsic/floor cost'+(', less any refund' if refundable else '')
+        if gas is None and roots and len(trace)==1 and tx['to']:
+            # A root reported without its gas, such as a failed frame with a null result, leaves the
+            # independent execution of a program the bounded model covers.
+            code=execution_code(tx,codes,exists,nonces,context.get('_chain_id'))
+            storage=bundle_storage(context,block,method,[p for p,_,_ in models[:i]] if method=='trace_callMany' else [],
+                                   tx,codes,exists,nonces)
+            modelled=modelled_execution(tx,block,context,method,code,storage)
+            if modelled is not None:
+                data=bytes.fromhex(tx['data'][2:])
+                spent=intrinsic(tx['data'],False)+tx.get('intrinsic_extra',0)+modelled[0]
+                gas=low=max(spent-min(modelled[1],spent//5),21000+10*sum(1 if b==0 else 4 for b in data))
+                source='independently modelled execution gas plus Prague intrinsic/floor cost'
         # A call that runs no code changes balances only by its value and fees.
         plain=(tx['to'] is not None and int(tx['to'],16) not in PRECOMPILES
                and execution_code(tx,codes,exists,nonces,context.get('_chain_id'))=='0x')

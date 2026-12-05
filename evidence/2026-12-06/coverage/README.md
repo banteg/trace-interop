@@ -67,7 +67,7 @@ Decisions that agree, against the 2026-12-05 eval as it stood on `main`:
 
 | Build | Before | After | Changed |
 | --- | --- | --- | --- |
-| Besu 26.11.3 / 26.12-develop | 20 / 21 | 18 / 19 | H10, H32 |
+| Besu 26.11.3 / 26.12-develop | 20 / 21 | 18 / 20 | H10 and H32 differ; H15 agrees in develop, once a reverted root without gas is priced by the VM model |
 | Erigon 3.8.3 / 3.10.0-dev | 31 / 32 | 29 / 32 | H10 and H32 differ; H06 agrees in development |
 | Nethermind 2.3.0 / 2.4.0-preview | 30 / 30 | 26 / 26 | H06, H10, H20, H21, H25 |
 | Reth 2.11.0 / nightly | 25 / 29 | 23 / 27 | H10, H21 |

@@ -47793,7 +47793,7 @@
     "version": "besu/v26.12-develop-affbd0b/linux-x86_64/openjdk-java-25"
   },
   {
-    "assessment": "partial",
+    "assessment": "assessed",
     "build_id": "sha256:d40b8456cfca65420410debd29a3d13a6f09c676195bbca9452f758b17b0f8dd",
     "capture_eligible": true,
     "captured_at": "2026-12-05T19:35:42.450376+00:00",
@@ -47842,9 +47842,9 @@
         "topic": "H15"
       },
       {
-        "detail": "No receipt gas or execution-gas witness was captured.",
-        "requirement": "Check accounting against independent gas.",
-        "status": "blocked",
+        "detail": "Gas=26335 (independently modelled execution gas plus Prague intrinsic/floor cost), price=2000000000, expected tip=1998322570/gas, burn=1677430/gas, blob fee and destroyed wei=0.",
+        "requirement": "Account balance deltas conserve transferred value, pay the exact miner tip and burn the selected block base fee, blob fee and any wei a same-transaction SELFDESTRUCT destroys.",
+        "status": "matches",
         "topic": "H15"
       },
       {
@@ -51370,7 +51370,7 @@
     "version": "besu/v26.11.3/linux-x86_64/openjdk-java-25"
   },
   {
-    "assessment": "partial",
+    "assessment": "assessed",
     "build_id": "sha256:20b0ca0b583ad8f4ff57bbb4ce1c802bf844b0aa3b709a8cf689d2151d9e0dd2",
     "capture_eligible": true,
     "captured_at": "2026-12-05T19:35:42.450376+00:00",
@@ -51419,9 +51419,9 @@
         "topic": "H15"
       },
       {
-        "detail": "No receipt gas or execution-gas witness was captured.",
-        "requirement": "Check accounting against independent gas.",
-        "status": "blocked",
+        "detail": "Gas=26335 (independently modelled execution gas plus Prague intrinsic/floor cost), price=2000000000, expected tip=1998322570/gas, burn=1677430/gas, blob fee and destroyed wei=0.",
+        "requirement": "Account balance deltas conserve transferred value, pay the exact miner tip and burn the selected block base fee, blob fee and any wei a same-transaction SELFDESTRUCT destroys.",
+        "status": "matches",
         "topic": "H15"
       },
       {
@@ -741029,7 +741029,7 @@
     "version": "besu/v26.12-develop-affbd0b/linux-x86_64/openjdk-java-25"
   },
   {
-    "assessment": "partial",
+    "assessment": "assessed",
     "build_id": "sha256:d40b8456cfca65420410debd29a3d13a6f09c676195bbca9452f758b17b0f8dd",
     "capture_eligible": true,
     "captured_at": "2026-12-05T19:46:20.551452+00:00",
@@ -741078,9 +741078,9 @@
         "topic": "H15"
       },
       {
-        "detail": "No receipt gas or execution-gas witness was captured.",
-        "requirement": "Check accounting against independent gas.",
-        "status": "blocked",
+        "detail": "Gas=26335 (independently modelled execution gas plus Prague intrinsic/floor cost), price=2000000000, expected tip=1998322570/gas, burn=1677430/gas, blob fee and destroyed wei=0.",
+        "requirement": "Account balance deltas conserve transferred value, pay the exact miner tip and burn the selected block base fee, blob fee and any wei a same-transaction SELFDESTRUCT destroys.",
+        "status": "matches",
         "topic": "H15"
       },
       {
@@ -741340,7 +741340,7 @@
     "version": "besu/v26.11.3/linux-x86_64/openjdk-java-25"
   },
   {
-    "assessment": "partial",
+    "assessment": "assessed",
     "build_id": "sha256:20b0ca0b583ad8f4ff57bbb4ce1c802bf844b0aa3b709a8cf689d2151d9e0dd2",
     "capture_eligible": true,
     "captured_at": "2026-12-05T19:46:20.551452+00:00",
@@ -741389,9 +741389,9 @@
         "topic": "H15"
       },
       {
-        "detail": "No receipt gas or execution-gas witness was captured.",
-        "requirement": "Check accounting against independent gas.",
-        "status": "blocked",
+        "detail": "Gas=26335 (independently modelled execution gas plus Prague intrinsic/floor cost), price=2000000000, expected tip=1998322570/gas, burn=1677430/gas, blob fee and destroyed wei=0.",
+        "requirement": "Account balance deltas conserve transferred value, pay the exact miner tip and burn the selected block base fee, blob fee and any wei a same-transaction SELFDESTRUCT destroys.",
+        "status": "matches",
         "topic": "H15"
       },
       {

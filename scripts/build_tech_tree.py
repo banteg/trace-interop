@@ -14,7 +14,7 @@ import tomllib
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT/'site/tech-tree'
 PLACEHOLDER = '{{TREE_DATA}}'
-UNSETTLED = ('fix', 'converged', 'review', 'policy')
+UNSETTLED = ('fix', 'converged', 'review', 'policy', 'unmeasured')
 
 
 def plural(count, word):
@@ -26,7 +26,7 @@ def repository(url):
 
 
 def client_facts(spec, client, decisions):
-    """A client build's agreement, version and PR counts; a dev build is done once nothing is unsettled."""
+    """A client build's agreement, version and PR counts; a dev build is done once nothing is unsettled or unmeasured."""
     builds = client['builds']
     build, dev = builds[spec['build']], builds['development']
     version = build['build'][0].split(' · ')[0]
@@ -35,7 +35,8 @@ def client_facts(spec, client, decisions):
     if spec['build'] == 'development':
         counts, prs = client['counts'], client['prs']
         notes = [f'{counts["fix"]} more covered by submitted fixes' if counts['fix'] else '',
-                 f'{plural(counts["converged"], "converged difference")} without a fix' if counts['converged'] else '']
+                 f'{plural(counts["converged"], "converged difference")} without a fix' if counts['converged'] else '',
+                 f'{plural(counts["unmeasured"], "decision")} not fully measured' if counts['unmeasured'] else '']
         facts |= {'status': 'done' if settled else 'active', 'prs': {'merged': prs['merged'], 'open': prs['open']},
                   'summary': f'Agrees on {build["agree"]} of {decisions} decisions'
                              + ''.join(f'; {note}' for note in notes if note) + '. '

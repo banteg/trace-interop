@@ -12,7 +12,7 @@ spec.loader.exec_module(tech_tree)
 
 GETH = 'https://github.com/ethereum/go-ethereum/pull/1'
 SPEC = 'https://github.com/ethereum/execution-apis/pull/2'
-SETTLED = {'fix': 0, 'converged': 0, 'review': 0, 'policy': 0, 'unmeasured': 2}
+SETTLED = {'fix': 0, 'converged': 0, 'review': 0, 'policy': 0, 'unmeasured': 0}
 
 
 def node(id, cell, **binding):
@@ -84,6 +84,8 @@ class TechTreeTests(unittest.TestCase):
         unsettled = states(tech_tree.build(tree(), **tracker(counts=SETTLED | {'converged': 1})))
         self.assertEqual((unsettled['dev'][0], unsettled['rel'][0]), ('active', 'active'))
         self.assertEqual(states(tech_tree.build(tree(), **tracker(release=28)))['rel'][0], 'active')
+        unmeasured = states(tech_tree.build(tree(), **tracker(counts=SETTLED | {'unmeasured': 1})))
+        self.assertEqual((unmeasured['dev'][0], unmeasured['rel'][0]), ('active', 'active'))
         data = tech_tree.build(tree(), **tracker())
         self.assertEqual((states(data)['dev'][0], states(data)['rel'][0]), ('done', 'done'))
         dev = next(n for n in data['nodes'] if n['id'] == 'dev')

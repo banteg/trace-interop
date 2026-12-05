@@ -3,7 +3,7 @@
 # (PR states) and decisions/status.json (policy), so text here should stay true as those change.
 #
 # A node takes its state from one binding:
-#   client + build   a client build in progress.json; done once it agrees on every settled decision
+#   client + build   a client build in progress.json; done once it agrees on every decision, fully measured
 #   repos            library PRs in fixes.json; done once none is open
 #   pr               one PR in fixes.json; done once merged
 #   done_with        done once that node is done
@@ -46,7 +46,7 @@ cols = [7, 7]
 text = "VII · Wonder"
 
 [advisor]
-text = "Sire, the clients can all research at once. The Geth namespace is our bottleneck: fixtures, the spec and Hive all wait on it. Releases arrive on their own."
+text = "Sire, the Geth namespace has merged and the fixtures generate from it. The spec now waits on named client reviews, and Hive on the spec. The clients can all research at once; releases arrive on their own."
 
 # ---------- foundations ----------
 
@@ -253,7 +253,7 @@ actor = "lightclient"
 also = "Gary Rong (architecture)"
 pr = "https://github.com/ethereum/go-ethereum/pull/35791"
 url = "https://github.com/ethereum/go-ethereum/pull/35791"
-text = "The normal execution-apis path needs the methods in upstream Geth. The draft fork implements all nine and agrees on every assessed check. lightclient gave a preliminary go-ahead."
+text = "The normal execution-apis path needs the methods in upstream Geth, which generates the test fixtures. The namespace merged into Geth master; a release has yet to ship it."
 
 [[node]]
 id = "fixtures"
@@ -265,11 +265,11 @@ category = "tests"
 critical = true
 requires = ["geth"]
 actor = "chase"
-done_with = "specmerge"
+pr = "https://github.com/ethereum/hive/pull/1682"
 locked_until = ["geth"]
 label = "generating"
 url = "https://github.com/lightclient/rpctestgen"
-text = "execution-apis generates its test fixtures by running rpctestgen against Geth on the repository’s own chain. The fallback is an explicit CI exception from the editors."
+text = "execution-apis generates its test fixtures by running rpctestgen against Geth on the repository’s own chain. They generate from Geth master since the namespace merged, and are done once Hive enables the namespace on its Geth image (hive#1682)."
 
 [[node]]
 id = "specmerge"

@@ -4,6 +4,7 @@ A case lists `probes`: each names its decision topic, a kind and the expected va
 its generator derived from frozen chain data, fixture bytecode or the bounded VM
 model. Each kind checks one property, so a verdict names the property that differs.
 An `error` probe requires an error response; its optional `recommended` code is reported, not required,
+its optional `required` code must match (the draft requires -32001 for an unknown block),
 and its optional `names` (a rules.violation kind) requires the message to report that violation.
 A probe with `or_rejected` (a recommended code) is also met by an error response, for a request the
 draft lets a server either honor or reject, such as a member name in another letter case (H14).
@@ -15,10 +16,15 @@ reason) records its outcome as an observation, never as a verdict; with `extensi
 extension evidence, which does not hold a topic's verdict open (presentation.verdict). A probe with
 `control` (a reason) records its outcome as supporting evidence, such as an eth_call parity twin,
 which neither judges the build nor holds the topic open.
+A `state` probe names the state and block environment a request ran against; with `or_unavailable` (a
+recommended code) an error for state the client no longer holds also meets it. A `found` probe requires a
+non-null result and a `result` probe its exact `expected` value.
 A `block-hash` probe (H33) classifies which block a trace_filter blockHash selected. An
 `extra-charge` probe compares an account's stateDiff balance change with a reference twin's
 that runs the same gas at the same price, so the difference isolates one fee, such as the blob fee.
 """
+import json
+
 from .execution_models import balance_delta
 from .rules import (
     call_object,
@@ -27,6 +33,7 @@ from .rules import (
     page_dependencies,
     recommended_note,
     rejection,
+    unavailable_state,
     violation,
 )
 from .vm_model import UnsupportedProgram, execute, store_words, words
@@ -111,7 +118,7 @@ def candidate(candidates, values):
 
 
 def state_check(probe, status, response, result):
-    """H12: which state, and with `environments` which block environment, a request ran against.
+    """Which state, and with `environments` which block environment, a request ran against (H12, H32).
     An `observe` probe classifies an explicit selector against its `expected` and `default` (the
     two-argument choice) candidates as honored, ignored or rejected; otherwise the expected
     candidates are required. Witness values are shown only when no candidate explains them."""
@@ -129,6 +136,9 @@ def state_check(probe, status, response, result):
         if observe:
             return {'topic': probe['topic'], 'status': 'observation', 'requirement': probe['requirement'],
                     'detail': prefix+detail, **({'extension': True} if probe.get('extension') else {})}
+        if 'or_unavailable' in probe and status == 'rpc_error' and unavailable_state(error):
+            return {'topic': probe['topic'], 'status': 'matches', 'requirement': probe['requirement'], 'role': 'rejection',
+                    'detail': prefix+f'Reported the state as unavailable ({code}: {message})'+recommended_note(code, probe['or_unavailable'])+'.'}
         return {'topic': probe['topic'], 'status': 'change_needed', 'requirement': probe['requirement'],
                 'detail': prefix+'Expected an execution; '+detail, 'role': 'result'}
     values = witness_values(probe['witness'], result)
@@ -287,7 +297,7 @@ def assess(case, observation, peers):
         topic, kind = probe['topic'], probe['kind']
         requirement = probe['requirement']
         if kind == 'state':
-            checks.append(state_check(probe, status, response, result))
+            checks.append(state_check(probe, status, response, envelope(probe['index']) if 'index' in probe else result))
             continue
         if kind == 'block-hash':
             reference = peer_result(probe['reference']) if 'reference' in probe else None
@@ -299,11 +309,13 @@ def assess(case, observation, peers):
             # a `recommended` code is reported, never required.
             error = mapping(response.get('error'))
             named = 'names' not in probe or violation(error.get('message')) == probe['names']
-            add(topic, rejection(status, response) and named, requirement,
+            coded = 'required' not in probe or error.get('code') == probe['required']
+            add(topic, rejection(status, response) and named and coded, requirement,
                 f'Observed {status}' + (f' {error.get("code")}: {str(error.get("message"))[:120]}'
                                         + recommended_note(error.get('code'), probe.get('recommended')) if status == 'rpc_error'
                                         else f' with output {str(mapping(result).get("output", result))[:140]}')
-                + ('' if named or status != 'rpc_error' else '; the rejection does not report the defect the requirement names.'),
+                + ('' if named or status != 'rpc_error' else '; the rejection does not report the defect the requirement names.')
+                + ('' if coded or status != 'rpc_error' else f'; the code must be {probe["required"]}.'),
                 role='rejection')
             continue
         if status != 'result' or embedded_error(response):
@@ -369,6 +381,10 @@ def assess(case, observation, peers):
                 continue
             add(topic, status == 'result' and result == reference, requirement,
                 f'Reference {str(reference)[:140]}; got ' + (str(result)[:140] if status == 'result' else f'{status} {mapping(response.get("error")).get("code")}'))
+        elif kind == 'found':
+            add(topic, result is not None, requirement, 'Returned null.' if result is None else '')
+        elif kind == 'result':
+            add(topic, result == probe['expected'], requirement, f'Expected {json.dumps(probe["expected"])}; got {str(result)[:140]}')
         elif kind == 'extra-charge':
             def charge(value, address=probe['address']):
                 diff = mapping(value).get('stateDiff')

@@ -326,6 +326,2221 @@
           "required": -32001
         }
       ]
+    },
+    {
+      "name": "before/witness-balance",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBalance",
+        "params": [
+          "0x4a0f1452281bcec5bd90c3dce6162a5995bfe9df",
+          "latest"
+        ]
+      },
+      "expected_control": "0xc097ce7bc90715b34b9f1000000006"
+    },
+    {
+      "name": "before/call-hash-a",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_call",
+        "params": [
+          {
+            "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+            "gas": "0x30d40",
+            "gasPrice": "0x77359400",
+            "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3"
+          },
+          [
+            "trace"
+          ],
+          "0xe6d9078b4964bc1b329fb12242254e21cf88ffa9a88058e515d6e79f7d8fce0d"
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H32",
+          "kind": "state",
+          "requirement": "The hash of branch A\u2019s canonical block 0x2d selects it: the call runs on that block.",
+          "witness": {
+            "NUMBER": {
+              "word": 0
+            },
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            }
+          },
+          "states": [
+            [
+              "a branch A state (witness balance \u20266)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ],
+            [
+              "a branch B state (witness balance \u20265)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ]
+          ],
+          "environments": [
+            [
+              "branch A\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x262927"
+              }
+            ],
+            [
+              "branch A\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x199876"
+              }
+            ],
+            [
+              "branch B\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x261680"
+              }
+            ],
+            [
+              "branch B\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x198413"
+              }
+            ]
+          ],
+          "expected": {
+            "state": "a branch A state (witness balance \u20266)",
+            "environment": "branch A\u2019s block 0x2d environment"
+          }
+        }
+      ]
+    },
+    {
+      "name": "before/call-hash-a-canonical",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_call",
+        "params": [
+          {
+            "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+            "gas": "0x30d40",
+            "gasPrice": "0x77359400",
+            "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3"
+          },
+          [
+            "trace"
+          ],
+          {
+            "blockHash": "0xe6d9078b4964bc1b329fb12242254e21cf88ffa9a88058e515d6e79f7d8fce0d",
+            "requireCanonical": true
+          }
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H32",
+          "kind": "state",
+          "requirement": "requireCanonical true accepts a canonical hash: the call runs on branch A\u2019s block 0x2d.",
+          "witness": {
+            "NUMBER": {
+              "word": 0
+            },
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            }
+          },
+          "states": [
+            [
+              "a branch A state (witness balance \u20266)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ],
+            [
+              "a branch B state (witness balance \u20265)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ]
+          ],
+          "environments": [
+            [
+              "branch A\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x262927"
+              }
+            ],
+            [
+              "branch A\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x199876"
+              }
+            ],
+            [
+              "branch B\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x261680"
+              }
+            ],
+            [
+              "branch B\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x198413"
+              }
+            ]
+          ],
+          "expected": {
+            "state": "a branch A state (witness balance \u20266)",
+            "environment": "branch A\u2019s block 0x2d environment"
+          }
+        }
+      ]
+    },
+    {
+      "name": "before/call-hash-b",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_call",
+        "params": [
+          {
+            "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+            "gas": "0x30d40",
+            "gasPrice": "0x77359400",
+            "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3"
+          },
+          [
+            "trace"
+          ],
+          "0xb75975dcf8dc29c9d8f63272511a20eb5c16c8466634e83f6b840d3baaa54110"
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H06",
+          "kind": "error",
+          "requirement": "Before branch B\u2019s payloads arrive its block 0x2d is unknown: an error (-32001).",
+          "required": -32001
+        }
+      ]
+    },
+    {
+      "name": "before/many-hash-a",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+                "gas": "0x30d40",
+                "gasPrice": "0x77359400",
+                "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          "0xe6d9078b4964bc1b329fb12242254e21cf88ffa9a88058e515d6e79f7d8fce0d"
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H32",
+          "kind": "state",
+          "requirement": "The hash of branch A\u2019s canonical block 0x2d selects it: the call runs on that block.",
+          "witness": {
+            "NUMBER": {
+              "word": 0
+            },
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            }
+          },
+          "states": [
+            [
+              "a branch A state (witness balance \u20266)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ],
+            [
+              "a branch B state (witness balance \u20265)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ]
+          ],
+          "environments": [
+            [
+              "branch A\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x262927"
+              }
+            ],
+            [
+              "branch A\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x199876"
+              }
+            ],
+            [
+              "branch B\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x261680"
+              }
+            ],
+            [
+              "branch B\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x198413"
+              }
+            ]
+          ],
+          "expected": {
+            "state": "a branch A state (witness balance \u20266)",
+            "environment": "branch A\u2019s block 0x2d environment"
+          },
+          "index": 0
+        }
+      ]
+    },
+    {
+      "name": "before/many-hash-a-canonical",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+                "gas": "0x30d40",
+                "gasPrice": "0x77359400",
+                "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          {
+            "blockHash": "0xe6d9078b4964bc1b329fb12242254e21cf88ffa9a88058e515d6e79f7d8fce0d",
+            "requireCanonical": true
+          }
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H32",
+          "kind": "state",
+          "requirement": "requireCanonical true accepts a canonical hash: the call runs on branch A\u2019s block 0x2d.",
+          "witness": {
+            "NUMBER": {
+              "word": 0
+            },
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            }
+          },
+          "states": [
+            [
+              "a branch A state (witness balance \u20266)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ],
+            [
+              "a branch B state (witness balance \u20265)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ]
+          ],
+          "environments": [
+            [
+              "branch A\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x262927"
+              }
+            ],
+            [
+              "branch A\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x199876"
+              }
+            ],
+            [
+              "branch B\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x261680"
+              }
+            ],
+            [
+              "branch B\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x198413"
+              }
+            ]
+          ],
+          "expected": {
+            "state": "a branch A state (witness balance \u20266)",
+            "environment": "branch A\u2019s block 0x2d environment"
+          },
+          "index": 0
+        }
+      ]
+    },
+    {
+      "name": "before/many-hash-b",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+                "gas": "0x30d40",
+                "gasPrice": "0x77359400",
+                "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          "0xb75975dcf8dc29c9d8f63272511a20eb5c16c8466634e83f6b840d3baaa54110"
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H06",
+          "kind": "error",
+          "requirement": "Before branch B\u2019s payloads arrive its block 0x2d is unknown: an error (-32001).",
+          "required": -32001
+        }
+      ]
+    },
+    {
+      "name": "before/transaction-tail",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_transaction",
+        "params": [
+          "0xe4a4bd6a4fad4df86c1222128b9d79a1dd0686cf4a0e1d506731482b7266d483"
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H06",
+          "kind": "found",
+          "requirement": "The transaction is in branch A\u2019s canonical block 0x2a: the lookup returns its traces."
+        }
+      ]
+    },
+    {
+      "name": "before/get-tail",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_get",
+        "params": [
+          "0xe4a4bd6a4fad4df86c1222128b9d79a1dd0686cf4a0e1d506731482b7266d483",
+          []
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H06",
+          "kind": "found",
+          "requirement": "The transaction is in branch A\u2019s canonical block 0x2a: the lookup returns its traces."
+        }
+      ]
+    },
+    {
+      "name": "before/replay-tail",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_replayTransaction",
+        "params": [
+          "0xe4a4bd6a4fad4df86c1222128b9d79a1dd0686cf4a0e1d506731482b7266d483",
+          [
+            "trace"
+          ]
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H06",
+          "kind": "found",
+          "requirement": "The transaction is in branch A\u2019s canonical block 0x2a: the lookup returns its traces."
+        }
+      ]
+    },
+    {
+      "name": "after/witness-balance",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBalance",
+        "params": [
+          "0x4a0f1452281bcec5bd90c3dce6162a5995bfe9df",
+          "latest"
+        ]
+      },
+      "expected_control": "0xc097ce7bc90715b34b9f1000000005"
+    },
+    {
+      "name": "after/call-hash-b",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_call",
+        "params": [
+          {
+            "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+            "gas": "0x30d40",
+            "gasPrice": "0x77359400",
+            "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3"
+          },
+          [
+            "trace"
+          ],
+          "0xb75975dcf8dc29c9d8f63272511a20eb5c16c8466634e83f6b840d3baaa54110"
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H32",
+          "kind": "state",
+          "requirement": "The hash of branch B\u2019s canonical block 0x2d selects it: the call runs on that block.",
+          "witness": {
+            "NUMBER": {
+              "word": 0
+            },
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            }
+          },
+          "states": [
+            [
+              "a branch A state (witness balance \u20266)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ],
+            [
+              "a branch B state (witness balance \u20265)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ]
+          ],
+          "environments": [
+            [
+              "branch A\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x262927"
+              }
+            ],
+            [
+              "branch A\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x199876"
+              }
+            ],
+            [
+              "branch B\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x261680"
+              }
+            ],
+            [
+              "branch B\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x198413"
+              }
+            ]
+          ],
+          "expected": {
+            "state": "a branch B state (witness balance \u20265)",
+            "environment": "branch B\u2019s block 0x2d environment"
+          }
+        }
+      ]
+    },
+    {
+      "name": "after/call-hash-b-canonical",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_call",
+        "params": [
+          {
+            "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+            "gas": "0x30d40",
+            "gasPrice": "0x77359400",
+            "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3"
+          },
+          [
+            "trace"
+          ],
+          {
+            "blockHash": "0xb75975dcf8dc29c9d8f63272511a20eb5c16c8466634e83f6b840d3baaa54110",
+            "requireCanonical": true
+          }
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H32",
+          "kind": "state",
+          "requirement": "requireCanonical true accepts a canonical hash: the call runs on branch B\u2019s block 0x2d.",
+          "witness": {
+            "NUMBER": {
+              "word": 0
+            },
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            }
+          },
+          "states": [
+            [
+              "a branch A state (witness balance \u20266)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ],
+            [
+              "a branch B state (witness balance \u20265)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ]
+          ],
+          "environments": [
+            [
+              "branch A\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x262927"
+              }
+            ],
+            [
+              "branch A\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x199876"
+              }
+            ],
+            [
+              "branch B\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x261680"
+              }
+            ],
+            [
+              "branch B\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x198413"
+              }
+            ]
+          ],
+          "expected": {
+            "state": "a branch B state (witness balance \u20265)",
+            "environment": "branch B\u2019s block 0x2d environment"
+          }
+        }
+      ]
+    },
+    {
+      "name": "after/call-hash-a",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_call",
+        "params": [
+          {
+            "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+            "gas": "0x30d40",
+            "gasPrice": "0x77359400",
+            "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3"
+          },
+          [
+            "trace"
+          ],
+          "0xe6d9078b4964bc1b329fb12242254e21cf88ffa9a88058e515d6e79f7d8fce0d"
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H32",
+          "kind": "state",
+          "requirement": "A hash selects its block even when it is not canonical, as in eth_call: the call runs on branch A\u2019s block 0x2d, or is an error when the client no longer holds that state (4444 recommended); never on the canonical branch.",
+          "witness": {
+            "NUMBER": {
+              "word": 0
+            },
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            }
+          },
+          "states": [
+            [
+              "a branch A state (witness balance \u20266)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ],
+            [
+              "a branch B state (witness balance \u20265)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ]
+          ],
+          "environments": [
+            [
+              "branch A\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x262927"
+              }
+            ],
+            [
+              "branch A\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x199876"
+              }
+            ],
+            [
+              "branch B\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x261680"
+              }
+            ],
+            [
+              "branch B\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x198413"
+              }
+            ]
+          ],
+          "expected": {
+            "state": "a branch A state (witness balance \u20266)",
+            "environment": "branch A\u2019s block 0x2d environment"
+          },
+          "or_unavailable": 4444
+        }
+      ]
+    },
+    {
+      "name": "after/call-hash-a-object",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_call",
+        "params": [
+          {
+            "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+            "gas": "0x30d40",
+            "gasPrice": "0x77359400",
+            "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3"
+          },
+          [
+            "trace"
+          ],
+          {
+            "blockHash": "0xe6d9078b4964bc1b329fb12242254e21cf88ffa9a88058e515d6e79f7d8fce0d"
+          }
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H32",
+          "kind": "state",
+          "requirement": "A hash selects its block even when it is not canonical, as in eth_call: the call runs on branch A\u2019s block 0x2d, or is an error when the client no longer holds that state (4444 recommended); never on the canonical branch.",
+          "witness": {
+            "NUMBER": {
+              "word": 0
+            },
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            }
+          },
+          "states": [
+            [
+              "a branch A state (witness balance \u20266)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ],
+            [
+              "a branch B state (witness balance \u20265)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ]
+          ],
+          "environments": [
+            [
+              "branch A\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x262927"
+              }
+            ],
+            [
+              "branch A\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x199876"
+              }
+            ],
+            [
+              "branch B\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x261680"
+              }
+            ],
+            [
+              "branch B\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x198413"
+              }
+            ]
+          ],
+          "expected": {
+            "state": "a branch A state (witness balance \u20266)",
+            "environment": "branch A\u2019s block 0x2d environment"
+          },
+          "or_unavailable": 4444
+        }
+      ]
+    },
+    {
+      "name": "after/call-hash-a-canonical",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_call",
+        "params": [
+          {
+            "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+            "gas": "0x30d40",
+            "gasPrice": "0x77359400",
+            "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3"
+          },
+          [
+            "trace"
+          ],
+          {
+            "blockHash": "0xe6d9078b4964bc1b329fb12242254e21cf88ffa9a88058e515d6e79f7d8fce0d",
+            "requireCanonical": true
+          }
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H06",
+          "kind": "error",
+          "requirement": "requireCanonical true with the hash of branch A\u2019s noncanonical block 0x2d is an error (-32001), never an execution.",
+          "required": -32001
+        }
+      ]
+    },
+    {
+      "name": "after/many-hash-b",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+                "gas": "0x30d40",
+                "gasPrice": "0x77359400",
+                "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          "0xb75975dcf8dc29c9d8f63272511a20eb5c16c8466634e83f6b840d3baaa54110"
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H32",
+          "kind": "state",
+          "requirement": "The hash of branch B\u2019s canonical block 0x2d selects it: the call runs on that block.",
+          "witness": {
+            "NUMBER": {
+              "word": 0
+            },
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            }
+          },
+          "states": [
+            [
+              "a branch A state (witness balance \u20266)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ],
+            [
+              "a branch B state (witness balance \u20265)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ]
+          ],
+          "environments": [
+            [
+              "branch A\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x262927"
+              }
+            ],
+            [
+              "branch A\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x199876"
+              }
+            ],
+            [
+              "branch B\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x261680"
+              }
+            ],
+            [
+              "branch B\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x198413"
+              }
+            ]
+          ],
+          "expected": {
+            "state": "a branch B state (witness balance \u20265)",
+            "environment": "branch B\u2019s block 0x2d environment"
+          },
+          "index": 0
+        }
+      ]
+    },
+    {
+      "name": "after/many-hash-b-canonical",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+                "gas": "0x30d40",
+                "gasPrice": "0x77359400",
+                "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          {
+            "blockHash": "0xb75975dcf8dc29c9d8f63272511a20eb5c16c8466634e83f6b840d3baaa54110",
+            "requireCanonical": true
+          }
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H32",
+          "kind": "state",
+          "requirement": "requireCanonical true accepts a canonical hash: the call runs on branch B\u2019s block 0x2d.",
+          "witness": {
+            "NUMBER": {
+              "word": 0
+            },
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            }
+          },
+          "states": [
+            [
+              "a branch A state (witness balance \u20266)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ],
+            [
+              "a branch B state (witness balance \u20265)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ]
+          ],
+          "environments": [
+            [
+              "branch A\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x262927"
+              }
+            ],
+            [
+              "branch A\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x199876"
+              }
+            ],
+            [
+              "branch B\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x261680"
+              }
+            ],
+            [
+              "branch B\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x198413"
+              }
+            ]
+          ],
+          "expected": {
+            "state": "a branch B state (witness balance \u20265)",
+            "environment": "branch B\u2019s block 0x2d environment"
+          },
+          "index": 0
+        }
+      ]
+    },
+    {
+      "name": "after/many-hash-a",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+                "gas": "0x30d40",
+                "gasPrice": "0x77359400",
+                "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          "0xe6d9078b4964bc1b329fb12242254e21cf88ffa9a88058e515d6e79f7d8fce0d"
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H32",
+          "kind": "state",
+          "requirement": "A hash selects its block even when it is not canonical, as in eth_call: the call runs on branch A\u2019s block 0x2d, or is an error when the client no longer holds that state (4444 recommended); never on the canonical branch.",
+          "witness": {
+            "NUMBER": {
+              "word": 0
+            },
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            }
+          },
+          "states": [
+            [
+              "a branch A state (witness balance \u20266)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ],
+            [
+              "a branch B state (witness balance \u20265)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ]
+          ],
+          "environments": [
+            [
+              "branch A\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x262927"
+              }
+            ],
+            [
+              "branch A\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x199876"
+              }
+            ],
+            [
+              "branch B\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x261680"
+              }
+            ],
+            [
+              "branch B\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x198413"
+              }
+            ]
+          ],
+          "expected": {
+            "state": "a branch A state (witness balance \u20266)",
+            "environment": "branch A\u2019s block 0x2d environment"
+          },
+          "or_unavailable": 4444,
+          "index": 0
+        }
+      ]
+    },
+    {
+      "name": "after/many-hash-a-object",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+                "gas": "0x30d40",
+                "gasPrice": "0x77359400",
+                "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          {
+            "blockHash": "0xe6d9078b4964bc1b329fb12242254e21cf88ffa9a88058e515d6e79f7d8fce0d"
+          }
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H32",
+          "kind": "state",
+          "requirement": "A hash selects its block even when it is not canonical, as in eth_call: the call runs on branch A\u2019s block 0x2d, or is an error when the client no longer holds that state (4444 recommended); never on the canonical branch.",
+          "witness": {
+            "NUMBER": {
+              "word": 0
+            },
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            }
+          },
+          "states": [
+            [
+              "a branch A state (witness balance \u20266)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ],
+            [
+              "a branch B state (witness balance \u20265)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ]
+          ],
+          "environments": [
+            [
+              "branch A\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x262927"
+              }
+            ],
+            [
+              "branch A\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x199876"
+              }
+            ],
+            [
+              "branch B\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x261680"
+              }
+            ],
+            [
+              "branch B\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x198413"
+              }
+            ]
+          ],
+          "expected": {
+            "state": "a branch A state (witness balance \u20266)",
+            "environment": "branch A\u2019s block 0x2d environment"
+          },
+          "or_unavailable": 4444,
+          "index": 0
+        }
+      ]
+    },
+    {
+      "name": "after/many-hash-a-canonical",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+                "gas": "0x30d40",
+                "gasPrice": "0x77359400",
+                "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          {
+            "blockHash": "0xe6d9078b4964bc1b329fb12242254e21cf88ffa9a88058e515d6e79f7d8fce0d",
+            "requireCanonical": true
+          }
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H06",
+          "kind": "error",
+          "requirement": "requireCanonical true with the hash of branch A\u2019s noncanonical block 0x2d is an error (-32001), never an execution.",
+          "required": -32001
+        }
+      ]
+    },
+    {
+      "name": "after/transaction-tail",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_transaction",
+        "params": [
+          "0xe4a4bd6a4fad4df86c1222128b9d79a1dd0686cf4a0e1d506731482b7266d483"
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H06",
+          "kind": "result",
+          "requirement": "After the switch the transaction\u2019s block 0x2a is replaced and branch B does not include it: the lookup returns null, never branch A\u2019s traces or an error.",
+          "expected": null
+        }
+      ]
+    },
+    {
+      "name": "after/get-tail",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_get",
+        "params": [
+          "0xe4a4bd6a4fad4df86c1222128b9d79a1dd0686cf4a0e1d506731482b7266d483",
+          []
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H06",
+          "kind": "result",
+          "requirement": "After the switch the transaction\u2019s block 0x2a is replaced and branch B does not include it: the lookup returns null, never branch A\u2019s traces or an error.",
+          "expected": null
+        }
+      ]
+    },
+    {
+      "name": "after/replay-tail",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_replayTransaction",
+        "params": [
+          "0xe4a4bd6a4fad4df86c1222128b9d79a1dd0686cf4a0e1d506731482b7266d483",
+          [
+            "trace"
+          ]
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H06",
+          "kind": "result",
+          "requirement": "After the switch the transaction\u2019s block 0x2a is replaced and branch B does not include it: the lookup returns null, never branch A\u2019s traces or an error.",
+          "expected": null
+        }
+      ]
+    },
+    {
+      "name": "restored/witness-balance",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBalance",
+        "params": [
+          "0x4a0f1452281bcec5bd90c3dce6162a5995bfe9df",
+          "latest"
+        ]
+      },
+      "expected_control": "0xc097ce7bc90715b34b9f1000000006"
+    },
+    {
+      "name": "restored/call-hash-a",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_call",
+        "params": [
+          {
+            "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+            "gas": "0x30d40",
+            "gasPrice": "0x77359400",
+            "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3"
+          },
+          [
+            "trace"
+          ],
+          "0xe6d9078b4964bc1b329fb12242254e21cf88ffa9a88058e515d6e79f7d8fce0d"
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H32",
+          "kind": "state",
+          "requirement": "The hash of branch A\u2019s canonical block 0x2d selects it: the call runs on that block.",
+          "witness": {
+            "NUMBER": {
+              "word": 0
+            },
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            }
+          },
+          "states": [
+            [
+              "a branch A state (witness balance \u20266)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ],
+            [
+              "a branch B state (witness balance \u20265)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ]
+          ],
+          "environments": [
+            [
+              "branch A\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x262927"
+              }
+            ],
+            [
+              "branch A\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x199876"
+              }
+            ],
+            [
+              "branch B\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x261680"
+              }
+            ],
+            [
+              "branch B\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x198413"
+              }
+            ]
+          ],
+          "expected": {
+            "state": "a branch A state (witness balance \u20266)",
+            "environment": "branch A\u2019s block 0x2d environment"
+          }
+        }
+      ]
+    },
+    {
+      "name": "restored/call-hash-a-canonical",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_call",
+        "params": [
+          {
+            "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+            "gas": "0x30d40",
+            "gasPrice": "0x77359400",
+            "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3"
+          },
+          [
+            "trace"
+          ],
+          {
+            "blockHash": "0xe6d9078b4964bc1b329fb12242254e21cf88ffa9a88058e515d6e79f7d8fce0d",
+            "requireCanonical": true
+          }
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H32",
+          "kind": "state",
+          "requirement": "requireCanonical true accepts a canonical hash: the call runs on branch A\u2019s block 0x2d.",
+          "witness": {
+            "NUMBER": {
+              "word": 0
+            },
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            }
+          },
+          "states": [
+            [
+              "a branch A state (witness balance \u20266)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ],
+            [
+              "a branch B state (witness balance \u20265)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ]
+          ],
+          "environments": [
+            [
+              "branch A\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x262927"
+              }
+            ],
+            [
+              "branch A\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x199876"
+              }
+            ],
+            [
+              "branch B\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x261680"
+              }
+            ],
+            [
+              "branch B\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x198413"
+              }
+            ]
+          ],
+          "expected": {
+            "state": "a branch A state (witness balance \u20266)",
+            "environment": "branch A\u2019s block 0x2d environment"
+          }
+        }
+      ]
+    },
+    {
+      "name": "restored/call-hash-b",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_call",
+        "params": [
+          {
+            "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+            "gas": "0x30d40",
+            "gasPrice": "0x77359400",
+            "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3"
+          },
+          [
+            "trace"
+          ],
+          "0xb75975dcf8dc29c9d8f63272511a20eb5c16c8466634e83f6b840d3baaa54110"
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H32",
+          "kind": "state",
+          "requirement": "A hash selects its block even when it is not canonical, as in eth_call: the call runs on branch B\u2019s block 0x2d, or is an error when the client no longer holds that state (4444 recommended); never on the canonical branch.",
+          "witness": {
+            "NUMBER": {
+              "word": 0
+            },
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            }
+          },
+          "states": [
+            [
+              "a branch A state (witness balance \u20266)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ],
+            [
+              "a branch B state (witness balance \u20265)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ]
+          ],
+          "environments": [
+            [
+              "branch A\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x262927"
+              }
+            ],
+            [
+              "branch A\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x199876"
+              }
+            ],
+            [
+              "branch B\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x261680"
+              }
+            ],
+            [
+              "branch B\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x198413"
+              }
+            ]
+          ],
+          "expected": {
+            "state": "a branch B state (witness balance \u20265)",
+            "environment": "branch B\u2019s block 0x2d environment"
+          },
+          "or_unavailable": 4444
+        }
+      ]
+    },
+    {
+      "name": "restored/call-hash-b-object",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_call",
+        "params": [
+          {
+            "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+            "gas": "0x30d40",
+            "gasPrice": "0x77359400",
+            "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3"
+          },
+          [
+            "trace"
+          ],
+          {
+            "blockHash": "0xb75975dcf8dc29c9d8f63272511a20eb5c16c8466634e83f6b840d3baaa54110"
+          }
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H32",
+          "kind": "state",
+          "requirement": "A hash selects its block even when it is not canonical, as in eth_call: the call runs on branch B\u2019s block 0x2d, or is an error when the client no longer holds that state (4444 recommended); never on the canonical branch.",
+          "witness": {
+            "NUMBER": {
+              "word": 0
+            },
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            }
+          },
+          "states": [
+            [
+              "a branch A state (witness balance \u20266)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ],
+            [
+              "a branch B state (witness balance \u20265)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ]
+          ],
+          "environments": [
+            [
+              "branch A\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x262927"
+              }
+            ],
+            [
+              "branch A\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x199876"
+              }
+            ],
+            [
+              "branch B\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x261680"
+              }
+            ],
+            [
+              "branch B\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x198413"
+              }
+            ]
+          ],
+          "expected": {
+            "state": "a branch B state (witness balance \u20265)",
+            "environment": "branch B\u2019s block 0x2d environment"
+          },
+          "or_unavailable": 4444
+        }
+      ]
+    },
+    {
+      "name": "restored/call-hash-b-canonical",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_call",
+        "params": [
+          {
+            "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+            "gas": "0x30d40",
+            "gasPrice": "0x77359400",
+            "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3"
+          },
+          [
+            "trace"
+          ],
+          {
+            "blockHash": "0xb75975dcf8dc29c9d8f63272511a20eb5c16c8466634e83f6b840d3baaa54110",
+            "requireCanonical": true
+          }
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H06",
+          "kind": "error",
+          "requirement": "requireCanonical true with the hash of branch B\u2019s noncanonical block 0x2d is an error (-32001), never an execution.",
+          "required": -32001
+        }
+      ]
+    },
+    {
+      "name": "restored/many-hash-a",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+                "gas": "0x30d40",
+                "gasPrice": "0x77359400",
+                "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          "0xe6d9078b4964bc1b329fb12242254e21cf88ffa9a88058e515d6e79f7d8fce0d"
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H32",
+          "kind": "state",
+          "requirement": "The hash of branch A\u2019s canonical block 0x2d selects it: the call runs on that block.",
+          "witness": {
+            "NUMBER": {
+              "word": 0
+            },
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            }
+          },
+          "states": [
+            [
+              "a branch A state (witness balance \u20266)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ],
+            [
+              "a branch B state (witness balance \u20265)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ]
+          ],
+          "environments": [
+            [
+              "branch A\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x262927"
+              }
+            ],
+            [
+              "branch A\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x199876"
+              }
+            ],
+            [
+              "branch B\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x261680"
+              }
+            ],
+            [
+              "branch B\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x198413"
+              }
+            ]
+          ],
+          "expected": {
+            "state": "a branch A state (witness balance \u20266)",
+            "environment": "branch A\u2019s block 0x2d environment"
+          },
+          "index": 0
+        }
+      ]
+    },
+    {
+      "name": "restored/many-hash-a-canonical",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+                "gas": "0x30d40",
+                "gasPrice": "0x77359400",
+                "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          {
+            "blockHash": "0xe6d9078b4964bc1b329fb12242254e21cf88ffa9a88058e515d6e79f7d8fce0d",
+            "requireCanonical": true
+          }
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H32",
+          "kind": "state",
+          "requirement": "requireCanonical true accepts a canonical hash: the call runs on branch A\u2019s block 0x2d.",
+          "witness": {
+            "NUMBER": {
+              "word": 0
+            },
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            }
+          },
+          "states": [
+            [
+              "a branch A state (witness balance \u20266)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ],
+            [
+              "a branch B state (witness balance \u20265)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ]
+          ],
+          "environments": [
+            [
+              "branch A\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x262927"
+              }
+            ],
+            [
+              "branch A\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x199876"
+              }
+            ],
+            [
+              "branch B\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x261680"
+              }
+            ],
+            [
+              "branch B\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x198413"
+              }
+            ]
+          ],
+          "expected": {
+            "state": "a branch A state (witness balance \u20266)",
+            "environment": "branch A\u2019s block 0x2d environment"
+          },
+          "index": 0
+        }
+      ]
+    },
+    {
+      "name": "restored/many-hash-b",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+                "gas": "0x30d40",
+                "gasPrice": "0x77359400",
+                "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          "0xb75975dcf8dc29c9d8f63272511a20eb5c16c8466634e83f6b840d3baaa54110"
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H32",
+          "kind": "state",
+          "requirement": "A hash selects its block even when it is not canonical, as in eth_call: the call runs on branch B\u2019s block 0x2d, or is an error when the client no longer holds that state (4444 recommended); never on the canonical branch.",
+          "witness": {
+            "NUMBER": {
+              "word": 0
+            },
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            }
+          },
+          "states": [
+            [
+              "a branch A state (witness balance \u20266)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ],
+            [
+              "a branch B state (witness balance \u20265)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ]
+          ],
+          "environments": [
+            [
+              "branch A\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x262927"
+              }
+            ],
+            [
+              "branch A\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x199876"
+              }
+            ],
+            [
+              "branch B\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x261680"
+              }
+            ],
+            [
+              "branch B\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x198413"
+              }
+            ]
+          ],
+          "expected": {
+            "state": "a branch B state (witness balance \u20265)",
+            "environment": "branch B\u2019s block 0x2d environment"
+          },
+          "or_unavailable": 4444,
+          "index": 0
+        }
+      ]
+    },
+    {
+      "name": "restored/many-hash-b-object",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+                "gas": "0x30d40",
+                "gasPrice": "0x77359400",
+                "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          {
+            "blockHash": "0xb75975dcf8dc29c9d8f63272511a20eb5c16c8466634e83f6b840d3baaa54110"
+          }
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H32",
+          "kind": "state",
+          "requirement": "A hash selects its block even when it is not canonical, as in eth_call: the call runs on branch B\u2019s block 0x2d, or is an error when the client no longer holds that state (4444 recommended); never on the canonical branch.",
+          "witness": {
+            "NUMBER": {
+              "word": 0
+            },
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            }
+          },
+          "states": [
+            [
+              "a branch A state (witness balance \u20266)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ],
+            [
+              "a branch B state (witness balance \u20265)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ]
+          ],
+          "environments": [
+            [
+              "branch A\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x262927"
+              }
+            ],
+            [
+              "branch A\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x199876"
+              }
+            ],
+            [
+              "branch B\u2019s block 0x2d environment",
+              {
+                "NUMBER": "0x2d",
+                "BASEFEE": "0x261680"
+              }
+            ],
+            [
+              "branch B\u2019s head 0x30 environment",
+              {
+                "NUMBER": "0x30",
+                "BASEFEE": "0x198413"
+              }
+            ]
+          ],
+          "expected": {
+            "state": "a branch B state (witness balance \u20265)",
+            "environment": "branch B\u2019s block 0x2d environment"
+          },
+          "or_unavailable": 4444,
+          "index": 0
+        }
+      ]
+    },
+    {
+      "name": "restored/many-hash-b-canonical",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+                "gas": "0x30d40",
+                "gasPrice": "0x77359400",
+                "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          {
+            "blockHash": "0xb75975dcf8dc29c9d8f63272511a20eb5c16c8466634e83f6b840d3baaa54110",
+            "requireCanonical": true
+          }
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H06",
+          "kind": "error",
+          "requirement": "requireCanonical true with the hash of branch B\u2019s noncanonical block 0x2d is an error (-32001), never an execution.",
+          "required": -32001
+        }
+      ]
+    },
+    {
+      "name": "restored/transaction-tail",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_transaction",
+        "params": [
+          "0xe4a4bd6a4fad4df86c1222128b9d79a1dd0686cf4a0e1d506731482b7266d483"
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H06",
+          "kind": "same-result",
+          "requirement": "The transaction is in branch A\u2019s canonical block 0x2a: the lookup returns its traces, the same as before the reorg.",
+          "reference": "before/transaction-tail"
+        }
+      ]
+    },
+    {
+      "name": "restored/get-tail",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_get",
+        "params": [
+          "0xe4a4bd6a4fad4df86c1222128b9d79a1dd0686cf4a0e1d506731482b7266d483",
+          []
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H06",
+          "kind": "same-result",
+          "requirement": "The transaction is in branch A\u2019s canonical block 0x2a: the lookup returns its traces, the same as before the reorg.",
+          "reference": "before/get-tail"
+        }
+      ]
+    },
+    {
+      "name": "restored/replay-tail",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "trace_replayTransaction",
+        "params": [
+          "0xe4a4bd6a4fad4df86c1222128b9d79a1dd0686cf4a0e1d506731482b7266d483",
+          [
+            "trace"
+          ]
+        ]
+      },
+      "probes": [
+        {
+          "topic": "H06",
+          "kind": "same-result",
+          "requirement": "The transaction is in branch A\u2019s canonical block 0x2a: the lookup returns its traces, the same as before the reorg.",
+          "reference": "before/replay-tail"
+        }
+      ]
     }
   ],
   "heads_a": [

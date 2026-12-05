@@ -135,6 +135,14 @@ def recommended_note(code, recommended):
     return '' if recommended is None or code in wanted else f' ({" or ".join(map(str, wanted))} recommended)'
 
 
+def unavailable_state(error):
+    """Whether an error reports history or state the client no longer holds: the pruned-history codes, or a
+    client's own pruning diagnostic."""
+    message = error.get('message') if isinstance(error, dict) else None
+    message = message.lower() if isinstance(message, str) else ''
+    return isinstance(error, dict) and (error.get('code') in (4444, -32002) or 'prun' in message or 'insufficient changesets to revert' in message)
+
+
 def violation(message):
     """Classify a validation error message; None when it names no known violation."""
     message = str(message).lower()

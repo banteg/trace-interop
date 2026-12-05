@@ -23493,6 +23493,380 @@
     },
     {
       "fee_policy": {
+        "admission": "reject",
+        "programs": [
+          "loop",
+          "transfer"
+        ],
+        "reason": "Second call funding must use the post-fee balance of the first call, whose trace is large."
+      },
+      "name": "sequential-funding-large/many/none",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x6113885b600190038060035700",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "gasPrice": "0x2da282a9",
+                "value": "0x0"
+              },
+              []
+            ],
+            [
+              {
+                "data": "0x",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "gasPrice": "0x2da282a9",
+                "to": "0x0000000000000000000000000000000000004444",
+                "value": "0xde02b6f7625c0c0"
+              },
+              []
+            ]
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "fee_policy": {
+        "admission": "reject",
+        "programs": [
+          "loop",
+          "transfer"
+        ],
+        "reason": "Second call funding must use the post-fee balance of the first call, whose trace is large."
+      },
+      "name": "sequential-funding-large/many/trace",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x6113885b600190038060035700",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "gasPrice": "0x2da282a9",
+                "value": "0x0"
+              },
+              [
+                "trace"
+              ]
+            ],
+            [
+              {
+                "data": "0x",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "gasPrice": "0x2da282a9",
+                "to": "0x0000000000000000000000000000000000004444",
+                "value": "0xde02b6f7625c0c0"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "fee_policy": {
+        "admission": "reject",
+        "programs": [
+          "loop",
+          "transfer"
+        ],
+        "reason": "Second call funding must use the post-fee balance of the first call, whose trace is large."
+      },
+      "name": "sequential-funding-large/many/stateDiff",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x6113885b600190038060035700",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "gasPrice": "0x2da282a9",
+                "value": "0x0"
+              },
+              [
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "data": "0x",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "gasPrice": "0x2da282a9",
+                "to": "0x0000000000000000000000000000000000004444",
+                "value": "0xde02b6f7625c0c0"
+              },
+              [
+                "stateDiff"
+              ]
+            ]
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "fee_policy": {
+        "admission": "reject",
+        "programs": [
+          "loop",
+          "transfer"
+        ],
+        "reason": "Second call funding must use the post-fee balance of the first call, whose trace is large."
+      },
+      "name": "sequential-funding-large/many/vmTrace",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x6113885b600190038060035700",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "gasPrice": "0x2da282a9",
+                "value": "0x0"
+              },
+              [
+                "vmTrace"
+              ]
+            ],
+            [
+              {
+                "data": "0x",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "gasPrice": "0x2da282a9",
+                "to": "0x0000000000000000000000000000000000004444",
+                "value": "0xde02b6f7625c0c0"
+              },
+              [
+                "vmTrace"
+              ]
+            ]
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "fee_policy": {
+        "admission": "reject",
+        "programs": [
+          "loop",
+          "transfer"
+        ],
+        "reason": "Second call funding must use the post-fee balance of the first call, whose trace is large."
+      },
+      "name": "sequential-funding-large/many/trace-stateDiff",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x6113885b600190038060035700",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "gasPrice": "0x2da282a9",
+                "value": "0x0"
+              },
+              [
+                "trace",
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "data": "0x",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "gasPrice": "0x2da282a9",
+                "to": "0x0000000000000000000000000000000000004444",
+                "value": "0xde02b6f7625c0c0"
+              },
+              [
+                "trace",
+                "stateDiff"
+              ]
+            ]
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "fee_policy": {
+        "admission": "reject",
+        "programs": [
+          "loop",
+          "transfer"
+        ],
+        "reason": "Second call funding must use the post-fee balance of the first call, whose trace is large."
+      },
+      "name": "sequential-funding-large/many/trace-vmTrace",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x6113885b600190038060035700",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "gasPrice": "0x2da282a9",
+                "value": "0x0"
+              },
+              [
+                "trace",
+                "vmTrace"
+              ]
+            ],
+            [
+              {
+                "data": "0x",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "gasPrice": "0x2da282a9",
+                "to": "0x0000000000000000000000000000000000004444",
+                "value": "0xde02b6f7625c0c0"
+              },
+              [
+                "trace",
+                "vmTrace"
+              ]
+            ]
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "fee_policy": {
+        "admission": "reject",
+        "programs": [
+          "loop",
+          "transfer"
+        ],
+        "reason": "Second call funding must use the post-fee balance of the first call, whose trace is large."
+      },
+      "name": "sequential-funding-large/many/stateDiff-vmTrace",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x6113885b600190038060035700",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "gasPrice": "0x2da282a9",
+                "value": "0x0"
+              },
+              [
+                "stateDiff",
+                "vmTrace"
+              ]
+            ],
+            [
+              {
+                "data": "0x",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "gasPrice": "0x2da282a9",
+                "to": "0x0000000000000000000000000000000000004444",
+                "value": "0xde02b6f7625c0c0"
+              },
+              [
+                "stateDiff",
+                "vmTrace"
+              ]
+            ]
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "fee_policy": {
+        "admission": "reject",
+        "programs": [
+          "loop",
+          "transfer"
+        ],
+        "reason": "Second call funding must use the post-fee balance of the first call, whose trace is large."
+      },
+      "name": "sequential-funding-large/many/trace-stateDiff-vmTrace",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x6113885b600190038060035700",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "gasPrice": "0x2da282a9",
+                "value": "0x0"
+              },
+              [
+                "trace",
+                "stateDiff",
+                "vmTrace"
+              ]
+            ],
+            [
+              {
+                "data": "0x",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "gasPrice": "0x2da282a9",
+                "to": "0x0000000000000000000000000000000000004444",
+                "value": "0xde02b6f7625c0c0"
+              },
+              [
+                "trace",
+                "stateDiff",
+                "vmTrace"
+              ]
+            ]
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "fee_policy": {
         "admission": "accept",
         "programs": [
           "environment"

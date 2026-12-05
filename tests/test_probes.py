@@ -814,6 +814,72 @@ class RawSelectorTests(Probe):
         self.assertEqual(verdict([{'status': 'change_needed'}, extension]), 'Differs')
 
 
+class SimulationSelectorTests(Probe):
+    """H32 and H06: trace_call and trace_callMany run on the block a number, hash or EIP-1898 object selects,
+    canonical or not; an unknown hash, or a noncanonical one with requireCanonical, is the -32001 error."""
+    @staticmethod
+    def ran(case, state, environment):
+        """The response of the witness creation under one state and environment candidate."""
+        probe = case['probes'][0]
+        values = dict(dict(probe['states'])[state], **dict(probe['environments'])[environment])
+        envelope = {'output': '0x'+''.join(f'{int(values[k], 16):064x}' for k in ['NUMBER', 'BALANCE', 'BASEFEE']),
+                    'trace': [], 'stateDiff': None, 'vmTrace': None}
+        return result([envelope] if case['request']['method'] == 'trace_callMany' else envelope)
+
+    def test_every_selector_form_runs_on_the_selected_block(self):
+        for prefix in ['call', 'many']:
+            for form in ['number', 'number-object', 'hash', 'hash-object', 'hash-canonical', 'hash-any']:
+                case = SELECTOR[f'{prefix}-state-{form}']
+                probe = case['probes'][0]
+                with self.subTest(case=case['name']):
+                    self.assertEqual(probe['topic'], 'H32')
+                    self.assertMatches(case, self.ran(case, **probe['expected']))
+                    # A build that ignores the selector runs on the head.
+                    self.assertDiffers(case, self.ran(case, probe['states'][2][0], probe['environments'][2][0]))
+                    self.assertDiffers(case, error(-32602))
+
+    def test_an_unknown_hash_is_the_not_found_error(self):
+        for name in ['call-state-unknown-hash', 'many-state-unknown-hash-object']:
+            self.assertMatches(SELECTOR[name], error(-32001))
+            self.assertDiffers(SELECTOR[name], error(-32000))
+            self.assertDiffers(SELECTOR[name], result({'output': '0x'}))
+        self.assertIn('the code must be -32001', assess(SELECTOR['call-state-unknown-hash'], error(-32000), {})[0]['detail'])
+
+    def test_a_noncanonical_hash_runs_on_its_own_block_or_reports_missing_state(self):
+        for name in ['after/call-hash-a', 'after/many-hash-a-object', 'restored/call-hash-b']:
+            case = REORG[name]
+            probe = case['probes'][0]
+            canonical = next(s for s, _ in probe['states'] if s != probe['expected']['state'])
+            head = next(e for e, _ in probe['environments'] if 'head' in e and canonical[9] in e)
+            with self.subTest(case=name):
+                self.assertMatches(case, self.ran(case, **probe['expected']))
+                self.assertDiffers(case, self.ran(case, canonical, head))
+                self.assertMatches(case, rejected(4444, 'pruned history unavailable'))
+                self.assertDiffers(case, error(-32001))
+
+    def test_require_canonical_rejects_a_noncanonical_hash_and_accepts_a_canonical_one(self):
+        case = REORG['after/call-hash-a-canonical']
+        self.assertMatches(case, error(-32001))
+        self.assertDiffers(case, error(-32602))
+        self.assertDiffers(case, result({'output': '0x', 'trace': []}))
+        accepted = REORG['after/call-hash-b-canonical']
+        self.assertMatches(accepted, self.ran(accepted, **accepted['probes'][0]['expected']))
+        self.assertDiffers(accepted, error(-32001))
+        self.assertMatches(REORG['before/many-hash-b'], error(-32001))
+
+    def test_a_replaced_transaction_is_not_found_until_its_block_is_restored(self):
+        traces = [{'type': 'call', 'blockNumber': 42, 'traceAddress': []}]
+        for label, found in [('transaction', traces), ('get', traces[0]), ('replay', {'output': '0x', 'trace': traces})]:
+            with self.subTest(method=label):
+                self.assertMatches(REORG[f'before/{label}-tail'], result(found))
+                self.assertDiffers(REORG[f'before/{label}-tail'], result(None))
+                self.assertMatches(REORG[f'after/{label}-tail'], result(None))
+                self.assertDiffers(REORG[f'after/{label}-tail'], result(found))
+                self.assertDiffers(REORG[f'after/{label}-tail'], error(-32001))
+                self.assertMatches(REORG[f'restored/{label}-tail'], result(found), {f'before/{label}-tail': result(found)})
+                self.assertDiffers(REORG[f'restored/{label}-tail'], result(None), {f'before/{label}-tail': result(found)})
+
+
 class BlockHashTests(Probe):
     """H33: a trace_filter blockHash selects exactly that block. Each case is compared with the numeric
     filter of the same block, so a silent answer for latest, a rejection and a partial answer differ."""

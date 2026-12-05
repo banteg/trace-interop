@@ -14,12 +14,16 @@ and transactions), never taken from a client.
 raw-selector (chain a): H12 state witnesses for trace_rawTransaction. One signed creation,
 valid at every block, returns NUMBER, a witness account's BALANCE and BASEFEE; it is sent
 with two arguments and with explicit latest, number, hash, EIP-1898 and pending selectors.
+The same creation as an unsigned trace_call and trace_callMany item covers their block selector
+forms (H32): number, hash string and EIP-1898 objects, plus an unknown hash (H06).
 The initial corpus's signed cases gain the same probe, read from the sender's stateDiff nonce.
 Candidate states and environments come from the frozen headers, genesis and transactions.
 
 h30, reorg and reorg-safe (chain a and branch B): H33 trace_filter blockHash cases, each compared
 with the numeric filter of the same block (the h30 `filter-block-2…` twins, the reorg phases'
-`filter-tail`), plus genesis, conflicting, null, unknown and malformed hashes.
+`filter-tail`), plus genesis, conflicting, null, unknown and malformed hashes. The reorg scenarios
+also run the witness creation on each branch's tail block by hash, with and without
+requireCanonical, in every phase (H32, H06), and look up a transaction of the replaced tail (H06).
 """
 import json
 from pathlib import Path
@@ -800,11 +804,32 @@ def sign_legacy(key, chain_id, nonce, gas_price, gas, to, value, data):
     return '0x'+rlp.encode(fields+[signature.v+35+2*chain_id, signature.r, signature.s]).hex()
 
 
-def state_probe(requirement, witness, states, expected, environments=(), **fields):
-    """H12: which state (and block environment) a signed transaction ran against, read from `witness`
+def state_probe(requirement, witness, states, expected, environments=(), topic='H12', **fields):
+    """Which state (and block environment) a transaction or call ran against, read from `witness`
     (output words or a stateDiff account field) and matched against candidates derived from the chain."""
-    return probe('H12', 'state', requirement, witness=witness, states=[list(s) for s in states],
+    return probe(topic, 'state', requirement, witness=witness, states=[list(s) for s in states],
                  environments=[list(e) for e in environments], expected=expected, **fields)
+
+
+# Hive's public hivechain key for 0x84E75c28… (cmd/hivechain/accounts.go at the pinned Hive revision): funded in
+# genesis and never a sender or recipient on chain a or branch B, so its nonce is 0 at every block.
+WITNESS_KEY = keys.PrivateKey(bytes.fromhex('f6a8f1603b8368f3ca373292b7310c53bec7b508aecacd442554ebc1c5d0c856'))
+WITNESS = '0x4a0f1452281bcec5bd90c3dce6162a5995bfe9df'  # A prefunded hivechain account with one-wei receipts.
+WITNESS_WORDS = {'NUMBER': {'word': 0}, 'BALANCE': {'word': 1}, 'BASEFEE': {'word': 2}}
+WITNESS_PRICE = 0x77359400
+# Creation initcode returning NUMBER, BALANCE(witness) and BASEFEE as its deployed code.
+WITNESS_CODE = asm('NUMBER', 0, 'MSTORE', int(WITNESS, 16), 'BALANCE', 32, 'MSTORE', 'BASEFEE', 64, 'MSTORE', 96, 0, 'RETURN')
+
+
+def witness_call():
+    """The witness creation as an unsigned call object."""
+    return {'from': WITNESS_KEY.public_key.to_checksum_address().lower(), 'gas': '0x30d40', 'gasPrice': hex(WITNESS_PRICE), 'data': '0x'+WITNESS_CODE}
+
+
+def simulations(call):
+    """(case prefix, method, params for a block selector, probe fields) for the call in trace_call and as the one trace_callMany item."""
+    return [('call', 'trace_call', lambda block: [call, ['trace'], block], {}),
+            ('many', 'trace_callMany', lambda block: [[[call, ['trace']]], block], {'index': 0})]
 
 
 # The extension probes record behavior; H12 keeps the explicit selector outside the baseline.
@@ -824,11 +849,8 @@ def selector():
     head = read(chain/'headblock.json')
     headstate = {a.lower(): v for a, v in read(chain/'headstate.json')['accounts'].items()}
     top = int(head['number'], 16)
-    # Hive's public hivechain key for 0x84E75c28… (cmd/hivechain/accounts.go at the pinned Hive revision):
-    # funded in genesis and never a sender or recipient on this chain, so its nonce is 0 at every block.
-    key = keys.PrivateKey(bytes.fromhex('f6a8f1603b8368f3ca373292b7310c53bec7b508aecacd442554ebc1c5d0c856'))
+    key, witness = WITNESS_KEY, WITNESS
     sender = key.public_key.to_checksum_address().lower()
-    witness = '0x4a0f1452281bcec5bd90c3dce6162a5995bfe9df'  # A prefunded hivechain account with one-wei receipts.
     transactions = [t for b in blocks.values() for t in b['transactions']]
     assert not any(sender in [t['sender'].lower(), str(t['to']).lower()] for t in transactions)
     assert 'code' not in alloc[witness] and not any(t['sender'].lower() == witness for t in transactions)
@@ -842,10 +864,9 @@ def selector():
     # the selected block's post-state, its parent's post-state (the selected block's pre-state) and latest differ.
     selected = next(n for n in range(top//2, top) if received[n] != received[n-1] and received[top] != received[n])
     number = hex(selected)
-    gas_price = 0x77359400
+    gas_price = WITNESS_PRICE
     assert all(gas_price >= b['base_fee'] for b in blocks.values())
-    code = asm('NUMBER', 0, 'MSTORE', int(witness, 16), 'BALANCE', 32, 'MSTORE', 'BASEFEE', 64, 'MSTORE', 96, 0, 'RETURN')
-    raw = sign_legacy(key, chain_id, 0, gas_price, 0x30d40, None, 0, '0x'+code)
+    raw = sign_legacy(key, chain_id, 0, gas_price, 0x30d40, None, 0, '0x'+WITNESS_CODE)
 
     def at(n):
         return {'NUMBER': hex(n), 'BASEFEE': headers[hex(n)]['baseFeePerGas']}
@@ -856,7 +877,7 @@ def selector():
                     (f'the block {hex(selected+1)} environment', at(selected+1)),
                     (f'the head (block {head["number"]}) environment', at(top)),
                     (f'the pending block {hex(top+1)} environment', {'NUMBER': hex(top+1), 'BASEFEE': hex(next_base_fee(head))})]
-    words = {'NUMBER': {'word': 0}, 'BALANCE': {'word': 1}, 'BASEFEE': {'word': 2}}
+    words = WITNESS_WORDS
     latest = {'state': states[2][0], 'environment': environments[2][0]}
     cases = []
     for label, address, field, block, value in [
@@ -885,9 +906,28 @@ def selector():
              probes=[state_probe('Record which state and block environment an explicit third selector uses.', words,
                                  states, expected, environments, default=latest, selector=selector,
                                  observe=EXTENSION, extension=True)])
+    # The same creation, unsigned, through every block selector form the simulation methods' schema admits.
+    digest = headers[number]['hash']
+    unknown = '0x'+keccak(b'trace-interop unknown simulation block').hex()
+    assert unknown not in {h['hash'] for h in headers.values()}
+    honored = ('trace_call and trace_callMany accept a block number or a block hash, as a string or an EIP-1898 object: '
+               'the call runs on the selected block’s post-state, in its environment.')
+    for prefix, method, params, fields in simulations(witness_call()):
+        for name, block, selector in [
+                ('number', number, f'block {number} by number'), ('number-object', {'blockNumber': number}, f'block {number} as an EIP-1898 number object'),
+                ('hash', digest, f'block {number} by hash'), ('hash-object', {'blockHash': digest}, f'block {number} as an EIP-1898 hash object'),
+                ('hash-canonical', {'blockHash': digest, 'requireCanonical': True}, f'block {number} by hash with requireCanonical true'),
+                ('hash-any', {'blockHash': digest, 'requireCanonical': False}, f'block {number} by hash with requireCanonical false')]:
+            case(cases, f'{prefix}-state-{name}', method, params(block),
+                 probes=[state_probe(honored, words, states, selected_state, environments, topic='H32', selector=selector, **fields)])
+        for name, block in [('unknown-hash', unknown), ('unknown-hash-object', {'blockHash': unknown})]:
+            case(cases, f'{prefix}-state-{name}', method, params(block),
+                 probes=[probe('H06', 'error', 'An unknown block hash is an error (-32001), never an execution on another block.', required=-32001)])
     return {'description': f'H12: one signed creation, valid at every block, returns NUMBER, BALANCE({witness}) and '
                            f'BASEFEE, sent with two arguments and with latest, block {number} by number, hash and '
-                           'EIP-1898 object, and pending.', 'cases': cases}
+                           'EIP-1898 object, and pending. H32 and H06: the same creation as an unsigned trace_call and '
+                           'trace_callMany item, selecting that block by number, hash and EIP-1898 object, and an unknown hash.',
+            'cases': cases}
 
 
 def annotate_initial():
@@ -1029,8 +1069,81 @@ def annotate_blockhash():
                       else {'reference': phase+'/filter-tail', 'nonempty': branch is a})
             case(cases, f'{phase}/filter-hash-{"a" if branch is a else "b"}', 'trace_filter', [{'blockHash': branch['hash']}],
                  probes=[hash_probe(requirement, branch, **fields)])
-        corpora[name] = replace_cases(corpus, cases)
+        corpora[name] = replace_cases(corpus, cases + reorg_selectors(corpus, blocks, alternate, tail))
     return corpora
+
+
+def reorg_selectors(corpus, blocks, alternate, tail):
+    """Across the reorg phases: the witness creation on each branch's block `tail` by hash, as a string, an
+    EIP-1898 object and with requireCanonical (H32, H06), and lookups of a transaction that only branch A
+    includes (H06). Branch B's tail is empty, so the witness balance and the base fee name the branch."""
+    chain = ROOT/'fixtures/chains/a'
+    alloc = {'0x'+a.lower(): v for a, v in read(chain/'genesis.json')['alloc'].items()}
+    sender, top = witness_call()['from'], max(b['number'] for b in blocks.values())
+    branches = {'a': blocks, 'b': alternate}
+    n = int(tail, 16)
+
+    def balance(branch, number):
+        return int(alloc[WITNESS]['balance'], 16) + sum(t['value'] for b in branches[branch].values() if b['number'] <= number
+                                                        for t in b['transactions'] if str(t['to']).lower() == WITNESS)
+    for branch, folder in [('a', 'a'), ('b', 'b')]:
+        state = {a.lower(): v for a, v in read(ROOT/'fixtures/chains'/folder/'headstate.json')['accounts'].items()}
+        transactions = [t for b in branches[branch].values() for t in b['transactions']]
+        # No withdrawal or internal transfer reaches the witness on either branch, and the sender never transacts.
+        assert balance(branch, top) == int(state[WITNESS]['balance'])
+        assert not any(sender in [t['sender'].lower(), str(t['to']).lower()] for t in transactions)
+        assert all(WITNESS_PRICE >= b['base_fee'] for b in branches[branch].values())
+    states = {branch: (f'a branch {branch.upper()} state (witness balance …{balance(branch, n) % 1000})', {'BALANCE': hex(balance(branch, n))})
+              for branch in 'ab'}
+    # The balance does not change between the tail block and the head on either branch; the environment names the block.
+    assert balance('a', n) != balance('b', n) and all(balance(branch, n) == balance(branch, top) for branch in 'ab')
+    environments = {(branch, number): (f'branch {branch.upper()}’s {"head" if number == top else "block"} {hex(number)} environment',
+                                       {'NUMBER': hex(number), 'BASEFEE': hex(branches[branch][hex(number)]['base_fee'])})
+                    for branch in 'ab' for number in (n, top)}
+    assert len({tuple(sorted(e[1].items())) for e in environments.values()}) == 4
+    digest = {branch: branches[branch][tail]['hash'] for branch in 'ab'}
+    lookup = corpus['tail_transaction']
+    included = blocks[lookup['block']]
+    assert included['transactions'][lookup['indexInBlock']]['hash'] == lookup['txhash'] and included['hash'] != alternate[lookup['block']]['hash']
+    assert not any(t['hash'] == lookup['txhash'] for b in alternate.values() for t in b['transactions'])
+
+    def runs(requirement, branch, **fields):
+        return state_probe(requirement, WITNESS_WORDS, list(states.values()), {'state': states[branch][0], 'environment': environments[branch, n][0]},
+                           list(environments.values()), topic='H32', **fields)
+    cases = []
+    for phase, canonical in [('before', 'a'), ('after', 'b'), ('restored', 'a')]:
+        other = 'b' if canonical == 'a' else 'a'
+        case(cases, f'{phase}/witness-balance', 'eth_getBalance', [WITNESS, 'latest'], expected_control=hex(balance(canonical, top)))
+        for prefix, method, params, fields in simulations(witness_call()):
+            name = lambda branch, suffix='': f'{phase}/{prefix}-hash-{branch}{suffix}'
+            case(cases, name(canonical), method, params(digest[canonical]),
+                 probes=[runs(f'The hash of branch {canonical.upper()}’s canonical block {tail} selects it: the call runs on that block.', canonical, **fields)])
+            case(cases, name(canonical, '-canonical'), method, params({'blockHash': digest[canonical], 'requireCanonical': True}),
+                 probes=[runs(f'requireCanonical true accepts a canonical hash: the call runs on branch {canonical.upper()}’s block {tail}.', canonical, **fields)])
+            if phase == 'before':
+                case(cases, name(other), method, params(digest[other]),
+                     probes=[probe('H06', 'error', f'Before branch B’s payloads arrive its block {tail} is unknown: an error (-32001).', required=-32001)])
+                continue
+            for suffix, block in [('', digest[other]), ('-object', {'blockHash': digest[other]})]:
+                case(cases, name(other, suffix), method, params(block),
+                     probes=[runs(f'A hash selects its block even when it is not canonical, as in eth_call: the call runs on branch {other.upper()}’s block {tail}, '
+                                  'or is an error when the client no longer holds that state (4444 recommended); never on the canonical branch.',
+                                  other, or_unavailable=4444, **fields)])
+            case(cases, name(other, '-canonical'), method, params({'blockHash': digest[other], 'requireCanonical': True}),
+                 probes=[probe('H06', 'error', f'requireCanonical true with the hash of branch {other.upper()}’s noncanonical block {tail} is an error (-32001), '
+                               'never an execution.', required=-32001)])
+        for label, method, params in [('transaction', 'trace_transaction', [lookup['txhash']]), ('get', 'trace_get', [lookup['txhash'], []]),
+                                      ('replay', 'trace_replayTransaction', [lookup['txhash'], ['trace']])]:
+            if canonical == 'a':
+                fields = ({'kind': 'found'} if phase == 'before' else {'kind': 'same-result', 'reference': f'before/{label}-tail'})
+                requirement = (f'The transaction is in branch A’s canonical block {lookup["block"]}: the lookup returns its traces'
+                               + ('.' if phase == 'before' else ', the same as before the reorg.'))
+            else:
+                fields = {'kind': 'result', 'expected': None}
+                requirement = (f'After the switch the transaction’s block {lookup["block"]} is replaced and branch B does not include it: '
+                               'the lookup returns null, never branch A’s traces or an error.')
+            case(cases, f'{phase}/{label}-tail', method, params, probes=[probe('H06', fields.pop('kind'), requirement, **fields)])
+    return cases
 
 
 if __name__ == '__main__':

@@ -14,6 +14,14 @@ MINER = '0x' + '00' * 20
 EMPTY = '0x' + '00' * 18 + '4444'
 BALANCE = 10**18
 GAS = 200_000
+LOOP = 5000
+
+
+def loop_program(iterations):
+    """A counted loop: PUSH2 n, then JUMPDEST PUSH1 1 SWAP1 SUB DUP1 PUSH1 3 JUMPI until the counter is zero."""
+    return f'0x61{iterations:04x}5b600190038060035700'
+
+
 PROGRAMS = {
     # Seven words: gas price, base fee, number, timestamp, gas limit,
     # CALLER BALANCE (after upfront payment/value), COINBASE BALANCE (before tip).
@@ -21,6 +29,8 @@ PROGRAMS = {
     'refund': '0x6001600055600060005560006000f3',
     'revert': '0x602a60005260206000fd',
     'out-of-gas': '0x63ffffffff51',
+    # Seven vmTrace steps per iteration, megabytes in all, so a streaming server commits output while it runs.
+    'loop': loop_program(LOOP),
 }
 # Recommended eth_simulateV1 codes for the fee/funding violations of trace_call and trace_callMany
 # validation; tip above cap recommends invalid params. The violation is required, the code is not (H14).
@@ -42,6 +52,9 @@ def gas_used(program, gas_limit=GAS):
         return initial + 5*2 + 2*(2+100) + 7*6 + 7*3 + 6 + 224*200
     if program == 'revert':
         return initial + 18
+    if program == 'loop':
+        # PUSH2, then per iteration JUMPDEST (1), PUSH1, SWAP1, SUB, DUP1, PUSH1 (3 each) and JUMPI (10); STOP is free.
+        return initial + 3 + LOOP*26
     # Cold zero->one SSTORE (22100), warm dirty reset (100), six PUSH1s.
     # Reset-to-original refund is 19900, limited to 1/5 of spent gas (EIP-3529).
     spent = initial + 22100 + 100 + 18

@@ -90,6 +90,9 @@ def build():
     second = call(legacy(base+1), 'transfer', value=hex(BALANCE-GAS*(base+1)))
     emit('sequential-funding', [first, second], ['transfer', 'transfer'], 'reject',
          'Second call funding must use the post-fee balance of the first call.')
+    # The same late failure after megabytes of vmTrace: the one error must arrive whole, not after committed output.
+    emit('sequential-funding-large', [call(legacy(base+1), 'loop', value='0x0'), second], ['loop', 'transfer'], 'reject',
+         'Second call funding must use the post-fee balance of the first call, whose trace is large.')
     # Omitted fee fields default to zero, as in eth_call and eth_simulateV1.
     for name, fees, admission in [('omitted', {}, 'accept'), ('cap-only-zero', {'maxFeePerGas':'0x0'}, 'accept'),
                                   ('cap-only-positive', {'maxFeePerGas':hex(2*base)}, 'accept'),

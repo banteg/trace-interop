@@ -40,9 +40,16 @@ class FeePolicyTests(unittest.TestCase):
         self.assertEqual(gas_used('revert'), 53138+18)
         self.assertEqual(gas_used('refund'), (53182+22218)*4//5)
         self.assertEqual(gas_used('out-of-gas'), GAS)
+        # The loop's formula against the bounded VM model, and room for it under the call's gas limit.
+        from trace_interop.fee_policy import LOOP, loop_program
+        from trace_interop.vm_model import execute
+        short, longer = (execute(loop_program(n), 1000)[0]['ops'] for n in (3, 4))
+        self.assertEqual([len(short), len(longer)], [1+7*3+1, 1+7*4+1])
+        self.assertEqual([1000-ops[-1]['ex']['used'] for ops in (short, longer)], [3+26*3, 3+26*4])
+        self.assertLess(gas_used('loop'), GAS)
 
     def test_admission_labels_have_exact_independent_fee_and_funding_boundaries(self):
-        used = {'environment':98623, 'refund':60320, 'revert':53156, 'out-of-gas':200000, 'transfer':21000}
+        used = {'environment':98623, 'refund':60320, 'revert':53156, 'out-of-gas':200000, 'transfer':21000, 'loop':183201}
         for original in self.corpus['cases']:
             policy = original.get('fee_policy', {})
             if policy.get('admission') not in ['accept','reject']:

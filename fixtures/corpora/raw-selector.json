@@ -651,7 +651,1297 @@
           "pending"
         ]
       }
+    },
+    {
+      "name": "call-state-number",
+      "probes": [
+        {
+          "environments": [
+            [
+              "the block 0x19 environment",
+              {
+                "BASEFEE": "0x22337ae",
+                "NUMBER": "0x19"
+              }
+            ],
+            [
+              "the block 0x1a environment",
+              {
+                "BASEFEE": "0x1dedf6e",
+                "NUMBER": "0x1a"
+              }
+            ],
+            [
+              "the head (block 0x30) environment",
+              {
+                "BASEFEE": "0x199876",
+                "NUMBER": "0x30"
+              }
+            ],
+            [
+              "the pending block 0x31 environment",
+              {
+                "BASEFEE": "0x166670",
+                "NUMBER": "0x31"
+              }
+            ]
+          ],
+          "expected": {
+            "environment": "the block 0x19 environment",
+            "state": "the block 0x19 post-state"
+          },
+          "kind": "state",
+          "requirement": "trace_call and trace_callMany accept a block number or a block hash, as a string or an EIP-1898 object: the call runs on the selected block\u2019s post-state, in its environment.",
+          "selector": "block 0x19 by number",
+          "states": [
+            [
+              "the block 0x19 post-state",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ],
+            [
+              "the block 0x18 post-state (the block 0x19 pre-state)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000004"
+              }
+            ],
+            [
+              "the latest (block 0x30) post-state",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ]
+          ],
+          "topic": "H32",
+          "witness": {
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            },
+            "NUMBER": {
+              "word": 0
+            }
+          }
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3",
+            "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+            "gas": "0x30d40",
+            "gasPrice": "0x77359400"
+          },
+          [
+            "trace"
+          ],
+          "0x19"
+        ]
+      }
+    },
+    {
+      "name": "call-state-number-object",
+      "probes": [
+        {
+          "environments": [
+            [
+              "the block 0x19 environment",
+              {
+                "BASEFEE": "0x22337ae",
+                "NUMBER": "0x19"
+              }
+            ],
+            [
+              "the block 0x1a environment",
+              {
+                "BASEFEE": "0x1dedf6e",
+                "NUMBER": "0x1a"
+              }
+            ],
+            [
+              "the head (block 0x30) environment",
+              {
+                "BASEFEE": "0x199876",
+                "NUMBER": "0x30"
+              }
+            ],
+            [
+              "the pending block 0x31 environment",
+              {
+                "BASEFEE": "0x166670",
+                "NUMBER": "0x31"
+              }
+            ]
+          ],
+          "expected": {
+            "environment": "the block 0x19 environment",
+            "state": "the block 0x19 post-state"
+          },
+          "kind": "state",
+          "requirement": "trace_call and trace_callMany accept a block number or a block hash, as a string or an EIP-1898 object: the call runs on the selected block\u2019s post-state, in its environment.",
+          "selector": "block 0x19 as an EIP-1898 number object",
+          "states": [
+            [
+              "the block 0x19 post-state",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ],
+            [
+              "the block 0x18 post-state (the block 0x19 pre-state)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000004"
+              }
+            ],
+            [
+              "the latest (block 0x30) post-state",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ]
+          ],
+          "topic": "H32",
+          "witness": {
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            },
+            "NUMBER": {
+              "word": 0
+            }
+          }
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3",
+            "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+            "gas": "0x30d40",
+            "gasPrice": "0x77359400"
+          },
+          [
+            "trace"
+          ],
+          {
+            "blockNumber": "0x19"
+          }
+        ]
+      }
+    },
+    {
+      "name": "call-state-hash",
+      "probes": [
+        {
+          "environments": [
+            [
+              "the block 0x19 environment",
+              {
+                "BASEFEE": "0x22337ae",
+                "NUMBER": "0x19"
+              }
+            ],
+            [
+              "the block 0x1a environment",
+              {
+                "BASEFEE": "0x1dedf6e",
+                "NUMBER": "0x1a"
+              }
+            ],
+            [
+              "the head (block 0x30) environment",
+              {
+                "BASEFEE": "0x199876",
+                "NUMBER": "0x30"
+              }
+            ],
+            [
+              "the pending block 0x31 environment",
+              {
+                "BASEFEE": "0x166670",
+                "NUMBER": "0x31"
+              }
+            ]
+          ],
+          "expected": {
+            "environment": "the block 0x19 environment",
+            "state": "the block 0x19 post-state"
+          },
+          "kind": "state",
+          "requirement": "trace_call and trace_callMany accept a block number or a block hash, as a string or an EIP-1898 object: the call runs on the selected block\u2019s post-state, in its environment.",
+          "selector": "block 0x19 by hash",
+          "states": [
+            [
+              "the block 0x19 post-state",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ],
+            [
+              "the block 0x18 post-state (the block 0x19 pre-state)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000004"
+              }
+            ],
+            [
+              "the latest (block 0x30) post-state",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ]
+          ],
+          "topic": "H32",
+          "witness": {
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            },
+            "NUMBER": {
+              "word": 0
+            }
+          }
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3",
+            "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+            "gas": "0x30d40",
+            "gasPrice": "0x77359400"
+          },
+          [
+            "trace"
+          ],
+          "0x55445029cff2a6e61d40e9bd8c5db22aeef3da108734b872b64aec7ffbf44733"
+        ]
+      }
+    },
+    {
+      "name": "call-state-hash-object",
+      "probes": [
+        {
+          "environments": [
+            [
+              "the block 0x19 environment",
+              {
+                "BASEFEE": "0x22337ae",
+                "NUMBER": "0x19"
+              }
+            ],
+            [
+              "the block 0x1a environment",
+              {
+                "BASEFEE": "0x1dedf6e",
+                "NUMBER": "0x1a"
+              }
+            ],
+            [
+              "the head (block 0x30) environment",
+              {
+                "BASEFEE": "0x199876",
+                "NUMBER": "0x30"
+              }
+            ],
+            [
+              "the pending block 0x31 environment",
+              {
+                "BASEFEE": "0x166670",
+                "NUMBER": "0x31"
+              }
+            ]
+          ],
+          "expected": {
+            "environment": "the block 0x19 environment",
+            "state": "the block 0x19 post-state"
+          },
+          "kind": "state",
+          "requirement": "trace_call and trace_callMany accept a block number or a block hash, as a string or an EIP-1898 object: the call runs on the selected block\u2019s post-state, in its environment.",
+          "selector": "block 0x19 as an EIP-1898 hash object",
+          "states": [
+            [
+              "the block 0x19 post-state",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ],
+            [
+              "the block 0x18 post-state (the block 0x19 pre-state)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000004"
+              }
+            ],
+            [
+              "the latest (block 0x30) post-state",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ]
+          ],
+          "topic": "H32",
+          "witness": {
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            },
+            "NUMBER": {
+              "word": 0
+            }
+          }
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3",
+            "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+            "gas": "0x30d40",
+            "gasPrice": "0x77359400"
+          },
+          [
+            "trace"
+          ],
+          {
+            "blockHash": "0x55445029cff2a6e61d40e9bd8c5db22aeef3da108734b872b64aec7ffbf44733"
+          }
+        ]
+      }
+    },
+    {
+      "name": "call-state-hash-canonical",
+      "probes": [
+        {
+          "environments": [
+            [
+              "the block 0x19 environment",
+              {
+                "BASEFEE": "0x22337ae",
+                "NUMBER": "0x19"
+              }
+            ],
+            [
+              "the block 0x1a environment",
+              {
+                "BASEFEE": "0x1dedf6e",
+                "NUMBER": "0x1a"
+              }
+            ],
+            [
+              "the head (block 0x30) environment",
+              {
+                "BASEFEE": "0x199876",
+                "NUMBER": "0x30"
+              }
+            ],
+            [
+              "the pending block 0x31 environment",
+              {
+                "BASEFEE": "0x166670",
+                "NUMBER": "0x31"
+              }
+            ]
+          ],
+          "expected": {
+            "environment": "the block 0x19 environment",
+            "state": "the block 0x19 post-state"
+          },
+          "kind": "state",
+          "requirement": "trace_call and trace_callMany accept a block number or a block hash, as a string or an EIP-1898 object: the call runs on the selected block\u2019s post-state, in its environment.",
+          "selector": "block 0x19 by hash with requireCanonical true",
+          "states": [
+            [
+              "the block 0x19 post-state",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ],
+            [
+              "the block 0x18 post-state (the block 0x19 pre-state)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000004"
+              }
+            ],
+            [
+              "the latest (block 0x30) post-state",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ]
+          ],
+          "topic": "H32",
+          "witness": {
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            },
+            "NUMBER": {
+              "word": 0
+            }
+          }
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3",
+            "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+            "gas": "0x30d40",
+            "gasPrice": "0x77359400"
+          },
+          [
+            "trace"
+          ],
+          {
+            "blockHash": "0x55445029cff2a6e61d40e9bd8c5db22aeef3da108734b872b64aec7ffbf44733",
+            "requireCanonical": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "call-state-hash-any",
+      "probes": [
+        {
+          "environments": [
+            [
+              "the block 0x19 environment",
+              {
+                "BASEFEE": "0x22337ae",
+                "NUMBER": "0x19"
+              }
+            ],
+            [
+              "the block 0x1a environment",
+              {
+                "BASEFEE": "0x1dedf6e",
+                "NUMBER": "0x1a"
+              }
+            ],
+            [
+              "the head (block 0x30) environment",
+              {
+                "BASEFEE": "0x199876",
+                "NUMBER": "0x30"
+              }
+            ],
+            [
+              "the pending block 0x31 environment",
+              {
+                "BASEFEE": "0x166670",
+                "NUMBER": "0x31"
+              }
+            ]
+          ],
+          "expected": {
+            "environment": "the block 0x19 environment",
+            "state": "the block 0x19 post-state"
+          },
+          "kind": "state",
+          "requirement": "trace_call and trace_callMany accept a block number or a block hash, as a string or an EIP-1898 object: the call runs on the selected block\u2019s post-state, in its environment.",
+          "selector": "block 0x19 by hash with requireCanonical false",
+          "states": [
+            [
+              "the block 0x19 post-state",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ],
+            [
+              "the block 0x18 post-state (the block 0x19 pre-state)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000004"
+              }
+            ],
+            [
+              "the latest (block 0x30) post-state",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ]
+          ],
+          "topic": "H32",
+          "witness": {
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            },
+            "NUMBER": {
+              "word": 0
+            }
+          }
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3",
+            "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+            "gas": "0x30d40",
+            "gasPrice": "0x77359400"
+          },
+          [
+            "trace"
+          ],
+          {
+            "blockHash": "0x55445029cff2a6e61d40e9bd8c5db22aeef3da108734b872b64aec7ffbf44733",
+            "requireCanonical": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "call-state-unknown-hash",
+      "probes": [
+        {
+          "kind": "error",
+          "required": -32001,
+          "requirement": "An unknown block hash is an error (-32001), never an execution on another block.",
+          "topic": "H06"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3",
+            "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+            "gas": "0x30d40",
+            "gasPrice": "0x77359400"
+          },
+          [
+            "trace"
+          ],
+          "0x128a3820efc14eda90d8323e7ed3491cca7efdab25774a8b0b918c2b556b90f3"
+        ]
+      }
+    },
+    {
+      "name": "call-state-unknown-hash-object",
+      "probes": [
+        {
+          "kind": "error",
+          "required": -32001,
+          "requirement": "An unknown block hash is an error (-32001), never an execution on another block.",
+          "topic": "H06"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3",
+            "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+            "gas": "0x30d40",
+            "gasPrice": "0x77359400"
+          },
+          [
+            "trace"
+          ],
+          {
+            "blockHash": "0x128a3820efc14eda90d8323e7ed3491cca7efdab25774a8b0b918c2b556b90f3"
+          }
+        ]
+      }
+    },
+    {
+      "name": "many-state-number",
+      "probes": [
+        {
+          "environments": [
+            [
+              "the block 0x19 environment",
+              {
+                "BASEFEE": "0x22337ae",
+                "NUMBER": "0x19"
+              }
+            ],
+            [
+              "the block 0x1a environment",
+              {
+                "BASEFEE": "0x1dedf6e",
+                "NUMBER": "0x1a"
+              }
+            ],
+            [
+              "the head (block 0x30) environment",
+              {
+                "BASEFEE": "0x199876",
+                "NUMBER": "0x30"
+              }
+            ],
+            [
+              "the pending block 0x31 environment",
+              {
+                "BASEFEE": "0x166670",
+                "NUMBER": "0x31"
+              }
+            ]
+          ],
+          "expected": {
+            "environment": "the block 0x19 environment",
+            "state": "the block 0x19 post-state"
+          },
+          "index": 0,
+          "kind": "state",
+          "requirement": "trace_call and trace_callMany accept a block number or a block hash, as a string or an EIP-1898 object: the call runs on the selected block\u2019s post-state, in its environment.",
+          "selector": "block 0x19 by number",
+          "states": [
+            [
+              "the block 0x19 post-state",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ],
+            [
+              "the block 0x18 post-state (the block 0x19 pre-state)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000004"
+              }
+            ],
+            [
+              "the latest (block 0x30) post-state",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ]
+          ],
+          "topic": "H32",
+          "witness": {
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            },
+            "NUMBER": {
+              "word": 0
+            }
+          }
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3",
+                "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+                "gas": "0x30d40",
+                "gasPrice": "0x77359400"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          "0x19"
+        ]
+      }
+    },
+    {
+      "name": "many-state-number-object",
+      "probes": [
+        {
+          "environments": [
+            [
+              "the block 0x19 environment",
+              {
+                "BASEFEE": "0x22337ae",
+                "NUMBER": "0x19"
+              }
+            ],
+            [
+              "the block 0x1a environment",
+              {
+                "BASEFEE": "0x1dedf6e",
+                "NUMBER": "0x1a"
+              }
+            ],
+            [
+              "the head (block 0x30) environment",
+              {
+                "BASEFEE": "0x199876",
+                "NUMBER": "0x30"
+              }
+            ],
+            [
+              "the pending block 0x31 environment",
+              {
+                "BASEFEE": "0x166670",
+                "NUMBER": "0x31"
+              }
+            ]
+          ],
+          "expected": {
+            "environment": "the block 0x19 environment",
+            "state": "the block 0x19 post-state"
+          },
+          "index": 0,
+          "kind": "state",
+          "requirement": "trace_call and trace_callMany accept a block number or a block hash, as a string or an EIP-1898 object: the call runs on the selected block\u2019s post-state, in its environment.",
+          "selector": "block 0x19 as an EIP-1898 number object",
+          "states": [
+            [
+              "the block 0x19 post-state",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ],
+            [
+              "the block 0x18 post-state (the block 0x19 pre-state)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000004"
+              }
+            ],
+            [
+              "the latest (block 0x30) post-state",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ]
+          ],
+          "topic": "H32",
+          "witness": {
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            },
+            "NUMBER": {
+              "word": 0
+            }
+          }
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3",
+                "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+                "gas": "0x30d40",
+                "gasPrice": "0x77359400"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          {
+            "blockNumber": "0x19"
+          }
+        ]
+      }
+    },
+    {
+      "name": "many-state-hash",
+      "probes": [
+        {
+          "environments": [
+            [
+              "the block 0x19 environment",
+              {
+                "BASEFEE": "0x22337ae",
+                "NUMBER": "0x19"
+              }
+            ],
+            [
+              "the block 0x1a environment",
+              {
+                "BASEFEE": "0x1dedf6e",
+                "NUMBER": "0x1a"
+              }
+            ],
+            [
+              "the head (block 0x30) environment",
+              {
+                "BASEFEE": "0x199876",
+                "NUMBER": "0x30"
+              }
+            ],
+            [
+              "the pending block 0x31 environment",
+              {
+                "BASEFEE": "0x166670",
+                "NUMBER": "0x31"
+              }
+            ]
+          ],
+          "expected": {
+            "environment": "the block 0x19 environment",
+            "state": "the block 0x19 post-state"
+          },
+          "index": 0,
+          "kind": "state",
+          "requirement": "trace_call and trace_callMany accept a block number or a block hash, as a string or an EIP-1898 object: the call runs on the selected block\u2019s post-state, in its environment.",
+          "selector": "block 0x19 by hash",
+          "states": [
+            [
+              "the block 0x19 post-state",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ],
+            [
+              "the block 0x18 post-state (the block 0x19 pre-state)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000004"
+              }
+            ],
+            [
+              "the latest (block 0x30) post-state",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ]
+          ],
+          "topic": "H32",
+          "witness": {
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            },
+            "NUMBER": {
+              "word": 0
+            }
+          }
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3",
+                "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+                "gas": "0x30d40",
+                "gasPrice": "0x77359400"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          "0x55445029cff2a6e61d40e9bd8c5db22aeef3da108734b872b64aec7ffbf44733"
+        ]
+      }
+    },
+    {
+      "name": "many-state-hash-object",
+      "probes": [
+        {
+          "environments": [
+            [
+              "the block 0x19 environment",
+              {
+                "BASEFEE": "0x22337ae",
+                "NUMBER": "0x19"
+              }
+            ],
+            [
+              "the block 0x1a environment",
+              {
+                "BASEFEE": "0x1dedf6e",
+                "NUMBER": "0x1a"
+              }
+            ],
+            [
+              "the head (block 0x30) environment",
+              {
+                "BASEFEE": "0x199876",
+                "NUMBER": "0x30"
+              }
+            ],
+            [
+              "the pending block 0x31 environment",
+              {
+                "BASEFEE": "0x166670",
+                "NUMBER": "0x31"
+              }
+            ]
+          ],
+          "expected": {
+            "environment": "the block 0x19 environment",
+            "state": "the block 0x19 post-state"
+          },
+          "index": 0,
+          "kind": "state",
+          "requirement": "trace_call and trace_callMany accept a block number or a block hash, as a string or an EIP-1898 object: the call runs on the selected block\u2019s post-state, in its environment.",
+          "selector": "block 0x19 as an EIP-1898 hash object",
+          "states": [
+            [
+              "the block 0x19 post-state",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ],
+            [
+              "the block 0x18 post-state (the block 0x19 pre-state)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000004"
+              }
+            ],
+            [
+              "the latest (block 0x30) post-state",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ]
+          ],
+          "topic": "H32",
+          "witness": {
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            },
+            "NUMBER": {
+              "word": 0
+            }
+          }
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3",
+                "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+                "gas": "0x30d40",
+                "gasPrice": "0x77359400"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          {
+            "blockHash": "0x55445029cff2a6e61d40e9bd8c5db22aeef3da108734b872b64aec7ffbf44733"
+          }
+        ]
+      }
+    },
+    {
+      "name": "many-state-hash-canonical",
+      "probes": [
+        {
+          "environments": [
+            [
+              "the block 0x19 environment",
+              {
+                "BASEFEE": "0x22337ae",
+                "NUMBER": "0x19"
+              }
+            ],
+            [
+              "the block 0x1a environment",
+              {
+                "BASEFEE": "0x1dedf6e",
+                "NUMBER": "0x1a"
+              }
+            ],
+            [
+              "the head (block 0x30) environment",
+              {
+                "BASEFEE": "0x199876",
+                "NUMBER": "0x30"
+              }
+            ],
+            [
+              "the pending block 0x31 environment",
+              {
+                "BASEFEE": "0x166670",
+                "NUMBER": "0x31"
+              }
+            ]
+          ],
+          "expected": {
+            "environment": "the block 0x19 environment",
+            "state": "the block 0x19 post-state"
+          },
+          "index": 0,
+          "kind": "state",
+          "requirement": "trace_call and trace_callMany accept a block number or a block hash, as a string or an EIP-1898 object: the call runs on the selected block\u2019s post-state, in its environment.",
+          "selector": "block 0x19 by hash with requireCanonical true",
+          "states": [
+            [
+              "the block 0x19 post-state",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ],
+            [
+              "the block 0x18 post-state (the block 0x19 pre-state)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000004"
+              }
+            ],
+            [
+              "the latest (block 0x30) post-state",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ]
+          ],
+          "topic": "H32",
+          "witness": {
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            },
+            "NUMBER": {
+              "word": 0
+            }
+          }
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3",
+                "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+                "gas": "0x30d40",
+                "gasPrice": "0x77359400"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          {
+            "blockHash": "0x55445029cff2a6e61d40e9bd8c5db22aeef3da108734b872b64aec7ffbf44733",
+            "requireCanonical": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "many-state-hash-any",
+      "probes": [
+        {
+          "environments": [
+            [
+              "the block 0x19 environment",
+              {
+                "BASEFEE": "0x22337ae",
+                "NUMBER": "0x19"
+              }
+            ],
+            [
+              "the block 0x1a environment",
+              {
+                "BASEFEE": "0x1dedf6e",
+                "NUMBER": "0x1a"
+              }
+            ],
+            [
+              "the head (block 0x30) environment",
+              {
+                "BASEFEE": "0x199876",
+                "NUMBER": "0x30"
+              }
+            ],
+            [
+              "the pending block 0x31 environment",
+              {
+                "BASEFEE": "0x166670",
+                "NUMBER": "0x31"
+              }
+            ]
+          ],
+          "expected": {
+            "environment": "the block 0x19 environment",
+            "state": "the block 0x19 post-state"
+          },
+          "index": 0,
+          "kind": "state",
+          "requirement": "trace_call and trace_callMany accept a block number or a block hash, as a string or an EIP-1898 object: the call runs on the selected block\u2019s post-state, in its environment.",
+          "selector": "block 0x19 by hash with requireCanonical false",
+          "states": [
+            [
+              "the block 0x19 post-state",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000005"
+              }
+            ],
+            [
+              "the block 0x18 post-state (the block 0x19 pre-state)",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000004"
+              }
+            ],
+            [
+              "the latest (block 0x30) post-state",
+              {
+                "BALANCE": "0xc097ce7bc90715b34b9f1000000006"
+              }
+            ]
+          ],
+          "topic": "H32",
+          "witness": {
+            "BALANCE": {
+              "word": 1
+            },
+            "BASEFEE": {
+              "word": 2
+            },
+            "NUMBER": {
+              "word": 0
+            }
+          }
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3",
+                "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+                "gas": "0x30d40",
+                "gasPrice": "0x77359400"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          {
+            "blockHash": "0x55445029cff2a6e61d40e9bd8c5db22aeef3da108734b872b64aec7ffbf44733",
+            "requireCanonical": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "many-state-unknown-hash",
+      "probes": [
+        {
+          "kind": "error",
+          "required": -32001,
+          "requirement": "An unknown block hash is an error (-32001), never an execution on another block.",
+          "topic": "H06"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3",
+                "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+                "gas": "0x30d40",
+                "gasPrice": "0x77359400"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          "0x128a3820efc14eda90d8323e7ed3491cca7efdab25774a8b0b918c2b556b90f3"
+        ]
+      }
+    },
+    {
+      "name": "many-state-unknown-hash-object",
+      "probes": [
+        {
+          "kind": "error",
+          "required": -32001,
+          "requirement": "An unknown block hash is an error (-32001), never an execution on another block.",
+          "topic": "H06"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x43600052734a0f1452281bcec5bd90c3dce6162a5995bfe9df316020524860405260606000f3",
+                "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+                "gas": "0x30d40",
+                "gasPrice": "0x77359400"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          {
+            "blockHash": "0x128a3820efc14eda90d8323e7ed3491cca7efdab25774a8b0b918c2b556b90f3"
+          }
+        ]
+      }
     }
   ],
-  "description": "H12: one signed creation, valid at every block, returns NUMBER, BALANCE(0x4a0f1452281bcec5bd90c3dce6162a5995bfe9df) and BASEFEE, sent with two arguments and with latest, block 0x19 by number, hash and EIP-1898 object, and pending."
+  "description": "H12: one signed creation, valid at every block, returns NUMBER, BALANCE(0x4a0f1452281bcec5bd90c3dce6162a5995bfe9df) and BASEFEE, sent with two arguments and with latest, block 0x19 by number, hash and EIP-1898 object, and pending. H32 and H06: the same creation as an unsigned trace_call and trace_callMany item, selecting that block by number, hash and EIP-1898 object, and an unknown hash."
 }

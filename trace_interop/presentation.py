@@ -7,6 +7,7 @@ import os
 import re
 
 from .cli import write
+from .fixtures import SPEC
 from .progress import BUCKETS, bucket, pr_counts, svg, work_svg
 from .versions import lagging_development
 from .status import decision_status, harmonization_blockers, BLOCKERS, LEGEND, NATIVE_CLIENTS, REPORTED_CLIENTS, POSITIONS, NO_POSITION, POSITION_LEGEND, check_positions, client_positions, position_source
@@ -172,8 +173,9 @@ def timestamp(value):
 
 def check_fixes(fixes, decisions, families):
     """Validate related PRs, their edges and the library graph against the ledger and client families, and label them."""
+    # A PR that reaches several clients is listed once for each, with that client's decisions, cases and uptake.
     urls = [pr['url'] for pr in fixes['prs']]
-    if len(urls) != len(set(urls)):
+    if len(fixes['prs']) != len({(pr['url'], pr['client']) for pr in fixes['prs']}):
         raise ValueError('duplicate fix PR')
     for repo, library in fixes.get('libraries', {}).items():
         if not library['crates'] or repo in library['consumers'] or not {repo, *library['consumers']} <= set(fixes['repositories']):
@@ -354,7 +356,7 @@ def fixes_page(fixes, root, parent, clients):
     text = ('# Client fixes\n\n'
             f'Upstream PRs for the measured differences, and how far each has travelled toward a verified build. Status checked **{fixes["checked_at"]}**. '
             'Generated from [fixes.json](../decisions/fixes.json); `uv run python scripts/refresh_fixes.py` refreshes its PR states and uptake facts.\n\n'
-            'A library PR is **released** in the first tag containing it at each library hop, and **in client** from the commit where the client’s default-branch `Cargo.lock` first pins that release. '
+            'A library PR that reaches several clients is listed under each, with that client’s own stages. A library PR is **released** in the first tag containing it at each library hop, and **in client** from the commit where the client’s default-branch `Cargo.lock` first pins that release. '
             'Any PR is **in measured build** once a build the current reports assess contains it (its commit, a listed backport of it, a copy of either in a release history that was rewritten, or its lockfile), and **verified** once that build agrees on every decision the PR fully covers, or on its listed `verified_cases`. '
             f'A PR that covers only part of its decisions needs `verified_cases` to be confirmed: **{sum(pr["state"] == "merged" and bool(pr["decisions"]) and not verifiable(pr) for pr in fixes["prs"])}** merged PRs list none yet and show **no cases**; '
             'a PR with no decision (tests, tooling, refactors) shows **n/a**. '
@@ -366,7 +368,7 @@ def fixes_page(fixes, root, parent, clients):
         if not section:
             continue
         text += f'## {clients[f]["name"]}\n\n' if f else '## Specifications, tests and other repositories\n\nNo measured build consumes these repositories.\n\n'
-        text += fixes_graph(section, prs, names)
+        text += fixes_graph(section, prs | {pr['url']: pr for pr in section}, names)
         text += table(['PR', 'Change', 'Decisions', 'Merged', 'Released', 'In client', 'In measured build', 'Verified'], [
             [f'[{pr["label"]}]({pr["url"]})' + (' (draft)' if pr['draft'] else ''), fix_change(pr, prs),
              ', '.join(f'[{t}]({relative(root/"reports/decisions"/(t + ".md"), parent)})' + (' (partial)' if t in pr.get('partial', []) else '')
@@ -575,6 +577,27 @@ def fixtures_page(summary, folder, editorial, revisions, output):
         [f'[{fixture}]({spec["repository"]}/blob/{spec["commit"]}/tests/{fixture}.io)']
         + ['❌' if fixture in summary['builds'][c]['failed'] else '✅' for c in builds] for fixture in summary['fixtures']])
     return text
+
+
+def finish_lines(statuses, converged, fixes, replay):
+    """The project's three finish lines and where each stands; `replay` is the selected fixture replay summary, if any."""
+    total = len(statuses)
+    harmonized = [status for status in statuses.values() if 'Harmonized' in status]
+    drafts = ' and '.join(f'[{pr["label"]}]({pr["url"]}) is {pr["state"]}' for pr in fixes['prs'] if pr['url'].startswith(SPEC + '/'))
+    shipped = ''
+    if replay:
+        releases = [build['passed'] for name, build in replay['builds'].items() if name.endswith('_release')]
+        shipped = (f' {sum(passed == len(replay["fixtures"]) for passed in releases)} of {len(releases)} replayed stable releases pass all '
+                   f'{len(replay["fixtures"])} [upstream fixtures](fixtures.md).')
+    return ('## Finish lines\n\nThe project has three finish lines, measured separately. The progress count above is none of them: it counts '
+            'each client’s decisions one by one, on the cases that were captured.\n\n' + table(['Finish line', 'Reached when', 'Now'], [
+                ['**Standardized**', 'The specification is accepted, with a reviewed contract and upstream fixtures anyone can regenerate.',
+                 f'{len(converged)} of {total} decisions have a converged policy' + (f'; {drafts}.' if drafts else '.')],
+                ['**Implemented**', 'Every mandatory rule has an executable check, and the development builds of Besu, Erigon, Nethermind and Reth pass it.',
+                 f'{len(harmonized)} of {total} decisions are [harmonized](../decisions/README.md#status-key) on the development builds. '
+                 'The [coverage backlog](../docs/coverage-backlog.md) lists the rules without a case.'],
+                ['**Shipped**', 'Stable releases pass the contract and the upstream Hive suite, with their remaining limits documented.',
+                 f'{sum(status.endswith("stable") for status in harmonized)} of {total} decisions are harmonized on the stable releases.' + shipped]]))
 
 
 def tables_page(tables, lock):
@@ -983,6 +1006,8 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
     else:
         (output/'progress.svg').unlink(missing_ok=True)
         (output/'progress.json').unlink(missing_ok=True)
+    replay = json.loads((root/selection['fixtures']/'summary.json').read_text()) if selection.get('fixtures') else None
+    text += finish_lines(statuses, converged, fixes, replay)
     text += '## Start with your client\n\n'
     text += table(['Client', 'Main review areas'], [[f'[{editorial["clients"][f]["name"]}](clients/{f}.md)', editorial['clients'][f]['summary']] for f in families])
     text += '## Decisions to review\n\n'

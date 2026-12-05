@@ -269,7 +269,7 @@ pr = "https://github.com/ethereum/hive/pull/1682"
 locked_until = ["geth"]
 label = "generating"
 url = "https://github.com/lightclient/rpctestgen"
-text = "execution-apis generates its test fixtures by running rpctestgen against Geth on the repository’s own chain. They generate from Geth master since the namespace merged, and are done once Hive enables the namespace on its Geth image (hive#1682)."
+text = "execution-apis generates its test fixtures by running rpctestgen against Geth on the repository’s own chain. They generate from Geth master since the namespace merged, and Hive enables the namespace on its Geth image (hive#1682), so its simulator can replay them."
 
 [[node]]
 id = "specmerge"
@@ -299,6 +299,7 @@ requires = ["specmerge", "reth-st", "erigon-st", "nethermind-st", "besu-st"]
 actor = "lightclient"
 status = "active"
 locked_until = ["specmerge"]
+replay = { build = "release", label = "stable releases pass every fixture" }
 url = "https://github.com/ethereum/hive"
 tag = "Fixtures replayed against every client. Stable releases must pass."
 text = "Hive’s rpc-compat simulator replays the execution-apis fixtures against client images, so stable releases have to pass. Consumers can then drop their per-client workarounds."

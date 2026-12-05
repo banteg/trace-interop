@@ -28,7 +28,8 @@ def tree():
                      node('geth', [1, 1], critical=True, pr=GETH),
                      node('fixtures', [2, 1], critical=True, requires=['geth'], done_with='spec', locked_until=['geth'], label='generating'),
                      node('spec', [3, 1], critical=True, requires=['fixtures'], pr=SPEC, locked_until=['fixtures'], progress='converged'),
-                     node('hive', [4, 1], critical=True, requires=['spec', 'rel'], status='active', locked_until=['spec'])]}
+                     node('hive', [4, 1], critical=True, requires=['spec', 'rel'], status='active', locked_until=['spec'],
+                          replay={'build': 'release', 'label': 'releases pass'})]}
 
 
 def tracker(dev=30, release=30, counts=SETTLED, lib=('merged',), geth='open', spec='open'):
@@ -41,7 +42,9 @@ def tracker(dev=30, release=30, counts=SETTLED, lib=('merged',), geth='open', sp
                       'prs': [pr(f'https://github.com/org/lib/pull/{i}', state) for i, state in enumerate(lib)]
                              + [pr(GETH, geth), pr(SPEC, spec)]},
             'status': {'H01': {'policy': 'converged'}, 'H02': {'policy': 'under_review'}},
-            'captured': '2026-10-02'}
+            'captured': '2026-10-02',
+            'fixtures': {'fixtures': ['trace_get/root', 'trace_get/child'],
+                         'builds': {'x_release': {'passed': 1, 'failed': ['trace_get/child']}, 'x_development': {'passed': 2, 'failed': []}}}}
 
 
 def states(data):
@@ -108,6 +111,12 @@ class TechTreeTests(unittest.TestCase):
                          {'fixtures': 'done', 'spec': 'done', 'hive': 'active'})
         self.assertEqual(states(merged)['spec'][1], '1/33 converged')
         self.assertEqual(merged['researching'], 'hive')
+
+    def test_hive_counts_the_releases_that_pass_every_replayed_fixture(self):
+        hive = lambda **files: next(n for n in tech_tree.build(tree(), **tracker() | files)['nodes'] if n['id'] == 'hive')
+        self.assertEqual(hive()['progress'], [0, 1, 'releases pass'])
+        self.assertEqual(hive()['summary'], 'Of the draft’s 2 fixtures, X 1.9.0 passes 1.')
+        self.assertIsNone(hive(fixtures=None)['progress'])
 
     def test_medals_follow_the_date_each_dev_build_was_done(self):
         t = tree()

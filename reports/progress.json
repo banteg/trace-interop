@@ -162,8 +162,8 @@
       "client": "anvil",
       "counts": {
         "agree": 20,
-        "converged": 2,
-        "fix": 0,
+        "converged": 1,
+        "fix": 1,
         "policy": 0,
         "review": 0,
         "unmeasured": 11
@@ -171,8 +171,8 @@
       "dev_only": 0,
       "name": "Anvil",
       "prs": {
-        "merged": 17,
-        "open": 1
+        "merged": 19,
+        "open": 4
       }
     }
   ],

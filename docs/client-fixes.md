@@ -2,12 +2,36 @@
 
 Upstream PRs for the measured differences, and how far each has travelled toward a verified build. Status checked **2026-12-05**. Generated from [fixes.json](../decisions/fixes.json); `uv run python scripts/refresh_fixes.py` refreshes its PR states and uptake facts.
 
-A library PR is **released** in the first tag containing it at each library hop, and **in client** from the commit where the client’s default-branch `Cargo.lock` first pins that release. Any PR is **in measured build** once a build the current reports assess contains it (its commit, a listed backport of it, a copy of either in a release history that was rewritten, or its lockfile), and **verified** once that build agrees on every decision the PR fully covers, or on its listed `verified_cases`. A PR that covers only part of its decisions needs `verified_cases` to be confirmed: **10** merged PRs list none yet and show **no cases**; a PR with no decision (tests, tooling, refactors) shows **n/a**. Until a non-partial PR is in a build, reports show 🛠️ Fix submitted instead of ⚠️, ⛔ or 🟡 for that build and decision; partial PRs are linked without replacing them. Diagrams show the remaining steps: PRs not yet in any measured build, with the prerequisites and release and bump steps they still wait on; dashed steps are pending, and a client with nothing left has none.
+A library PR that reaches several clients is listed under each, with that client’s own stages. A library PR is **released** in the first tag containing it at each library hop, and **in client** from the commit where the client’s default-branch `Cargo.lock` first pins that release. Any PR is **in measured build** once a build the current reports assess contains it (its commit, a listed backport of it, a copy of either in a release history that was rewritten, or its lockfile), and **verified** once that build agrees on every decision the PR fully covers, or on its listed `verified_cases`. A PR that covers only part of its decisions needs `verified_cases` to be confirmed: **10** merged PRs list none yet and show **no cases**; a PR with no decision (tests, tooling, refactors) shows **n/a**. Until a non-partial PR is in a build, reports show 🛠️ Fix submitted instead of ⚠️, ⛔ or 🟡 for that build and decision; partial PRs are linked without replacing them. Diagrams show the remaining steps: PRs not yet in any measured build, with the prerequisites and release and bump steps they still wait on; dashed steps are pending, and a client with nothing left has none.
 
 ## Anvil
 
+```mermaid
+flowchart LR
+  Alloy_4442["Alloy #4442"]:::open
+  Alloy_4588["Alloy #4588"]:::open
+  next_Alloy_release(["next Alloy release"]):::pending
+  Foundry_takes_next_Alloy_release[["Foundry takes next Alloy release"]]:::pending
+  evm2_876["evm2 #876"]:::open
+  next_evm2_release(["next evm2 release"]):::pending
+  Foundry_takes_next_evm2_release[["Foundry takes next evm2 release"]]:::pending
+  Alloy_4442 -. conflicts .- Alloy_4588
+  Alloy_4442 -.-> next_Alloy_release
+  next_Alloy_release -.-> Foundry_takes_next_Alloy_release
+  Alloy_4588 -.-> next_Alloy_release
+  evm2_876 -.-> next_evm2_release
+  next_evm2_release -.-> Foundry_takes_next_evm2_release
+  classDef open fill:#f6f8fa,stroke:#8c959f,color:#1f2328
+  classDef pending fill:#ffffff,stroke:#8c959f,stroke-dasharray:4 3,color:#57606a
+```
+
 | PR | Change | Decisions | Merged | Released | In client | In measured build | Verified |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| [Alloy #4257](https://github.com/alloy-rs/alloy/pull/4257) | Treat null trace filter members as omitted; Anvil parses trace_filter params into the same TraceFilter, so the fix reaches it with the Alloy release its lockfile pins | [H04](../reports/decisions/H04.md) | 2026-09-26 | [Alloy v2.6.0](https://github.com/alloy-rs/alloy/tree/v2.6.0) | [2026-11-16](https://github.com/foundry-rs/foundry/commit/a83587005b032448230525cc70faa47e9202d80c) | dev, stable | dev, stable |
+| [Alloy #4274](https://github.com/alloy-rs/alloy/pull/4274) | Add blockHash to TraceFilter; The member Anvil parses; selecting the block it names is foundry#17360 | [H33](../reports/decisions/H33.md) (partial) | 2026-10-01 | [Alloy v2.6.0](https://github.com/alloy-rs/alloy/tree/v2.6.0) | [2026-11-16](https://github.com/foundry-rs/foundry/commit/a83587005b032448230525cc70faa47e9202d80c) | dev, stable | dev, stable |
+| [Alloy #4442](https://github.com/alloy-rs/alloy/pull/4442) | Accept block tags in TraceFilter bounds; Anvil rejects the tags while parsing into this type; its handler is foundry#18753 · conflicts with Alloy #4588 | [H32](../reports/decisions/H32.md) (partial) | — | — | — | — | — |
+| [Alloy #4588](https://github.com/alloy-rs/alloy/pull/4588) | Add TraceFilterRequest for tagged bounds; by mattsse: the non-breaking request type foundry#18753 can build on instead of alloy#4442 · conflicts with Alloy #4442 | [H32](../reports/decisions/H32.md) (partial) | — | — | — | — | — |
+| [evm2 #876](https://github.com/alloy-rs/evm2/pull/876) | Include forwarded gas in parity create step cost; Anvil runs the same evm2 Parity inspector as Reth and differs on the same five cases: its CREATE step costs leave out the forwarded gas | [H20](../reports/decisions/H20.md) | — | — | — | — | — |
 | [Foundry #17089](https://github.com/foundry-rs/foundry/pull/17089) | Return null from trace_transaction for an unknown hash; moves [] to the draft's null; the null-versus-error choice for missing transactions is diverging (H06) | [H06](../reports/decisions/H06.md) (partial) | 2026-09-27 | — | — | dev, stable | dev, stable |
 | [Foundry #17106](https://github.com/foundry-rs/foundry/pull/17106) | Mark created accounts as added in trace statediff; absent accounts read as absent for the state-diff builder, fixing born-account markers and temporary-account deaths since revm-inspectors 0.44.0 | [H17](../reports/decisions/H17.md), [H26](../reports/decisions/H26.md) | 2026-10-01 | — | — | dev, stable | — |
 | [Foundry #17301](https://github.com/foundry-rs/foundry/pull/17301) | Include transactionHash in trace_replayTransaction; returns the TraceResultsWithTransactionHash envelope block replays already use, as Reth does since 2.7.0 | [H07](../reports/decisions/H07.md) | 2026-10-04 | — | — | dev, stable | dev, stable |

@@ -64,7 +64,7 @@
     "../evidence/2026-11-25/eval/preflight.json": "cdf28ccb4a87cd514239b3067f79d3ddbcbb89f9e350c1597bdd7d678eda72eb"
   },
   "sources": {
-    "decisions/fixes.json": "f27ec41ccbfd67fdfa2f8552ff10321548da97fe281aa0da82ae06f5b89c743c",
+    "decisions/fixes.json": "8dfcfaa6cbfc434b493c305ef2854fac81ff0c476e5361e7c71874865334a2eb",
     "decisions/impact.json": "940bc48aaf5d426c8e096a6a50b2be49c8fa37ace8aa5f698fdf6ce8129193e6",
     "decisions/laws.json": "c79e14e5b6df5261788461f231f8e8a66f803356a8b76026b8df52c89ee016ff",
     "decisions/ledger.json": "4f815ad655f9fb048e5eab22e1524f34b3da6fb0fed2aba161cc807db1333855",
@@ -85,7 +85,7 @@
     "trace_interop/laws.py": "1b9a6a9ed0c16dd7bc99e1283b3b02aec12b2a672c2c30764ec97054635cf8e7",
     "trace_interop/mined_probes.py": "db84258dba01db4b114703eaef8953e0bd6d0c46c60ca7d5c6ffa268c176568b",
     "trace_interop/oracles.py": "807436d605622ba7e480941d76d8840dc7803cdd8a4dc46f326130a12874523a",
-    "trace_interop/presentation.py": "cf3e29dffe1b54fde10cfa9c27b86d7171fec683e8b106c830b116d0b698bee9",
+    "trace_interop/presentation.py": "05b0aa9b98e566e5e6020a240e160d0d14125e18794c5ea5a004eecece4d47a2",
     "trace_interop/probes.py": "3ebcc9c562175611e7fb14ccc4a1fde0b05618c1c6e5e24134405c1cf8b925b1",
     "trace_interop/report.py": "23e36a00268f23366e72fb9706c48d144dcb0db6ce96fd88158d3a33e42600d1",
     "trace_interop/rules.py": "cb40a92eb677dddb4f6d204acd29b1c170606fc97923c9b289cfb125f5c6905f",

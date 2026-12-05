@@ -1,7 +1,8 @@
 """Build the trace_* tech tree page from site/tech-tree/tree.toml and the tracker.
 
 tree.toml holds the layout and wording; every number and state comes from the tracker:
-reports/progress.json (client builds), decisions/fixes.json (PR states) and decisions/status.json (policy).
+reports/progress.json (client builds), decisions/fixes.json (PR states), decisions/status.json (policy) and the
+fixture replay that reports.lock.json selects (the draft's fixtures in upstream Hive).
 The page is site/tech-tree/index.html with that data embedded, written to site/dist/index.html.
 Standard library only, so Cloudflare's build image runs it without installing the project.
 """
@@ -64,7 +65,17 @@ def pr_facts(spec, prs):
     return {'status': 'active', 'label': 'draft PR' if pr['draft'] else 'open PR'}
 
 
-def build(tree, progress, fixes, status, captured):
+def replay_facts(spec, fixtures, clients):
+    """How many of the draft's fixtures each replayed build of the node's channel passes in upstream Hive."""
+    total, channel = len(fixtures['fixtures']), spec['replay']['build']
+    passed = {name.rsplit('_', 1)[0]: build['passed'] for name, build in fixtures['builds'].items() if name.endswith('_' + channel)}
+    versions = {client: clients[client]['builds'][channel]['build'][0].split(' · ')[0] for client in passed}
+    return {'progress': [sum(count == total for count in passed.values()), len(passed), spec['replay']['label']],
+            'summary': f'Of the draft’s {total} fixtures, ' + ', '.join(
+                f'{clients[client]["name"]} {versions[client]} passes {count}' for client, count in sorted(passed.items(), key=lambda item: -item[1])) + '.'}
+
+
+def build(tree, progress, fixes, status, captured, fixtures):
     """The page data: tree.toml's nodes with states, labels, progress and PR counts from the tracker."""
     decisions = progress['decisions']
     clients = {client['client']: client for client in progress['clients']}
@@ -85,6 +96,8 @@ def build(tree, progress, fixes, status, captured):
             node |= library_facts(spec, prs)
         elif 'pr' in spec:
             node |= pr_facts(spec, prs)
+        if 'replay' in spec and fixtures:
+            node |= replay_facts(spec, fixtures, clients)
         if spec.get('progress') == 'converged':
             node |= {'progress': [converged, decisions, 'decisions converged'], 'label': f'{converged}/{decisions} converged',
                      'summary': f'{converged} of {decisions} decisions have converged on a policy.'}
@@ -110,6 +123,7 @@ def build(tree, progress, fixes, status, captured):
         researching['now'] = True
 
     clients = progress['clients']
+    states = {pr['url']: pr['state'] for pr in fixes['prs']}  # a PR listed for several clients counts once
     return {
         'decisions': decisions,
         'captured': captured,
@@ -117,8 +131,8 @@ def build(tree, progress, fixes, status, captured):
         'researching': researching and researching['id'],
         'totals': {'agree': sum(client['builds']['development']['agree'] for client in clients),
                    'of': len(clients) * decisions,
-                   'merged': sum(pr['state'] == 'merged' for pr in fixes['prs']),
-                   'open': sum(pr['state'] == 'open' for pr in fixes['prs']),
+                   'merged': sum(state == 'merged' for state in states.values()),
+                   'open': sum(state == 'open' for state in states.values()),
                    'clients': [client['name'] for client in clients]},
         'layout': tree['layout'],
         'eras': tree['era'],
@@ -134,12 +148,14 @@ def build(tree, progress, fixes, status, captured):
 def load(root=ROOT):
     """The tracker files the page reads, as build() arguments."""
     read = lambda path: json.loads((root/path).read_text())
-    matrix = read('reports.lock.json')['matrix']
+    selection = read('reports.lock.json')
+    matrix = selection['matrix']
     return {'tree': tomllib.loads((root/'site/tech-tree/tree.toml').read_text()),
             'progress': read('reports/progress.json'),
             'fixes': read('decisions/fixes.json'),
             'status': read('decisions/status.json'),
-            'captured': read(f'{matrix}/preflight.json')['checked_at'][:10]}
+            'captured': read(f'{matrix}/preflight.json')['checked_at'][:10],
+            'fixtures': read(f'{selection["fixtures"]}/summary.json') if 'fixtures' in selection else None}
 
 
 def render(data, template):

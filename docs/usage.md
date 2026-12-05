@@ -293,7 +293,8 @@ assertion updates and regenerated reports together.
 
 [`decisions/fixes.json`](../decisions/fixes.json) lists related PRs with their client family
 (`null` for specification, test-suite and other repositories no measured build consumes) and the
-decisions they address. List a decision under `partial` as well when the PR leaves part of that
+decisions they address. A library PR that reaches several clients has one entry per client, each
+with that client’s decisions, cases and uptake. List a decision under `partial` as well when the PR leaves part of that
 client’s measured difference unaddressed. `depends_on` lists prerequisite or stacked PRs and
 `conflicts_with` PRs that cannot both merge as written (recorded on both sides); both must name
 PRs in the file, and dependencies may not form a cycle. `libraries` maps each library repository

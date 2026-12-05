@@ -1,5 +1,5 @@
 """Submitted fixes mark measured differences in the reports; they never replace the captured checks."""
-from collections import defaultdict
+from collections import Counter, defaultdict
 import contextlib
 from datetime import date, datetime
 import importlib.util
@@ -54,8 +54,8 @@ class FixCatalogTests(unittest.TestCase):
     def test_catalog_matches_ledger_and_client_families(self):
         fixes = json.loads((ROOT/'decisions/fixes.json').read_text())
         date.fromisoformat(fixes['checked_at'])
-        urls = [pr['url'] for pr in fixes['prs']]
-        self.assertEqual(len(urls), len(set(urls)))
+        entries = [(pr['url'], pr['client']) for pr in fixes['prs']]
+        self.assertEqual(len(entries), len(set(entries)))
         for pr in fixes['prs']:
             with self.subTest(pr=pr['url']):
                 self.assertLessEqual({'url', 'title', 'client', 'decisions', 'state', 'draft', 'merged_at'}, set(pr))
@@ -180,6 +180,14 @@ class FixSubmittedTests(unittest.TestCase):
         self.assertTrue(self.verdict(DIFFERS, fixes, client='reth_release').startswith('🛠️ Fix submitted: [revm-inspectors #1]'))
         self.assertEqual(self.verdict(DIFFERS, fixes, client='reth_development'), '⚠️ Differs')
 
+    def test_library_fix_listed_for_each_client_it_reaches_marks_each(self):
+        fixes = catalog(library(INSPECTORS), library(INSPECTORS, client='anvil'))
+        for client in ['reth_development', 'anvil_development']:
+            self.assertTrue(self.verdict(DIFFERS, fixes, client=client).startswith('🛠️ Fix submitted: [revm-inspectors #1]'))
+        self.assertEqual(self.verdict(DIFFERS, fixes), '⚠️ Differs')
+        with self.assertRaises(ValueError):
+            catalog(library(INSPECTORS), library(INSPECTORS))
+
     def test_other_outcomes_clients_decisions_and_closed_prs_are_unchanged(self):
         fixes = catalog({})
         self.assertEqual(self.verdict([{'status': 'matches'}], fixes), '✅ Checked cases agree')
@@ -269,8 +277,9 @@ class FixesPageTests(unittest.TestCase):
             save(Path(tmp)/'client-fixes.md', fixes_page(fixes, ROOT, ROOT/'docs', FAMILIES))
             expected = (Path(tmp)/'client-fixes.md').read_text()
         self.assertEqual((ROOT/'docs/client-fixes.md').read_text(), expected)
-        for pr in fixes['prs']:
-            self.assertEqual(expected.count(f']({pr["url"]})'), 1, pr['url'])
+        listed = Counter(pr['url'] for pr in fixes['prs'])
+        for url, clients in listed.items():
+            self.assertEqual(expected.count(f']({url})'), clients, url)
 
 
 def lock(**crates):

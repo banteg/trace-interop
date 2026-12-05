@@ -1239,6 +1239,39 @@
       }
     },
     {
+      "url": "https://github.com/alloy-rs/alloy/pull/4257",
+      "title": "fix(rpc-types-trace): treat null trace filter members as omitted",
+      "client": "anvil",
+      "decisions": [
+        "H04"
+      ],
+      "state": "merged",
+      "draft": false,
+      "merged_at": "2026-09-26T09:09:53Z",
+      "note": "Anvil parses trace_filter params into the same TraceFilter, so the fix reaches it with the Alloy release its lockfile pins",
+      "uptake": {
+        "merge_commit": "38592dd503a43688d538e785aed138c89a510957",
+        "releases": [
+          {
+            "repo": "alloy-rs/alloy",
+            "tag": "v2.6.0",
+            "date": "2026-11-16T14:27:43Z",
+            "crates": {
+              "alloy-rpc-types-trace": "2.6.0"
+            }
+          }
+        ],
+        "client": {
+          "commit": "a83587005b032448230525cc70faa47e9202d80c",
+          "date": "2026-11-16T20:48:59Z"
+        },
+        "builds": {
+          "ff1ee578073c301ffef8b8c69eb8e2a15856d052": true,
+          "7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378": true
+        }
+      }
+    },
+    {
       "url": "https://github.com/erigontech/erigon/pull/24334",
       "title": "fix(rpc/jsonrpc): treat explicit null as omitted in trace_call data/input and trace_filter mode",
       "client": "erigon",
@@ -2899,6 +2932,46 @@
       }
     },
     {
+      "url": "https://github.com/alloy-rs/alloy/pull/4274",
+      "title": "feat(rpc-types-trace): add blockHash to TraceFilter",
+      "client": "anvil",
+      "decisions": [
+        "H33"
+      ],
+      "partial": [
+        "H33"
+      ],
+      "verified_cases": [
+        "h30/filter-blockhash-null",
+        "h30/filter-blockhash-null-bounds"
+      ],
+      "state": "merged",
+      "draft": false,
+      "merged_at": "2026-10-01T12:10:13Z",
+      "note": "The member Anvil parses; selecting the block it names is foundry#17360",
+      "uptake": {
+        "merge_commit": "9efe110486c1a6b285960f78188886ce778d6435",
+        "releases": [
+          {
+            "repo": "alloy-rs/alloy",
+            "tag": "v2.6.0",
+            "date": "2026-11-16T14:27:43Z",
+            "crates": {
+              "alloy-rpc-types-trace": "2.6.0"
+            }
+          }
+        ],
+        "client": {
+          "commit": "a83587005b032448230525cc70faa47e9202d80c",
+          "date": "2026-11-16T20:48:59Z"
+        },
+        "builds": {
+          "ff1ee578073c301ffef8b8c69eb8e2a15856d052": true,
+          "7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378": true
+        }
+      }
+    },
+    {
       "url": "https://github.com/besu-eth/besu/pull/11407",
       "title": "fix(rpc): select exactly the blockHash block in trace_filter",
       "client": "besu",
@@ -3660,6 +3733,24 @@
       ]
     },
     {
+      "url": "https://github.com/alloy-rs/alloy/pull/4442",
+      "title": "feat(rpc-types-trace)!: accept block tags in TraceFilter bounds",
+      "client": "anvil",
+      "decisions": [
+        "H32"
+      ],
+      "partial": [
+        "H32"
+      ],
+      "state": "open",
+      "draft": false,
+      "merged_at": null,
+      "note": "Anvil rejects the tags while parsing into this type; its handler is foundry#18753",
+      "conflicts_with": [
+        "https://github.com/alloy-rs/alloy/pull/4588"
+      ]
+    },
+    {
       "url": "https://github.com/paradigmxyz/reth/pull/28105",
       "title": "fix(rpc): require hex quantities in trace_get paths",
       "client": "reth",
@@ -3739,6 +3830,18 @@
       "draft": false,
       "merged_at": null,
       "note": "evm2#744 (mattsse, merged 2026-10-29) made the step cost follow geth: CALL costs include the forwarded gas, CREATE costs leave it out in both struct logs and vmTrace; reworked on 2026-11-01 so the parity builder adds the child gas limit to a CREATE/CREATE2 cost (also after a failed precheck) and pairs steps only with children of their kind; Reth 2.10.1's pinned evm2 does not include #744, so its root CALL still costs 9,396 instead of 71,624; the Reth nightly 5efe80f5 takes evm2 past #744 and reports 71,624, while its CREATE still costs 32,002 instead of 480,269; Anvil consumes the same evm2 inspectors through Foundry, so the fix reaches both"
+    },
+    {
+      "url": "https://github.com/alloy-rs/evm2/pull/876",
+      "title": "fix(inspectors): include forwarded gas in parity create step cost",
+      "client": "anvil",
+      "decisions": [
+        "H20"
+      ],
+      "state": "open",
+      "draft": false,
+      "merged_at": null,
+      "note": "Anvil runs the same evm2 Parity inspector as Reth and differs on the same five cases: its CREATE step costs leave out the forwarded gas"
     },
     {
       "url": "https://github.com/paradigmxyz/reth/pull/28227",
@@ -3917,6 +4020,24 @@
       ]
     },
     {
+      "url": "https://github.com/alloy-rs/alloy/pull/4588",
+      "title": "feat(rpc-types-trace): add TraceFilterRequest for tagged bounds",
+      "client": "anvil",
+      "decisions": [
+        "H32"
+      ],
+      "partial": [
+        "H32"
+      ],
+      "state": "open",
+      "draft": false,
+      "merged_at": null,
+      "note": "by mattsse: the non-breaking request type foundry#18753 can build on instead of alloy#4442",
+      "conflicts_with": [
+        "https://github.com/alloy-rs/alloy/pull/4442"
+      ]
+    },
+    {
       "url": "https://github.com/paradigmxyz/reth/pull/28776",
       "title": "feat(rpc): accept block tags in trace_filter bounds",
       "client": "reth",
@@ -3957,18 +4078,18 @@
       "state": "merged",
       "draft": false,
       "merged_at": "2026-11-26T15:27:01Z",
+      "verified_cases": [
+        "h30/filter-blockhash",
+        "h30/filter-blockhash-and-range",
+        "h30/filter-blockhash-unknown"
+      ],
       "uptake": {
         "merge_commit": "88d66fd0fb699793c90083b6f5c96a8e5738534c",
         "builds": {
           "ff1ee578073c301ffef8b8c69eb8e2a15856d052": true,
           "7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378": true
         }
-      },
-      "verified_cases": [
-        "h30/filter-blockhash",
-        "h30/filter-blockhash-and-range",
-        "h30/filter-blockhash-unknown"
-      ]
+      }
     },
     {
       "url": "https://github.com/erigontech/erigon/pull/27346",

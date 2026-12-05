@@ -8,7 +8,7 @@ For verdicts that changed since the last capture, see [changes since the previou
 
 ## Progress
 
-Across the Besu, Erigon, Nethermind, Reth and Anvil development builds, **132 of 165** client decisions agree with the draft (+4 since the previous capture). 3 more have a submitted fix, and **16 differ with no fix yet**: 16 on converged decisions and 0 on decisions still under review. 6 agreements are in development builds but not yet in a stable release.
+Across the Besu, Erigon, Nethermind, Reth and Anvil development builds, **132 of 165** client decisions agree with the draft (+4 since the previous capture). 4 more have a submitted fix, and **15 differ with no fix yet**: 15 on converged decisions and 0 on decisions still under review. 6 agreements are in development builds but not yet in a stable release.
 
 ![Decision outcomes per client development build](progress.svg)
 
@@ -18,9 +18,19 @@ Across the Besu, Erigon, Nethermind, Reth and Anvil development builds, **132 of
 | [Erigon](clients/erigon.md) | 3.10.0-dev · b7164237 | 32 (+3) | 0 | 0 | 0 | 0 | 1 | 1 | 28 / 1 |
 | [Nethermind](clients/nethermind.md) | 2.4.0-preview · 7f868247 | 30 | 0 | 2 | 0 | 0 | 1 | 0 | 51 / 0 |
 | [Reth](clients/reth.md) | 2.11.0 · e8dbfd2f | 29 (+1) | 1 | 3 | 0 | 0 | 0 | 4 | 28 / 8 |
-| [Anvil](clients/anvil.md) | 1.10.2-nightly · ff1ee578 | 20 | 0 | 2 | 0 | 0 | 11 | 0 | 17 / 1 |
+| [Anvil](clients/anvil.md) | 1.10.2-nightly · ff1ee578 | 20 | 1 | 1 | 0 | 0 | 11 | 0 | 19 / 4 |
 
 Each client has one outcome per decision on its development build. A difference with no submitted fix is the rough measure of pending work; one decision can need several changes, and a PR can cover part of a decision or several. “Converged” and “under review” refer to the decision’s policy status. “In dev, not stable” counts agreements that the stable release does not share yet. Fix PRs are upstream PRs attributed to the client, including its libraries; closed PRs are excluded. Geth is built from master, where the namespace is merged and unreleased; it was written against the draft and is not counted. Anvil, Foundry’s development node, is captured by replaying the fixture chains, so its fork-transition and reorg scenarios stay unmeasured. [Status key](technical.md#test-status-key) · [Policy status](../decisions/README.md#status-key)
+
+## Finish lines
+
+The project has three finish lines, measured separately. The progress count above is none of them: it counts each client’s decisions one by one, on the cases that were captured.
+
+| Finish line | Reached when | Now |
+| --- | --- | --- |
+| **Standardized** | The specification is accepted, with a reviewed contract and upstream fixtures anyone can regenerate. | 33 of 33 decisions have a converged policy; [execution-apis #895](https://github.com/ethereum/execution-apis/pull/895) is open. |
+| **Implemented** | Every mandatory rule has an executable check, and the development builds of Besu, Erigon, Nethermind and Reth pass it. | 5 of 33 decisions are [harmonized](../decisions/README.md#status-key) on the development builds. The [coverage backlog](../docs/coverage-backlog.md) lists the rules without a case. |
+| **Shipped** | Stable releases pass the contract and the upstream Hive suite, with their remaining limits documented. | 5 of 33 decisions are harmonized on the stable releases. 0 of 4 replayed stable releases pass all 25 [upstream fixtures](fixtures.md). |
 
 ## Start with your client
 

@@ -1,7 +1,8 @@
 """Refresh PR states and uptake facts in decisions/fixes.json from GitHub; report generation stays offline.
 
 Editorial fields (client, decisions, partial, depends_on, conflicts_with, verified_cases, backports, note) are kept as
-written. `uptake` is rewritten for every merged PR with a client, from these facts:
+written. A PR listed for several clients has one entry per client, each with its own uptake. `uptake` is rewritten
+for every merged PR with a client, from these facts:
 
 - merge_commit: the PR's merge commit, and `via`, the PR whose branch it merged into, if any: its changes reach
   the default branch through that PR's merge, which then stands in for its own below.

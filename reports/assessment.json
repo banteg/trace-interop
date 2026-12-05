@@ -75,7 +75,7 @@
     "pyproject.toml": "43fa1750f8f9920be91a4599e200b3d282c7b13f357c250cf40dd7c5624cb49b",
     "reports.lock.json": "889a733d7e2a16f335bed7a8d4d4888467c47e094c2276cfd32dec5140eac26b",
     "scripts/run_matrix.py": "1f56e061856f852654fdc5dc0fbc0802db4933539d1bfcbc437b5d064ffb1e70",
-    "spec.lock.json": "d15fae02a209830ef1f97cb41a2e7b4be7358639b18f2215204b929036f0b572",
+    "spec.lock.json": "c2d222a34b9f96d60b7a2aaeffdf92d34f4df6870b3d1511be5e749fde875ee0",
     "trace_interop/chain_model.py": "1a7e63616e5ab0d63269ecad668d1e279d2397485f84e0e85f22fc0a3d5cad08",
     "trace_interop/coverage.py": "f8dc13709a66377b53719d0c0dc1631fbd6775707f39f7e22735a4b5fde36339",
     "trace_interop/execution_models.py": "93c8fa7e684779052e080f450cb0ba05339fcb3f6aaaddf7e69c124e4affde40",
@@ -97,5 +97,5 @@
     "trace_interop/vm_model.py": "52a27b787ae2d13561bfb7911b56a5e87556393f05c603c82e7d0fefab18d4a2",
     "uv.lock": "5a37a577fcd2c3cf5bb7f113fe4bf8b1ebce6703d152b31af21d5944e0f5e3af"
   },
-  "spec_commit": "b0c71ab144eeb5187f6087c2a270bc75c72336c4"
+  "spec_commit": "06461c881ee0bddc1d7bbe2776ae091199e9fe32"
 }

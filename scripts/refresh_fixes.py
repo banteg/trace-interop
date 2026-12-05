@@ -13,9 +13,12 @@ written. `uptake` is rewritten for every merged PR with a client, from these fac
   from earlier refreshes once seen; null while the default branch does not pin them.
 - backports: {url: merge commit} of the PR's listed `backports` that have merged: cherry-picks of it onto
   release branches, whose history a release build has in place of the original merge commit.
+- copies: {build commit: commit} where a build's history has no merge commit or backport of the PR but a
+  copy of one, with the same headline, author time and commit time: a release line whose history was
+  rewritten after it branched keeps those and changes the hashes.
 - builds: {commit: bool} for the measured builds of the PR's client (the latest build per client captured
-  by the runs in reports.lock.json): whether the merge commit or a backport is in the build's history or,
-  for a library PR, whether the build's Cargo.lock pins every release.
+  by the runs in reports.lock.json): whether the merge commit, a backport or a copy is in the build's
+  history or, for a library PR, whether the build's Cargo.lock pins every release.
 """
 from datetime import datetime, timezone
 import json
@@ -57,6 +60,14 @@ class GitHub:
     def contains(self, repo, commit, ref):
         """Whether `commit` is in the history of `ref`."""
         return self.gh('api', f'repos/{repo}/compare/{commit}...{ref}?per_page=1', '--jq', '.status').strip() in ('ahead', 'identical')
+
+    def copy(self, repo, commit, ref):
+        """The commit in the history of `ref` with the headline, author time and commit time of `commit`, else None."""
+        identity = '{headline: (.commit.message | split("\\n")[0]), authored: .commit.author.date, committed: .commit.committer.date}'
+        original = json.loads(self.gh('api', f'repos/{repo}/commits/{commit}', '--jq', identity))
+        window = f'since={original["committed"]}&until={original["committed"]}'
+        found = json.loads(self.gh('api', f'repos/{repo}/commits?sha={ref}&{window}&per_page=100', '--jq', f'[.[] | {{sha}} + {identity}]'))
+        return next((c['sha'] for c in found if {k: c[k] for k in original} == original), None)
 
     def tags(self, repo):
         return self.gh('api', '--paginate', f'repos/{repo}/tags?per_page=100', '--jq', '.[].name').split()
@@ -196,8 +207,12 @@ def uptake(gh, pr, commit, libraries, builds, previous=None):
         return ({'releases': [], 'client': None} if repo in libraries else {}) | {'builds': {ref['commit']: False for ref in own}}
     if repo not in libraries:
         backports = {url: info['mergeCommit']['oid'] for url in pr.get('backports', []) if (info := gh.pr(url))['mergeCommit']}
-        return ({'backports': backports} if backports else {}) | {
-            'builds': {ref['commit']: any(gh.contains(repo, c, ref['commit']) for c in [commit, *backports.values()]) for ref in own}}
+        merged = [commit, *backports.values()]
+        inside = {ref['commit']: any(gh.contains(repo, c, ref['commit']) for c in merged) for ref in own}
+        copies = {build: copy for build, found in inside.items() if not found
+                  and (copy := next(filter(None, (gh.copy(repo, c, build) for c in merged)), None))}
+        return ({'backports': backports} if backports else {}) | ({'copies': copies} if copies else {}) | {
+            'builds': {build: found or build in copies for build, found in inside.items()}}
     target, = {ref['repository'].removeprefix('https://github.com/') for ref in own}
     chain = library_chain(libraries, repo, target)[:-1]
     releases = []

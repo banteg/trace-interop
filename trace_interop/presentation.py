@@ -188,7 +188,7 @@ def check_fixes(fixes, decisions, families):
                 or not set(pr) <= PR_FIELDS or ('uptake' in pr and pr['state'] != 'merged')
                 or any(len(values) != len(set(values)) for values in lists.values())
                 or not set(edges) <= set(urls) or pr['url'] in edges
-                or not all(re.fullmatch(r'[\w.-]+/[\w.-]+', case) for case in lists['verified_cases'])
+                or not all(re.fullmatch(r'[\w.-]+(/[\w.-]+)+', case) for case in lists['verified_cases'])
                 or any(not other.startswith(f'https://github.com/{match[1]}/pull/') for other in pr.get('backports', []))):
             raise ValueError(f'invalid fix PR: {pr["url"]}')
         pr['repository'] = match[1]
@@ -355,7 +355,7 @@ def fixes_page(fixes, root, parent, clients):
             f'Upstream PRs for the measured differences, and how far each has travelled toward a verified build. Status checked **{fixes["checked_at"]}**. '
             'Generated from [fixes.json](../decisions/fixes.json); `uv run python scripts/refresh_fixes.py` refreshes its PR states and uptake facts.\n\n'
             'A library PR is **released** in the first tag containing it at each library hop, and **in client** from the commit where the client’s default-branch `Cargo.lock` first pins that release. '
-            'Any PR is **in measured build** once a build the current reports assess contains it (its commit, a listed backport of it, or its lockfile), and **verified** once that build agrees on every decision the PR fully covers, or on its listed `verified_cases`. '
+            'Any PR is **in measured build** once a build the current reports assess contains it (its commit, a listed backport of it, a copy of either in a release history that was rewritten, or its lockfile), and **verified** once that build agrees on every decision the PR fully covers, or on its listed `verified_cases`. '
             f'A PR that covers only part of its decisions needs `verified_cases` to be confirmed: **{sum(pr["state"] == "merged" and bool(pr["decisions"]) and not verifiable(pr) for pr in fixes["prs"])}** merged PRs list none yet and show **no cases**; '
             'a PR with no decision (tests, tooling, refactors) shows **n/a**. '
             'Until a non-partial PR is in a build, reports show 🛠️ Fix submitted instead of ⚠️, ⛔ or 🟡 for that build and decision; partial PRs are linked without replacing them. '

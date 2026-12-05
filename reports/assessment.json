@@ -64,10 +64,10 @@
     "../evidence/2026-11-09/eval/preflight.json": "102cd18502a610e9ac2f13797fb4efdb9f5fa5ed7e75345873aa98a5eec923c2"
   },
   "sources": {
-    "decisions/fixes.json": "e2ca9395dce217d3f8860d68c565e870b9c0ae12516897b12e8b0521dc423736",
+    "decisions/fixes.json": "757ebb5d3329b10608c93bdd7a5628e22e23015dd9c5fdfc7b7c7308c9cb753e",
     "decisions/impact.json": "32fc3aae9209cce5eb381554f9a37379982506a1c2e3fafa8133ee7b3f8f7fd7",
     "decisions/laws.json": "76258033f813d0ebd3f3e2ad3b3952c17ef0fd1e2ea1674f893b12ec6b56ef74",
-    "decisions/ledger.json": "e830101fdac5a3626b16a2932ba02312a57d2737da4dccda7683b6b1bb068821",
+    "decisions/ledger.json": "4f815ad655f9fb048e5eab22e1524f34b3da6fb0fed2aba161cc807db1333855",
     "decisions/sources.json": "ef1cc572eea24cbeeac4b40d49369683e694ec611742925c176efc062aa9a944",
     "decisions/status.json": "10460e6f795d72626749e1cd8c0d7d9105d37d30381b3abc73c920eddb2059ba",
     "fixtures/checksums.json": "1271d7e40d96109a08ff021ac7798977d81dc2e5d8b0c5b91033913eb29ed405",
@@ -85,7 +85,7 @@
     "trace_interop/laws.py": "1b9a6a9ed0c16dd7bc99e1283b3b02aec12b2a672c2c30764ec97054635cf8e7",
     "trace_interop/mined_probes.py": "db84258dba01db4b114703eaef8953e0bd6d0c46c60ca7d5c6ffa268c176568b",
     "trace_interop/oracles.py": "807436d605622ba7e480941d76d8840dc7803cdd8a4dc46f326130a12874523a",
-    "trace_interop/presentation.py": "26586c5080aa7cde3c2e8ca2412a468b1b2f2cb85a24688668f85941ef012d16",
+    "trace_interop/presentation.py": "ca4b52a86a2be229dd03ffced00b37c3dbb17423ed4245e58d4e5b7443ccfe59",
     "trace_interop/probes.py": "3ebcc9c562175611e7fb14ccc4a1fde0b05618c1c6e5e24134405c1cf8b925b1",
     "trace_interop/report.py": "23e36a00268f23366e72fb9706c48d144dcb0db6ce96fd88158d3a33e42600d1",
     "trace_interop/rules.py": "cb40a92eb677dddb4f6d204acd29b1c170606fc97923c9b289cfb125f5c6905f",

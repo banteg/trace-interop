@@ -151,6 +151,9 @@
       "partial": [
         "H09"
       ],
+      "verified_cases": [
+        "precompiles/root-failed"
+      ],
       "state": "merged",
       "draft": false,
       "merged_at": "2026-11-24T04:55:55Z",
@@ -207,6 +210,10 @@
       "partial": [
         "H20"
       ],
+      "verified_cases": [
+        "probes-prague/vm-return-oog",
+        "probes-prague/vm-return-deposit-oog-nested"
+      ],
       "state": "merged",
       "draft": false,
       "merged_at": "2026-12-01T02:41:45Z",
@@ -227,6 +234,12 @@
       ],
       "partial": [
         "H29"
+      ],
+      "verified_cases": [
+        "precompiles/nested-call-value1-success",
+        "precompiles/nested-delegatecall-value1-success",
+        "precompiles/nested-call-value1-failed",
+        "precompile-values/nested-call-outer0-value1-success"
       ],
       "state": "merged",
       "draft": false,
@@ -272,6 +285,9 @@
       "partial": [
         "H16"
       ],
+      "verified_cases": [
+        "probes-prague/many-original-value"
+      ],
       "state": "merged",
       "draft": false,
       "merged_at": "2026-10-07T23:26:00Z",
@@ -293,6 +309,9 @@
       ],
       "partial": [
         "H06"
+      ],
+      "verified_cases": [
+        "initial/transaction-missing"
       ],
       "state": "merged",
       "draft": false,
@@ -338,6 +357,9 @@
       "partial": [
         "H14"
       ],
+      "verified_cases": [
+        "probes-prague/field-input-only"
+      ],
       "state": "merged",
       "draft": false,
       "merged_at": "2026-09-25T08:51:32Z",
@@ -359,6 +381,10 @@
       ],
       "partial": [
         "H20"
+      ],
+      "verified_cases": [
+        "probes-prague/precheck-call-value",
+        "probes-prague/precheck-create-value"
       ],
       "depends_on": [
         "https://github.com/erigontech/rpc-tests/pull/605"
@@ -402,6 +428,9 @@
       "partial": [
         "H14"
       ],
+      "verified_cases": [
+        "probes-prague/field-authorization-1559"
+      ],
       "state": "merged",
       "draft": false,
       "merged_at": "2026-09-25T08:41:39Z",
@@ -442,6 +471,9 @@
       "partial": [
         "H16"
       ],
+      "verified_cases": [
+        "initial/raw-valid-current-nonce"
+      ],
       "state": "merged",
       "draft": false,
       "merged_at": "2026-09-26T02:37:30Z",
@@ -463,6 +495,11 @@
       ],
       "partial": [
         "H13"
+      ],
+      "verified_cases": [
+        "raw-validation/raw-validation-nonce-high-trace",
+        "raw-validation/raw-validation-nonce-low-trace",
+        "raw-validation/raw-validation-code-sender-trace"
       ],
       "state": "merged",
       "draft": false,
@@ -614,6 +651,9 @@
       "partial": [
         "H20"
       ],
+      "verified_cases": [
+        "probes-prague/vm-store-vm-only"
+      ],
       "state": "merged",
       "draft": false,
       "merged_at": "2026-09-25T09:48:18Z",
@@ -653,6 +693,9 @@
       "partial": [
         "H20"
       ],
+      "verified_cases": [
+        "probes-prague/vm-push-order"
+      ],
       "state": "merged",
       "draft": false,
       "merged_at": "2026-09-24T21:23:07Z",
@@ -673,6 +716,10 @@
       ],
       "partial": [
         "H20"
+      ],
+      "verified_cases": [
+        "initial/replay-tree-vmTrace",
+        "initial/call-tree-vmTrace"
       ],
       "state": "merged",
       "draft": false,
@@ -696,6 +743,9 @@
       "partial": [
         "H05"
       ],
+      "verified_cases": [
+        "probes-forks/genesis-block"
+      ],
       "state": "merged",
       "draft": false,
       "merged_at": "2026-09-24T21:24:00Z",
@@ -718,6 +768,10 @@
       "partial": [
         "H23"
       ],
+      "verified_cases": [
+        "probes-forks/rewards-to",
+        "probes-forks/rewards-intersection-default"
+      ],
       "state": "merged",
       "draft": false,
       "merged_at": "2026-09-25T14:31:18Z",
@@ -739,6 +793,9 @@
       ],
       "partial": [
         "H05"
+      ],
+      "verified_cases": [
+        "probes-forks/genesis-replay"
       ],
       "state": "merged",
       "draft": false,
@@ -841,6 +898,12 @@
       "partial": [
         "H06"
       ],
+      "verified_cases": [
+        "pruned/old-block",
+        "pruned/old-filter",
+        "pruned/old-replay",
+        "pruned/old-transaction"
+      ],
       "state": "merged",
       "draft": false,
       "merged_at": "2026-11-26T15:39:15Z",
@@ -899,6 +962,10 @@
       "partial": [
         "H20"
       ],
+      "verified_cases": [
+        "probes-prague/vm-store",
+        "probes-prague/vm-store-vm-only"
+      ],
       "state": "merged",
       "draft": false,
       "merged_at": "2026-09-25T08:15:02Z",
@@ -931,10 +998,13 @@
       "partial": [
         "H26"
       ],
+      "verified_cases": [
+        "probes-forks/many-rewrite-delete-storage"
+      ],
       "state": "merged",
       "draft": false,
       "merged_at": "2026-09-29T09:23:05Z",
-      "note": "storage: {} for deleted accounts; the post-Cancun self-destruct-to-self payload is revm #3833, and no captured fixture yet deletes an account with storage",
+      "note": "storage: {} for deleted accounts; the post-Cancun self-destruct-to-self payload is revm #3833. probes-forks/many-rewrite-delete-storage deletes an account with a written slot since 2026-12-03",
       "uptake": {
         "merge_commit": "1efe6aa831c5200898edb8f7ca706707888bc6f2",
         "releases": [
@@ -1178,6 +1248,10 @@
       "partial": [
         "H14"
       ],
+      "verified_cases": [
+        "probes-prague/field-null-members",
+        "probes-forks/filter-null-members"
+      ],
       "state": "merged",
       "draft": false,
       "merged_at": "2026-09-27T04:29:46Z",
@@ -1198,6 +1272,9 @@
       ],
       "partial": [
         "H14"
+      ],
+      "verified_cases": [
+        "probes-prague/field-data-input-differ"
       ],
       "depends_on": [
         "https://github.com/erigontech/erigon/pull/24334"
@@ -1282,7 +1359,7 @@
       "partial": [
         "H32"
       ],
-      "note": "fixes the pending tag; block-hash filter bounds still accepted",
+      "note": "answers the pending tag with -32602 in place of -32000; the rejection itself predates it",
       "uptake": {
         "merge_commit": "c881f89ebabaa34debd37b6ebeaaf2537927b62d",
         "builds": {
@@ -1300,6 +1377,9 @@
       ],
       "partial": [
         "H14"
+      ],
+      "verified_cases": [
+        "probes-prague/field-chain-id-mismatch"
       ],
       "state": "merged",
       "draft": false,
@@ -1342,6 +1422,10 @@
       ],
       "partial": [
         "H14"
+      ],
+      "verified_cases": [
+        "probes-prague/field-null-members",
+        "probes-forks/filter-null-members"
       ],
       "conflicts_with": [
         "https://github.com/NethermindEth/nethermind/pull/13857"
@@ -1388,6 +1472,11 @@
       "partial": [
         "H32"
       ],
+      "verified_cases": [
+        "h30/call-number-pending",
+        "h30/many-number-pending",
+        "h30/filter-pending"
+      ],
       "note": "fixes the pending tag; block-hash filter bounds still accepted",
       "uptake": {
         "merge_commit": "b5f43a529336f9e3161f0f4a983b5f9057b3bd54",
@@ -1406,6 +1495,10 @@
       ],
       "partial": [
         "H06"
+      ],
+      "verified_cases": [
+        "initial/transaction-missing",
+        "initial/get-missing-tx"
       ],
       "state": "merged",
       "draft": false,
@@ -1447,6 +1540,12 @@
       "partial": [
         "H20"
       ],
+      "verified_cases": [
+        "a/call-gas7400",
+        "a/call-siblings-revert-ok",
+        "raw-validation/raw-validation-execution-oog-valid-vmTrace",
+        "probes-prague/vm-return-oog"
+      ],
       "state": "merged",
       "draft": false,
       "merged_at": "2026-09-28T18:38:08Z",
@@ -1468,6 +1567,11 @@
       ],
       "partial": [
         "H20"
+      ],
+      "verified_cases": [
+        "a/call-mcopy",
+        "coverage/model-mcopy",
+        "coverage/model-mcopy-overlap"
       ],
       "state": "merged",
       "draft": false,
@@ -1527,6 +1631,9 @@
       ],
       "partial": [
         "H06"
+      ],
+      "verified_cases": [
+        "initial/replay-missing"
       ],
       "state": "merged",
       "draft": false,
@@ -1606,6 +1713,11 @@
       "partial": [
         "H20"
       ],
+      "verified_cases": [
+        "a/call-mcopy",
+        "a/call-siblings-revert-ok",
+        "probes-prague/vm-store-vm-only"
+      ],
       "state": "merged",
       "draft": false,
       "merged_at": "2026-09-14T13:58:57Z",
@@ -1667,6 +1779,12 @@
       ],
       "partial": [
         "H26"
+      ],
+      "verified_cases": [
+        "forks/destroy-trace-55",
+        "forks/destroy-trace-56",
+        "mined-probes/replay-create-destroy-absent",
+        "mined-probes/replay-create-destroy-prefunded"
       ],
       "state": "merged",
       "draft": false,
@@ -1945,6 +2063,9 @@
       "partial": [
         "H14"
       ],
+      "verified_cases": [
+        "probes-prague/field-chain-id-mismatch"
+      ],
       "state": "merged",
       "draft": false,
       "merged_at": "2026-09-28T18:22:39Z",
@@ -1987,6 +2108,9 @@
       "partial": [
         "H20"
       ],
+      "verified_cases": [
+        "probes-prague/precheck-create-value"
+      ],
       "depends_on": [
         "https://github.com/NethermindEth/nethermind/pull/13957"
       ],
@@ -2010,6 +2134,9 @@
       ],
       "partial": [
         "H06"
+      ],
+      "verified_cases": [
+        "initial/transaction-missing"
       ],
       "state": "merged",
       "draft": false,
@@ -2127,6 +2254,10 @@
       "partial": [
         "H06"
       ],
+      "verified_cases": [
+        "a/missing-block-filter",
+        "a/missing-block-filter-next"
+      ],
       "note": "past-head and unknown-hash filter bounds; the reversed range is #24341. Companion erigontech/rpc-tests#611",
       "title": "fix(rpc/jsonrpc): trace_filter rejects a bound past the head with -32602",
       "state": "merged",
@@ -2164,7 +2295,7 @@
       "partial": [
         "H06"
       ],
-      "note": "trace_block and trace_replayBlockTransactions return block not found instead of null",
+      "note": "trace_block and trace_replayBlockTransactions return block not found instead of null, with code -32000 where the draft requires -32001: a/missing-block-block and a/missing-block-replay still differ in both measured builds",
       "title": "fix(rpc): return block not found from trace_block and block replays",
       "state": "merged",
       "draft": false,
@@ -2206,6 +2337,9 @@
       ],
       "partial": [
         "H06"
+      ],
+      "verified_cases": [
+        "initial/replay-missing"
       ],
       "note": "trace_replayTransaction returns null for a missing transaction, following #13937; the filter bound past the head is #14040",
       "state": "merged",
@@ -2267,6 +2401,12 @@
       "partial": [
         "H15"
       ],
+      "verified_cases": [
+        "coverage/model-environment-free",
+        "fee-policy/defaults-omitted/call/trace",
+        "fee-policy/mixed-legacy-free-priced-free/many/trace",
+        "fee-policy/mixed-typed-free-priced-free/many/trace"
+      ],
       "note": "trace_call and each trace_callMany call priced at zero run with BASEFEE 0 as eth_call does; callMany sets it per call, so free/priced/free sees 0/B/0; blob-fee items remain",
       "state": "merged",
       "draft": false,
@@ -2288,6 +2428,11 @@
       ],
       "partial": [
         "H15"
+      ],
+      "verified_cases": [
+        "fee-policy/defaults-tip-only-positive/call/trace",
+        "fee-policy/defaults-tip-only-positive/many/trace",
+        "fee-compat/defaults-tip-only-positive/trace/trace"
       ],
       "note": "trace_call and trace_callMany run eth_call's tip-above-cap check, so a tip-only request is rejected for the tip above the defaulted zero cap (code stays -32000); blob-fee items remain",
       "state": "merged",
@@ -2311,6 +2456,11 @@
       "partial": [
         "H13"
       ],
+      "verified_cases": [
+        "a/raw-wrong-chain",
+        "raw-validation/raw-validation-wrong-chain-trace",
+        "raw-validation/raw-validation-wrong-chain-vmTrace"
+      ],
       "note": "trace_rawTransaction rejects a legacy or typed transaction signed for another chain before tracing, with eth_sendRawTransaction's chain-id rules; the nonce and EIP-3607 checks still differ",
       "state": "merged",
       "draft": false,
@@ -2332,6 +2482,10 @@
       ],
       "partial": [
         "H14"
+      ],
+      "verified_cases": [
+        "probes-prague/field-null-blobVersionedHashes-unpriced",
+        "probes-prague/field-null-authorizationList-unpriced"
       ],
       "note": "an explicit null blobVersionedHashes, authorizationList or other type discriminator no longer selects a transaction type in call objects, shared by eth_call, eth_estimateGas, eth_simulateV1 and trace_call",
       "state": "merged",
@@ -2355,6 +2509,10 @@
       "partial": [
         "H14"
       ],
+      "verified_cases": [
+        "a/filter-unknown-field",
+        "a/filter-negative-count"
+      ],
       "note": "trace_filter and the TraceStore plugin return -32602 for an unknown filter member or a negative after or count; data/input agreement and the unsigned-call codes remain",
       "state": "merged",
       "draft": false,
@@ -2376,6 +2534,11 @@
       ],
       "partial": [
         "H15"
+      ],
+      "verified_cases": [
+        "probes-prague/field-gas-omitted-funded",
+        "probes-prague/field-gas-omitted-funded-eth-call",
+        "probes-prague/field-gas-omitted-funded-many"
       ],
       "state": "merged",
       "draft": false,
@@ -2451,6 +2614,12 @@
       "partial": [
         "H13"
       ],
+      "verified_cases": [
+        "raw-validation/raw-validation-code-sender-all",
+        "raw-validation/raw-validation-nonce-high-all",
+        "raw-validation/raw-validation-funds-gas-all",
+        "raw-validation/raw-validation-wrong-chain-all"
+      ],
       "state": "merged",
       "draft": false,
       "merged_at": "2026-11-10T00:59:34Z",
@@ -2493,6 +2662,11 @@
       "partial": [
         "H15",
         "H16"
+      ],
+      "verified_cases": [
+        "fee-policy/defaults-omitted/call/trace-stateDiff",
+        "fee-policy/legacy-zero/call/trace-stateDiff",
+        "fee-policy/mixed-legacy-free-priced-free/many/trace-stateDiff"
       ],
       "state": "merged",
       "draft": false,
@@ -2553,6 +2727,12 @@
       ],
       "partial": [
         "H15"
+      ],
+      "verified_cases": [
+        "probes-prague/blob-fee-defaulted",
+        "probes-prague/blob-fee-zero",
+        "probes-prague/blob-fee-defaulted-stateDiff",
+        "probes-prague/blob-fee-zero-stateDiff"
       ],
       "state": "merged",
       "draft": false,
@@ -2686,6 +2866,12 @@
       "partial": [
         "H33"
       ],
+      "verified_cases": [
+        "h30/filter-blockhash-null",
+        "h30/filter-blockhash-null-bounds",
+        "h30/filter-blockhash",
+        "h30/filter-blockhash-and-range"
+      ],
       "state": "merged",
       "draft": false,
       "merged_at": "2026-10-01T12:10:13Z",
@@ -2763,6 +2949,12 @@
         "H14",
         "H15"
       ],
+      "verified_cases": [
+        "fee-policy/typed-below-base/many/trace",
+        "probes-prague/field-nonce-below",
+        "probes-prague/combo-gasprice-maxfee",
+        "probes-forks/fork-dynamic-fees-priced-before"
+      ],
       "state": "merged",
       "draft": false,
       "merged_at": "2026-10-08T08:47:47Z",
@@ -2784,6 +2976,10 @@
       ],
       "partial": [
         "H10"
+      ],
+      "verified_cases": [
+        "initial/call-constructor",
+        "a/call-mixed-create"
       ],
       "state": "merged",
       "draft": false,
@@ -2829,6 +3025,12 @@
       ],
       "partial": [
         "H14"
+      ],
+      "verified_cases": [
+        "probes-prague/combo-type0-dynamic",
+        "probes-prague/combo-auth-type2-dynamic",
+        "probes-forks/fork-type3-before",
+        "probes-forks/fork-blob-before"
       ],
       "state": "merged",
       "draft": false,
@@ -2876,6 +3078,12 @@
         "H20",
         "H23",
         "H26"
+      ],
+      "verified_cases": [
+        "probes-forks/many-rewrite-delete-storage",
+        "coverage/model-mload-existing",
+        "probes-prague/create-reverted",
+        "mined-probes/filter-failed-create-recipient"
       ],
       "state": "merged",
       "draft": false,
@@ -2991,6 +3199,11 @@
         "H26",
         "H28"
       ],
+      "verified_cases": [
+        "mined-probes/replay-beacon-root-read",
+        "mined-probes/transaction-beacon-root-read",
+        "mined-probes/replay-block-2"
+      ],
       "state": "merged",
       "draft": false,
       "merged_at": "2026-10-06T10:32:23Z",
@@ -3035,6 +3248,12 @@
       "partial": [
         "H14"
       ],
+      "verified_cases": [
+        "probes-prague/field-data-input-differ",
+        "probes-prague/combo-gasprice-maxfee",
+        "probes-prague/combo-gasprice-tip",
+        "probes-prague/combo-blob-gasprice-capped"
+      ],
       "state": "merged",
       "draft": false,
       "merged_at": "2026-10-05T10:02:53Z",
@@ -3056,6 +3275,9 @@
       ],
       "partial": [
         "H14"
+      ],
+      "verified_cases": [
+        "a/get-integer-path"
       ],
       "state": "merged",
       "draft": false,
@@ -3101,6 +3323,12 @@
       "partial": [
         "H15"
       ],
+      "verified_cases": [
+        "coverage/model-environment-free",
+        "probes-prague/blob-fee-defaulted",
+        "probes-prague/blob-fee-defaulted-stateDiff",
+        "probes-prague/blob-fee-zero"
+      ],
       "state": "merged",
       "draft": false,
       "merged_at": "2026-10-05T10:00:12Z",
@@ -3122,6 +3350,11 @@
       ],
       "partial": [
         "H15"
+      ],
+      "verified_cases": [
+        "fee-policy/defaults-cap-only-positive/call/trace",
+        "fee-policy/defaults-cap-only-positive/call/stateDiff",
+        "fee-policy/defaults-cap-only-positive/many/stateDiff"
       ],
       "state": "merged",
       "draft": false,
@@ -3146,6 +3379,10 @@
       "partial": [
         "H15",
         "H16"
+      ],
+      "verified_cases": [
+        "probes-prague/field-gas-omitted-allowance",
+        "probes-prague/field-gas-omitted-allowance-many"
       ],
       "state": "merged",
       "draft": false,
@@ -3187,6 +3424,10 @@
       ],
       "partial": [
         "H14"
+      ],
+      "verified_cases": [
+        "probes-forks/fork-dynamic-fees-before",
+        "probes-forks/fork-dynamic-fees-priced-before"
       ],
       "state": "merged",
       "draft": false,
@@ -3261,6 +3502,11 @@
       "partial": [
         "H14"
       ],
+      "verified_cases": [
+        "a/filter-wrong-address-type",
+        "a/filter-negative-count",
+        "probes-prague/field-chain-id-mismatch"
+      ],
       "state": "merged",
       "draft": false,
       "merged_at": "2026-10-31T06:43:08Z",
@@ -3305,6 +3551,12 @@
       "note": "trace_filter resolves safe and finalized bounds (rejecting them when absent) and rejects pending instead of -32603; trace_block, trace_replayBlockTransactions, trace_call and trace_callMany reject pending instead of evaluating it as latest; trace_call and trace_callMany still take no block hash, which H32 also requires",
       "partial": [
         "H32"
+      ],
+      "verified_cases": [
+        "h30/filter-safe",
+        "h30/filter-pending",
+        "h30/call-number-pending",
+        "pending/trace/block"
       ],
       "uptake": {
         "merge_commit": "02dc47aa287442906dadcc6ac7942ebde9932ba1",
@@ -3417,6 +3669,9 @@
       "partial": [
         "H14"
       ],
+      "verified_cases": [
+        "a/get-integer-path"
+      ],
       "state": "merged",
       "draft": false,
       "merged_at": "2026-11-26T15:39:15Z",
@@ -3457,6 +3712,9 @@
       ],
       "partial": [
         "H06"
+      ],
+      "verified_cases": [
+        "a/missing-block-replay"
       ],
       "state": "merged",
       "draft": false,
@@ -3543,6 +3801,12 @@
       "partial": [
         "H15"
       ],
+      "verified_cases": [
+        "probes-prague/override-state-code",
+        "probes-prague/override-state-balance",
+        "probes-prague/override-state-storage",
+        "probes-prague/override-state-many"
+      ],
       "state": "merged",
       "draft": false,
       "merged_at": "2026-11-26T12:25:44Z",
@@ -3582,6 +3846,10 @@
       ],
       "partial": [
         "H15"
+      ],
+      "verified_cases": [
+        "probes-prague/override-state-many",
+        "probes-prague/override-block-number-many"
       ],
       "state": "merged",
       "draft": false,

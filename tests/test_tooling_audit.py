@@ -97,6 +97,9 @@ class RefreshTests(unittest.TestCase):
             def contains(self, repo, commit, ref):
                 return ref == dev and commit in ('m1', 'm2')
 
+            def copy(self, repo, commit, ref):
+                return None
+
         prs = [{'url': url, 'title': 't', 'client': 'besu', 'decisions': ['H10'], 'state': 'open', 'draft': False, 'merged_at': None} for url in infos]
         builds = {c: ref for c, ref in BUILDS.items() if c.startswith('besu')}
         with tempfile.TemporaryDirectory() as tmp:
@@ -107,6 +110,23 @@ class RefreshTests(unittest.TestCase):
         self.assertEqual(native['uptake'], {'merge_commit': 'm2', 'builds': {BUILDS['besu_release']['commit']: False, dev: True}})
         self.assertNotIn('via', fork['uptake'])
         self.assertEqual((through['uptake']['via'], through['uptake']['builds'][dev]), (f'{BESU}2', True))
+
+    def test_a_release_line_with_rewritten_history_carries_a_copy(self):
+        module = script('refresh_fixes')
+        stable, dev = (BUILDS[f'besu_{channel}']['commit'] for channel in ('release', 'development'))
+
+        class FakeGitHub(module.GitHub):
+            def contains(self, repo, commit, ref):
+                return ref == dev
+
+            def copy(self, repo, commit, ref):
+                return {'m1': 'c1'}.get(commit)
+
+        builds = {c: ref for c, ref in BUILDS.items() if c.startswith('besu')}
+        for commit, expected in [('m1', {'copies': {stable: 'c1'}, 'builds': {stable: True, dev: True}}),
+                                 ('m2', {'builds': {stable: False, dev: True}})]:
+            with self.subTest(commit=commit):
+                self.assertEqual(module.uptake(FakeGitHub(), {'url': f'{BESU}1', 'client': 'besu'}, commit, LIBRARIES, builds), expected)
 
     def test_cargo_requirements(self):
         module = script('refresh_fixes')

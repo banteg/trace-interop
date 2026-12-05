@@ -322,6 +322,9 @@ class RefreshFixesTests(unittest.TestCase):
             def contains(self, repo, commit, ref):
                 return (repo, commit, ref) in self.inside
 
+            def copy(self, repo, commit, ref):
+                return None
+
             def tags(self, repo):
                 return self.tagged[repo]
 

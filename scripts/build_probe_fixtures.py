@@ -1149,9 +1149,119 @@ def reorg_selectors(corpus, blocks, alternate, tail):
     return cases
 
 
+def amsterdam():
+    """Two-dimensional gas from Amsterdam (EIP-8037) on the draft's own fixture chain, whose last blocks run
+    the fork. Each program is a creation, so it needs no deployed contract: its expected frames and vmTrace
+    steps come from trace_interop.state_gas, and the same request on the last block before the fork must
+    carry none of the state gas members."""
+    from trace_interop import state_gas
+    chain = ROOT/'fixtures/chains/spec'
+    blocks = load_chain(chain/'chain.rlp')
+    fork = read(chain/'genesis.json')['config']['amsterdamTime']
+    head = max(blocks.values(), key=lambda b: b['number'])
+    before = max((b for b in blocks.values() if b['timestamp'] < fork), key=lambda b: b['number'])
+    assert before['number'] + 1 < head['number'] and blocks[hex(before['number']+1)]['timestamp'] >= fork
+    budget, above = 1_000_000, 30_000_000
+    assert budget < state_gas.TX_MAX_GAS_LIMIT < above <= head['gas_limit']
+
+    def creates(child):
+        """Initcode that creates a child from `child` initcode and stops."""
+        size = len(child)//2
+        return asm(int(child, 16), 0, 'MSTORE', size, 32-size, 0, 'CREATE', 'STOP')
+    stores = asm(1, 0, 'SSTORE')
+    programs = {
+        'sstore-new': (stores + asm('STOP'), 'a new storage slot'),
+        'sstore-clear': (stores + asm(0, 0, 'SSTORE', 'STOP'), 'a slot set and cleared again, whose state charge is refilled'),
+        'create-revert': (creates(stores + asm(0, 0, 'REVERT')), 'a child creation that writes a slot and reverts'),
+        'create-deposit': (creates(asm(32, 0, 'RETURN')), 'a child creation that deposits 32 bytes of code'),
+    }
+
+    def signed(value):
+        return ('-' if value < 0 else '') + hex(abs(value))
+
+    def frames(frame, address=()):
+        record = {'type': 'create', 'traceAddress': list(address), 'subtraces': len(frame.children),
+                  'action': {'gas': hex(frame.entry), 'stateGasReservoir': hex(frame.baseline)},
+                  'result': {'gasUsed': hex(frame.used), 'stateGasUsed': signed(frame.state)}}
+        if frame.error:
+            record['error'] = frame.error
+        return [record] + [f for i, child in enumerate(frame.children) for f in frames(child, (*address, i))]
+
+    def steps(frame):
+        return [{'pc': o['pc'], 'op': o['op'], 'cost': o['cost'], 'stateGasCost': o['state'], 'used': o['used'], 'stateUsed': o['reservoir']}
+                for o in frame.ops]
+
+    def shape(frame, address=()):
+        """The frames without any state gas member, as before the fork."""
+        record = {'type': 'create', 'traceAddress': list(address), 'subtraces': len(frame.children),
+                  'action': {'missing': ['stateGasReservoir']}, 'result': {'missing': ['stateGasUsed']}}
+        return [record] + [f for i, child in enumerate(frame.children) for f in shape(child, (*address, i))]
+    cases = []
+    for label, (code, what) in programs.items():
+        for prefix, method, params, fields in simulations({'gas': hex(budget), 'data': '0x'+code}):
+            ran = state_gas.creation(budget, code, False)
+            assert ran.baseline == 0 and not ran.error
+            types = lambda block: [p if p != ['trace'] else ['trace', 'vmTrace'] for p in params(block)]
+            if method == 'trace_callMany':
+                types = lambda block: [[[params(block)[0][0][0], ['trace', 'vmTrace']]], block]
+            case(cases, f'fork/{prefix}-{label}', method, types(hex(head['number'])), state_gas=True, probes=[
+                probe('H10', 'frames', f'From Amsterdam every frame of {what} reports the execution gas and the state reservoir at entry, '
+                      'and the execution gas and the signed state gas it used; a reverted frame used no state gas.', expected=frames(ran), **fields),
+                probe('H20', 'steps', 'Each step reports its execution cost, its signed state gas cost, and the execution balance and state '
+                      'reservoir after it; a state charge with an empty reservoir comes out of the execution balance.', expected=steps(ran), **fields),
+                probe('H21', 'omits-zero', 'A step omits stateGasCost and ex.stateUsed when they are zero and reports them otherwise.',
+                      expected=steps(ran), **fields)])
+            case(cases, f'before/{prefix}-{label}', method, types(hex(before['number'])), probes=[
+                probe('H10', 'frames', 'Before Amsterdam no frame carries stateGasReservoir or stateGasUsed.', expected=shape(ran), **fields),
+                probe('H21', 'omits-zero', 'Before Amsterdam no step carries stateGasCost or ex.stateUsed.',
+                      expected=[dict(s, stateGasCost=0, stateUsed=0) for s in steps(ran)], **fields)])
+    # Above the transaction gas limit a signed transaction keeps the excess as its state reservoir; an unsigned call may lift the limit.
+    code = programs['create-deposit'][0]
+    for prefix, method, params, fields in simulations({'gas': hex(above), 'data': '0x'+code}):
+        request = [[[params('x')[0][0][0], ['trace', 'vmTrace']]], hex(head['number'])] if method == 'trace_callMany' else [params('x')[0], ['trace', 'vmTrace'], hex(head['number'])]
+        variants = [('Lifted the execution gas limit, as eth_call may: no reservoir.', state_gas.creation(above, code, False)),
+                    ('Kept the execution gas limit: the excess gas is the state reservoir, and state charges draw it first.', state_gas.creation(above, code, True))]
+        assert variants[0][1].baseline == 0 < variants[1][1].baseline
+        alternatives = lambda build: [{'label': text, 'expected': build(ran)} for text, ran in variants]
+        case(cases, f'fork/{prefix}-reservoir', method, request, state_gas=True, probes=[
+            probe('H10', 'frames', 'With more gas than the transaction gas limit the frames report either the lifted execution budget with an empty '
+                  'reservoir or the capped budget with the excess as the reservoir, passed to the child in full.', alternatives=alternatives(frames), **fields),
+            probe('H20', 'steps', 'A state charge draws the reservoir before the execution balance, and each step reports the reservoir left.',
+                  alternatives=alternatives(steps), **fields),
+            probe('H21', 'omits-zero', 'A step omits stateGasCost and ex.stateUsed when they are zero and reports them otherwise.',
+                  alternatives=alternatives(steps), **fields)])
+    # A creation whose endowment its creator cannot pay fails the precheck: a frame before Amsterdam, none from it.
+    code = asm(0, 0, 1, 'CREATE', 'STOP')
+    for prefix, method, params, fields in simulations({'gas': hex(budget), 'data': '0x'+code}):
+        root = {'type': 'create', 'traceAddress': []}
+        case(cases, f'fork/{prefix}-create-precheck', method, params(hex(head['number'])), state_gas=True, probes=[
+            probe('H09', 'frames', 'From Amsterdam a CREATE that fails its balance precheck opens no frame: the trace is the root alone.',
+                  expected=[dict(root, subtraces=0)], **fields)])
+        case(cases, f'before/{prefix}-create-precheck', method, params(hex(before['number'])), probes=[
+            probe('H09', 'frames', 'Before Amsterdam a CREATE that fails its balance precheck emits a create frame with an error, no result and no children.',
+                  expected=[dict(root, subtraces=1), {'type': 'create', 'traceAddress': [0], 'subtraces': 0, 'error': '*', 'result': None}], **fields)])
+    # A mined call on each side of the fork: a signed transaction below the gas limit enters with an empty reservoir.
+    alloc = {'0x'+a.lower(): v for a, v in read(chain/'genesis.json')['alloc'].items()}
+    for phase, block, extra in [('fork', blocks[hex(before['number']+2)], {'state_gas': True}), ('before', before, {})]:
+        # A legacy call to a contract of the genesis allocation: no access list, no delegation and no account to create.
+        tx = next(t for t in block['transactions'] if t['type'] == 0 and len(t['data']) > 2 and t['sender'] != t['to']
+                  and len(alloc.get(t['to'], {}).get('code', '0x')) > 2 and not alloc[t['to']]['code'].startswith('0xef0100'))
+        entry = tx['gas'] - state_gas.intrinsic(tx['data'], False, tx['value'])
+        expected = ({'action': {'gas': hex(entry), 'stateGasReservoir': '0x0'}} if phase == 'fork'
+                    else {'action': {'gas': hex(tx['gas'] - 21000 - sum(4 if b == 0 else 16 for b in bytes.fromhex(tx['data'][2:]))), 'missing': ['stateGasReservoir']},
+                          'result': {'missing': ['stateGasUsed']}})
+        case(cases, f'{phase}/transaction-call', 'trace_transaction', [tx['hash']], **extra, probes=[
+            probe('H10', 'frame', 'A mined call’s root frame enters with the transaction gas less the intrinsic gas'
+                  + (' of EIP-2780 and an empty state reservoir.' if phase == 'fork' else ' and carries no state gas member before Amsterdam.'),
+                  select={'traceAddress': []}, expected=expected)])
+    return {'description': 'Amsterdam two-dimensional gas (EIP-8037) on the draft’s fixture chain: the reservoir at entry, state charges that spill into '
+            'execution gas, refills, reverted and depositing child creations, the creation precheck without a frame, and the absence of every state gas '
+            'member before the fork.', 'cases': cases}
+
+
 if __name__ == '__main__':
     checksums = read(ROOT/'fixtures/checksums.json')
-    for name, corpus in [('probes-prague', prague()), ('probes-forks', forks()), ('raw-selector', selector()),
+    for name, corpus in [('probes-prague', prague()), ('probes-forks', forks()), ('raw-selector', selector()), ('amsterdam', amsterdam()),
                          ('initial', annotate_initial()), *annotate_blockhash().items()]:
         path = ROOT/'fixtures/corpora'/(name+'.json')
         if name in ['initial', 'h30', 'reorg', 'reorg-safe']:  # Hand-written: keep its key order and layout.

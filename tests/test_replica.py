@@ -68,13 +68,14 @@ class Replayability(unittest.TestCase):
         self.assertEqual(command[command.index('--accounts') + 1], '0')
 
     def test_replica_builds_skip_hive_scenarios_and_multi_fork_chains(self):
-        anvil, reth, besu = ({'client': c} for c in ('anvil', 'reth', 'besu'))
+        anvil, reth, besu, geth = ({'client': c} for c in ('anvil', 'reth', 'besu', 'go-ethereum'))
         for corpus, expected in [('initial', True), ('mined-probes', True), ('callmany-isolation', True),
                                  ('forks', False), ('probes-forks', False), ('reorg-safe', False), ('pruned', False)]:
             with self.subTest(corpus=corpus):
                 self.assertEqual(compatible(corpus, anvil), expected)
         self.assertTrue(compatible('pruned', reth))
-        self.assertFalse(compatible('pruned', besu))
+        self.assertTrue(compatible('pruned', besu))
+        self.assertFalse(compatible('pruned', geth))
         self.assertTrue(compatible('forks', besu))
 
 

@@ -20,6 +20,8 @@ A `state` probe names the state and block environment a request ran against; wit
 recommended code) an error for state the client no longer holds also meets it, and with `or_dropped` (a case
 reading the block by hash) so does -32001 from a client that no longer holds the block. A `found` probe requires a
 non-null result and a `result` probe its exact `expected` value.
+A `steps` probe compares the root vmTrace steps' execution cost, signed state gas cost and both balances after each
+step, and an `omits-zero` probe requires the state gas members to be omitted exactly when zero (EIP-8037).
 A `block-hash` probe (H33) classifies which block a trace_filter blockHash selected. An
 `extra-charge` probe compares an account's stateDiff balance change with a reference twin's
 that runs the same gas at the same price, so the difference isolates one fee, such as the blob fee.
@@ -51,10 +53,14 @@ def sequence(value):
 def same(actual, expected):
     """Compare a frame against its expected subset. Hex strings compare case-insensitively
     (addresses), labels exactly; `error: None` requires no error and `error: '*'` any non-empty label;
-    `absent` lists result keys that must be missing; `result: None` requires an omitted or null result."""
+    `absent` lists result keys that must be missing and `missing` keys of the object itself; `result: None`
+    requires an omitted or null result."""
     for key, want in expected.items():
         if key == 'absent':
             if set(want) & set(mapping(actual.get('result'))):
+                return False
+        elif key == 'missing':
+            if set(want) & set(actual):
                 return False
         elif key == 'error' and want is None:
             if 'error' in actual:
@@ -86,6 +92,28 @@ def first_difference(actual, expected):
             return f'record {i}: expected {want}, got {actual[i]}'
     if len(actual) > len(expected):
         return f'{len(actual)-len(expected)} unexpected extra records, first {actual[len(expected)]}'
+    return ''
+
+
+def step_difference(ops, expected):
+    """The first vmTrace step whose execution cost, signed state cost or balances after the step differ.
+    An omitted state member reads as zero; `omission_difference` owns whether it is omitted."""
+    if [mapping(o).get('pc') for o in ops] != [e['pc'] for e in expected]:
+        return f'expected steps at pc {[e["pc"] for e in expected]}, got {[mapping(o).get("pc") for o in ops]}'
+    for op, want in zip(ops, expected):
+        ex = mapping(op.get('ex'))
+        got = {'cost': op.get('cost'), 'stateGasCost': op.get('stateGasCost', 0), 'used': ex.get('used'), 'stateUsed': ex.get('stateUsed', 0)}
+        if got != {k: want[k] for k in got}:
+            return f'pc {want["pc"]} {want["op"]}: expected {({k: want[k] for k in got})}, got {got}'
+    return ''
+
+
+def omission_difference(ops, expected):
+    """The first step that reports a zero state member, or omits a nonzero one."""
+    for op, want in zip(ops, expected):
+        for holder, member in [(mapping(op), 'stateGasCost'), (mapping(mapping(op).get('ex')), 'stateUsed')]:
+            if (member in holder) != (want[member] != 0):
+                return f'pc {want["pc"]} {want["op"]}: {member} is {"reported as "+str(holder[member]) if member in holder else "omitted"}; expected {want[member]}'
     return ''
 
 
@@ -405,10 +433,18 @@ def assess(case, observation, peers):
             add(topic, got is not None and got - reference == probe['expected'], requirement,
                 f'Expected {probe["expected"]} wei beyond the reference charge {reference}; '
                 + (f'charged {got}, {got - reference:+} against the reference.' if got is not None else 'no readable balance change was returned.'))
-        elif kind == 'frames':
-            frames = envelope(probe.get('index')).get('trace')
-            detail = first_difference(frames, probe['expected'])
-            add(topic, not detail, requirement, detail)
+        elif kind in ['frames', 'steps', 'omits-zero']:
+            # With `alternatives` ({label, expected}) any one may hold, and the detail names it.
+            if kind == 'frames':
+                frames = envelope(probe.get('index')).get('trace')
+                difference = lambda expected: first_difference(frames, expected)
+            else:
+                ops = sequence(mapping(envelope(probe.get('index')).get('vmTrace')).get('ops'))
+                difference = lambda expected: (step_difference if kind == 'steps' else omission_difference)(ops, expected)
+            variants = probe.get('alternatives') or [{'label': '', 'expected': probe['expected']}]
+            details = [difference(v['expected']) for v in variants]
+            held = next((v['label'] for v, d in zip(variants, details) if not d), None)
+            add(topic, held is not None, requirement, details[0] if held is None else held)
         elif kind == 'frame':
             # One frame's fields, where another probe owns whether the frame exists.
             frame = next((f for f in sequence(envelope(probe.get('index')).get('trace'))

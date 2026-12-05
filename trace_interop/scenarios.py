@@ -128,12 +128,33 @@ $reth prune --datadir "$DATADIR" --chain /genesis.json --config /trace-prune.tom
 FLAGS="$FLAGS --config /trace-prune.toml"
 
 '''
+PRUNE_BESU = '''# Serve state for the newest blocks only, retaining headers/receipts.
+FLAGS="$FLAGS --bonsai-limit-trie-logs-enabled=false --bonsai-historical-block-limit=5"
+
+'''
+
+PRUNE_ERIGON = '''# Narrow the imported database's state history window, retaining blocks and receipts.
+FLAGS="$FLAGS --prune.distance=4 --prune.receipts.distance=keep-all"
+
+'''
+
+PRUNE_NETHERMIND = '''# Keep state only for the newest blocks of the disposable imported test database.
+jq '.FlatDb = {EnableLongFinality: false, MaxReorgDepth: 4, MinReorgDepth: 2, CompactSize: 2, CompactionOffset: 0}' /configs/test.json > /configs/pruned.json
+mv /configs/pruned.json /configs/test.json
+
+'''
+
+# Launch script, insertion point and snippet of each client with a verified pruning adapter.
+PRUNED = {'reth': ('clients/reth/reth.sh', '# Launch the main client.', PRUNE),
+          'besu': ('clients/besu/besu.sh', '# Start Besu.', PRUNE_BESU),
+          'erigon': ('clients/erigon/erigon.sh', '# Launch the main client.', PRUNE_ERIGON),
+          'nethermind': ('clients/nethermind/nethermind.sh', 'echo "test.json"', PRUNE_NETHERMIND)}
 
 
 def prepare(hive, corpus, name, clients, head_hash):
     sim=hive/'simulators/ethereum/rpc-compat'
     # Only restore files this adapter owns inside our dedicated dependency checkout.
-    for relative in ['simulators/ethereum/rpc-compat/main.go','clients/reth/reth.sh','clients/go-ethereum/geth.sh']:
+    for relative in ['simulators/ethereum/rpc-compat/main.go','clients/go-ethereum/geth.sh',*(script for script,_,_ in PRUNED.values())]:
         original=subprocess.check_output(['git','show','HEAD:'+relative],cwd=hive)
         (hive/relative).write_bytes(original)
     if any(c['client']=='go-ethereum' for c in clients.values()):
@@ -166,11 +187,14 @@ def prepare(hive, corpus, name, clients, head_hash):
             if text.count(needle)!=1:raise ValueError('pinned Hive ordered insertion point changed')
             p.write_text(text.replace(needle,'runInteropOrdered(t, c)'))
     if name=='pruned':
-        if any(c['client']!='reth' for c in clients.values()):
-            raise ValueError('pruned scenario has a verified Reth adapter only; select Reth clients')
-        p=hive/'clients/reth/reth.sh';text=p.read_text();needle='# Launch the main client.'
-        if text.count(needle)!=1:raise ValueError('pinned Reth pruning insertion point changed')
-        p.write_text(text.replace(needle,PRUNE+needle))
+        selected={c['client'] for c in clients.values()}
+        if selected-PRUNED.keys():
+            raise ValueError('pruned scenario needs a verified adapter; select '+', '.join(sorted(PRUNED))+' clients')
+        for client in sorted(selected):
+            script,needle,snippet=PRUNED[client]
+            p=hive/script;text=p.read_text()
+            if text.count(needle)!=1:raise ValueError(f'pinned {client} pruning insertion point changed')
+            p.write_text(text.replace(needle,snippet+needle))
 
 
 def assessed_cases(captured, corpus):
@@ -219,9 +243,11 @@ def verify_state(corpus_name, corpus, observations, client):
     if corpus_name=='pruned':
         header,receipt,latest=result('old-header'),result('old-receipt'),result('latest-call')
         valid=isinstance(header,dict) and header.get('number')=='0x2' and isinstance(receipt,dict) and isinstance(latest,dict) and latest.get('output')=='0x'+f'{42:064x}'
-        nonce_observation=observations.get('old-nonce',{}).get(client,{})
-        nonce_error=mapping(nonce_observation.get('response')).get('error') if nonce_observation.get('status') == 'rpc_error' else None
-        valid=valid and unavailable_state(nonce_error)
+        # Either state read proves it: Besu answers an old nonce with zero and refuses only the proof.
+        def refused(name):
+            observation=observations.get(name,{}).get(client,{})
+            return observation.get('status')=='rpc_error' and unavailable_state(mapping(observation.get('response')).get('error'))
+        valid=valid and (refused('old-nonce') or refused('old-proof'))
         return bool(valid), 'requires retained old header/receipt, successful latest call, and independently unavailable old state'
     return True, 'ordinary imported-chain scenario'
 

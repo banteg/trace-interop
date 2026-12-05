@@ -153,7 +153,7 @@ class IsolationScenario(unittest.TestCase):
         corpus=read(ROOT/'fixtures/corpora/callmany-isolation.json')
         with tempfile.TemporaryDirectory() as tmp:
             hive=Path(tmp);sim=hive/'simulators/ethereum/rpc-compat';(sim/'tests').mkdir(parents=True)
-            for path in ['clients/reth','clients/go-ethereum']:(hive/path).mkdir(parents=True)
+            for path in ['clients/reth','clients/besu','clients/nethermind','clients/erigon','clients/go-ethereum']:(hive/path).mkdir(parents=True)
             def original(args,**kwargs):
                 if args[-1].endswith('/main.go'):return b'sendForkchoiceUpdated(t, c)\nrunAllTests(t, c, c.Type)\n'
                 return b''

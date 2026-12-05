@@ -104,6 +104,8 @@ RAW_VIOLATIONS = [
 # Records whose filter membership follows per-action from/to equivalents (H23), not action.from/to.
 SPECIAL_ACTIONS = ('create', 'suicide', 'reward')
 VM_OP_MEMBERS = {'pc', 'cost', 'op', 'ex', 'sub'}
+# A case that runs from Amsterdam declares `state_gas`: its steps may carry the EIP-8037 state charge.
+STATE_GAS_MEMBERS = {False: set(), True: {'stateGasCost'}}
 # The draft's failure labels other than "Reverted".
 HALT_LABELS = {'Out of gas', 'Bad instruction', 'Bad jump destination', 'Stack underflow', 'Out of stack',
                'Mutable Call In Static Context', 'Built-in failed', 'Out of bounds', 'Contract address collision',
@@ -531,7 +533,7 @@ def evaluate(case, observation, peers, invalid_params=None):
                     continue
                 if not encoding_valid(op.get('ex')):
                     invalid.append(f'{where} pc {op.get("pc")}: ex {json.dumps(op.get("ex"))[:200]}')
-                if not isinstance(op.get('op'), str) or set(op) - VM_OP_MEMBERS:
+                if not isinstance(op.get('op'), str) or set(op) - VM_OP_MEMBERS - STATE_GAS_MEMBERS[bool(case.get('state_gas'))]:
                     invalid.append(f'{where} pc {op.get("pc")}: members {sorted(op)}')
                 if op.get('sub') is not None: stack.append((op['sub'], f'{where} pc {op.get("pc")} sub'))
         check('H21', not invalid, 'Every operation names its op and has only the specified members; stack words and storage operands use minimal hex quantities at every depth.',

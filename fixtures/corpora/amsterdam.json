@@ -1,0 +1,3328 @@
+{
+  "cases": [
+    {
+      "name": "fork/call-sstore-new",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "gas": "0xc1706",
+                "stateGasReservoir": "0x0"
+              },
+              "result": {
+                "gasUsed": "0x2f4a",
+                "stateGasUsed": "0x17e80"
+              },
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "create"
+            }
+          ],
+          "kind": "frames",
+          "requirement": "From Amsterdam every frame of a new storage slot reports the execution gas and the state reservoir at entry, and the execution gas and the signed state gas it used; a reverted frame used no state gas.",
+          "topic": "H10"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792323
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 2,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792320
+            },
+            {
+              "cost": 12100,
+              "op": "SSTORE",
+              "pc": 4,
+              "stateGasCost": 97920,
+              "stateUsed": 0,
+              "used": 682300
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 5,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 682300
+            }
+          ],
+          "kind": "steps",
+          "requirement": "Each step reports its execution cost, its signed state gas cost, and the execution balance and state reservoir after it; a state charge with an empty reservoir comes out of the execution balance.",
+          "topic": "H20"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792323
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 2,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792320
+            },
+            {
+              "cost": 12100,
+              "op": "SSTORE",
+              "pc": 4,
+              "stateGasCost": 97920,
+              "stateUsed": 0,
+              "used": 682300
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 5,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 682300
+            }
+          ],
+          "kind": "omits-zero",
+          "requirement": "A step omits stateGasCost and ex.stateUsed when they are zero and reports them otherwise.",
+          "topic": "H21"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x600160005500",
+            "gas": "0xf4240"
+          },
+          [
+            "trace",
+            "vmTrace"
+          ],
+          "0x3c"
+        ]
+      },
+      "state_gas": true
+    },
+    {
+      "name": "before/call-sstore-new",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "missing": [
+                  "stateGasReservoir"
+                ]
+              },
+              "result": {
+                "missing": [
+                  "stateGasUsed"
+                ]
+              },
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "create"
+            }
+          ],
+          "kind": "frames",
+          "requirement": "Before Amsterdam no frame carries stateGasReservoir or stateGasUsed.",
+          "topic": "H10"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792323
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 2,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792320
+            },
+            {
+              "cost": 12100,
+              "op": "SSTORE",
+              "pc": 4,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 682300
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 5,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 682300
+            }
+          ],
+          "kind": "omits-zero",
+          "requirement": "Before Amsterdam no step carries stateGasCost or ex.stateUsed.",
+          "topic": "H21"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x600160005500",
+            "gas": "0xf4240"
+          },
+          [
+            "trace",
+            "vmTrace"
+          ],
+          "0x38"
+        ]
+      }
+    },
+    {
+      "name": "fork/many-sstore-new",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "gas": "0xc1706",
+                "stateGasReservoir": "0x0"
+              },
+              "result": {
+                "gasUsed": "0x2f4a",
+                "stateGasUsed": "0x17e80"
+              },
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "create"
+            }
+          ],
+          "index": 0,
+          "kind": "frames",
+          "requirement": "From Amsterdam every frame of a new storage slot reports the execution gas and the state reservoir at entry, and the execution gas and the signed state gas it used; a reverted frame used no state gas.",
+          "topic": "H10"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792323
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 2,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792320
+            },
+            {
+              "cost": 12100,
+              "op": "SSTORE",
+              "pc": 4,
+              "stateGasCost": 97920,
+              "stateUsed": 0,
+              "used": 682300
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 5,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 682300
+            }
+          ],
+          "index": 0,
+          "kind": "steps",
+          "requirement": "Each step reports its execution cost, its signed state gas cost, and the execution balance and state reservoir after it; a state charge with an empty reservoir comes out of the execution balance.",
+          "topic": "H20"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792323
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 2,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792320
+            },
+            {
+              "cost": 12100,
+              "op": "SSTORE",
+              "pc": 4,
+              "stateGasCost": 97920,
+              "stateUsed": 0,
+              "used": 682300
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 5,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 682300
+            }
+          ],
+          "index": 0,
+          "kind": "omits-zero",
+          "requirement": "A step omits stateGasCost and ex.stateUsed when they are zero and reports them otherwise.",
+          "topic": "H21"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x600160005500",
+                "gas": "0xf4240"
+              },
+              [
+                "trace",
+                "vmTrace"
+              ]
+            ]
+          ],
+          "0x3c"
+        ]
+      },
+      "state_gas": true
+    },
+    {
+      "name": "before/many-sstore-new",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "missing": [
+                  "stateGasReservoir"
+                ]
+              },
+              "result": {
+                "missing": [
+                  "stateGasUsed"
+                ]
+              },
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "create"
+            }
+          ],
+          "index": 0,
+          "kind": "frames",
+          "requirement": "Before Amsterdam no frame carries stateGasReservoir or stateGasUsed.",
+          "topic": "H10"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792323
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 2,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792320
+            },
+            {
+              "cost": 12100,
+              "op": "SSTORE",
+              "pc": 4,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 682300
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 5,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 682300
+            }
+          ],
+          "index": 0,
+          "kind": "omits-zero",
+          "requirement": "Before Amsterdam no step carries stateGasCost or ex.stateUsed.",
+          "topic": "H21"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x600160005500",
+                "gas": "0xf4240"
+              },
+              [
+                "trace",
+                "vmTrace"
+              ]
+            ]
+          ],
+          "0x38"
+        ]
+      }
+    },
+    {
+      "name": "fork/call-sstore-clear",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "gas": "0xc16ce",
+                "stateGasReservoir": "0x0"
+              },
+              "result": {
+                "gasUsed": "0x2fb4",
+                "stateGasUsed": "0x0"
+              },
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "create"
+            }
+          ],
+          "kind": "frames",
+          "requirement": "From Amsterdam every frame of a slot set and cleared again, whose state charge is refilled reports the execution gas and the state reservoir at entry, and the execution gas and the signed state gas it used; a reverted frame used no state gas.",
+          "topic": "H10"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792267
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 2,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792264
+            },
+            {
+              "cost": 12100,
+              "op": "SSTORE",
+              "pc": 4,
+              "stateGasCost": 97920,
+              "stateUsed": 0,
+              "used": 682244
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 5,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 682241
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 7,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 682238
+            },
+            {
+              "cost": 100,
+              "op": "SSTORE",
+              "pc": 9,
+              "stateGasCost": -97920,
+              "stateUsed": 0,
+              "used": 780058
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 10,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 780058
+            }
+          ],
+          "kind": "steps",
+          "requirement": "Each step reports its execution cost, its signed state gas cost, and the execution balance and state reservoir after it; a state charge with an empty reservoir comes out of the execution balance.",
+          "topic": "H20"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792267
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 2,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792264
+            },
+            {
+              "cost": 12100,
+              "op": "SSTORE",
+              "pc": 4,
+              "stateGasCost": 97920,
+              "stateUsed": 0,
+              "used": 682244
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 5,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 682241
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 7,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 682238
+            },
+            {
+              "cost": 100,
+              "op": "SSTORE",
+              "pc": 9,
+              "stateGasCost": -97920,
+              "stateUsed": 0,
+              "used": 780058
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 10,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 780058
+            }
+          ],
+          "kind": "omits-zero",
+          "requirement": "A step omits stateGasCost and ex.stateUsed when they are zero and reports them otherwise.",
+          "topic": "H21"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x6001600055600060005500",
+            "gas": "0xf4240"
+          },
+          [
+            "trace",
+            "vmTrace"
+          ],
+          "0x3c"
+        ]
+      },
+      "state_gas": true
+    },
+    {
+      "name": "before/call-sstore-clear",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "missing": [
+                  "stateGasReservoir"
+                ]
+              },
+              "result": {
+                "missing": [
+                  "stateGasUsed"
+                ]
+              },
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "create"
+            }
+          ],
+          "kind": "frames",
+          "requirement": "Before Amsterdam no frame carries stateGasReservoir or stateGasUsed.",
+          "topic": "H10"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792267
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 2,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792264
+            },
+            {
+              "cost": 12100,
+              "op": "SSTORE",
+              "pc": 4,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 682244
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 5,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 682241
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 7,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 682238
+            },
+            {
+              "cost": 100,
+              "op": "SSTORE",
+              "pc": 9,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 780058
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 10,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 780058
+            }
+          ],
+          "kind": "omits-zero",
+          "requirement": "Before Amsterdam no step carries stateGasCost or ex.stateUsed.",
+          "topic": "H21"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x6001600055600060005500",
+            "gas": "0xf4240"
+          },
+          [
+            "trace",
+            "vmTrace"
+          ],
+          "0x38"
+        ]
+      }
+    },
+    {
+      "name": "fork/many-sstore-clear",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "gas": "0xc16ce",
+                "stateGasReservoir": "0x0"
+              },
+              "result": {
+                "gasUsed": "0x2fb4",
+                "stateGasUsed": "0x0"
+              },
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "create"
+            }
+          ],
+          "index": 0,
+          "kind": "frames",
+          "requirement": "From Amsterdam every frame of a slot set and cleared again, whose state charge is refilled reports the execution gas and the state reservoir at entry, and the execution gas and the signed state gas it used; a reverted frame used no state gas.",
+          "topic": "H10"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792267
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 2,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792264
+            },
+            {
+              "cost": 12100,
+              "op": "SSTORE",
+              "pc": 4,
+              "stateGasCost": 97920,
+              "stateUsed": 0,
+              "used": 682244
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 5,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 682241
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 7,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 682238
+            },
+            {
+              "cost": 100,
+              "op": "SSTORE",
+              "pc": 9,
+              "stateGasCost": -97920,
+              "stateUsed": 0,
+              "used": 780058
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 10,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 780058
+            }
+          ],
+          "index": 0,
+          "kind": "steps",
+          "requirement": "Each step reports its execution cost, its signed state gas cost, and the execution balance and state reservoir after it; a state charge with an empty reservoir comes out of the execution balance.",
+          "topic": "H20"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792267
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 2,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792264
+            },
+            {
+              "cost": 12100,
+              "op": "SSTORE",
+              "pc": 4,
+              "stateGasCost": 97920,
+              "stateUsed": 0,
+              "used": 682244
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 5,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 682241
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 7,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 682238
+            },
+            {
+              "cost": 100,
+              "op": "SSTORE",
+              "pc": 9,
+              "stateGasCost": -97920,
+              "stateUsed": 0,
+              "used": 780058
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 10,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 780058
+            }
+          ],
+          "index": 0,
+          "kind": "omits-zero",
+          "requirement": "A step omits stateGasCost and ex.stateUsed when they are zero and reports them otherwise.",
+          "topic": "H21"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x6001600055600060005500",
+                "gas": "0xf4240"
+              },
+              [
+                "trace",
+                "vmTrace"
+              ]
+            ]
+          ],
+          "0x3c"
+        ]
+      },
+      "state_gas": true
+    },
+    {
+      "name": "before/many-sstore-clear",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "missing": [
+                  "stateGasReservoir"
+                ]
+              },
+              "result": {
+                "missing": [
+                  "stateGasUsed"
+                ]
+              },
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "create"
+            }
+          ],
+          "index": 0,
+          "kind": "frames",
+          "requirement": "Before Amsterdam no frame carries stateGasReservoir or stateGasUsed.",
+          "topic": "H10"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792267
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 2,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792264
+            },
+            {
+              "cost": 12100,
+              "op": "SSTORE",
+              "pc": 4,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 682244
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 5,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 682241
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 7,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 682238
+            },
+            {
+              "cost": 100,
+              "op": "SSTORE",
+              "pc": 9,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 780058
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 10,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 780058
+            }
+          ],
+          "index": 0,
+          "kind": "omits-zero",
+          "requirement": "Before Amsterdam no step carries stateGasCost or ex.stateUsed.",
+          "topic": "H21"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x6001600055600060005500",
+                "gas": "0xf4240"
+              },
+              [
+                "trace",
+                "vmTrace"
+              ]
+            ]
+          ],
+          "0x38"
+        ]
+      }
+    },
+    {
+      "name": "fork/call-create-revert",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "gas": "0xc1636",
+                "stateGasReservoir": "0x0"
+              },
+              "result": {
+                "gasUsed": "0x5e47",
+                "stateGasUsed": "0x0"
+              },
+              "subtraces": 1,
+              "traceAddress": [],
+              "type": "create"
+            },
+            {
+              "action": {
+                "gas": "0x8f5a7",
+                "stateGasReservoir": "0x0"
+              },
+              "error": "Reverted",
+              "result": {
+                "gasUsed": "0x2f50",
+                "stateGasUsed": "0x0"
+              },
+              "subtraces": 0,
+              "traceAddress": [
+                0
+              ],
+              "type": "create"
+            }
+          ],
+          "kind": "frames",
+          "requirement": "From Amsterdam every frame of a child creation that writes a slot and reverts reports the execution gas and the state reservoir at entry, and the execution gas and the signed state gas it used; a reverted frame used no state gas.",
+          "topic": "H10"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH10",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792115
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 11,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792112
+            },
+            {
+              "cost": 6,
+              "op": "MSTORE",
+              "pc": 13,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792106
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 14,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792103
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 16,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792100
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 18,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792097
+            },
+            {
+              "cost": 599177,
+              "op": "CREATE",
+              "pc": 20,
+              "stateGasCost": 183600,
+              "stateUsed": 0,
+              "used": 767983
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 21,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 767983
+            }
+          ],
+          "kind": "steps",
+          "requirement": "Each step reports its execution cost, its signed state gas cost, and the execution balance and state reservoir after it; a state charge with an empty reservoir comes out of the execution balance.",
+          "topic": "H20"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH10",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792115
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 11,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792112
+            },
+            {
+              "cost": 6,
+              "op": "MSTORE",
+              "pc": 13,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792106
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 14,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792103
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 16,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792100
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 18,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792097
+            },
+            {
+              "cost": 599177,
+              "op": "CREATE",
+              "pc": 20,
+              "stateGasCost": 183600,
+              "stateUsed": 0,
+              "used": 767983
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 21,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 767983
+            }
+          ],
+          "kind": "omits-zero",
+          "requirement": "A step omits stateGasCost and ex.stateUsed when they are zero and reports them otherwise.",
+          "topic": "H21"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x69600160005560006000fd600052600a60166000f000",
+            "gas": "0xf4240"
+          },
+          [
+            "trace",
+            "vmTrace"
+          ],
+          "0x3c"
+        ]
+      },
+      "state_gas": true
+    },
+    {
+      "name": "before/call-create-revert",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "missing": [
+                  "stateGasReservoir"
+                ]
+              },
+              "result": {
+                "missing": [
+                  "stateGasUsed"
+                ]
+              },
+              "subtraces": 1,
+              "traceAddress": [],
+              "type": "create"
+            },
+            {
+              "action": {
+                "missing": [
+                  "stateGasReservoir"
+                ]
+              },
+              "result": {
+                "missing": [
+                  "stateGasUsed"
+                ]
+              },
+              "subtraces": 0,
+              "traceAddress": [
+                0
+              ],
+              "type": "create"
+            }
+          ],
+          "kind": "frames",
+          "requirement": "Before Amsterdam no frame carries stateGasReservoir or stateGasUsed.",
+          "topic": "H10"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH10",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792115
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 11,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792112
+            },
+            {
+              "cost": 6,
+              "op": "MSTORE",
+              "pc": 13,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792106
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 14,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792103
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 16,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792100
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 18,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792097
+            },
+            {
+              "cost": 599177,
+              "op": "CREATE",
+              "pc": 20,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 767983
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 21,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 767983
+            }
+          ],
+          "kind": "omits-zero",
+          "requirement": "Before Amsterdam no step carries stateGasCost or ex.stateUsed.",
+          "topic": "H21"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x69600160005560006000fd600052600a60166000f000",
+            "gas": "0xf4240"
+          },
+          [
+            "trace",
+            "vmTrace"
+          ],
+          "0x38"
+        ]
+      }
+    },
+    {
+      "name": "fork/many-create-revert",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "gas": "0xc1636",
+                "stateGasReservoir": "0x0"
+              },
+              "result": {
+                "gasUsed": "0x5e47",
+                "stateGasUsed": "0x0"
+              },
+              "subtraces": 1,
+              "traceAddress": [],
+              "type": "create"
+            },
+            {
+              "action": {
+                "gas": "0x8f5a7",
+                "stateGasReservoir": "0x0"
+              },
+              "error": "Reverted",
+              "result": {
+                "gasUsed": "0x2f50",
+                "stateGasUsed": "0x0"
+              },
+              "subtraces": 0,
+              "traceAddress": [
+                0
+              ],
+              "type": "create"
+            }
+          ],
+          "index": 0,
+          "kind": "frames",
+          "requirement": "From Amsterdam every frame of a child creation that writes a slot and reverts reports the execution gas and the state reservoir at entry, and the execution gas and the signed state gas it used; a reverted frame used no state gas.",
+          "topic": "H10"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH10",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792115
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 11,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792112
+            },
+            {
+              "cost": 6,
+              "op": "MSTORE",
+              "pc": 13,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792106
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 14,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792103
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 16,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792100
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 18,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792097
+            },
+            {
+              "cost": 599177,
+              "op": "CREATE",
+              "pc": 20,
+              "stateGasCost": 183600,
+              "stateUsed": 0,
+              "used": 767983
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 21,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 767983
+            }
+          ],
+          "index": 0,
+          "kind": "steps",
+          "requirement": "Each step reports its execution cost, its signed state gas cost, and the execution balance and state reservoir after it; a state charge with an empty reservoir comes out of the execution balance.",
+          "topic": "H20"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH10",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792115
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 11,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792112
+            },
+            {
+              "cost": 6,
+              "op": "MSTORE",
+              "pc": 13,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792106
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 14,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792103
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 16,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792100
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 18,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792097
+            },
+            {
+              "cost": 599177,
+              "op": "CREATE",
+              "pc": 20,
+              "stateGasCost": 183600,
+              "stateUsed": 0,
+              "used": 767983
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 21,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 767983
+            }
+          ],
+          "index": 0,
+          "kind": "omits-zero",
+          "requirement": "A step omits stateGasCost and ex.stateUsed when they are zero and reports them otherwise.",
+          "topic": "H21"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x69600160005560006000fd600052600a60166000f000",
+                "gas": "0xf4240"
+              },
+              [
+                "trace",
+                "vmTrace"
+              ]
+            ]
+          ],
+          "0x3c"
+        ]
+      },
+      "state_gas": true
+    },
+    {
+      "name": "before/many-create-revert",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "missing": [
+                  "stateGasReservoir"
+                ]
+              },
+              "result": {
+                "missing": [
+                  "stateGasUsed"
+                ]
+              },
+              "subtraces": 1,
+              "traceAddress": [],
+              "type": "create"
+            },
+            {
+              "action": {
+                "missing": [
+                  "stateGasReservoir"
+                ]
+              },
+              "result": {
+                "missing": [
+                  "stateGasUsed"
+                ]
+              },
+              "subtraces": 0,
+              "traceAddress": [
+                0
+              ],
+              "type": "create"
+            }
+          ],
+          "index": 0,
+          "kind": "frames",
+          "requirement": "Before Amsterdam no frame carries stateGasReservoir or stateGasUsed.",
+          "topic": "H10"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH10",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792115
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 11,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792112
+            },
+            {
+              "cost": 6,
+              "op": "MSTORE",
+              "pc": 13,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792106
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 14,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792103
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 16,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792100
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 18,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792097
+            },
+            {
+              "cost": 599177,
+              "op": "CREATE",
+              "pc": 20,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 767983
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 21,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 767983
+            }
+          ],
+          "index": 0,
+          "kind": "omits-zero",
+          "requirement": "Before Amsterdam no step carries stateGasCost or ex.stateUsed.",
+          "topic": "H21"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x69600160005560006000fd600052600a60166000f000",
+                "gas": "0xf4240"
+              },
+              [
+                "trace",
+                "vmTrace"
+              ]
+            ]
+          ],
+          "0x38"
+        ]
+      }
+    },
+    {
+      "name": "fork/call-create-deposit",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "gas": "0xc166e",
+                "stateGasReservoir": "0x0"
+              },
+              "result": {
+                "gasUsed": "0x2f06",
+                "stateGasUsed": "0x38c70"
+              },
+              "subtraces": 1,
+              "traceAddress": [],
+              "type": "create"
+            },
+            {
+              "action": {
+                "gas": "0x8f5de",
+                "stateGasReservoir": "0x0"
+              },
+              "result": {
+                "gasUsed": "0xf",
+                "stateGasUsed": "0xbf40"
+              },
+              "subtraces": 0,
+              "traceAddress": [
+                0
+              ],
+              "type": "create"
+            }
+          ],
+          "kind": "frames",
+          "requirement": "From Amsterdam every frame of a child creation that deposits 32 bytes of code reports the execution gas and the state reservoir at entry, and the execution gas and the signed state gas it used; a reverted frame used no state gas.",
+          "topic": "H10"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH5",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792171
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 6,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792168
+            },
+            {
+              "cost": 6,
+              "op": "MSTORE",
+              "pc": 8,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792162
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 9,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792159
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 11,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792156
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 13,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792153
+            },
+            {
+              "cost": 599232,
+              "op": "CREATE",
+              "pc": 15,
+              "stateGasCost": 183600,
+              "stateUsed": 0,
+              "used": 547576
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 16,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 547576
+            }
+          ],
+          "kind": "steps",
+          "requirement": "Each step reports its execution cost, its signed state gas cost, and the execution balance and state reservoir after it; a state charge with an empty reservoir comes out of the execution balance.",
+          "topic": "H20"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH5",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792171
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 6,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792168
+            },
+            {
+              "cost": 6,
+              "op": "MSTORE",
+              "pc": 8,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792162
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 9,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792159
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 11,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792156
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 13,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792153
+            },
+            {
+              "cost": 599232,
+              "op": "CREATE",
+              "pc": 15,
+              "stateGasCost": 183600,
+              "stateUsed": 0,
+              "used": 547576
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 16,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 547576
+            }
+          ],
+          "kind": "omits-zero",
+          "requirement": "A step omits stateGasCost and ex.stateUsed when they are zero and reports them otherwise.",
+          "topic": "H21"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x6460206000f36000526005601b6000f000",
+            "gas": "0xf4240"
+          },
+          [
+            "trace",
+            "vmTrace"
+          ],
+          "0x3c"
+        ]
+      },
+      "state_gas": true
+    },
+    {
+      "name": "before/call-create-deposit",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "missing": [
+                  "stateGasReservoir"
+                ]
+              },
+              "result": {
+                "missing": [
+                  "stateGasUsed"
+                ]
+              },
+              "subtraces": 1,
+              "traceAddress": [],
+              "type": "create"
+            },
+            {
+              "action": {
+                "missing": [
+                  "stateGasReservoir"
+                ]
+              },
+              "result": {
+                "missing": [
+                  "stateGasUsed"
+                ]
+              },
+              "subtraces": 0,
+              "traceAddress": [
+                0
+              ],
+              "type": "create"
+            }
+          ],
+          "kind": "frames",
+          "requirement": "Before Amsterdam no frame carries stateGasReservoir or stateGasUsed.",
+          "topic": "H10"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH5",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792171
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 6,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792168
+            },
+            {
+              "cost": 6,
+              "op": "MSTORE",
+              "pc": 8,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792162
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 9,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792159
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 11,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792156
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 13,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792153
+            },
+            {
+              "cost": 599232,
+              "op": "CREATE",
+              "pc": 15,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 547576
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 16,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 547576
+            }
+          ],
+          "kind": "omits-zero",
+          "requirement": "Before Amsterdam no step carries stateGasCost or ex.stateUsed.",
+          "topic": "H21"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x6460206000f36000526005601b6000f000",
+            "gas": "0xf4240"
+          },
+          [
+            "trace",
+            "vmTrace"
+          ],
+          "0x38"
+        ]
+      }
+    },
+    {
+      "name": "fork/many-create-deposit",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "gas": "0xc166e",
+                "stateGasReservoir": "0x0"
+              },
+              "result": {
+                "gasUsed": "0x2f06",
+                "stateGasUsed": "0x38c70"
+              },
+              "subtraces": 1,
+              "traceAddress": [],
+              "type": "create"
+            },
+            {
+              "action": {
+                "gas": "0x8f5de",
+                "stateGasReservoir": "0x0"
+              },
+              "result": {
+                "gasUsed": "0xf",
+                "stateGasUsed": "0xbf40"
+              },
+              "subtraces": 0,
+              "traceAddress": [
+                0
+              ],
+              "type": "create"
+            }
+          ],
+          "index": 0,
+          "kind": "frames",
+          "requirement": "From Amsterdam every frame of a child creation that deposits 32 bytes of code reports the execution gas and the state reservoir at entry, and the execution gas and the signed state gas it used; a reverted frame used no state gas.",
+          "topic": "H10"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH5",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792171
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 6,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792168
+            },
+            {
+              "cost": 6,
+              "op": "MSTORE",
+              "pc": 8,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792162
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 9,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792159
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 11,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792156
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 13,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792153
+            },
+            {
+              "cost": 599232,
+              "op": "CREATE",
+              "pc": 15,
+              "stateGasCost": 183600,
+              "stateUsed": 0,
+              "used": 547576
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 16,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 547576
+            }
+          ],
+          "index": 0,
+          "kind": "steps",
+          "requirement": "Each step reports its execution cost, its signed state gas cost, and the execution balance and state reservoir after it; a state charge with an empty reservoir comes out of the execution balance.",
+          "topic": "H20"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH5",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792171
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 6,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792168
+            },
+            {
+              "cost": 6,
+              "op": "MSTORE",
+              "pc": 8,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792162
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 9,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792159
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 11,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792156
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 13,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792153
+            },
+            {
+              "cost": 599232,
+              "op": "CREATE",
+              "pc": 15,
+              "stateGasCost": 183600,
+              "stateUsed": 0,
+              "used": 547576
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 16,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 547576
+            }
+          ],
+          "index": 0,
+          "kind": "omits-zero",
+          "requirement": "A step omits stateGasCost and ex.stateUsed when they are zero and reports them otherwise.",
+          "topic": "H21"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x6460206000f36000526005601b6000f000",
+                "gas": "0xf4240"
+              },
+              [
+                "trace",
+                "vmTrace"
+              ]
+            ]
+          ],
+          "0x3c"
+        ]
+      },
+      "state_gas": true
+    },
+    {
+      "name": "before/many-create-deposit",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "missing": [
+                  "stateGasReservoir"
+                ]
+              },
+              "result": {
+                "missing": [
+                  "stateGasUsed"
+                ]
+              },
+              "subtraces": 1,
+              "traceAddress": [],
+              "type": "create"
+            },
+            {
+              "action": {
+                "missing": [
+                  "stateGasReservoir"
+                ]
+              },
+              "result": {
+                "missing": [
+                  "stateGasUsed"
+                ]
+              },
+              "subtraces": 0,
+              "traceAddress": [
+                0
+              ],
+              "type": "create"
+            }
+          ],
+          "index": 0,
+          "kind": "frames",
+          "requirement": "Before Amsterdam no frame carries stateGasReservoir or stateGasUsed.",
+          "topic": "H10"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH5",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792171
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 6,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792168
+            },
+            {
+              "cost": 6,
+              "op": "MSTORE",
+              "pc": 8,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792162
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 9,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792159
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 11,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792156
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 13,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 792153
+            },
+            {
+              "cost": 599232,
+              "op": "CREATE",
+              "pc": 15,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 547576
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 16,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 547576
+            }
+          ],
+          "index": 0,
+          "kind": "omits-zero",
+          "requirement": "Before Amsterdam no step carries stateGasCost or ex.stateUsed.",
+          "topic": "H21"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x6460206000f36000526005601b6000f000",
+                "gas": "0xf4240"
+              },
+              [
+                "trace",
+                "vmTrace"
+              ]
+            ]
+          ],
+          "0x38"
+        ]
+      }
+    },
+    {
+      "name": "fork/call-reservoir",
+      "probes": [
+        {
+          "alternatives": [
+            {
+              "expected": [
+                {
+                  "action": {
+                    "gas": "0x1c697ae",
+                    "stateGasReservoir": "0x0"
+                  },
+                  "result": {
+                    "gasUsed": "0x2f06",
+                    "stateGasUsed": "0x38c70"
+                  },
+                  "subtraces": 1,
+                  "traceAddress": [],
+                  "type": "create"
+                },
+                {
+                  "action": {
+                    "gas": "0x1bc8d19",
+                    "stateGasReservoir": "0x0"
+                  },
+                  "result": {
+                    "gasUsed": "0xf",
+                    "stateGasUsed": "0xbf40"
+                  },
+                  "subtraces": 0,
+                  "traceAddress": [
+                    0
+                  ],
+                  "type": "create"
+                }
+              ],
+              "label": "Lifted the execution gas limit, as eth_call may: no reservoir."
+            },
+            {
+              "expected": [
+                {
+                  "action": {
+                    "gas": "0xffa15e",
+                    "stateGasReservoir": "0xc6f650"
+                  },
+                  "result": {
+                    "gasUsed": "0x2f06",
+                    "stateGasUsed": "0x38c70"
+                  },
+                  "subtraces": 1,
+                  "traceAddress": [],
+                  "type": "create"
+                },
+                {
+                  "action": {
+                    "gas": "0xfb749e",
+                    "stateGasReservoir": "0xc42920"
+                  },
+                  "result": {
+                    "gasUsed": "0xf",
+                    "stateGasUsed": "0xbf40"
+                  },
+                  "subtraces": 0,
+                  "traceAddress": [
+                    0
+                  ],
+                  "type": "create"
+                }
+              ],
+              "label": "Kept the execution gas limit: the excess gas is the state reservoir, and state charges draw it first."
+            }
+          ],
+          "kind": "frames",
+          "requirement": "With more gas than the transaction gas limit the frames report either the lifted execution budget with an empty reservoir or the capped budget with the excess as the reservoir, passed to the child in full.",
+          "topic": "H10"
+        },
+        {
+          "alternatives": [
+            {
+              "expected": [
+                {
+                  "cost": 3,
+                  "op": "PUSH5",
+                  "pc": 0,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 29792171
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 6,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 29792168
+                },
+                {
+                  "cost": 6,
+                  "op": "MSTORE",
+                  "pc": 8,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 29792162
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 9,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 29792159
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 11,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 29792156
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 13,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 29792153
+                },
+                {
+                  "cost": 29146107,
+                  "op": "CREATE",
+                  "pc": 15,
+                  "stateGasCost": 183600,
+                  "stateUsed": 0,
+                  "used": 29547576
+                },
+                {
+                  "cost": 0,
+                  "op": "STOP",
+                  "pc": 16,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 29547576
+                }
+              ],
+              "label": "Lifted the execution gas limit, as eth_call may: no reservoir."
+            },
+            {
+              "expected": [
+                {
+                  "cost": 3,
+                  "op": "PUSH5",
+                  "pc": 0,
+                  "stateGasCost": 0,
+                  "stateUsed": 13039184,
+                  "used": 16752987
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 6,
+                  "stateGasCost": 0,
+                  "stateUsed": 13039184,
+                  "used": 16752984
+                },
+                {
+                  "cost": 6,
+                  "op": "MSTORE",
+                  "pc": 8,
+                  "stateGasCost": 0,
+                  "stateUsed": 13039184,
+                  "used": 16752978
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 9,
+                  "stateGasCost": 0,
+                  "stateUsed": 13039184,
+                  "used": 16752975
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 11,
+                  "stateGasCost": 0,
+                  "stateUsed": 13039184,
+                  "used": 16752972
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 13,
+                  "stateGasCost": 0,
+                  "stateUsed": 13039184,
+                  "used": 16752969
+                },
+                {
+                  "cost": 16491392,
+                  "op": "CREATE",
+                  "pc": 15,
+                  "stateGasCost": 183600,
+                  "stateUsed": 12806624,
+                  "used": 16740952
+                },
+                {
+                  "cost": 0,
+                  "op": "STOP",
+                  "pc": 16,
+                  "stateGasCost": 0,
+                  "stateUsed": 12806624,
+                  "used": 16740952
+                }
+              ],
+              "label": "Kept the execution gas limit: the excess gas is the state reservoir, and state charges draw it first."
+            }
+          ],
+          "kind": "steps",
+          "requirement": "A state charge draws the reservoir before the execution balance, and each step reports the reservoir left.",
+          "topic": "H20"
+        },
+        {
+          "alternatives": [
+            {
+              "expected": [
+                {
+                  "cost": 3,
+                  "op": "PUSH5",
+                  "pc": 0,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 29792171
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 6,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 29792168
+                },
+                {
+                  "cost": 6,
+                  "op": "MSTORE",
+                  "pc": 8,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 29792162
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 9,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 29792159
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 11,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 29792156
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 13,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 29792153
+                },
+                {
+                  "cost": 29146107,
+                  "op": "CREATE",
+                  "pc": 15,
+                  "stateGasCost": 183600,
+                  "stateUsed": 0,
+                  "used": 29547576
+                },
+                {
+                  "cost": 0,
+                  "op": "STOP",
+                  "pc": 16,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 29547576
+                }
+              ],
+              "label": "Lifted the execution gas limit, as eth_call may: no reservoir."
+            },
+            {
+              "expected": [
+                {
+                  "cost": 3,
+                  "op": "PUSH5",
+                  "pc": 0,
+                  "stateGasCost": 0,
+                  "stateUsed": 13039184,
+                  "used": 16752987
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 6,
+                  "stateGasCost": 0,
+                  "stateUsed": 13039184,
+                  "used": 16752984
+                },
+                {
+                  "cost": 6,
+                  "op": "MSTORE",
+                  "pc": 8,
+                  "stateGasCost": 0,
+                  "stateUsed": 13039184,
+                  "used": 16752978
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 9,
+                  "stateGasCost": 0,
+                  "stateUsed": 13039184,
+                  "used": 16752975
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 11,
+                  "stateGasCost": 0,
+                  "stateUsed": 13039184,
+                  "used": 16752972
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 13,
+                  "stateGasCost": 0,
+                  "stateUsed": 13039184,
+                  "used": 16752969
+                },
+                {
+                  "cost": 16491392,
+                  "op": "CREATE",
+                  "pc": 15,
+                  "stateGasCost": 183600,
+                  "stateUsed": 12806624,
+                  "used": 16740952
+                },
+                {
+                  "cost": 0,
+                  "op": "STOP",
+                  "pc": 16,
+                  "stateGasCost": 0,
+                  "stateUsed": 12806624,
+                  "used": 16740952
+                }
+              ],
+              "label": "Kept the execution gas limit: the excess gas is the state reservoir, and state charges draw it first."
+            }
+          ],
+          "kind": "omits-zero",
+          "requirement": "A step omits stateGasCost and ex.stateUsed when they are zero and reports them otherwise.",
+          "topic": "H21"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x6460206000f36000526005601b6000f000",
+            "gas": "0x1c9c380"
+          },
+          [
+            "trace",
+            "vmTrace"
+          ],
+          "0x3c"
+        ]
+      },
+      "state_gas": true
+    },
+    {
+      "name": "fork/many-reservoir",
+      "probes": [
+        {
+          "alternatives": [
+            {
+              "expected": [
+                {
+                  "action": {
+                    "gas": "0x1c697ae",
+                    "stateGasReservoir": "0x0"
+                  },
+                  "result": {
+                    "gasUsed": "0x2f06",
+                    "stateGasUsed": "0x38c70"
+                  },
+                  "subtraces": 1,
+                  "traceAddress": [],
+                  "type": "create"
+                },
+                {
+                  "action": {
+                    "gas": "0x1bc8d19",
+                    "stateGasReservoir": "0x0"
+                  },
+                  "result": {
+                    "gasUsed": "0xf",
+                    "stateGasUsed": "0xbf40"
+                  },
+                  "subtraces": 0,
+                  "traceAddress": [
+                    0
+                  ],
+                  "type": "create"
+                }
+              ],
+              "label": "Lifted the execution gas limit, as eth_call may: no reservoir."
+            },
+            {
+              "expected": [
+                {
+                  "action": {
+                    "gas": "0xffa15e",
+                    "stateGasReservoir": "0xc6f650"
+                  },
+                  "result": {
+                    "gasUsed": "0x2f06",
+                    "stateGasUsed": "0x38c70"
+                  },
+                  "subtraces": 1,
+                  "traceAddress": [],
+                  "type": "create"
+                },
+                {
+                  "action": {
+                    "gas": "0xfb749e",
+                    "stateGasReservoir": "0xc42920"
+                  },
+                  "result": {
+                    "gasUsed": "0xf",
+                    "stateGasUsed": "0xbf40"
+                  },
+                  "subtraces": 0,
+                  "traceAddress": [
+                    0
+                  ],
+                  "type": "create"
+                }
+              ],
+              "label": "Kept the execution gas limit: the excess gas is the state reservoir, and state charges draw it first."
+            }
+          ],
+          "index": 0,
+          "kind": "frames",
+          "requirement": "With more gas than the transaction gas limit the frames report either the lifted execution budget with an empty reservoir or the capped budget with the excess as the reservoir, passed to the child in full.",
+          "topic": "H10"
+        },
+        {
+          "alternatives": [
+            {
+              "expected": [
+                {
+                  "cost": 3,
+                  "op": "PUSH5",
+                  "pc": 0,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 29792171
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 6,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 29792168
+                },
+                {
+                  "cost": 6,
+                  "op": "MSTORE",
+                  "pc": 8,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 29792162
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 9,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 29792159
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 11,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 29792156
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 13,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 29792153
+                },
+                {
+                  "cost": 29146107,
+                  "op": "CREATE",
+                  "pc": 15,
+                  "stateGasCost": 183600,
+                  "stateUsed": 0,
+                  "used": 29547576
+                },
+                {
+                  "cost": 0,
+                  "op": "STOP",
+                  "pc": 16,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 29547576
+                }
+              ],
+              "label": "Lifted the execution gas limit, as eth_call may: no reservoir."
+            },
+            {
+              "expected": [
+                {
+                  "cost": 3,
+                  "op": "PUSH5",
+                  "pc": 0,
+                  "stateGasCost": 0,
+                  "stateUsed": 13039184,
+                  "used": 16752987
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 6,
+                  "stateGasCost": 0,
+                  "stateUsed": 13039184,
+                  "used": 16752984
+                },
+                {
+                  "cost": 6,
+                  "op": "MSTORE",
+                  "pc": 8,
+                  "stateGasCost": 0,
+                  "stateUsed": 13039184,
+                  "used": 16752978
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 9,
+                  "stateGasCost": 0,
+                  "stateUsed": 13039184,
+                  "used": 16752975
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 11,
+                  "stateGasCost": 0,
+                  "stateUsed": 13039184,
+                  "used": 16752972
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 13,
+                  "stateGasCost": 0,
+                  "stateUsed": 13039184,
+                  "used": 16752969
+                },
+                {
+                  "cost": 16491392,
+                  "op": "CREATE",
+                  "pc": 15,
+                  "stateGasCost": 183600,
+                  "stateUsed": 12806624,
+                  "used": 16740952
+                },
+                {
+                  "cost": 0,
+                  "op": "STOP",
+                  "pc": 16,
+                  "stateGasCost": 0,
+                  "stateUsed": 12806624,
+                  "used": 16740952
+                }
+              ],
+              "label": "Kept the execution gas limit: the excess gas is the state reservoir, and state charges draw it first."
+            }
+          ],
+          "index": 0,
+          "kind": "steps",
+          "requirement": "A state charge draws the reservoir before the execution balance, and each step reports the reservoir left.",
+          "topic": "H20"
+        },
+        {
+          "alternatives": [
+            {
+              "expected": [
+                {
+                  "cost": 3,
+                  "op": "PUSH5",
+                  "pc": 0,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 29792171
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 6,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 29792168
+                },
+                {
+                  "cost": 6,
+                  "op": "MSTORE",
+                  "pc": 8,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 29792162
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 9,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 29792159
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 11,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 29792156
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 13,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 29792153
+                },
+                {
+                  "cost": 29146107,
+                  "op": "CREATE",
+                  "pc": 15,
+                  "stateGasCost": 183600,
+                  "stateUsed": 0,
+                  "used": 29547576
+                },
+                {
+                  "cost": 0,
+                  "op": "STOP",
+                  "pc": 16,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 29547576
+                }
+              ],
+              "label": "Lifted the execution gas limit, as eth_call may: no reservoir."
+            },
+            {
+              "expected": [
+                {
+                  "cost": 3,
+                  "op": "PUSH5",
+                  "pc": 0,
+                  "stateGasCost": 0,
+                  "stateUsed": 13039184,
+                  "used": 16752987
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 6,
+                  "stateGasCost": 0,
+                  "stateUsed": 13039184,
+                  "used": 16752984
+                },
+                {
+                  "cost": 6,
+                  "op": "MSTORE",
+                  "pc": 8,
+                  "stateGasCost": 0,
+                  "stateUsed": 13039184,
+                  "used": 16752978
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 9,
+                  "stateGasCost": 0,
+                  "stateUsed": 13039184,
+                  "used": 16752975
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 11,
+                  "stateGasCost": 0,
+                  "stateUsed": 13039184,
+                  "used": 16752972
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 13,
+                  "stateGasCost": 0,
+                  "stateUsed": 13039184,
+                  "used": 16752969
+                },
+                {
+                  "cost": 16491392,
+                  "op": "CREATE",
+                  "pc": 15,
+                  "stateGasCost": 183600,
+                  "stateUsed": 12806624,
+                  "used": 16740952
+                },
+                {
+                  "cost": 0,
+                  "op": "STOP",
+                  "pc": 16,
+                  "stateGasCost": 0,
+                  "stateUsed": 12806624,
+                  "used": 16740952
+                }
+              ],
+              "label": "Kept the execution gas limit: the excess gas is the state reservoir, and state charges draw it first."
+            }
+          ],
+          "index": 0,
+          "kind": "omits-zero",
+          "requirement": "A step omits stateGasCost and ex.stateUsed when they are zero and reports them otherwise.",
+          "topic": "H21"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x6460206000f36000526005601b6000f000",
+                "gas": "0x1c9c380"
+              },
+              [
+                "trace",
+                "vmTrace"
+              ]
+            ]
+          ],
+          "0x3c"
+        ]
+      },
+      "state_gas": true
+    },
+    {
+      "name": "fork/call-create-precheck",
+      "probes": [
+        {
+          "expected": [
+            {
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "create"
+            }
+          ],
+          "kind": "frames",
+          "requirement": "From Amsterdam a CREATE that fails its balance precheck opens no frame: the trace is the root alone.",
+          "topic": "H09"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x600060006001f000",
+            "gas": "0xf4240"
+          },
+          [
+            "trace"
+          ],
+          "0x3c"
+        ]
+      },
+      "state_gas": true
+    },
+    {
+      "name": "before/call-create-precheck",
+      "probes": [
+        {
+          "expected": [
+            {
+              "subtraces": 1,
+              "traceAddress": [],
+              "type": "create"
+            },
+            {
+              "error": "*",
+              "result": null,
+              "subtraces": 0,
+              "traceAddress": [
+                0
+              ],
+              "type": "create"
+            }
+          ],
+          "kind": "frames",
+          "requirement": "Before Amsterdam a CREATE that fails its balance precheck emits a create frame with an error, no result and no children.",
+          "topic": "H09"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x600060006001f000",
+            "gas": "0xf4240"
+          },
+          [
+            "trace"
+          ],
+          "0x38"
+        ]
+      }
+    },
+    {
+      "name": "fork/many-create-precheck",
+      "probes": [
+        {
+          "expected": [
+            {
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "create"
+            }
+          ],
+          "index": 0,
+          "kind": "frames",
+          "requirement": "From Amsterdam a CREATE that fails its balance precheck opens no frame: the trace is the root alone.",
+          "topic": "H09"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x600060006001f000",
+                "gas": "0xf4240"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          "0x3c"
+        ]
+      },
+      "state_gas": true
+    },
+    {
+      "name": "before/many-create-precheck",
+      "probes": [
+        {
+          "expected": [
+            {
+              "subtraces": 1,
+              "traceAddress": [],
+              "type": "create"
+            },
+            {
+              "error": "*",
+              "result": null,
+              "subtraces": 0,
+              "traceAddress": [
+                0
+              ],
+              "type": "create"
+            }
+          ],
+          "index": 0,
+          "kind": "frames",
+          "requirement": "Before Amsterdam a CREATE that fails its balance precheck emits a create frame with an error, no result and no children.",
+          "topic": "H09"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x600060006001f000",
+                "gas": "0xf4240"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          "0x38"
+        ]
+      }
+    },
+    {
+      "name": "fork/transaction-call",
+      "probes": [
+        {
+          "expected": {
+            "action": {
+              "gas": "0x133d8",
+              "stateGasReservoir": "0x0"
+            }
+          },
+          "kind": "frame",
+          "requirement": "A mined call\u2019s root frame enters with the transaction gas less the intrinsic gas of EIP-2780 and an empty state reservoir.",
+          "select": {
+            "traceAddress": []
+          },
+          "topic": "H10"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_transaction",
+        "params": [
+          "0x9117624aeba24b35fec724154870d2ebf04b6a06ce0cf1f8905875039a2b69d8"
+        ]
+      },
+      "state_gas": true
+    },
+    {
+      "name": "before/transaction-call",
+      "probes": [
+        {
+          "expected": {
+            "action": {
+              "gas": "0x133d8",
+              "missing": [
+                "stateGasReservoir"
+              ]
+            },
+            "result": {
+              "missing": [
+                "stateGasUsed"
+              ]
+            }
+          },
+          "kind": "frame",
+          "requirement": "A mined call\u2019s root frame enters with the transaction gas less the intrinsic gas and carries no state gas member before Amsterdam.",
+          "select": {
+            "traceAddress": []
+          },
+          "topic": "H10"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_transaction",
+        "params": [
+          "0x2320eb9ed3dc5872492db36c665dd85903df5672389b3c870236b6b4b0f43e5d"
+        ]
+      }
+    }
+  ],
+  "description": "Amsterdam two-dimensional gas (EIP-8037) on the draft\u2019s fixture chain: the reservoir at entry, state charges that spill into execution gas, refills, reverted and depositing child creations, the creation precheck without a frame, and the absence of every state gas member before the fork."
+}

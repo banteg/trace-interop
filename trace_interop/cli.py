@@ -19,8 +19,8 @@ CHAINS = {'initial': 'initial', 'a': 'a', 'repeat': 'a', 'fixed': 'a',
           'forks': 'forks', 'fork-followup': 'forks', 'boundary-repeat': 'forks',
           'reorg': 'a', 'reorg-safe': 'a', 'pruned': 'a', 'precompiles': 'a', 'precompile-values': 'a', 'raw-validation': 'raw-validation', 'coverage': 'raw-validation', 'fee-policy': 'raw-validation', 'fee-compat': 'raw-validation', 'callmany-isolation': 'a', 'h30': 'a', 'raw-selector': 'a',
           'probes-prague': 'raw-validation', 'probes-forks': 'forks',
-          'mined-probes': 'mined-probes', 'pending': 'a'}
-# Corpora whose setup exists only as a Hive scenario adapter (Engine API reorgs, Reth pruning).
+          'mined-probes': 'mined-probes', 'pending': 'a', 'amsterdam': 'spec'}
+# Corpora whose setup exists only as a Hive scenario adapter (Engine API reorgs, pruning).
 HIVE_SCENARIOS = {'reorg', 'reorg-safe', 'pruned', 'pending'}
 from .versions import NAMES
 from .replica import REPLICA_CLIENTS
@@ -271,10 +271,11 @@ def checkout():
 
 
 def compatible(corpus, info):
-    """Whether a locked build can capture a corpus: pruning has a Reth adapter only, and a
+    """Whether a locked build can capture a corpus: pruning needs a verified adapter, and a
     replica needs an ordinary single-fork chain."""
     if corpus == 'pruned':
-        return info['client'] == 'reth'
+        from .scenarios import PRUNED
+        return info['client'] in PRUNED
     if info['client'] in REPLICA_CLIENTS:
         from .replica import hardfork
         return corpus not in HIVE_SCENARIOS and hardfork(read(ROOT/'fixtures/chains'/CHAINS[corpus]/'genesis.json')) is not None

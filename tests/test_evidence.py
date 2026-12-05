@@ -267,7 +267,11 @@ class ScenarioTests(unittest.TestCase):
                     obs[name] = response(trace)
                 self.assertTrue(verify_state('pruned', {}, obs, 'c')[0])
         for nonce in [{'result': '0x0'}, {'error': {'code': -32603, 'message': 'Internal error'}}]:
-            self.assertFalse(verify_state('pruned', {}, dict(controls, **{'old-nonce': response(nonce)}), 'c')[0])
+            wrong = dict(controls, **{'old-nonce': response(nonce)})
+            self.assertFalse(verify_state('pruned', {}, wrong, 'c')[0])
+            # A refused proof of the same account at the same block proves the state is gone; a served one does not.
+            self.assertTrue(verify_state('pruned', {}, dict(wrong, **{'old-proof': response({'error': {'code': 4444, 'message': 'Pruned history unavailable'}})}), 'c')[0])
+            self.assertFalse(verify_state('pruned', {}, dict(wrong, **{'old-proof': response({'result': {'nonce': '0x8'}})}), 'c')[0])
 
     def test_reorg_requires_restored_head_not_just_accepted_switch(self):
         corpus={'heads_a':[{'hash':'A'}],'heads_b':[{'hash':'B'}]}

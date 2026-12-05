@@ -184,6 +184,9 @@ class FeePolicyTests(unittest.TestCase):
         self.assertEqual(integrity(rejected), ['matches'])
         self.assertEqual(integrity({'status': 'transport_error', 'detail': '0 responses', 'raw_log': 'connection reset by peer'}), ['matches'])
         self.assertEqual(integrity({'status': 'malformed_json', 'raw_response': '{"jsonrpc":"2.0","id":1,"result":[{"output":"0x"'}), ['change_needed'])
+        # A client that completes the bundle has no failure to report: the acceptance is another decision's.
+        accepted = {'status': 'result', 'response': {'jsonrpc': '2.0', 'id': 1, 'result': [{'output': '0x', 'trace': []}]*2}}
+        self.assertEqual(integrity(accepted), ['not_applicable'])
         # An aborted transport proves nothing about a request that has no late failure.
         self.assertEqual([c for c in evaluate(self.case('sequential-funding/many/vmTrace'), {'status': 'transport_error', 'detail': '0 responses'}, {})
                           if c['topic'] == 'H25'], [])

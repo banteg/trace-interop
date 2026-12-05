@@ -70,7 +70,7 @@ class SetupRegressions(unittest.TestCase):
                 cases = [{'name': '_control/head', 'request': {'jsonrpc': '2.0', 'id': 1, 'method': 'eth_getBlockByNumber', 'params': [head['number'], False]}},
                          {'name': '_control/latest', 'request': {'jsonrpc': '2.0', 'id': 1, 'method': 'eth_getBlockByNumber', 'params': ['latest', False]}}] + control_cases
                 if corruption == 'missing latest': cases.pop(1)
-                write(folder/'manifest.json', {'selected_cases': cases, 'clients': {'c': {}}, 'head': head, 'corpus': 'a'})
+                write(folder/'manifest.json', {'selected_cases': cases, 'clients': {'c': {'client': 'go-ethereum'}}, 'head': head, 'corpus': 'a'})
                 tests = {}
                 for i, case in enumerate(cases):
                     value = case.get('expected_control', head)

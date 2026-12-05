@@ -127,7 +127,7 @@ also a frozen-build reproduction tool; use the matrix command for current compar
 across root/nested execution, call modes, value and failure. See [scenario setup](scenarios.md) for reorgs
 and pruning. A zero-match case selector is an error. A run directory cannot be overwritten.
 One runner owns a checkout's Hive build context at a time. Without `--clients`, a run
-selects every locked build that can capture the corpus: `pruned` has a Reth adapter only,
+selects every locked build that can capture the corpus: `pruned` needs a [pruning adapter](scenarios.md#unavailable-historical-state), which Geth lacks,
 and Anvil captures only [replayable chains](#replica-captures).
 
 ## Replay the upstream fixtures
@@ -289,6 +289,14 @@ generated file agrees with a fresh build. The generated trace-only OpenRPC docum
 immutable build artifact; edit YAML in the fork, not this file. Commit the new lock, artifact,
 assertion updates and regenerated reports together.
 
+The `spec` chain under `fixtures/chains` is the draft's own test chain at the pinned commit. When a
+pin changes that chain, import it again and regenerate the corpus that runs on it:
+
+```sh
+uv run python scripts/import_spec_chain.py ../execution-apis
+uv run python scripts/build_probe_fixtures.py
+```
+
 ## Track client fixes
 
 [`decisions/fixes.json`](../decisions/fixes.json) lists related PRs with their client family
@@ -380,7 +388,7 @@ path called “positive” in a frozen corpus is not assumed to exist in every c
 The reference must first contain the frozen transaction roots and the call-tree fixture’s required ordinary calls, creation and self-destruct. A missing or unanchored reference is unassessed. These minimum anchors prevent joint omission from passing; they are not a general proof of full trace correctness.
 
 The fork scans blocks for `trace_filter`; no address index or performance claim is
-implied. The current pruning scenario has a verified Reth adapter only, so Geth's
+implied. The pruning scenario has no Geth adapter, so Geth's
 unavailable-history behavior is not yet verified by that scenario.
 
 ## Report inventory and assertion coverage

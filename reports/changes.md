@@ -22,54 +22,92 @@ Captured check verdicts per decision and build: the current matrix (builds check
 
 ## Verdict changes
 
-20 verdicts changed for 6 clients: 11 by client build, 9 by test coverage.
+58 verdicts changed for 6 clients: 9 by client build, 49 by test coverage.
 
 ### [Anvil](clients/anvil.md)
 
 | Decision | Build | Previous | Current | Cause |
 | --- | --- | --- | --- | --- |
+| [H25 · Well-formed errors for rejected raw transactions](decisions/H25.md) | Anvil stable | 🟡 Partially assessed | ✅ Checked cases agree | Test coverage |
 | [H33 · Single-block hash selection in trace_filter](decisions/H33.md) | Anvil stable | ⚠️ Differs | 🟡 Partially assessed | Client build |
+| [H25 · Well-formed errors for rejected raw transactions](decisions/H25.md) | Anvil dev | 🟡 Partially assessed | ✅ Checked cases agree | Test coverage |
 | [H33 · Single-block hash selection in trace_filter](decisions/H33.md) | Anvil dev | ⚠️ Differs | 🟡 Partially assessed | Client build |
 
 ### [Besu](clients/besu.md)
 
 | Decision | Build | Previous | Current | Cause |
 | --- | --- | --- | --- | --- |
-| [H32 · Trace block tags and pending state](decisions/H32.md) | Besu stable | ✅ Checked cases agree | ⚠️ Differs | Test coverage |
-| [H32 · Trace block tags and pending state](decisions/H32.md) | Besu dev | ✅ Checked cases agree | ⚠️ Differs | Test coverage |
+| [H10 · Creation result field names](decisions/H10.md) | Besu stable | 🟡 Partially assessed | ⚠️ Differs | Test coverage |
+| [H25 · Well-formed errors for rejected raw transactions](decisions/H25.md) | Besu stable | 🟡 Partially assessed | ✅ Checked cases agree | Test coverage |
+| [H32 · Trace block tags and pending state](decisions/H32.md) | Besu stable | 🟡 Partially assessed | ⚠️ Differs | Test coverage |
+| [H10 · Creation result field names](decisions/H10.md) | Besu dev | 🟡 Partially assessed | ⚠️ Differs | Test coverage |
+| [H25 · Well-formed errors for rejected raw transactions](decisions/H25.md) | Besu dev | 🟡 Partially assessed | ✅ Checked cases agree | Test coverage |
+| [H32 · Trace block tags and pending state](decisions/H32.md) | Besu dev | 🟡 Partially assessed | ⚠️ Differs | Test coverage |
 
 ### [Erigon](clients/erigon.md)
 
 | Decision | Build | Previous | Current | Cause |
 | --- | --- | --- | --- | --- |
+| [H06 · Missing transactions and paths](decisions/H06.md) | Erigon stable | 🟡 Partially assessed | ⚠️ Differs | Test coverage |
+| [H09 · Failed frame results and error labels](decisions/H09.md) | Erigon stable | 🟡 Partially assessed | ✅ Checked cases agree | Test coverage |
+| [H10 · Creation result field names](decisions/H10.md) | Erigon stable | 🟡 Partially assessed | ⚠️ Differs | Test coverage |
 | [H15 · Unsigned simulation fees and block environment](decisions/H15.md) | Erigon stable | ⚠️ Differs | ✅ Checked cases agree | Client build |
 | [H20 · vmTrace step timing and deltas](decisions/H20.md) | Erigon stable | 🟡 Partially assessed | ✅ Checked cases agree | Test coverage |
+| [H21 · vmTrace numeric and optional metadata encoding](decisions/H21.md) | Erigon stable | 🟡 Partially assessed | ✅ Checked cases agree | Test coverage |
+| [H25 · Well-formed errors for rejected raw transactions](decisions/H25.md) | Erigon stable | 🟡 Partially assessed | ✅ Checked cases agree | Test coverage |
+| [H32 · Trace block tags and pending state](decisions/H32.md) | Erigon stable | 🟡 Partially assessed | ⚠️ Differs | Test coverage |
+| [H06 · Missing transactions and paths](decisions/H06.md) | Erigon dev | 🟡 Partially assessed | ✅ Checked cases agree | Test coverage |
+| [H09 · Failed frame results and error labels](decisions/H09.md) | Erigon dev | 🟡 Partially assessed | ✅ Checked cases agree | Test coverage |
+| [H10 · Creation result field names](decisions/H10.md) | Erigon dev | 🟡 Partially assessed | ⚠️ Differs | Test coverage |
 | [H14 · Invalid parameters and rejected calls](decisions/H14.md) | Erigon dev | ⚠️ Differs | ✅ Checked cases agree | Client build |
 | [H15 · Unsigned simulation fees and block environment](decisions/H15.md) | Erigon dev | ⚠️ Differs | ✅ Checked cases agree | Client build |
 | [H20 · vmTrace step timing and deltas](decisions/H20.md) | Erigon dev | 🟡 Partially assessed | ✅ Checked cases agree | Test coverage |
+| [H21 · vmTrace numeric and optional metadata encoding](decisions/H21.md) | Erigon dev | 🟡 Partially assessed | ✅ Checked cases agree | Test coverage |
+| [H25 · Well-formed errors for rejected raw transactions](decisions/H25.md) | Erigon dev | 🟡 Partially assessed | ✅ Checked cases agree | Test coverage |
+| [H32 · Trace block tags and pending state](decisions/H32.md) | Erigon dev | 🟡 Partially assessed | ✅ Checked cases agree | Test coverage |
 
 ### [Geth](clients/geth.md)
 
 | Decision | Build | Previous | Current | Cause |
 | --- | --- | --- | --- | --- |
+| [H09 · Failed frame results and error labels](decisions/H09.md) | Geth | 🟡 Partially assessed | ✅ Checked cases agree | Test coverage |
+| [H10 · Creation result field names](decisions/H10.md) | Geth | 🟡 Partially assessed | ✅ Checked cases agree | Test coverage |
 | [H20 · vmTrace step timing and deltas](decisions/H20.md) | Geth | 🟡 Partially assessed | ✅ Checked cases agree | Test coverage |
+| [H21 · vmTrace numeric and optional metadata encoding](decisions/H21.md) | Geth | 🟡 Partially assessed | ✅ Checked cases agree | Test coverage |
+| [H25 · Well-formed errors for rejected raw transactions](decisions/H25.md) | Geth | 🟡 Partially assessed | ✅ Checked cases agree | Test coverage |
+| [H32 · Trace block tags and pending state](decisions/H32.md) | Geth | 🟡 Partially assessed | ✅ Checked cases agree | Test coverage |
 
 ### [Nethermind](clients/nethermind.md)
 
 | Decision | Build | Previous | Current | Cause |
 | --- | --- | --- | --- | --- |
 | [H05 · Post-merge reward records](decisions/H05.md) | Nethermind stable | ⚠️ Differs | ✅ Checked cases agree | Client build |
-| [H06 · Missing transactions and paths](decisions/H06.md) | Nethermind stable | ⚠️ Differs | 🟡 Partially assessed | Client build |
 | [H09 · Failed frame results and error labels](decisions/H09.md) | Nethermind stable | ⚠️ Differs | ✅ Checked cases agree | Client build |
-| [H20 · vmTrace step timing and deltas](decisions/H20.md) | Nethermind stable | 🟡 Partially assessed | ✅ Checked cases agree | Test coverage |
-| [H21 · vmTrace numeric and optional metadata encoding](decisions/H21.md) | Nethermind stable | ⚠️ Differs | ✅ Checked cases agree | Client build |
+| [H10 · Creation result field names](decisions/H10.md) | Nethermind stable | 🟡 Partially assessed | ⚠️ Differs | Test coverage |
+| [H20 · vmTrace step timing and deltas](decisions/H20.md) | Nethermind stable | 🟡 Partially assessed | ⚠️ Differs | Test coverage |
+| [H25 · Well-formed errors for rejected raw transactions](decisions/H25.md) | Nethermind stable | 🟡 Partially assessed | ⚠️ Differs | Test coverage |
 | [H26 · Account deletion across Cancun](decisions/H26.md) | Nethermind stable | ✅ Checked cases agree | ⚠️ Differs | Test coverage |
+| [H32 · Trace block tags and pending state](decisions/H32.md) | Nethermind stable | 🟡 Partially assessed | ✅ Checked cases agree | Test coverage |
 | [H33 · Single-block hash selection in trace_filter](decisions/H33.md) | Nethermind stable | ⚠️ Differs | ✅ Checked cases agree | Client build |
-| [H20 · vmTrace step timing and deltas](decisions/H20.md) | Nethermind dev | 🟡 Partially assessed | ✅ Checked cases agree | Test coverage |
+| [H06 · Missing transactions and paths](decisions/H06.md) | Nethermind dev | 🟡 Partially assessed | ⚠️ Differs | Test coverage |
+| [H09 · Failed frame results and error labels](decisions/H09.md) | Nethermind dev | 🟡 Partially assessed | ✅ Checked cases agree | Test coverage |
+| [H10 · Creation result field names](decisions/H10.md) | Nethermind dev | 🟡 Partially assessed | ⚠️ Differs | Test coverage |
+| [H20 · vmTrace step timing and deltas](decisions/H20.md) | Nethermind dev | 🟡 Partially assessed | ⚠️ Differs | Test coverage |
+| [H21 · vmTrace numeric and optional metadata encoding](decisions/H21.md) | Nethermind dev | 🟡 Partially assessed | ⚠️ Differs | Test coverage |
+| [H25 · Well-formed errors for rejected raw transactions](decisions/H25.md) | Nethermind dev | 🟡 Partially assessed | ⚠️ Differs | Test coverage |
 | [H26 · Account deletion across Cancun](decisions/H26.md) | Nethermind dev | ✅ Checked cases agree | ⚠️ Differs | Test coverage |
+| [H32 · Trace block tags and pending state](decisions/H32.md) | Nethermind dev | 🟡 Partially assessed | ✅ Checked cases agree | Test coverage |
 
 ### [Reth](clients/reth.md)
 
 | Decision | Build | Previous | Current | Cause |
 | --- | --- | --- | --- | --- |
+| [H09 · Failed frame results and error labels](decisions/H09.md) | Reth stable | 🟡 Partially assessed | ✅ Checked cases agree | Test coverage |
+| [H10 · Creation result field names](decisions/H10.md) | Reth stable | 🟡 Partially assessed | ⚠️ Differs | Test coverage |
+| [H21 · vmTrace numeric and optional metadata encoding](decisions/H21.md) | Reth stable | 🟡 Partially assessed | ⚠️ Differs | Test coverage |
+| [H25 · Well-formed errors for rejected raw transactions](decisions/H25.md) | Reth stable | 🟡 Partially assessed | ✅ Checked cases agree | Test coverage |
 | [H06 · Missing transactions and paths](decisions/H06.md) | Reth dev | ⚠️ Differs | ✅ Checked cases agree | Client build |
+| [H09 · Failed frame results and error labels](decisions/H09.md) | Reth dev | 🟡 Partially assessed | ✅ Checked cases agree | Test coverage |
+| [H10 · Creation result field names](decisions/H10.md) | Reth dev | 🟡 Partially assessed | ⚠️ Differs | Test coverage |
+| [H21 · vmTrace numeric and optional metadata encoding](decisions/H21.md) | Reth dev | 🟡 Partially assessed | ⚠️ Differs | Test coverage |
+| [H25 · Well-formed errors for rejected raw transactions](decisions/H25.md) | Reth dev | 🟡 Partially assessed | ✅ Checked cases agree | Test coverage |

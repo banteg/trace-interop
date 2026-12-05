@@ -140,6 +140,17 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual(members(twin), ['matches'])
         self.assertEqual(members(CASES['before/call-sstore-new']), ['change_needed'])
 
+    def test_a_mined_call_enters_with_an_empty_reservoir_from_the_fork(self):
+        root = lambda **action: {'status': 'result', 'response': {'jsonrpc': '2.0', 'id': 1, 'result': [
+            {'type': 'call', 'traceAddress': [], 'subtraces': 0, 'action': action, 'result': {'gasUsed': '0x1', 'output': '0x'}}]}}
+        # 100000 gas less the sender, the recipient touch, the value transfer and twelve nonzero calldata bytes.
+        gas = hex(100000 - 12000 - 3000 - 6000 - 12*16)
+        fork, before = CASES['fork/transaction-call'], CASES['before/transaction-call']
+        self.assertEqual(verdicts(fork, root(gas=gas, stateGasReservoir='0x0')), {'H10': 'matches'})
+        self.assertEqual(verdicts(fork, root(gas=gas)), {'H10': 'change_needed'})
+        self.assertEqual(verdicts(before, root(gas=gas)), {'H10': 'matches'})
+        self.assertEqual(verdicts(before, root(gas=gas, stateGasReservoir='0x0')), {'H10': 'change_needed'})
+
     def test_the_failed_creation_precheck_has_a_frame_only_before_the_fork(self):
         root = {'type': 'create', 'traceAddress': [], 'action': {}, 'result': {}}
         attempt = {'type': 'create', 'traceAddress': [0], 'subtraces': 0, 'error': 'Out of gas', 'action': {}}

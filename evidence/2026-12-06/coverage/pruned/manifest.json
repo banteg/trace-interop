@@ -1,68 +1,5 @@
 {
   "clients": {
-    "anvil_development": {
-      "architecture": "amd64",
-      "channel": "development",
-      "client": "anvil",
-      "created": "2026-12-05T07:02:13.36582934Z",
-      "digest": "ghcr.io/foundry-rs/foundry@sha256:9d1a5b7f7ae9d5a86bce6302afd9e68d5435a33d6ad106043364d766faaa276d",
-      "image_id": "sha256:2af03a4947cfabc3bc837bbcaefe52a385bbf0e89101eea8cedaaafd3ade2bce",
-      "labels": {
-        "org.label-schema.build-date": "",
-        "org.label-schema.description": "Foundry",
-        "org.label-schema.name": "Foundry",
-        "org.label-schema.schema-version": "1.0",
-        "org.label-schema.url": "https://getfoundry.sh",
-        "org.label-schema.vcs-ref": "",
-        "org.label-schema.vcs-url": "https://github.com/foundry-rs/foundry.git",
-        "org.label-schema.vendor": "Foundry-rs",
-        "org.label-schema.version": "",
-        "org.opencontainers.image.created": "2026-12-05T06:45:49.068Z",
-        "org.opencontainers.image.description": "Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.",
-        "org.opencontainers.image.licenses": "Apache-2.0",
-        "org.opencontainers.image.revision": "ff1ee578073c301ffef8b8c69eb8e2a15856d052",
-        "org.opencontainers.image.source": "https://github.com/foundry-rs/foundry",
-        "org.opencontainers.image.title": "foundry",
-        "org.opencontainers.image.url": "https://github.com/foundry-rs/foundry",
-        "org.opencontainers.image.version": "nightly"
-      },
-      "repository": "https://github.com/foundry-rs/foundry",
-      "requested": "ghcr.io/foundry-rs/foundry:nightly"
-    },
-    "anvil_release": {
-      "architecture": "amd64",
-      "channel": "release",
-      "client": "anvil",
-      "created": "2026-11-26T19:55:20.422916831Z",
-      "digest": "ghcr.io/foundry-rs/foundry@sha256:477ed6a2574fcec250633915433201994a92dc7476697cda02adf684d9b42092",
-      "image_id": "sha256:21e61171b78e5c9187951e386762e7f34e50c6cf0f75579a59869d24a2789318",
-      "labels": {
-        "org.label-schema.build-date": "",
-        "org.label-schema.description": "Foundry",
-        "org.label-schema.name": "Foundry",
-        "org.label-schema.schema-version": "1.0",
-        "org.label-schema.url": "https://getfoundry.sh",
-        "org.label-schema.vcs-ref": "",
-        "org.label-schema.vcs-url": "https://github.com/foundry-rs/foundry.git",
-        "org.label-schema.vendor": "Foundry-rs",
-        "org.label-schema.version": "",
-        "org.opencontainers.image.created": "2026-11-26T19:39:22.317Z",
-        "org.opencontainers.image.description": "Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.",
-        "org.opencontainers.image.licenses": "Apache-2.0",
-        "org.opencontainers.image.revision": "7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378",
-        "org.opencontainers.image.source": "https://github.com/foundry-rs/foundry",
-        "org.opencontainers.image.title": "foundry",
-        "org.opencontainers.image.url": "https://github.com/foundry-rs/foundry",
-        "org.opencontainers.image.version": "v1.10.1"
-      },
-      "release": {
-        "published_at": "2026-11-26T20:19:09Z",
-        "tag": "v1.10.1",
-        "url": "https://github.com/foundry-rs/foundry/releases/tag/v1.10.1"
-      },
-      "repository": "https://github.com/foundry-rs/foundry",
-      "requested": "ghcr.io/foundry-rs/foundry:v1.10.1"
-    },
     "besu_development": {
       "architecture": "amd64",
       "channel": "development",
@@ -161,28 +98,6 @@
       "repository": "https://github.com/erigontech/erigon",
       "requested": "erigontech/erigon:v3.8.3"
     },
-    "go-ethereum_trace": {
-      "architecture": "amd64",
-      "build": {
-        "base_image": "alpine@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2",
-        "binary_sha256": "32249821a11b62ff6fbab116e0496a2e458e35597a0fc014ff59316450cb7f9d",
-        "cgo": false,
-        "dockerfile": "FROM alpine@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2\nCOPY geth /usr/local/bin/geth\nENTRYPOINT [\"/usr/local/bin/geth\"]\n",
-        "script_sha256": "aa2e5992d7c7d7d73ac610a103fe915ba20f05c8e84196e1089ed74dbf23c0c4",
-        "toolchain": "go1.26.1"
-      },
-      "client": "go-ethereum",
-      "image_id": "sha256:bc55bdb4d03aa18f684d3467c154becf94e5f1e2056e0d52db31ea1ed8b47bab",
-      "local_image": "trace-interop/geth-source:32249821a11b62ff6fbab116e0496a2e458e35597a0fc014ff59316450cb7f9d",
-      "requested": "ethereum/go-ethereum:master",
-      "source": {
-        "commit": "91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1",
-        "dirty": false,
-        "ref": "refs/heads/master",
-        "repository": "https://github.com/ethereum/go-ethereum",
-        "tree_sha256": "b8f8460c6daaaaa8324cdadb570b7eddbd5817535f0306a2ff2238ce4da9fe1f"
-      }
-    },
     "nethermind_development": {
       "architecture": "amd64",
       "channel": "development",
@@ -264,8 +179,236 @@
       "requested": "ghcr.io/paradigmxyz/reth:v2.11.0"
     }
   },
+  "corpus": "pruned",
+  "finished_at": "2026-12-05T22:31:31.232774+00:00",
+  "fixture_manifest_sha256": "723a6171091d2a8af71a77daad6a1f671192aa15f2e3235ab0b01ebef8606d17",
+  "format": 1,
+  "head": {
+    "baseFeePerGas": "0x199876",
+    "blobGasUsed": "0x0",
+    "blockAccessListHash": null,
+    "difficulty": "0x0",
+    "excessBlobGas": "0x0",
+    "extraData": "0x",
+    "gasLimit": "0x5f5e100",
+    "gasUsed": "0xf618",
+    "hash": "0xf0b1510b2a9c8d4c4bd1ff2c578ddbffc04741aa06b3cc8680a343741ef15e84",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "miner": "0x0000000000000000000000000000000000000000",
+    "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "nonce": "0x0000000000000000",
+    "number": "0x30",
+    "parentBeaconBlockRoot": "0x5b5b49487967b3b60bd859ba2fb13290c6eaf67e97e9f9f9dda935c08564b5f6",
+    "parentHash": "0xaede89efdac80ce5f55b93ee934eddc67b5c8a4282b18a86ca635d69234301f3",
+    "receiptsRoot": "0x4b7fefa97a453e0ee0cea1d51ca4ab3729f3a2a6a8388a5a3b13765eec3720b7",
+    "requestsHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+    "slotNumber": null,
+    "stateRoot": "0xbce840ac9806ecb3d791bf55bfcfa9460ff3275996aff265fc75e2a2f3efdb26",
+    "timestamp": "0x1e0",
+    "transactionsRoot": "0x3d96f46f0efae36059fcba93396d90ed19260e009e9dac0057a1d87e66dc17d0",
+    "withdrawalsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421"
+  },
+  "hive_binary_sha256": "709da2d08e2affb39b26ab90bb55d7b37c5f27eae65e4abfb6bbc29a2070ece5",
   "hive_commit": "43ea47bef5761351e3da7b726050ea80ab362c52",
-  "resolution": "latest-published",
-  "resolution_started_at": "2026-12-05T19:24:16.235615+00:00",
-  "resolved_at": "2026-12-05T19:29:17.297764+00:00"
+  "runner_exit_code": 1,
+  "runner_sha256": "a263166d4d0cc51d0f80bf67f5df7e8389cbae630fd177a38f415b9b698d2c3d",
+  "selected_cases": [
+    {
+      "name": "_control/head",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x30",
+          false
+        ]
+      }
+    },
+    {
+      "name": "_control/latest",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "latest",
+          false
+        ]
+      }
+    },
+    {
+      "name": "_control/version",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "web3_clientVersion",
+        "params": []
+      }
+    },
+    {
+      "name": "control-head",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x30",
+          false
+        ]
+      }
+    },
+    {
+      "name": "old-header",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x2",
+          false
+        ]
+      }
+    },
+    {
+      "name": "old-receipt",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x55d219e322321525fb6d15c388d730e0f6d0ae119e68163ffcea6d3ee50fa738"
+        ]
+      }
+    },
+    {
+      "name": "old-nonce",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionCount",
+        "params": [
+          "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+          "0x2"
+        ]
+      }
+    },
+    {
+      "name": "old-proof",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getProof",
+        "params": [
+          "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+          [],
+          "0x2"
+        ]
+      }
+    },
+    {
+      "name": "latest-nonce",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionCount",
+        "params": [
+          "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+          "0x30"
+        ]
+      }
+    },
+    {
+      "name": "old-transaction",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_transaction",
+        "params": [
+          "0x55d219e322321525fb6d15c388d730e0f6d0ae119e68163ffcea6d3ee50fa738"
+        ]
+      }
+    },
+    {
+      "name": "old-replay",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayTransaction",
+        "params": [
+          "0x55d219e322321525fb6d15c388d730e0f6d0ae119e68163ffcea6d3ee50fa738",
+          [
+            "trace",
+            "stateDiff"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "old-block",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_block",
+        "params": [
+          "0x2"
+        ]
+      }
+    },
+    {
+      "name": "old-filter",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_filter",
+        "params": [
+          {
+            "fromBlock": "0x2",
+            "toBlock": "0x3"
+          }
+        ]
+      }
+    },
+    {
+      "name": "latest-call",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x927c0",
+            "to": "0x0000000000000000000000000000000000001002"
+          },
+          [
+            "trace"
+          ],
+          "0x30"
+        ]
+      }
+    },
+    {
+      "name": "_control/receipt/0x55d219e322321525fb6d15c388d730e0f6d0ae119e68163ffcea6d3ee50fa738",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x55d219e322321525fb6d15c388d730e0f6d0ae119e68163ffcea6d3ee50fa738"
+        ]
+      }
+    }
+  ],
+  "source_commit": "e5ada2ec85d3d7c4e456c4525f57ed55bc52d904",
+  "source_dirty": false,
+  "spec": {
+    "branch": "feat/trace",
+    "commit": "06461c881ee0bddc1d7bbe2776ae091199e9fe32",
+    "generated_sha256": "639e4114596ef8e29a70d3ac498b6519d8ecf9da8b8547e6688abbda3ec9e514",
+    "notes_sha256": "083709032391796b8eabf80009278440139ecb63bb85662f5cf8469826f0bcf7",
+    "repository": "https://github.com/banteg/execution-apis"
+  },
+  "started_at": "2026-12-05T22:30:29.832874+00:00"
 }

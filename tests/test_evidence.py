@@ -270,8 +270,11 @@ class ScenarioTests(unittest.TestCase):
             wrong = dict(controls, **{'old-nonce': response(nonce)})
             self.assertFalse(verify_state('pruned', {}, wrong, 'c')[0])
             # A refused proof of the same account at the same block proves the state is gone; a served one does not.
-            self.assertTrue(verify_state('pruned', {}, dict(wrong, **{'old-proof': response({'error': {'code': 4444, 'message': 'Pruned history unavailable'}})}), 'c')[0])
-            self.assertFalse(verify_state('pruned', {}, dict(wrong, **{'old-proof': response({'result': {'nonce': '0x8'}})}), 'c')[0])
+            # Besu's adapter is judged by the proof of the same account at the same block; Reth's never is.
+            refused = dict(wrong, **{'old-proof': response({'error': {'code': 4444, 'message': 'Pruned history unavailable'}})})
+            self.assertTrue(verify_state('pruned', {}, refused, 'c', 'besu')[0])
+            self.assertFalse(verify_state('pruned', {}, refused, 'c', 'reth')[0])
+            self.assertFalse(verify_state('pruned', {}, dict(wrong, **{'old-proof': response({'result': {'nonce': '0x8'}})}), 'c', 'besu')[0])
 
     def test_reorg_requires_restored_head_not_just_accepted_switch(self):
         corpus={'heads_a':[{'hash':'A'}],'heads_b':[{'hash':'B'}]}

@@ -314,6 +314,10 @@ def evaluate(case, observation, peers, invalid_params=None):
             return checks
         if status == 'rpc_error' and 'late_failure' in case:
             check('H25', True, late, 'Returned one complete error. '+case['late_failure'])
+        if status == 'result' and 'late_failure' in case:
+            # Whether the bundle may be accepted is the decision that owns the failure, not this one.
+            checks.append({'topic': 'H25', 'status': 'not_applicable', 'requirement': late,
+                           'detail': 'Completed the bundle, so no failure occurred after output existed.'})
         if method == 'trace_rawTransaction' or embedded_error(response) or status in ['malformed_json','invalid_envelope']:
             check('H25', status not in ['malformed_json', 'invalid_envelope'] and not embedded_error(response),
                   'Return one complete JSON-RPC response; never wrap an error envelope as a successful result.')
@@ -406,9 +410,13 @@ def evaluate(case, observation, peers, invalid_params=None):
         if missing and name != 'get-missing-tx':
             # A missing path within an existing transaction is path selection; a missing transaction is H06's.
             check('H02', status == 'result' and result is None, 'A missing selected frame is null, not an empty collection.')
-        elif not missing:
+        elif not missing and not any(p['kind'] == 'result' and p['expected'] is None for p in case.get('probes', [])):
+            # A lookup whose probe expects null has no tree to select from: that is H06's as well.
+            # The tree is the one traced in the same scenario phase, since a reorg changes it.
+            phase = name.rpartition('/')[0]
             tree_name = next((c['name'] for c in context.get('cases', [])
-                              if c['request']['method'] == 'trace_transaction' and c['request']['params'] == params[:1]), 'transaction-tree')
+                              if c['request']['method'] == 'trace_transaction' and c['request']['params'] == params[:1]
+                              and c['name'].rpartition('/')[0] == phase), 'transaction-tree')
             tree = reference(tree_name)
             tx_frames = [f for f in tree if isinstance(f,dict) and f.get('transactionHash') == params[0]] if isinstance(tree,list) else []
             if tx_frames:
@@ -600,9 +608,10 @@ def evaluate(case, observation, peers, invalid_params=None):
         checks.append({'topic':'H27','status':'unassessed','requirement':'Compare anchored per-block traces.', 'detail':'Independent reference inventory unavailable.'})
     # H15 deliberately submits invalid and blob-default requests, and optional extensions a server may reject.
     # An RPC rejection there must not become a spurious sequential-envelope failure, and
-    # a case whose probe requires a rejection has no envelopes to count.
+    # a case whose probe requires a rejection has no envelopes to count. A state probe judges the
+    # selector, so a rejected selector is its finding alone.
     rejects = any(p['kind'] == 'error' for p in case.get('probes', []))
-    optional = any('or_rejected' in p for p in case.get('probes', []))
+    optional = any('or_rejected' in p or p['kind'] == 'state' for p in case.get('probes', []))
     if (method == 'trace_callMany' and context.get('_chain') != 'h30' and params and isinstance(params[0], list)
             and not rejects and (not (case.get('fee_policy') or optional) or status == 'result')):
         check('H16', status == 'result' and isinstance(result,list) and len(result) == len(params[0])

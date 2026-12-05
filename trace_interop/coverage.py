@@ -206,11 +206,13 @@ def properties(case, observation, peers, checks, expected):
 
     # Independently decoded transaction roots make reference-only pages useful
     # without adopting the client's own list as its inventory.
-    if method in ['trace_transaction','trace_block'] and status=='result' and blocks:
+    # Pruned history is judged as unavailable, so it has no inventory to compare.
+    pruned=context.get('_chain')=='pruned' and name.startswith('old-')
+    if method in ['trace_transaction','trace_block'] and status=='result' and blocks and not pruned:
+        selected_blocks=context.get('_alternate_blocks',{}) if name.startswith('after/') else blocks
         if method=='trace_transaction':
-            wanted=[t for b in blocks.values() for t in b['transactions'] if t['hash']==params[0]]
+            wanted=[t for b in selected_blocks.values() for t in b['transactions'] if t['hash']==params[0]]
         else:
-            selected_blocks=context.get('_alternate_blocks',{}) if name.startswith('after/') else blocks
             wanted=selected_blocks.get(params[0],{}).get('transactions')
         if wanted is not None and (method=='trace_block' or wanted):
             roots=[f for f in frames if f.get('traceAddress')==[] and f.get('type') in ['call','create']]
@@ -262,7 +264,9 @@ def properties(case, observation, peers, checks, expected):
             else:
                 code = context.get('_codes', {}).get(call['to'].lower())
         modes = params[1] if len(params) > 1 else []
-        if code is not None and 'vmTrace' in modes and status == 'result':
+        # This model prices steps as before Amsterdam; a case that runs from the fork carries its own
+        # expectations from state_gas.
+        if code is not None and 'vmTrace' in modes and status == 'result' and not case.get('state_gas'):
             env = dict(context.get('_environment', {}), GASPRICE=integer(call.get('gasPrice','0x0')) or 0,
                        CALLVALUE=integer(call.get('value','0x0')) or 0, FRESH_ACCOUNT='to' not in call)
             if env['GASPRICE'] == 0:

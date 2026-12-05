@@ -31,6 +31,28 @@ class VMModelTests(unittest.TestCase):
             bad=copy.deepcopy(vm);bad['ops'][1]['ex']['mem']=mem
             self.assertTrue(local_invariants(bad),mem)
 
+    def test_state_gas_moves_the_reservoir_and_the_execution_balance_together(self):
+        def step(pc, name, cost, used, push=(), **extra):
+            ex = {'used': used, 'push': list(push), 'mem': None, 'store': None}
+            ex.update({k: v for k, v in extra.items() if k in ('store', 'stateUsed')})
+            return {'pc': pc, 'op': name, 'cost': cost, 'ex': ex, 'sub': None,
+                    **({'stateGasCost': extra['state']} if 'state' in extra else {})}
+        slot = {'key': '0x0', 'val': '0x1'}
+        # A new slot costs 97920 state gas: 50000 from the reservoir, the rest from the execution balance.
+        spilled = {'code': '0x600160005500', 'ops': [
+            step(0, 'PUSH1', 3, 199997, ['0x1'], stateUsed=50000), step(2, 'PUSH1', 3, 199994, ['0x0'], stateUsed=50000),
+            step(4, 'SSTORE', 12100, 199994-12100-47920, state=97920, store=slot), step(5, 'STOP', 0, 139974)]}
+        self.assertFalse(local_invariants(spilled))
+        # Clearing it in the same frame refills what was spilled, then the reservoir.
+        cleared = {'code': '0x60016000556000600055', 'ops': spilled['ops'][:3]+[
+            step(5, 'PUSH1', 3, 139971, ['0x0']), step(7, 'PUSH1', 3, 139968, ['0x0']),
+            step(9, 'SSTORE', 100, 139968-100+47920, state=-97920, stateUsed=50000, store={'key': '0x0', 'val': '0x0'})]}
+        self.assertFalse(local_invariants(cleared))
+        for change in [lambda v: v['ops'][2].pop('stateGasCost'), lambda v: v['ops'][2]['ex'].update(used=199994-12100),
+                       lambda v: v['ops'][1]['ex'].pop('stateUsed')]:
+            bad = copy.deepcopy(spilled); change(bad)
+            self.assertIn('operation 2 post-step gas does not deduct this operation cost', local_invariants(bad))
+
     def test_overlap_and_zero_length_copy(self):
         vm,out,_=execute('0x602a6000526020600060015e60406000f3',1000)
         self.assertEqual(bytes.fromhex(out[2:])[31:33],b'\x00\x2a')

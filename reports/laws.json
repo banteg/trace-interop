@@ -10,39 +10,39 @@
         "violated": 0
       },
       "besu_development": {
-        "held": 754,
-        "violated": 2
+        "held": 779,
+        "violated": 6
       },
       "besu_release": {
-        "held": 759,
-        "violated": 2
+        "held": 784,
+        "violated": 6
       },
       "erigon_development": {
-        "held": 773,
+        "held": 814,
         "violated": 0
       },
       "erigon_release": {
-        "held": 771,
+        "held": 812,
         "violated": 0
       },
       "go-ethereum_trace": {
-        "held": 777,
+        "held": 825,
         "violated": 0
       },
       "nethermind_development": {
-        "held": 770,
+        "held": 819,
         "violated": 0
       },
       "nethermind_release": {
-        "held": 770,
+        "held": 819,
         "violated": 0
       },
       "reth_development": {
-        "held": 923,
+        "held": 963,
         "violated": 0
       },
       "reth_release": {
-        "held": 923,
+        "held": 966,
         "violated": 0
       }
     },
@@ -102,39 +102,39 @@
         "violated": 0
       },
       "besu_development": {
-        "held": 147,
+        "held": 150,
         "violated": 0
       },
       "besu_release": {
-        "held": 151,
+        "held": 154,
         "violated": 1
       },
       "erigon_development": {
-        "held": 152,
+        "held": 155,
         "violated": 0
       },
       "erigon_release": {
-        "held": 152,
+        "held": 155,
         "violated": 0
       },
       "go-ethereum_trace": {
-        "held": 153,
+        "held": 155,
         "violated": 0
       },
       "nethermind_development": {
-        "held": 150,
+        "held": 153,
         "violated": 0
       },
       "nethermind_release": {
-        "held": 150,
+        "held": 153,
         "violated": 0
       },
       "reth_development": {
-        "held": 164,
+        "held": 166,
         "violated": 0
       },
       "reth_release": {
-        "held": 164,
+        "held": 166,
         "violated": 0
       }
     },
@@ -244,7 +244,7 @@
         "violated": 0
       },
       "besu_release": {
-        "held": 14,
+        "held": 15,
         "violated": 0
       },
       "erigon_development": {
@@ -378,39 +378,39 @@
         "violated": 0
       },
       "besu_development": {
-        "held": 391,
+        "held": 402,
         "violated": 0
       },
       "besu_release": {
-        "held": 391,
+        "held": 402,
         "violated": 0
       },
       "erigon_development": {
-        "held": 394,
+        "held": 405,
         "violated": 0
       },
       "erigon_release": {
-        "held": 394,
+        "held": 405,
         "violated": 0
       },
       "go-ethereum_trace": {
-        "held": 394,
+        "held": 405,
         "violated": 0
       },
       "nethermind_development": {
-        "held": 394,
+        "held": 405,
         "violated": 0
       },
       "nethermind_release": {
-        "held": 394,
+        "held": 405,
         "violated": 0
       },
       "reth_development": {
-        "held": 499,
+        "held": 510,
         "violated": 0
       },
       "reth_release": {
-        "held": 499,
+        "held": 510,
         "violated": 0
       }
     },
@@ -618,6 +618,50 @@
   "violations": [
     {
       "cases": [
+        "before/call-create-precheck"
+      ],
+      "client": "besu_development",
+      "corpus": "amsterdam",
+      "detail": "[0] (create) reports gasUsed 18446744073709537321 of 900602 gas",
+      "law": "L01",
+      "run": "amsterdam",
+      "version": "besu/v26.12-develop-affbd0b/linux-x86_64/openjdk-java-25"
+    },
+    {
+      "cases": [
+        "before/many-create-precheck"
+      ],
+      "client": "besu_development",
+      "corpus": "amsterdam",
+      "detail": "[0] [0] (create) reports gasUsed 18446744073709537321 of 900602 gas",
+      "law": "L01",
+      "run": "amsterdam",
+      "version": "besu/v26.12-develop-affbd0b/linux-x86_64/openjdk-java-25"
+    },
+    {
+      "cases": [
+        "fork/call-create-precheck"
+      ],
+      "client": "besu_development",
+      "corpus": "amsterdam",
+      "detail": "[0] (create) reports gasUsed 18446744073709539424 of 768105 gas",
+      "law": "L01",
+      "run": "amsterdam",
+      "version": "besu/v26.12-develop-affbd0b/linux-x86_64/openjdk-java-25"
+    },
+    {
+      "cases": [
+        "fork/many-create-precheck"
+      ],
+      "client": "besu_development",
+      "corpus": "amsterdam",
+      "detail": "[0] [0] (create) reports gasUsed 18446744073709539424 of 768105 gas",
+      "law": "L01",
+      "run": "amsterdam",
+      "version": "besu/v26.12-develop-affbd0b/linux-x86_64/openjdk-java-25"
+    },
+    {
+      "cases": [
         "depth-limit"
       ],
       "client": "besu_development",
@@ -637,6 +681,50 @@
       "law": "L01",
       "run": "probes-forks",
       "version": "besu/v26.12-develop-affbd0b/linux-x86_64/openjdk-java-25"
+    },
+    {
+      "cases": [
+        "before/call-create-precheck"
+      ],
+      "client": "besu_release",
+      "corpus": "amsterdam",
+      "detail": "[0] (create) reports gasUsed 18446744073709537321 of 900602 gas",
+      "law": "L01",
+      "run": "amsterdam",
+      "version": "besu/v26.11.3/linux-x86_64/openjdk-java-25"
+    },
+    {
+      "cases": [
+        "before/many-create-precheck"
+      ],
+      "client": "besu_release",
+      "corpus": "amsterdam",
+      "detail": "[0] [0] (create) reports gasUsed 18446744073709537321 of 900602 gas",
+      "law": "L01",
+      "run": "amsterdam",
+      "version": "besu/v26.11.3/linux-x86_64/openjdk-java-25"
+    },
+    {
+      "cases": [
+        "fork/call-create-precheck"
+      ],
+      "client": "besu_release",
+      "corpus": "amsterdam",
+      "detail": "[0] (create) reports gasUsed 18446744073709539424 of 768105 gas",
+      "law": "L01",
+      "run": "amsterdam",
+      "version": "besu/v26.11.3/linux-x86_64/openjdk-java-25"
+    },
+    {
+      "cases": [
+        "fork/many-create-precheck"
+      ],
+      "client": "besu_release",
+      "corpus": "amsterdam",
+      "detail": "[0] [0] (create) reports gasUsed 18446744073709539424 of 768105 gas",
+      "law": "L01",
+      "run": "amsterdam",
+      "version": "besu/v26.11.3/linux-x86_64/openjdk-java-25"
     },
     {
       "cases": [

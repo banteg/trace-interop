@@ -144,17 +144,19 @@ mv /configs/pruned.json /configs/test.json
 
 '''
 
-# Launch script, insertion point and snippet of each client with a verified pruning adapter.
-PRUNED = {'reth': ('clients/reth/reth.sh', '# Launch the main client.', PRUNE),
-          'besu': ('clients/besu/besu.sh', '# Start Besu.', PRUNE_BESU),
-          'erigon': ('clients/erigon/erigon.sh', '# Launch the main client.', PRUNE_ERIGON),
-          'nethermind': ('clients/nethermind/nethermind.sh', 'echo "test.json"', PRUNE_NETHERMIND)}
+# Launch script, insertion point and snippet of each client with a verified pruning adapter, and the state read
+# whose refusal proves the old state is gone. Besu answers an old nonce with zero and refuses only the proof,
+# which Reth refuses for any block outside its proof window, pruned or not.
+PRUNED = {'reth': ('clients/reth/reth.sh', '# Launch the main client.', PRUNE, 'old-nonce'),
+          'besu': ('clients/besu/besu.sh', '# Start Besu.', PRUNE_BESU, 'old-proof'),
+          'erigon': ('clients/erigon/erigon.sh', '# Launch the main client.', PRUNE_ERIGON, 'old-nonce'),
+          'nethermind': ('clients/nethermind/nethermind.sh', 'echo "test.json"', PRUNE_NETHERMIND, 'old-nonce')}
 
 
 def prepare(hive, corpus, name, clients, head_hash):
     sim=hive/'simulators/ethereum/rpc-compat'
     # Only restore files this adapter owns inside our dedicated dependency checkout.
-    for relative in ['simulators/ethereum/rpc-compat/main.go','clients/go-ethereum/geth.sh',*(script for script,_,_ in PRUNED.values())]:
+    for relative in ['simulators/ethereum/rpc-compat/main.go','clients/go-ethereum/geth.sh',*(adapter[0] for adapter in PRUNED.values())]:
         original=subprocess.check_output(['git','show','HEAD:'+relative],cwd=hive)
         (hive/relative).write_bytes(original)
     if any(c['client']=='go-ethereum' for c in clients.values()):
@@ -191,7 +193,7 @@ def prepare(hive, corpus, name, clients, head_hash):
         if selected-PRUNED.keys():
             raise ValueError('pruned scenario needs a verified adapter; select '+', '.join(sorted(PRUNED))+' clients')
         for client in sorted(selected):
-            script,needle,snippet=PRUNED[client]
+            script,needle,snippet,_=PRUNED[client]
             p=hive/script;text=p.read_text()
             if text.count(needle)!=1:raise ValueError(f'pinned {client} pruning insertion point changed')
             p.write_text(text.replace(needle,snippet+needle))
@@ -210,7 +212,7 @@ def assessed_cases(captured, corpus):
             for c in captured if c['name'] in current or c['name'].startswith('_')]
 
 
-def verify_state(corpus_name, corpus, observations, client):
+def verify_state(corpus_name, corpus, observations, client, kind='reth'):
     def result(name):
         observation = observations.get(name, {}).get(client, {})
         return mapping(observation.get('response')).get('result') if observation.get('status') == 'result' else None
@@ -243,11 +245,8 @@ def verify_state(corpus_name, corpus, observations, client):
     if corpus_name=='pruned':
         header,receipt,latest=result('old-header'),result('old-receipt'),result('latest-call')
         valid=isinstance(header,dict) and header.get('number')=='0x2' and isinstance(receipt,dict) and isinstance(latest,dict) and latest.get('output')=='0x'+f'{42:064x}'
-        # Either state read proves it: Besu answers an old nonce with zero and refuses only the proof.
-        def refused(name):
-            observation=observations.get(name,{}).get(client,{})
-            return observation.get('status')=='rpc_error' and unavailable_state(mapping(observation.get('response')).get('error'))
-        valid=valid and (refused('old-nonce') or refused('old-proof'))
+        state=observations.get(PRUNED[kind][3],{}).get(client,{})
+        valid=valid and state.get('status')=='rpc_error' and unavailable_state(mapping(state.get('response')).get('error'))
         return bool(valid), 'requires retained old header/receipt, successful latest call, and independently unavailable old state'
     return True, 'ordinary imported-chain scenario'
 
@@ -293,4 +292,4 @@ def verify_setup(manifest, corpus, observations, client, launches=()):
                 return False, 'Canonical height control failed: '+case['name']
     # Controls are the captured cases, judged by their current definition when the request is unchanged.
     cases = assessed_cases(manifest['selected_cases'], corpus.get('cases', []))
-    return verify_state(manifest.get('corpus', ''), dict(corpus, cases=cases), observations, client)
+    return verify_state(manifest.get('corpus', ''), dict(corpus, cases=cases), observations, client, manifest['clients'][client]['client'])

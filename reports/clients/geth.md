@@ -1,10 +1,10 @@
 # Geth: changes to review
 
-Built from upstream master, which merged the namespace as #35791 on 2026-12-03 and has not released it. Matrices before 2026-12-05 measured the draft branch banteg/go-ethereum feat/trace, whose trace code master carries unchanged. 91bc0a94 agrees on 32 decisions and passes all 25 of the draft’s fixtures in upstream Hive; H06 is partially assessed because the pruned-history scenario has a Reth adapter only. It applies positional state and block overrides in trace_call and trace_callMany, runs pending simulations and pending block traces in a real pending environment that holds pooled transactions, and rejects the H12 raw-transaction block argument, an extension outside the baseline. The implementation was written against the draft, so its agreement is not an independent vote. Filtering remains a bounded scan.
+Built from upstream master, which merged the namespace as #35791 on 2026-12-03 and has not released it. Matrices before 2026-12-05 measured the draft branch banteg/go-ethereum feat/trace, whose trace code master carries unchanged. 91bc0a94 agrees on 32 decisions and passes all 25 of the draft’s fixtures in upstream Hive; H06 is partially assessed because the pruned-history scenario has no Geth adapter. It applies positional state and block overrides in trace_call and trace_callMany, runs pending simulations and pending block traces in a real pending environment that holds pooled transactions, and rejects the H12 raw-transaction block argument, an extension outside the baseline. The implementation was written against the draft, so its agreement is not an independent vote. Filtering remains a bounded scan. It matches every block-hash selector, reorg lookup and Amsterdam state gas case added on 2026-12-06.
 
 [All clients](../README.md) · [Client fixes](../../docs/client-fixes.md) · [Source guide](../sources.md)
 
-**Progress on 1.17.12-unstable · 91bc0a94** (of 33 decisions): ✅ 32 agree (+1 since the previous capture) · ⚪ 1 not fully measured. Upstream fix PRs: 3 merged, 0 open ([client fixes](../../docs/client-fixes.md)).
+**Progress on 1.17.12-unstable · 91bc0a94** (of 33 decisions): ✅ 32 agree (+6 since the previous capture) · ⚪ 1 not fully measured. Upstream fix PRs: 3 merged, 0 open ([client fixes](../../docs/client-fixes.md)).
 
 ![Geth decisions by outcome, with fix PRs](geth-work.svg)
 
@@ -45,7 +45,7 @@ These results record behavior whose policy is unresolved. Passing a checked part
 | [Replay transactionHash field](../decisions/H07.md) | [Replay 35](../cases/forks/replay-35.md) · [Replay 36](../cases/forks/replay-36.md) |
 | [Empty output and unrequested components](../decisions/H08.md) | [Auth clear](../cases/a/auth-clear.md) · [Auth replace](../cases/a/auth-replace.md) |
 | [Failed frame results and error labels](../decisions/H09.md) | [Auth replace](../cases/a/auth-replace.md) · [Auth set revert](../cases/a/auth-set-revert.md) |
-| [Creation result field names](../decisions/H10.md) | [Call mixed create](../cases/a/call-mixed-create.md) · [Model empty runtime](../cases/coverage/model-empty-runtime.md) |
+| [Creation result field names](../decisions/H10.md) | [Call mixed create](../cases/a/call-mixed-create.md) · [Before/call create deposit](../cases/amsterdam/before/call-create-deposit.md) |
 | [Empty trace-type selection](../decisions/H11.md) | [Empty types](../cases/a/empty-types.md) · [Call empty types](../cases/initial/call-empty-types.md) |
 | [Raw-transaction block argument](../decisions/H12.md) | [Raw valid current nonce](../cases/initial/raw-valid-current-nonce.md) · [Raw state default](../cases/raw-selector/raw-state-default.md) |
 | [Signed transaction execution validity](../decisions/H13.md) | [Raw below basefee](../cases/a/raw-below-basefee.md) · [Raw insufficient funds](../cases/a/raw-insufficient-funds.md) |

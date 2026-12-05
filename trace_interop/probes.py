@@ -447,8 +447,8 @@ def assess(case, observation, peers):
             add(topic, held is not None, requirement, details[0] if held is None else held)
         elif kind == 'frame':
             # One frame's fields, where another probe owns whether the frame exists.
-            frame = next((f for f in sequence(envelope(probe.get('index')).get('trace'))
-                          if isinstance(f, dict) and same(f, probe['select'])), None)
+            listed = result if method == 'trace_transaction' else envelope(probe.get('index')).get('trace')
+            frame = next((f for f in sequence(listed) if isinstance(f, dict) and same(f, probe['select'])), None)
             if frame is None:
                 checks.append({'topic': topic, 'status': 'blocked', 'requirement': requirement,
                                'detail': f'No frame matches {probe["select"]}.'})

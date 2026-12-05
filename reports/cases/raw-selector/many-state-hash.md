@@ -46,12 +46,10 @@
 
 **Besu · 26.12-develop · affbd0b3** (`besu/v26.12-develop-affbd0b/linux-x86_64/openjdk-java-25`)
 
-- [H16](../../decisions/H16.md): Return one execution envelope per input call, in order.
 - [H32](../../decisions/H32.md): trace_call and trace_callMany accept a block number or a block hash, as a string or an EIP-1898 object: the call runs on the selected block’s post-state, in its environment. Selector block 0x19 by hash: Expected an execution; rejected as invalid params (-32602: Invalid block param (block not found)).
 
 **Besu · 26.11.3 · 88978bb4** (`besu/v26.11.3/linux-x86_64/openjdk-java-25`)
 
-- [H16](../../decisions/H16.md): Return one execution envelope per input call, in order.
 - [H32](../../decisions/H32.md): trace_call and trace_callMany accept a block number or a block hash, as a string or an EIP-1898 object: the call runs on the selected block’s post-state, in its environment. Selector block 0x19 by hash: Expected an execution; rejected as invalid params (-32602: Invalid block param (block not found)).
 
 </details>

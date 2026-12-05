@@ -344,6 +344,13 @@ def returned(sub):
         return False
 
 
+def moves_state_gas(op):
+    """Whether an operation, or one in its subtrace, reports EIP-8037 state gas."""
+    ex, sub = op.get('ex'), op.get('sub')
+    return ('stateGasCost' in op or isinstance(ex, dict) and 'stateUsed' in ex
+            or isinstance(sub, dict) and any(isinstance(o, dict) and moves_state_gas(o) for o in sub.get('ops') or []))
+
+
 def leftover(sub):
     """Gas a child returns: its last operation's used if it ended normally, else 0."""
     last = sub['ops'][-1]
@@ -440,7 +447,9 @@ def local_invariants(vm):
 
 Every step deducts its recorded cost; a call or creation that entered a child frame also receives
 the child's unused gas, and one that entered none (result 0 and no executed sub) includes the gas it
-forwarded in its cost. An operation that halted exceptionally (ex null) has an implementation-defined
+forwarded in its cost. From Amsterdam a step's state gas cost leaves the reservoir and the execution
+balance together, and a frame that moved state gas is left to the case's own expectations, since it
+settles that gas on exit. An operation that halted exceptionally (ex null) has an implementation-defined
 nonnegative cost, so none of these relations applies to it. DUPn and SWAPn push the top n+1 words,
 deepest first, of the stack reconstructed from earlier pushes (arity only once it is lost). Operand
 ranges come from the stack reconstructed from reported push words: MLOAD mem is the loaded word, and
@@ -460,7 +469,7 @@ effects independently of recorded values.
     # designated invalid 0xFE, or one whose inputs underflow the empty stack.
     if code and not vm['ops'] and code[0] in INPUTS and code[0] != 0xfe and not INPUTS[code[0]]:
         return ['nonempty executing bytecode has no operations']
-    previous = None
+    previous, held = None, 0
     for i, (op, (operands, broken)) in enumerate(zip(vm['ops'], replay(vm, code))):
         if not isinstance(op, dict):
             errors.append(f'operation {i} malformed');continue
@@ -478,20 +487,26 @@ effects independently of recorded values.
         if isinstance(ex, dict):
             pushed = None if broken else words(ex.get('push'))
             used, cost = ex.get('used'), op.get('cost')
+            # From Amsterdam a state charge draws the reservoir before the execution balance and a refill
+            # returns to them, so the two balances together move by the two costs. Both members are absent
+            # before the fork and when zero.
+            state, reservoir = op.get('stateGasCost', 0), ex.get('stateUsed', 0)
             target = operands[1] if opcode in CALLS and operands else None
-            if type(used) is not int or type(cost) is not int or used < 0 or cost < 0:
+            if type(used) is not int or type(cost) is not int or used < 0 or cost < 0 or type(state) is not int or type(reservoir) is not int:
                 errors.append(f'operation {i} gas is not a nonnegative integer')
             elif previous is not None and opcode in CALLS+CREATES:
                 # A creation that RETURNs still pays the code deposit and exit checks,
                 # which the child's steps do not show, so its returned gas is unknown here.
-                if isinstance(sub, dict) and isinstance(sub.get('ops'), list) and sub['ops'] and not (opcode in CREATES and returned(sub)) and used != previous-cost+leftover(sub):
+                # A frame that moved state gas settles it on exit, which its steps do not show either:
+                # the case's own step expectations judge that.
+                if isinstance(sub, dict) and isinstance(sub.get('ops'), list) and sub['ops'] and not (opcode in CREATES and returned(sub)) and not moves_state_gas(op) and used != previous-cost+leftover(sub):
                     errors.append(f'operation {i} post-step gas does not deduct its cost and return the child leftover')
                 if not (isinstance(sub, dict) and sub.get('ops')) and pushed == [0] and (opcode in CREATES or operands and target not in PRECOMPILES):
                     cap = operands[0] if opcode in CALLS else None
                     stipend = 2300 if opcode in [0xf1, 0xf2] and operands[2] else 0
                     if not frameless_cost(previous, cost, used, cap, stipend):
                         errors.append(f'operation {i} entered no child frame, but its cost does not include the gas it forwarded')
-            elif previous is not None and used != previous-cost:
+            elif previous is not None and used+reservoir != previous+held-cost-state:
                 errors.append(f'operation {i} post-step gas does not deduct this operation cost')
             if 0x60 <= opcode <= 0x7f:
                 size = opcode-0x5f
@@ -520,7 +535,7 @@ effects independently of recorded values.
                 errors.append(f'operation {i} SSTORE store is not its key and value operands')
             if opcode != 0x55 and ex.get('store') is not None:
                 errors.append(f'operation {i} reports store, which only a completed SSTORE sets')
-            previous = used if type(used) is int else None
+            previous, held = (used, reservoir) if type(used) is int and type(reservoir) is int else (None, 0)
         else:
             previous = None
             if ex is not None:

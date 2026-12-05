@@ -3881,7 +3881,10 @@
       "url": "https://github.com/erigontech/erigon/pull/26090",
       "title": "rpc, docs: report a non-canonical trace block hash as -32001 or 4444, not -32603",
       "client": "erigon",
-      "decisions": [],
+      "decisions": [
+        "H06",
+        "H32"
+      ],
       "state": "merged",
       "draft": false,
       "merged_at": "2026-11-11T10:46:38Z",
@@ -4095,11 +4098,13 @@
       "url": "https://github.com/erigontech/erigon/pull/27346",
       "title": "rpc/jsonrpc, docs: report stateGasReservoir on Amsterdam call trace actions",
       "client": "erigon",
-      "decisions": [],
+      "decisions": [
+        "H10"
+      ],
       "state": "open",
       "draft": false,
       "merged_at": null,
-      "note": "by naman1402, fixes erigon#27285: the Amsterdam two-dimensional gas members of the draft; no decision or captured chain measures Amsterdam yet"
+      "note": "by naman1402, fixes erigon#27285: call actions report `stateGasReservoir` from Amsterdam, as create actions already do; measured by `amsterdam/fork/transaction-call` since 2026-12-06"
     }
   ]
 }

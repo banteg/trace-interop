@@ -354,8 +354,8 @@
   {
     "complete": true,
     "corpus": "reorg-safe",
-    "digest": "51bf7fb01bcb83383999c62fbddda482d4f3a7e733fa61ab94a175b53c2f7f74",
-    "manifest": "../evidence/2026-12-05/eval/reorg-safe/manifest.json",
+    "digest": "a5dc00e7a11d443c34d91997caf553217d29ae9c790080bea523c0707cd18433",
+    "manifest": "../evidence/2026-12-06/coverage/reorg-safe/manifest.json",
     "name": "reorg-safe",
     "versions": {
       "besu_development": "besu/v26.12-develop-affbd0b/linux-x86_64/openjdk-java-25",
@@ -372,10 +372,34 @@
   {
     "complete": true,
     "corpus": "pruned",
-    "digest": "f3d6ae1616b32e1e0ad1c3290e78d76c0b2824e88ea039c563a65c2e28fa4afb",
-    "manifest": "../evidence/2026-12-05/eval/pruned/manifest.json",
+    "digest": "97521ed4a23ee71305e059fb969146367ef40089b30f8a5eacff63ead701220c",
+    "manifest": "../evidence/2026-12-06/coverage/pruned/manifest.json",
     "name": "pruned",
     "versions": {
+      "besu_development": "besu/v26.12-develop-affbd0b/linux-x86_64/openjdk-java-25",
+      "besu_release": "besu/v26.11.3/linux-x86_64/openjdk-java-25",
+      "erigon_development": "3.10.0-dev-b7164237",
+      "erigon_release": "3.8.3-0c8ba465",
+      "nethermind_development": "2.4.0-preview+7f868247",
+      "nethermind_release": "2.3.0+8b187c8c",
+      "reth_development": "Reth Version: 2.11.0+e8dbfd2f",
+      "reth_release": "Reth Version: 2.11.0+b9abbcc1"
+    }
+  },
+  {
+    "complete": true,
+    "corpus": "amsterdam",
+    "digest": "6a62030e07c78dd5abe6049d050169e322a6be007494e6c523bf3ce3b3f74dba",
+    "manifest": "../evidence/2026-12-06/coverage/amsterdam/manifest.json",
+    "name": "amsterdam",
+    "versions": {
+      "besu_development": "besu/v26.12-develop-affbd0b/linux-x86_64/openjdk-java-25",
+      "besu_release": "besu/v26.11.3/linux-x86_64/openjdk-java-25",
+      "erigon_development": "3.10.0-dev-b7164237",
+      "erigon_release": "3.8.3-0c8ba465",
+      "go-ethereum_trace": "Geth/v1.17.12-unstable-91bc0a94-2026-12-04/linux-amd64/go1.26.1",
+      "nethermind_development": "2.4.0-preview+7f868247",
+      "nethermind_release": "2.3.0+8b187c8c",
       "reth_development": "Reth Version: 2.11.0+e8dbfd2f",
       "reth_release": "Reth Version: 2.11.0+b9abbcc1"
     }

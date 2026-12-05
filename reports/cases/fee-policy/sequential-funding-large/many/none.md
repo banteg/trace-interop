@@ -56,10 +56,12 @@
 
 **Reth · 2.11.0 · e8dbfd2f** (`Reth Version: 2.11.0+e8dbfd2f`)
 
+- [H25](../../../../decisions/H25.md): A failure found after output exists is one complete JSON-RPC error with no partial result, or an aborted transport. Completed the bundle, so no failure occurred after output existed.
 - [H15](../../../../decisions/H15.md): Reject this independently invalid fee/funding request before execution. Second call funding must use the post-fee balance of the first call, whose trace is large.
 
 **Reth · 2.11.0 · b9abbcc1** (`Reth Version: 2.11.0+b9abbcc1`)
 
+- [H25](../../../../decisions/H25.md): A failure found after output exists is one complete JSON-RPC error with no partial result, or an aborted transport. Completed the bundle, so no failure occurred after output existed.
 - [H15](../../../../decisions/H15.md): Reject this independently invalid fee/funding request before execution. Second call funding must use the post-fee balance of the first call, whose trace is large.
 
 </details>

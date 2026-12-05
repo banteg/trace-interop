@@ -22,24 +22,47 @@ Each phase must expose the expected canonical hash. An Engine rejection or an un
 switch is a setup/coverage failure, not evidence that a client returned a wrong trace.
 Rejected Engine transitions remain setup failures and are retained as coverage gaps.
 
+Each phase runs the same requests against both branches:
+
+- `trace_call` and `trace_callMany` on the hash of each branch's block, bare and as an EIP-1898
+  object. A hash selects its block even when it is not canonical, as in `eth_call`. A client may
+  stop serving an abandoned block: the phase's `block-a-held` or `block-b-held` control asks
+  `eth_getBlockByHash` for it, and an unknown-block error (-32001) agrees only when that control
+  returned null.
+- the same hash with `requireCanonical: true`, which is an error (-32001) while the block is not
+  canonical.
+- `trace_transaction`, `trace_get` and `trace_replayTransaction` for a transaction of branch A's
+  replaced tail: its traces while A is canonical, null while B is.
+
 ## Unavailable historical state
 
 ```sh
-uv run trace-interop run --lock locks/clients-2026-09-21.json \
-  --clients reth_release,reth_development --corpus pruned --output runs/pruned
+uv run trace-interop run --lock runs/current-matrix/clients.lock.json --corpus pruned --output runs/pruned
 ```
 
-Only Reth has a verified pruning adapter in this milestone. It imports the tiny chain,
-prunes account/storage history before block 44, and starts the RPC node. Old headers and
-receipts must remain readable and a latest-state call must succeed. A separate nonce
-query must establish that the old state is unavailable, using a recognized unavailable-state
-code or the pinned client's legacy pruning diagnostic. Historical trace responses do not
-control eligibility: null, empty results and unexpected errors remain eligible and are
-assessed by H06 against the draft. Merely enabling a pruning flag is not proof.
+Each adapter imports the 48-block chain and leaves the node without state before block 44. Old
+headers and receipts must remain readable and a latest-state call must succeed. A separate state
+read at block 2 must establish that the old state is unavailable: the sender's nonce is refused
+with a recognized unavailable-state code or the client's pruning diagnostic. Historical trace responses do not control eligibility: null, empty results and
+unexpected errors remain eligible and are assessed by H06 against the draft. Merely enabling a
+pruning flag is not proof.
 
-Erigon, Nethermind and Besu retention scenarios remain an explicit coverage gap. Selecting
-them with `pruned` fails before client execution. This limitation does not affect their
-ordinary replay or historical-query probes on fully retained fixture chains.
+| Client | Adapter | Old state |
+| --- | --- | --- |
+| Reth | `reth prune` of account and storage history before block 44, after the import | deleted |
+| Nethermind | flat-state settings that persist all but the newest four blocks (`FlatDb.MaxReorgDepth: 4` with long finality off) | deleted: the persisted base moves to block 44 |
+| Erigon | started after the import with `--prune.distance=4 --prune.receipts.distance=keep-all` | refused by the retention window |
+| Besu | `--bonsai-limit-trie-logs-enabled=false --bonsai-historical-block-limit=5` | refused by the retention window |
+
+Erigon and Besu cannot delete state this close to the head. Erigon retires history a whole
+aggregator step (390,625 transactions) at a time, and Besu keeps at least 512 blocks of trie logs
+and prunes them only outside full sync. Their adapters narrow the window the node serves instead,
+which is the check a stock node applies to a block behind its own window: the responses are those
+of a pruned node, while the data is still on disk and a restart with a wider window serves it again.
+
+Besu answers the old nonce with zero instead of an error, so its eligibility rests on the refused
+account proof at the same block, which an unpruned Besu serves. No other client is judged by the
+proof: Reth refuses one for any block outside its proof window. Geth has no adapter, and selecting it with `pruned` fails before client execution.
 
 ## Tested matrix
 

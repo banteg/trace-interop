@@ -130,6 +130,25 @@ One runner owns a checkout's Hive build context at a time. Without `--clients`, 
 selects every locked build that can capture the corpus: `pruned` has a Reth adapter only,
 and Anvil captures only [replayable chains](#replica-captures).
 
+## Replay the upstream fixtures
+
+The matrix measures builds against this repository's cases. The draft also ships its own fixtures,
+which Hive's `rpc-compat` simulator replays and compares exactly. To run them against a matrix's
+builds:
+
+```sh
+uv run python scripts/replay_fixtures.py --lock runs/current-matrix/clients.lock.json \
+  --output runs/current-matrix/fixtures
+```
+
+The script checks out upstream Hive at the revision pinned in
+[`trace_interop/fixtures.py`](../trace_interop/fixtures.py), changes nothing in it, and passes the
+pinned draft commit to the simulator, which clones execution-apis there and builds its OpenRPC
+document itself. Every Hive-hosted build of the lock runs the `trace_*` fixtures; Anvil has no
+Engine API and is left out. The folder keeps Hive's result, its logs and `summary.json`. Naming the
+folder as `fixtures` in `reports.lock.json` publishes it as
+`reports/fixtures.md`.
+
 ## Replica captures
 
 Anvil has no Engine API, so Hive cannot import a chain into it. Its builds are instead

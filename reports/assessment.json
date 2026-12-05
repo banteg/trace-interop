@@ -85,7 +85,7 @@
     "trace_interop/laws.py": "1b9a6a9ed0c16dd7bc99e1283b3b02aec12b2a672c2c30764ec97054635cf8e7",
     "trace_interop/mined_probes.py": "db84258dba01db4b114703eaef8953e0bd6d0c46c60ca7d5c6ffa268c176568b",
     "trace_interop/oracles.py": "807436d605622ba7e480941d76d8840dc7803cdd8a4dc46f326130a12874523a",
-    "trace_interop/presentation.py": "ca4b52a86a2be229dd03ffced00b37c3dbb17423ed4245e58d4e5b7443ccfe59",
+    "trace_interop/presentation.py": "9144f4d28fbba1cdf30f948005d5f3d4db12700e7f416f94903678da2703115b",
     "trace_interop/probes.py": "3ebcc9c562175611e7fb14ccc4a1fde0b05618c1c6e5e24134405c1cf8b925b1",
     "trace_interop/report.py": "23e36a00268f23366e72fb9706c48d144dcb0db6ce96fd88158d3a33e42600d1",
     "trace_interop/rules.py": "cb40a92eb677dddb4f6d204acd29b1c170606fc97923c9b289cfb125f5c6905f",

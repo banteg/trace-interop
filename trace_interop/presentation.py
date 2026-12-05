@@ -557,6 +557,26 @@ def laws_page(laws, notes, name):
     return text
 
 
+def fixtures_page(summary, folder, editorial, revisions, output):
+    """The draft's fixtures replayed by upstream Hive: per build totals, then every fixture a build fails."""
+    name = lambda c: editorial['clients'][family(c)]['name'] + {'release': ' stable', 'development': ' dev'}.get(c.rsplit('_', 1)[1], '')
+    builds = sorted(summary['builds'], key=lambda c: (family(c), c.endswith('_development')))
+    spec, total = summary['spec'], len(summary['fixtures'])
+    text = '# Upstream fixtures\n\n[All reports](README.md) · [Decision matrix](../decisions/README.md)\n\n'
+    text += (f'The draft\'s own `trace_*` fixtures ([execution-apis {spec["commit"][:8]}]({spec["repository"]}/tree/{spec["commit"]}/tests)) replayed by unmodified '
+             f'[Hive {summary["hive"][:8]}](https://github.com/ethereum/hive/tree/{summary["hive"]}) against the Hive-hosted builds of the current matrix '
+             f'([result]({relative(folder/summary["result"], output)}), [summary]({relative(folder/"summary.json", output)})). '
+             'Hive compares each response with the fixture exactly, error messages aside, so a build passes only when it returns the pinned form, '
+             'and a fixture a build never ran counts as failed. This is the suite upstream CI runs once the draft merges. '
+             'The [decision matrix](../decisions/README.md) measures the same builds against this repository\'s cases and models, which cover more behaviour than the fixtures do.\n\n')
+    text += table(['Build', 'Version', 'Passed'], [[name(c), build_label(c, summary['builds'][c]['version'], revisions),
+                                                    f'{summary["builds"][c]["passed"]}/{total}'] for c in builds])
+    text += '## Fixtures\n\n' + table(['Fixture'] + [name(c) for c in builds], [
+        [f'[{fixture}]({spec["repository"]}/blob/{spec["commit"]}/tests/{fixture}.io)']
+        + ['❌' if fixture in summary['builds'][c]['failed'] else '✅' for c in builds] for fixture in summary['fixtures']])
+    return text
+
+
 def tables_page(tables, lock):
     """Gaps, conflicts and overlaps of the draft's clauses, enumerated over each table's cells."""
     text = '# Spec decision tables\n\n[Back to the maintainer overview](README.md) · [Consistency laws](laws.md)\n\n'
@@ -981,7 +1001,7 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
         ]])
     text += '[Status definitions](../decisions/README.md#status-key). Policy direction is distinct from verified implementation on the captured builds.\n\n'
     text += '[All decisions](../decisions/README.md) · [Method availability](decisions/H01.md)\n\n'
-    text += '[Client fixes](../docs/client-fixes.md) · [Client source guide](sources.md) · [Run a case](../docs/usage.md) · [Builds, coverage and raw results](technical.md) · [Consistency laws](laws.md) · [Spec decision tables](spec-tables.md) · [Standardization discussion](https://github.com/ethereum/execution-apis/issues/890)\n'
+    text += '[Client fixes](../docs/client-fixes.md) · [Client source guide](sources.md) · [Run a case](../docs/usage.md) · [Builds, coverage and raw results](technical.md) · [Consistency laws](laws.md) · [Spec decision tables](spec-tables.md)' + (' · [Upstream fixtures](fixtures.md)' if selection.get('fixtures') else '') + ' · [Standardization discussion](https://github.com/ethereum/execution-apis/issues/890)\n'
     save(output/'README.md', text)
 
     if laws is not None:
@@ -990,6 +1010,11 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
     if tables is not None:
         save(output/'spec-tables.md', tables_page(tables, lock))
 
+    if selection.get('fixtures'):
+        folder = root/selection['fixtures']
+        save(output/'fixtures.md', fixtures_page(json.loads((folder/'summary.json').read_text()), folder, editorial, revisions, output))
+    else:
+        (output/'fixtures.md').unlink(missing_ok=True)
     if previous:
         save(output/'changes.md', changes_page(previous, records, by_client, decisions, editorial, revisions, root/selection['matrix'], output))
     else:

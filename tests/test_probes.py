@@ -613,14 +613,24 @@ class DepthProbeTests(Probe):
         case = FORKS['depth-limit']
         return {t: {c['status'] for c in assess(case, result(envelope), {}) if c['topic'] == t} for t in ['H09', 'H29']}
 
+    def test_no_frame_spends_more_gas_than_it_was_given(self):
+        bound = lambda envelope: [c['status'] for c in assess(FORKS['depth-limit'], result(envelope), {}) if 'gasUsed' in c['requirement']]
+        envelope = self.trace()
+        for frame in envelope['trace'][:3]:
+            frame.update(action={'gas': '0x1e2ad6'}, result={'gasUsed': '0x1e2ad6'})
+        self.assertEqual(bound(envelope), ['matches'])
+        # Besu: negative gas wrapped to an unsigned 64-bit quantity.
+        envelope['trace'][1]['result']['gasUsed'] = hex(2**64 - 25357)
+        self.assertEqual(bound(envelope), ['change_needed'])
+
     def test_attempts_beyond_the_limit(self):
         self.assertEqual(self.statuses(self.trace()), {'H09': {'matches'}, 'H29': {'matches'}})
         # Erigon and Reth: the right frames, other labels.
         for label in ['max call depth exceeded', 'CallTooDeep']:
             wrong = self.trace(attempts=(('call', label), ('create', label)))
-            self.assertEqual(self.statuses(wrong), {'H09': {'change_needed'}, 'H29': {'matches'}}, label)
-        # Nethermind and the previous rule: no attempts, so H09 has nothing to judge.
-        self.assertEqual(self.statuses(self.trace(attempts=())), {'H09': {'blocked'}, 'H29': {'change_needed'}})
+            self.assertEqual(self.statuses(wrong), {'H09': {'change_needed', 'matches'}, 'H29': {'matches'}}, label)
+        # Nethermind and the previous rule: no attempts, so H09 has no label to judge; the gas bound still holds.
+        self.assertEqual(self.statuses(self.trace(attempts=())), {'H09': {'blocked', 'matches'}, 'H29': {'change_needed'}})
         # Besu: the failed CREATE reported as a successful frame one level deeper.
         self.assertEqual(self.statuses(self.trace(attempts=(), phantom=True))['H29'], {'change_needed'})
 

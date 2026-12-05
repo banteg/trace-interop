@@ -3,29 +3,29 @@
     "lookup": {
       "label": "Trace lookup",
       "repository": "https://github.com/erigontech/erigon",
-      "commit": "e26d9bd4056586e004488c31b561fb2663d46019",
+      "commit": "e91aca7f9bfd776d4986b770e3914fe0e997f383",
       "path": "rpc/jsonrpc/trace_filtering.go",
-      "line": 135,
-      "anchor": "func (api *TraceAPIImpl) Get(ctx context.Context, txHash common.Hash, traceAddress []hexutil.Uint64, gasBailOut *bool, traceConfig *config.TraceConfig) (*ParityTrace, error) {",
-      "sha256": "9390d311c07cfe4cf6bfca27b8625d6ae79214f1986f83422504a06454c05c02"
+      "line": 134,
+      "anchor": "func (api *TraceAPIImpl) Get(ctx context.Context, txHash common.Hash, traceAddress []hexutil.Uint64, traceConfig *config.TraceConfig) (*ParityTrace, error) {",
+      "sha256": "77195442cc6dc6219516861dc1358054a21c720edd08c0b57923749d7205018f"
     },
     "filter": {
       "label": "Address filtering",
       "repository": "https://github.com/erigontech/erigon",
-      "commit": "e26d9bd4056586e004488c31b561fb2663d46019",
+      "commit": "e91aca7f9bfd776d4986b770e3914fe0e997f383",
       "path": "rpc/jsonrpc/trace_filtering.go",
-      "line": 311,
-      "anchor": "func (api *TraceAPIImpl) Filter(ctx context.Context, req TraceFilterRequest, gasBailOut *bool, traceConfig *config.TraceConfig, stream jsonstream.Stream) error {",
-      "sha256": "9390d311c07cfe4cf6bfca27b8625d6ae79214f1986f83422504a06454c05c02"
+      "line": 301,
+      "anchor": "func (api *TraceAPIImpl) Filter(ctx context.Context, req TraceFilterRequest, traceConfig *config.TraceConfig, stream *jsonstream.Stream) (err error) {",
+      "sha256": "77195442cc6dc6219516861dc1358054a21c720edd08c0b57923749d7205018f"
     },
     "call": {
       "label": "Call simulation",
       "repository": "https://github.com/erigontech/erigon",
-      "commit": "e26d9bd4056586e004488c31b561fb2663d46019",
+      "commit": "e91aca7f9bfd776d4986b770e3914fe0e997f383",
       "path": "rpc/jsonrpc/trace_adhoc.go",
-      "line": 1096,
-      "anchor": "func (api *TraceAPIImpl) Call(ctx context.Context, args TraceCallParam, traceTypes []string, blockNrOrHash *rpc.BlockNumberOrHash, traceConfig *config.TraceConfig) (*TraceCallResult, error) {",
-      "sha256": "a8cf43b780e400ee7e799d6978d911b844fd3af6470570c062ab761b144ffd42"
+      "line": 1261,
+      "anchor": "func (api *TraceAPIImpl) Call(ctx context.Context, args TraceCallParam, traceTypes []string, blockNrOrHash *rpc.BlockNumberOrHash, traceConfig *config.TraceConfig) (_ *TraceCallResult, err error) {",
+      "sha256": "5f8b4018d40f0cf68465888a8c9acfe6abf8fea2c79f376783014d2ff93855fd"
     },
     "raw": {
       "label": "Signed transaction replay",
@@ -39,11 +39,11 @@
     "replay": {
       "label": "Replay results",
       "repository": "https://github.com/erigontech/erigon",
-      "commit": "e26d9bd4056586e004488c31b561fb2663d46019",
+      "commit": "e91aca7f9bfd776d4986b770e3914fe0e997f383",
       "path": "rpc/jsonrpc/trace_adhoc.go",
-      "line": 920,
-      "anchor": "func (api *TraceAPIImpl) ReplayTransaction(ctx context.Context, txHash common.Hash, traceTypes []string, gasBailOut *bool, traceConfig *config.TraceConfig) (*TraceCallResult, error) {",
-      "sha256": "a8cf43b780e400ee7e799d6978d911b844fd3af6470570c062ab761b144ffd42"
+      "line": 1098,
+      "anchor": "func (api *TraceAPIImpl) ReplayTransaction(ctx context.Context, txHash common.Hash, traceTypes []string, traceConfig *config.TraceConfig) (_ *TraceCallResult, err error) {",
+      "sha256": "5f8b4018d40f0cf68465888a8c9acfe6abf8fea2c79f376783014d2ff93855fd"
     },
     "frames": {
       "label": "Call frames and precompiles",
@@ -57,11 +57,11 @@
     "vm": {
       "label": "VM execution deltas",
       "repository": "https://github.com/erigontech/erigon",
-      "commit": "e26d9bd4056586e004488c31b561fb2663d46019",
+      "commit": "e91aca7f9bfd776d4986b770e3914fe0e997f383",
       "path": "rpc/jsonrpc/trace_adhoc.go",
-      "line": 577,
-      "anchor": "func (ot *OeTracer) OnOpcodeV2(pc uint64, op byte, gas, cost mdgas.MdGas, scope tracing.OpContext, rData []byte, depth int, err error) {",
-      "sha256": "a8cf43b780e400ee7e799d6978d911b844fd3af6470570c062ab761b144ffd42"
+      "line": 720,
+      "anchor": "func (ot *OeTracer) OnOpcodeV2(pc uint64, op byte, gas mdgas.MdGas, cost mdgas.MdGasCost, scope tracing.OpContext, rData []byte, depth int, err error) {",
+      "sha256": "5f8b4018d40f0cf68465888a8c9acfe6abf8fea2c79f376783014d2ff93855fd"
     },
     "state": {
       "label": "State differences",
@@ -75,11 +75,11 @@
     "bounds": {
       "label": "Filter range defaults",
       "repository": "https://github.com/erigontech/erigon",
-      "commit": "e26d9bd4056586e004488c31b561fb2663d46019",
+      "commit": "e91aca7f9bfd776d4986b770e3914fe0e997f383",
       "path": "rpc/jsonrpc/trace_filtering.go",
-      "line": 335,
-      "anchor": "if req.FromBlock == nil {",
-      "sha256": "9390d311c07cfe4cf6bfca27b8625d6ae79214f1986f83422504a06454c05c02"
+      "line": 327,
+      "anchor": "fromBlock, toBlock := latest, latest",
+      "sha256": "77195442cc6dc6219516861dc1358054a21c720edd08c0b57923749d7205018f"
     },
     "many": {
       "label": "Batched call block default",
@@ -93,31 +93,31 @@
     "tags": {
       "label": "Filter pending-tag check",
       "repository": "https://github.com/erigontech/erigon",
-      "commit": "e26d9bd4056586e004488c31b561fb2663d46019",
+      "commit": "e91aca7f9bfd776d4986b770e3914fe0e997f383",
       "path": "rpc/jsonrpc/trace_filtering.go",
-      "line": 312,
-      "anchor": "if req.FromBlock != nil {",
-      "sha256": "9390d311c07cfe4cf6bfca27b8625d6ae79214f1986f83422504a06454c05c02"
+      "line": 307,
+      "anchor": "if err := rejectPendingNumber(*req.FromBlock); err != nil {",
+      "sha256": "77195442cc6dc6219516861dc1358054a21c720edd08c0b57923749d7205018f"
     }
   },
   "nethermind": {
     "lookup": {
       "label": "Trace lookup",
       "repository": "https://github.com/NethermindEth/nethermind",
-      "commit": "641592d2b96fa1e2fa8e8a0b1761582a1728bd51",
+      "commit": "e2f069a658b58798fba678444271ec99ff6ff3c7",
       "path": "src/Nethermind/Nethermind.JsonRpc/Modules/Trace/TraceRpcModule.cs",
-      "line": 433,
-      "anchor": "public ResultWrapper<IEnumerable<ParityTxTraceFromStore>> trace_get(Hash256 txHash, long[] positions)",
-      "sha256": "3b56328ae1f6863f4aa1464f7c0cc576e0bdd114d23ad6f60b9345b02be12b9f"
+      "line": 683,
+      "anchor": "public ResultWrapper<ParityTxTraceFromStore?> trace_get(Hash256 txHash, long[] traceAddress) =>",
+      "sha256": "bafc5b0df618eada6d1d52a2e063a8716b1795bd217c870904df75215311e0de"
     },
     "filter": {
       "label": "Address matching",
       "repository": "https://github.com/NethermindEth/nethermind",
-      "commit": "641592d2b96fa1e2fa8e8a0b1761582a1728bd51",
+      "commit": "e2f069a658b58798fba678444271ec99ff6ff3c7",
       "path": "src/Nethermind/Nethermind.JsonRpc/Modules/Trace/TxTraceFilter.cs",
-      "line": 56,
-      "anchor": "private bool MatchAddresses(Address? fromAddress, Address? toAddress) =>",
-      "sha256": "173551b9841ab439ceb0fd3e79a4db839272403392f4e8533f559054de56a46d"
+      "line": 67,
+      "anchor": "private bool MatchAddresses(Address? fromAddress, Address? toAddress)",
+      "sha256": "d95ad12fef9cc96d80b4a1991a93ae9dc9fa1e90391fc2091a2902023eab06ab"
     },
     "call": {
       "label": "Call simulation",
@@ -167,20 +167,20 @@
     "state": {
       "label": "Code and nonce state changes",
       "repository": "https://github.com/NethermindEth/nethermind",
-      "commit": "641592d2b96fa1e2fa8e8a0b1761582a1728bd51",
+      "commit": "e2f069a658b58798fba678444271ec99ff6ff3c7",
       "path": "src/Nethermind/Nethermind.Blockchain/Tracing/ParityStyle/ParityLikeTxTracer.cs",
-      "line": 362,
-      "anchor": "public override void ReportCodeChange(Address address, byte[]? before, byte[]? after)",
-      "sha256": "07f98a84928a5b77ef74f62308f417a65f636b69c03775a312ffa2f5b29ae491"
+      "line": 455,
+      "anchor": "public override void ReportCodeChange(Address address, ReadOnlyMemory<byte> before, ReadOnlyMemory<byte> after)",
+      "sha256": "5833916f5af122fa1d94c9d715ce74945bdcb7e3f6a771e25644d491a4607ecd"
     },
     "bounds": {
       "label": "Filter range defaults",
       "repository": "https://github.com/NethermindEth/nethermind",
-      "commit": "641592d2b96fa1e2fa8e8a0b1761582a1728bd51",
-      "path": "src/Nethermind/Nethermind.JsonRpc/Modules/Trace/TraceRpcModule.cs",
-      "line": 294,
-      "anchor": "BlockParameter fromBlock = traceFilterForRpc.FromBlock ?? BlockParameter.Latest;",
-      "sha256": "3b56328ae1f6863f4aa1464f7c0cc576e0bdd114d23ad6f60b9345b02be12b9f"
+      "commit": "e2f069a658b58798fba678444271ec99ff6ff3c7",
+      "path": "src/Nethermind/Nethermind.JsonRpc/Modules/Trace/TraceFilterForRpc.cs",
+      "line": 47,
+      "anchor": "public (BlockParameter FromBlock, BlockParameter ToBlock) GetBlockRange()",
+      "sha256": "54b342199e61dcfbfde7eb22b7718c1b99bde324c30af5598bb9d2dea7cd3550"
     },
     "many": {
       "label": "Batched call block default",
@@ -277,11 +277,11 @@
     "many": {
       "label": "Batched call argument count",
       "repository": "https://github.com/besu-eth/besu",
-      "commit": "f9572aa82a2dadb3dd1b218d3ca97101540faf97",
+      "commit": "f58f40e2095db8295b780f75e01aa2108716e5d9",
       "path": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/methods/TraceCallMany.java",
-      "line": 92,
-      "anchor": "if (requestContext.getRequest().getParamLength() != 2) {",
-      "sha256": "19c7c0b97d4f341747c4daf1658b8ffa91c5c7c597d28f51433aabe505407fc0"
+      "line": 98,
+      "anchor": "if (paramLength < 1 || paramLength > 2) {",
+      "sha256": "1fe9322fe6720127338c7757102b4eba48ed161df0d633d73f4fe2c72bb8f71e"
     },
     "tags": {
       "label": "Filter block-tag resolver",
@@ -349,49 +349,49 @@
       "sha256": "3df478155ce2191fe0d3994f3841d16a1c3dcdf0a3d6faa1b3ce5382929962d6"
     },
     "vm": {
-      "label": "VM trace builder (revm-inspectors 0.43.0)",
-      "repository": "https://github.com/paradigmxyz/revm-inspectors",
-      "commit": "453c67d7ccdf51327c9e7687ac6ba0b8651e7f87",
-      "path": "src/tracing/builder/parity.rs",
-      "line": 317,
+      "label": "VM trace builder (evm2-inspectors 0.1.0 at 0a8a935c)",
+      "repository": "https://github.com/alloy-rs/evm2",
+      "commit": "0a8a935c4ffe274a23cf8480f7a3a07015f3030e",
+      "path": "crates/inspectors/src/tracing/builder/parity.rs",
+      "line": 315,
       "anchor": "fn make_vm_trace(&self, start: &CallTraceNode) -> VmTrace {",
-      "sha256": "4d3ae5678361a678bf6c101e0f8e6585d53c6cad793071bbe7f0469bd85acf76"
+      "sha256": "62bc6f63e9f23c4c252f007592e9b0579e5ec66046f4908545e791109f726b38"
     },
     "state": {
-      "label": "State-diff builder (revm-inspectors 0.43.0)",
-      "repository": "https://github.com/paradigmxyz/revm-inspectors",
-      "commit": "453c67d7ccdf51327c9e7687ac6ba0b8651e7f87",
-      "path": "src/tracing/builder/parity.rs",
-      "line": 509,
-      "anchor": "pub fn populate_state_diff<'a, DB, I>(",
-      "sha256": "4d3ae5678361a678bf6c101e0f8e6585d53c6cad793071bbe7f0469bd85acf76"
+      "label": "State-diff builder (evm2-inspectors 0.1.0 at 0a8a935c)",
+      "repository": "https://github.com/alloy-rs/evm2",
+      "commit": "0a8a935c4ffe274a23cf8480f7a3a07015f3030e",
+      "path": "crates/inspectors/src/tracing/builder/parity.rs",
+      "line": 542,
+      "anchor": "pub fn populate_state_diff(",
+      "sha256": "62bc6f63e9f23c4c252f007592e9b0579e5ec66046f4908545e791109f726b38"
     },
     "frames": {
-      "label": "Precompile frame selection (revm-inspectors 0.43.0)",
-      "repository": "https://github.com/paradigmxyz/revm-inspectors",
-      "commit": "453c67d7ccdf51327c9e7687ac6ba0b8651e7f87",
-      "path": "src/tracing/mod.rs",
-      "line": 289,
-      "anchor": "fn is_precompile_call<CTX: ContextTr<Journal: JournalExt>>(",
-      "sha256": "2133f1d3042a165430b3ad1096e37f52b90b5e7499a45f4c2173d6e1e7c8d050"
+      "label": "Precompile frame selection (evm2-inspectors 0.1.0 at 0a8a935c)",
+      "repository": "https://github.com/alloy-rs/evm2",
+      "commit": "0a8a935c4ffe274a23cf8480f7a3a07015f3030e",
+      "path": "crates/inspectors/src/tracing/builder/parity.rs",
+      "line": 447,
+      "anchor": "fn excludes(self, node: &CallTraceNode) -> bool {",
+      "sha256": "62bc6f63e9f23c4c252f007592e9b0579e5ec66046f4908545e791109f726b38"
     },
     "bounds": {
       "label": "Filter range defaults",
       "repository": "https://github.com/paradigmxyz/reth",
-      "commit": "58a51b3ee3f6714ded9207b244a273c8afb592fd",
+      "commit": "7f5e740cf2e9bf83a4d9a3f48319df15aac5f89c",
       "path": "crates/rpc/rpc/src/trace.rs",
-      "line": 377,
-      "anchor": "let start = from_block.unwrap_or(0);",
-      "sha256": "631d5daf7745a7758680118744379dd9ff2ec3e053902dd21185e2a8cbb1987a"
+      "line": 399,
+      "anchor": "let start = from_block.unwrap_or(latest_block);",
+      "sha256": "3df478155ce2191fe0d3994f3841d16a1c3dcdf0a3d6faa1b3ce5382929962d6"
     },
     "many": {
       "label": "Batched call block default",
       "repository": "https://github.com/paradigmxyz/reth",
-      "commit": "58a51b3ee3f6714ded9207b244a273c8afb592fd",
+      "commit": "7f5e740cf2e9bf83a4d9a3f48319df15aac5f89c",
       "path": "crates/rpc/rpc/src/trace.rs",
-      "line": 155,
-      "anchor": "let at = block_id.unwrap_or(BlockId::pending());",
-      "sha256": "631d5daf7745a7758680118744379dd9ff2ec3e053902dd21185e2a8cbb1987a"
+      "line": 159,
+      "anchor": "let at = block_id.unwrap_or_default();",
+      "sha256": "3df478155ce2191fe0d3994f3841d16a1c3dcdf0a3d6faa1b3ce5382929962d6"
     },
     "tags": {
       "label": "Filter block-selector type",
@@ -526,47 +526,47 @@
     "frames": {
       "label": "Mined-trace frame builder",
       "repository": "https://github.com/foundry-rs/foundry",
-      "commit": "5a99f1a851488fe26863505088e80183ad73cf07",
+      "commit": "50d75f19dbd7ac88fba3013c93cf4e220b1aad6c",
       "path": "crates/anvil/src/eth/backend/mem/storage.rs",
-      "line": 640,
-      "anchor": "pub fn parity_traces(&self)",
-      "sha256": "0bda4f3f41a896e4c706f121087b62b5d0374c91c5466a32cf2196200a86e36d"
+      "line": 657,
+      "anchor": "pub fn parity_traces(&self) -> Vec<LocalizedTransactionTrace> {",
+      "sha256": "375e99a724ceae5cf9ad7bdec72e7629cc48905a5902873ee576a50c21f4a5cd"
     },
     "vm": {
-      "label": "VM trace builder (revm-inspectors 0.43.0)",
-      "repository": "https://github.com/paradigmxyz/revm-inspectors",
-      "commit": "453c67d7ccdf51327c9e7687ac6ba0b8651e7f87",
-      "path": "src/tracing/builder/parity.rs",
-      "line": 317,
+      "label": "VM trace builder (evm2-inspectors 0.1.0 at 35aa3280)",
+      "repository": "https://github.com/alloy-rs/evm2",
+      "commit": "35aa32800b147b00e616d4e1869a3835aa86701f",
+      "path": "crates/inspectors/src/tracing/builder/parity.rs",
+      "line": 315,
       "anchor": "fn make_vm_trace(&self, start: &CallTraceNode) -> VmTrace {",
-      "sha256": "4d3ae5678361a678bf6c101e0f8e6585d53c6cad793071bbe7f0469bd85acf76"
+      "sha256": "62bc6f63e9f23c4c252f007592e9b0579e5ec66046f4908545e791109f726b38"
     },
     "state": {
-      "label": "State-diff builder (revm-inspectors 0.43.0)",
-      "repository": "https://github.com/paradigmxyz/revm-inspectors",
-      "commit": "453c67d7ccdf51327c9e7687ac6ba0b8651e7f87",
-      "path": "src/tracing/builder/parity.rs",
-      "line": 509,
-      "anchor": "pub fn populate_state_diff<'a, DB, I>(",
-      "sha256": "4d3ae5678361a678bf6c101e0f8e6585d53c6cad793071bbe7f0469bd85acf76"
+      "label": "State-diff builder (evm2-inspectors 0.1.0 at 35aa3280)",
+      "repository": "https://github.com/alloy-rs/evm2",
+      "commit": "35aa32800b147b00e616d4e1869a3835aa86701f",
+      "path": "crates/inspectors/src/tracing/builder/parity.rs",
+      "line": 542,
+      "anchor": "pub fn populate_state_diff(",
+      "sha256": "62bc6f63e9f23c4c252f007592e9b0579e5ec66046f4908545e791109f726b38"
     },
     "bounds": {
       "label": "Filter range defaults",
       "repository": "https://github.com/foundry-rs/foundry",
-      "commit": "5a99f1a851488fe26863505088e80183ad73cf07",
+      "commit": "50d75f19dbd7ac88fba3013c93cf4e220b1aad6c",
       "path": "crates/anvil/src/eth/backend/mem/mod.rs",
-      "line": 4228,
-      "anchor": "let start = filter.from_block.unwrap_or(0);",
-      "sha256": "86c95ed417a3ebcd90154697c57ea2aec1e22a125c9bfe1473dd84f35284dbd9"
+      "line": 4562,
+      "anchor": "let start = filter.from_block.unwrap_or(best_number);",
+      "sha256": "532d02e7dabe9858f40b1cf419ef3c0f4ed8d83dce2524d8b944dec0957f77f4"
     },
     "many": {
       "label": "Batched call block default",
       "repository": "https://github.com/foundry-rs/foundry",
-      "commit": "5a99f1a851488fe26863505088e80183ad73cf07",
+      "commit": "50d75f19dbd7ac88fba3013c93cf4e220b1aad6c",
       "path": "crates/anvil/src/eth/api.rs",
-      "line": 4148,
-      "anchor": "let block_number = block_number.unwrap_or(BlockId::Number(BlockNumber::Pending));",
-      "sha256": "c55ca04c91cc2ed9cab7a927f896b438b406b3c5bba05463d712ee170945a7f5"
+      "line": 4432,
+      "anchor": "pub async fn trace_call_many(",
+      "sha256": "0224dc9a589d1aa81ac7ae4cd99e7df489d294a82040fea056b16b14563fea45"
     }
   }
 }

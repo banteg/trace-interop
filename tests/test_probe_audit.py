@@ -55,7 +55,7 @@ class DepthParentTests(unittest.TestCase):
             frame['traceAddress'] = [prefix]*len(frame['traceAddress'])
         case = FORKS['depth-limit']
         self.assertEqual(topic_statuses(case, result(envelope), 'H29'), {'change_needed'})
-        self.assertEqual(topic_statuses(case, result(envelope), 'H09'), {'blocked'})
+        self.assertEqual(topic_statuses(case, result(envelope), 'H09'), {'blocked', 'matches'})
 
 
 class BlockHashMalformedTests(unittest.TestCase):

@@ -11,11 +11,11 @@ Entry points for reviewing the proposed changes. Links are pinned to the tested 
 | Call | [Call simulation and trace types](https://github.com/foundry-rs/foundry/blob/50d75f19dbd7ac88fba3013c93cf4e220b1aad6c/crates/anvil/src/eth/api.rs#L1655) | `50d75f19dbd7` |
 | Raw | [Signed transaction replay](https://github.com/foundry-rs/foundry/blob/50d75f19dbd7ac88fba3013c93cf4e220b1aad6c/crates/anvil/src/eth/backend/mem/mod.rs#L4327) | `50d75f19dbd7` |
 | Replay | [Replay results](https://github.com/foundry-rs/foundry/blob/50d75f19dbd7ac88fba3013c93cf4e220b1aad6c/crates/anvil/src/eth/backend/mem/mod.rs#L4287) | `50d75f19dbd7` |
-| Frames | [Mined-trace frame builder](https://github.com/foundry-rs/foundry/blob/5a99f1a851488fe26863505088e80183ad73cf07/crates/anvil/src/eth/backend/mem/storage.rs#L640) | `5a99f1a85148` |
-| Vm | [VM trace builder (revm-inspectors 0.43.0)](https://github.com/paradigmxyz/revm-inspectors/blob/453c67d7ccdf51327c9e7687ac6ba0b8651e7f87/src/tracing/builder/parity.rs#L317) | `453c67d7ccdf` |
-| State | [State-diff builder (revm-inspectors 0.43.0)](https://github.com/paradigmxyz/revm-inspectors/blob/453c67d7ccdf51327c9e7687ac6ba0b8651e7f87/src/tracing/builder/parity.rs#L509) | `453c67d7ccdf` |
-| Bounds | [Filter range defaults](https://github.com/foundry-rs/foundry/blob/5a99f1a851488fe26863505088e80183ad73cf07/crates/anvil/src/eth/backend/mem/mod.rs#L4228) | `5a99f1a85148` |
-| Many | [Batched call block default](https://github.com/foundry-rs/foundry/blob/5a99f1a851488fe26863505088e80183ad73cf07/crates/anvil/src/eth/api.rs#L4148) | `5a99f1a85148` |
+| Frames | [Mined-trace frame builder](https://github.com/foundry-rs/foundry/blob/50d75f19dbd7ac88fba3013c93cf4e220b1aad6c/crates/anvil/src/eth/backend/mem/storage.rs#L657) | `50d75f19dbd7` |
+| Vm | [VM trace builder (evm2-inspectors 0.1.0 at 35aa3280)](https://github.com/alloy-rs/evm2/blob/35aa32800b147b00e616d4e1869a3835aa86701f/crates/inspectors/src/tracing/builder/parity.rs#L315) | `35aa32800b14` |
+| State | [State-diff builder (evm2-inspectors 0.1.0 at 35aa3280)](https://github.com/alloy-rs/evm2/blob/35aa32800b147b00e616d4e1869a3835aa86701f/crates/inspectors/src/tracing/builder/parity.rs#L542) | `35aa32800b14` |
+| Bounds | [Filter range defaults](https://github.com/foundry-rs/foundry/blob/50d75f19dbd7ac88fba3013c93cf4e220b1aad6c/crates/anvil/src/eth/backend/mem/mod.rs#L4562) | `50d75f19dbd7` |
+| Many | [Batched call block default](https://github.com/foundry-rs/foundry/blob/50d75f19dbd7ac88fba3013c93cf4e220b1aad6c/crates/anvil/src/eth/api.rs#L4432) | `50d75f19dbd7` |
 
 ## Besu
 
@@ -29,7 +29,7 @@ Entry points for reviewing the proposed changes. Links are pinned to the tested 
 | Frames | [Call-frame inclusion](https://github.com/besu-eth/besu/blob/f58f40e2095db8295b780f75e01aa2108716e5d9/ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/results/tracing/flat/FlatTraceGenerator.java#L318) | `f58f40e2095d` |
 | Vm | [VM memory deltas](https://github.com/besu-eth/besu/blob/f58f40e2095db8295b780f75e01aa2108716e5d9/ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/results/tracing/vm/VmTraceGenerator.java#L234) | `f58f40e2095d` |
 | Bounds | [Filter range defaults](https://github.com/besu-eth/besu/blob/f58f40e2095db8295b780f75e01aa2108716e5d9/ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/parameters/FilterParameter.java#L106) | `f58f40e2095d` |
-| Many | [Batched call argument count](https://github.com/besu-eth/besu/blob/f9572aa82a2dadb3dd1b218d3ca97101540faf97/ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/methods/TraceCallMany.java#L92) | `f9572aa82a2d` |
+| Many | [Batched call argument count](https://github.com/besu-eth/besu/blob/f58f40e2095db8295b780f75e01aa2108716e5d9/ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/methods/TraceCallMany.java#L98) | `f58f40e2095d` |
 | Tags | [Filter block-tag resolver](https://github.com/besu-eth/besu/blob/f58f40e2095db8295b780f75e01aa2108716e5d9/ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/methods/TraceFilter.java#L359) | `f58f40e2095d` |
 | State | [State differences](https://github.com/besu-eth/besu/blob/f58f40e2095db8295b780f75e01aa2108716e5d9/ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/results/tracing/diff/StateTraceGenerator.java#L148) | `f58f40e2095d` |
 
@@ -37,17 +37,17 @@ Entry points for reviewing the proposed changes. Links are pinned to the tested 
 
 | Area | Source | Revision |
 | --- | --- | --- |
-| Lookup | [Trace lookup](https://github.com/erigontech/erigon/blob/e26d9bd4056586e004488c31b561fb2663d46019/rpc/jsonrpc/trace_filtering.go#L135) | `e26d9bd40565` |
-| Filter | [Address filtering](https://github.com/erigontech/erigon/blob/e26d9bd4056586e004488c31b561fb2663d46019/rpc/jsonrpc/trace_filtering.go#L311) | `e26d9bd40565` |
-| Call | [Call simulation](https://github.com/erigontech/erigon/blob/e26d9bd4056586e004488c31b561fb2663d46019/rpc/jsonrpc/trace_adhoc.go#L1096) | `e26d9bd40565` |
+| Lookup | [Trace lookup](https://github.com/erigontech/erigon/blob/e91aca7f9bfd776d4986b770e3914fe0e997f383/rpc/jsonrpc/trace_filtering.go#L134) | `e91aca7f9bfd` |
+| Filter | [Address filtering](https://github.com/erigontech/erigon/blob/e91aca7f9bfd776d4986b770e3914fe0e997f383/rpc/jsonrpc/trace_filtering.go#L301) | `e91aca7f9bfd` |
+| Call | [Call simulation](https://github.com/erigontech/erigon/blob/e91aca7f9bfd776d4986b770e3914fe0e997f383/rpc/jsonrpc/trace_adhoc.go#L1261) | `e91aca7f9bfd` |
 | Raw | [Signed transaction replay](https://github.com/erigontech/erigon/blob/e91aca7f9bfd776d4986b770e3914fe0e997f383/rpc/jsonrpc/trace_adhoc.go#L1956) | `e91aca7f9bfd` |
-| Replay | [Replay results](https://github.com/erigontech/erigon/blob/e26d9bd4056586e004488c31b561fb2663d46019/rpc/jsonrpc/trace_adhoc.go#L920) | `e26d9bd40565` |
+| Replay | [Replay results](https://github.com/erigontech/erigon/blob/e91aca7f9bfd776d4986b770e3914fe0e997f383/rpc/jsonrpc/trace_adhoc.go#L1098) | `e91aca7f9bfd` |
 | Frames | [Call frames and precompiles](https://github.com/erigontech/erigon/blob/e91aca7f9bfd776d4986b770e3914fe0e997f383/rpc/jsonrpc/trace_adhoc.go#L461) | `e91aca7f9bfd` |
-| Vm | [VM execution deltas](https://github.com/erigontech/erigon/blob/e26d9bd4056586e004488c31b561fb2663d46019/rpc/jsonrpc/trace_adhoc.go#L577) | `e26d9bd40565` |
+| Vm | [VM execution deltas](https://github.com/erigontech/erigon/blob/e91aca7f9bfd776d4986b770e3914fe0e997f383/rpc/jsonrpc/trace_adhoc.go#L720) | `e91aca7f9bfd` |
 | State | [State differences](https://github.com/erigontech/erigon/blob/e91aca7f9bfd776d4986b770e3914fe0e997f383/rpc/jsonrpc/trace_adhoc.go#L943) | `e91aca7f9bfd` |
-| Bounds | [Filter range defaults](https://github.com/erigontech/erigon/blob/e26d9bd4056586e004488c31b561fb2663d46019/rpc/jsonrpc/trace_filtering.go#L335) | `e26d9bd40565` |
+| Bounds | [Filter range defaults](https://github.com/erigontech/erigon/blob/e91aca7f9bfd776d4986b770e3914fe0e997f383/rpc/jsonrpc/trace_filtering.go#L327) | `e91aca7f9bfd` |
 | Many | [Batched call block default](https://github.com/erigontech/erigon/blob/e91aca7f9bfd776d4986b770e3914fe0e997f383/rpc/jsonrpc/trace_adhoc.go#L1521) | `e91aca7f9bfd` |
-| Tags | [Filter pending-tag check](https://github.com/erigontech/erigon/blob/e26d9bd4056586e004488c31b561fb2663d46019/rpc/jsonrpc/trace_filtering.go#L312) | `e26d9bd40565` |
+| Tags | [Filter pending-tag check](https://github.com/erigontech/erigon/blob/e91aca7f9bfd776d4986b770e3914fe0e997f383/rpc/jsonrpc/trace_filtering.go#L307) | `e91aca7f9bfd` |
 
 ## Geth draft fork
 
@@ -66,15 +66,15 @@ Entry points for reviewing the proposed changes. Links are pinned to the tested 
 
 | Area | Source | Revision |
 | --- | --- | --- |
-| Lookup | [Trace lookup](https://github.com/NethermindEth/nethermind/blob/641592d2b96fa1e2fa8e8a0b1761582a1728bd51/src/Nethermind/Nethermind.JsonRpc/Modules/Trace/TraceRpcModule.cs#L433) | `641592d2b96f` |
-| Filter | [Address matching](https://github.com/NethermindEth/nethermind/blob/641592d2b96fa1e2fa8e8a0b1761582a1728bd51/src/Nethermind/Nethermind.JsonRpc/Modules/Trace/TxTraceFilter.cs#L56) | `641592d2b96f` |
+| Lookup | [Trace lookup](https://github.com/NethermindEth/nethermind/blob/e2f069a658b58798fba678444271ec99ff6ff3c7/src/Nethermind/Nethermind.JsonRpc/Modules/Trace/TraceRpcModule.cs#L683) | `e2f069a658b5` |
+| Filter | [Address matching](https://github.com/NethermindEth/nethermind/blob/e2f069a658b58798fba678444271ec99ff6ff3c7/src/Nethermind/Nethermind.JsonRpc/Modules/Trace/TxTraceFilter.cs#L67) | `e2f069a658b5` |
 | Call | [Call simulation](https://github.com/NethermindEth/nethermind/blob/e2f069a658b58798fba678444271ec99ff6ff3c7/src/Nethermind/Nethermind.JsonRpc/Modules/Trace/TraceRpcModule.cs#L113) | `e2f069a658b5` |
 | Raw | [Signed transaction replay](https://github.com/NethermindEth/nethermind/blob/e2f069a658b58798fba678444271ec99ff6ff3c7/src/Nethermind/Nethermind.JsonRpc/Modules/Trace/TraceRpcModule.cs#L298) | `e2f069a658b5` |
 | Replay | [Replay serialization](https://github.com/NethermindEth/nethermind/blob/e2f069a658b58798fba678444271ec99ff6ff3c7/src/Nethermind/Nethermind.JsonRpc/Modules/Trace/ParityReplayEnvelopeWriter.cs#L27) | `e2f069a658b5` |
 | Frames | [Call frames and precompiles](https://github.com/NethermindEth/nethermind/blob/e2f069a658b58798fba678444271ec99ff6ff3c7/src/Nethermind/Nethermind.Blockchain/Tracing/ParityStyle/ParityLikeTxTracer.cs#L513) | `e2f069a658b5` |
 | Vm | [VM step serialization](https://github.com/NethermindEth/nethermind/blob/e2f069a658b58798fba678444271ec99ff6ff3c7/src/Nethermind/Nethermind.Blockchain/Tracing/ParityStyle/ParityVmOperationTraceConverter.cs#L181) | `e2f069a658b5` |
-| State | [Code and nonce state changes](https://github.com/NethermindEth/nethermind/blob/641592d2b96fa1e2fa8e8a0b1761582a1728bd51/src/Nethermind/Nethermind.Blockchain/Tracing/ParityStyle/ParityLikeTxTracer.cs#L362) | `641592d2b96f` |
-| Bounds | [Filter range defaults](https://github.com/NethermindEth/nethermind/blob/641592d2b96fa1e2fa8e8a0b1761582a1728bd51/src/Nethermind/Nethermind.JsonRpc/Modules/Trace/TraceRpcModule.cs#L294) | `641592d2b96f` |
+| State | [Code and nonce state changes](https://github.com/NethermindEth/nethermind/blob/e2f069a658b58798fba678444271ec99ff6ff3c7/src/Nethermind/Nethermind.Blockchain/Tracing/ParityStyle/ParityLikeTxTracer.cs#L455) | `e2f069a658b5` |
+| Bounds | [Filter range defaults](https://github.com/NethermindEth/nethermind/blob/e2f069a658b58798fba678444271ec99ff6ff3c7/src/Nethermind/Nethermind.JsonRpc/Modules/Trace/TraceFilterForRpc.cs#L47) | `e2f069a658b5` |
 | Many | [Batched call block default](https://github.com/NethermindEth/nethermind/blob/e2f069a658b58798fba678444271ec99ff6ff3c7/src/Nethermind/Nethermind.JsonRpc/Modules/Trace/TraceRpcModule.cs#L139) | `e2f069a658b5` |
 | Tags | [Filter tag lookup](https://github.com/NethermindEth/nethermind/blob/e2f069a658b58798fba678444271ec99ff6ff3c7/src/Nethermind/Nethermind.JsonRpc/Modules/Trace/TraceRpcModule.cs#L472) | `e2f069a658b5` |
 
@@ -87,11 +87,11 @@ Entry points for reviewing the proposed changes. Links are pinned to the tested 
 | Call | [Call simulation](https://github.com/paradigmxyz/reth/blob/7f5e740cf2e9bf83a4d9a3f48319df15aac5f89c/crates/rpc/rpc/src/trace.rs#L93) | `7f5e740cf2e9` |
 | Raw | [Signed transaction replay](https://github.com/paradigmxyz/reth/blob/7f5e740cf2e9bf83a4d9a3f48319df15aac5f89c/crates/rpc/rpc/src/trace.rs#L118) | `7f5e740cf2e9` |
 | Replay | [Replay results](https://github.com/paradigmxyz/reth/blob/7f5e740cf2e9bf83a4d9a3f48319df15aac5f89c/crates/rpc/rpc/src/trace.rs#L206) | `7f5e740cf2e9` |
-| Vm | [VM trace builder (revm-inspectors 0.43.0)](https://github.com/paradigmxyz/revm-inspectors/blob/453c67d7ccdf51327c9e7687ac6ba0b8651e7f87/src/tracing/builder/parity.rs#L317) | `453c67d7ccdf` |
-| State | [State-diff builder (revm-inspectors 0.43.0)](https://github.com/paradigmxyz/revm-inspectors/blob/453c67d7ccdf51327c9e7687ac6ba0b8651e7f87/src/tracing/builder/parity.rs#L509) | `453c67d7ccdf` |
-| Frames | [Precompile frame selection (revm-inspectors 0.43.0)](https://github.com/paradigmxyz/revm-inspectors/blob/453c67d7ccdf51327c9e7687ac6ba0b8651e7f87/src/tracing/mod.rs#L289) | `453c67d7ccdf` |
-| Bounds | [Filter range defaults](https://github.com/paradigmxyz/reth/blob/58a51b3ee3f6714ded9207b244a273c8afb592fd/crates/rpc/rpc/src/trace.rs#L377) | `58a51b3ee3f6` |
-| Many | [Batched call block default](https://github.com/paradigmxyz/reth/blob/58a51b3ee3f6714ded9207b244a273c8afb592fd/crates/rpc/rpc/src/trace.rs#L155) | `58a51b3ee3f6` |
+| Vm | [VM trace builder (evm2-inspectors 0.1.0 at 0a8a935c)](https://github.com/alloy-rs/evm2/blob/0a8a935c4ffe274a23cf8480f7a3a07015f3030e/crates/inspectors/src/tracing/builder/parity.rs#L315) | `0a8a935c4ffe` |
+| State | [State-diff builder (evm2-inspectors 0.1.0 at 0a8a935c)](https://github.com/alloy-rs/evm2/blob/0a8a935c4ffe274a23cf8480f7a3a07015f3030e/crates/inspectors/src/tracing/builder/parity.rs#L542) | `0a8a935c4ffe` |
+| Frames | [Precompile frame selection (evm2-inspectors 0.1.0 at 0a8a935c)](https://github.com/alloy-rs/evm2/blob/0a8a935c4ffe274a23cf8480f7a3a07015f3030e/crates/inspectors/src/tracing/builder/parity.rs#L447) | `0a8a935c4ffe` |
+| Bounds | [Filter range defaults](https://github.com/paradigmxyz/reth/blob/7f5e740cf2e9bf83a4d9a3f48319df15aac5f89c/crates/rpc/rpc/src/trace.rs#L399) | `7f5e740cf2e9` |
+| Many | [Batched call block default](https://github.com/paradigmxyz/reth/blob/7f5e740cf2e9bf83a4d9a3f48319df15aac5f89c/crates/rpc/rpc/src/trace.rs#L159) | `7f5e740cf2e9` |
 | Tags | [Filter block-selector type](https://github.com/paradigmxyz/reth/blob/7f5e740cf2e9bf83a4d9a3f48319df15aac5f89c/crates/rpc/rpc/src/trace.rs#L378) | `7f5e740cf2e9` |
 
 Reth’s and Anvil’s inspector links point into the `revm-inspectors` 0.43.0 dependency. File hashes and anchor text are retained in [the source catalog](../decisions/sources.json).

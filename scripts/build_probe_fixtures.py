@@ -1127,11 +1127,14 @@ def reorg_selectors(corpus, blocks, alternate, tail):
             for suffix, block in [('', digest[other]), ('-object', {'blockHash': digest[other]})]:
                 case(cases, name(other, suffix), method, params(block),
                      probes=[runs(f'A hash selects its block even when it is not canonical, as in eth_call: the call runs on branch {other.upper()}’s block {tail}, '
-                                  'or is an error when the client no longer holds that state (4444 recommended); never on the canonical branch.',
-                                  other, or_unavailable=4444, **fields)])
+                                  'or is an error when the client no longer holds that block (-32001) or its state (4444 recommended); never on the canonical branch.',
+                                  other, or_unavailable=4444, or_dropped=f'{phase}/block-{other}-held', **fields)])
             case(cases, name(other, '-canonical'), method, params({'blockHash': digest[other], 'requireCanonical': True}),
                  probes=[probe('H06', 'error', f'requireCanonical true with the hash of branch {other.upper()}’s noncanonical block {tail} is an error (-32001), '
                                'never an execution.', required=-32001)])
+        if phase != 'before':
+            # Read after the simulations: a client that has dropped the abandoned block by now may have reported it unknown above.
+            case(cases, f'{phase}/block-{other}-held', 'eth_getBlockByHash', [digest[other], False])
         for label, method, params in [('transaction', 'trace_transaction', [lookup['txhash']]), ('get', 'trace_get', [lookup['txhash'], []]),
                                       ('replay', 'trace_replayTransaction', [lookup['txhash'], ['trace']])]:
             if canonical == 'a':

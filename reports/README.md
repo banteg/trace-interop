@@ -8,13 +8,13 @@ For verdicts that changed since the last capture, see [changes since the previou
 
 ## Progress
 
-Across the Besu, Erigon, Nethermind, Reth and Anvil development builds, **132 of 165** client decisions agree with the draft (+4 since the previous capture). 4 more have a submitted fix, and **15 differ with no fix yet**: 15 on converged decisions and 0 on decisions still under review. 6 agreements are in development builds but not yet in a stable release.
+Across the Besu, Erigon, Nethermind, Reth and Anvil development builds, **131 of 165** client decisions agree with the draft (+3 since the previous capture). 4 more have a submitted fix, and **16 differ with no fix yet**: 16 on converged decisions and 0 on decisions still under review. 6 agreements are in development builds but not yet in a stable release.
 
 ![Decision outcomes per client development build](progress.svg)
 
 | Client | Build | ✅ Agree | 🛠️ Fix submitted | ⚠️ No fix · converged | ⚠️ No fix · under review | ❔ Policy open | ⚪ Not fully measured | In dev, not stable | Fix PRs merged / open |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Besu](clients/besu.md) | 26.12-develop · affbd0b3 | 21 | 2 | 9 | 0 | 0 | 1 | 1 | 21 / 5 |
+| [Besu](clients/besu.md) | 26.12-develop · affbd0b3 | 20 (-1) | 2 | 10 | 0 | 0 | 1 | 1 | 21 / 5 |
 | [Erigon](clients/erigon.md) | 3.10.0-dev · b7164237 | 32 (+3) | 0 | 0 | 0 | 0 | 1 | 1 | 28 / 1 |
 | [Nethermind](clients/nethermind.md) | 2.4.0-preview · 7f868247 | 30 | 0 | 2 | 0 | 0 | 1 | 0 | 51 / 0 |
 | [Reth](clients/reth.md) | 2.11.0 · e8dbfd2f | 29 (+1) | 1 | 3 | 0 | 0 | 0 | 4 | 28 / 8 |

@@ -856,6 +856,13 @@ class SimulationSelectorTests(Probe):
                 self.assertDiffers(case, self.ran(case, canonical, head))
                 self.assertMatches(case, rejected(4444, 'pruned history unavailable'))
                 self.assertDiffers(case, error(-32001))
+                # A client that dropped the abandoned block reports it unknown; one that still serves it by hash may not.
+                held = probe['or_dropped']
+                self.assertEqual(REORG[held]['request']['method'], 'eth_getBlockByHash')
+                self.assertMatches(case, error(-32001), {held: result(None)})
+                self.assertDiffers(case, error(-32001), {held: result({'number': '0x2d'})})
+                self.assertDiffers(case, error(-32603), {held: result(None)})
+                self.assertDiffers(case, self.ran(case, canonical, head), {held: result(None)})
 
     def test_require_canonical_rejects_a_noncanonical_hash_and_accepts_a_canonical_one(self):
         case = REORG['after/call-hash-a-canonical']

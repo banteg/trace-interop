@@ -1029,7 +1029,7 @@
         {
           "topic": "H32",
           "kind": "state",
-          "requirement": "A hash selects its block even when it is not canonical, as in eth_call: the call runs on branch A\u2019s block 0x2d, or is an error when the client no longer holds that state (4444 recommended); never on the canonical branch.",
+          "requirement": "A hash selects its block even when it is not canonical, as in eth_call: the call runs on branch A\u2019s block 0x2d, or is an error when the client no longer holds that block (-32001) or its state (4444 recommended); never on the canonical branch.",
           "witness": {
             "NUMBER": {
               "word": 0
@@ -1089,7 +1089,8 @@
             "state": "a branch A state (witness balance \u20266)",
             "environment": "branch A\u2019s block 0x2d environment"
           },
-          "or_unavailable": 4444
+          "or_unavailable": 4444,
+          "or_dropped": "after/block-a-held"
         }
       ]
     },
@@ -1118,7 +1119,7 @@
         {
           "topic": "H32",
           "kind": "state",
-          "requirement": "A hash selects its block even when it is not canonical, as in eth_call: the call runs on branch A\u2019s block 0x2d, or is an error when the client no longer holds that state (4444 recommended); never on the canonical branch.",
+          "requirement": "A hash selects its block even when it is not canonical, as in eth_call: the call runs on branch A\u2019s block 0x2d, or is an error when the client no longer holds that block (-32001) or its state (4444 recommended); never on the canonical branch.",
           "witness": {
             "NUMBER": {
               "word": 0
@@ -1178,7 +1179,8 @@
             "state": "a branch A state (witness balance \u20266)",
             "environment": "branch A\u2019s block 0x2d environment"
           },
-          "or_unavailable": 4444
+          "or_unavailable": 4444,
+          "or_dropped": "after/block-a-held"
         }
       ]
     },
@@ -1425,7 +1427,7 @@
         {
           "topic": "H32",
           "kind": "state",
-          "requirement": "A hash selects its block even when it is not canonical, as in eth_call: the call runs on branch A\u2019s block 0x2d, or is an error when the client no longer holds that state (4444 recommended); never on the canonical branch.",
+          "requirement": "A hash selects its block even when it is not canonical, as in eth_call: the call runs on branch A\u2019s block 0x2d, or is an error when the client no longer holds that block (-32001) or its state (4444 recommended); never on the canonical branch.",
           "witness": {
             "NUMBER": {
               "word": 0
@@ -1486,6 +1488,7 @@
             "environment": "branch A\u2019s block 0x2d environment"
           },
           "or_unavailable": 4444,
+          "or_dropped": "after/block-a-held",
           "index": 0
         }
       ]
@@ -1519,7 +1522,7 @@
         {
           "topic": "H32",
           "kind": "state",
-          "requirement": "A hash selects its block even when it is not canonical, as in eth_call: the call runs on branch A\u2019s block 0x2d, or is an error when the client no longer holds that state (4444 recommended); never on the canonical branch.",
+          "requirement": "A hash selects its block even when it is not canonical, as in eth_call: the call runs on branch A\u2019s block 0x2d, or is an error when the client no longer holds that block (-32001) or its state (4444 recommended); never on the canonical branch.",
           "witness": {
             "NUMBER": {
               "word": 0
@@ -1580,6 +1583,7 @@
             "environment": "branch A\u2019s block 0x2d environment"
           },
           "or_unavailable": 4444,
+          "or_dropped": "after/block-a-held",
           "index": 0
         }
       ]
@@ -1618,6 +1622,18 @@
           "required": -32001
         }
       ]
+    },
+    {
+      "name": "after/block-a-held",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByHash",
+        "params": [
+          "0xe6d9078b4964bc1b329fb12242254e21cf88ffa9a88058e515d6e79f7d8fce0d",
+          false
+        ]
+      }
     },
     {
       "name": "after/transaction-tail",
@@ -1891,7 +1907,7 @@
         {
           "topic": "H32",
           "kind": "state",
-          "requirement": "A hash selects its block even when it is not canonical, as in eth_call: the call runs on branch B\u2019s block 0x2d, or is an error when the client no longer holds that state (4444 recommended); never on the canonical branch.",
+          "requirement": "A hash selects its block even when it is not canonical, as in eth_call: the call runs on branch B\u2019s block 0x2d, or is an error when the client no longer holds that block (-32001) or its state (4444 recommended); never on the canonical branch.",
           "witness": {
             "NUMBER": {
               "word": 0
@@ -1951,7 +1967,8 @@
             "state": "a branch B state (witness balance \u20265)",
             "environment": "branch B\u2019s block 0x2d environment"
           },
-          "or_unavailable": 4444
+          "or_unavailable": 4444,
+          "or_dropped": "restored/block-b-held"
         }
       ]
     },
@@ -1980,7 +1997,7 @@
         {
           "topic": "H32",
           "kind": "state",
-          "requirement": "A hash selects its block even when it is not canonical, as in eth_call: the call runs on branch B\u2019s block 0x2d, or is an error when the client no longer holds that state (4444 recommended); never on the canonical branch.",
+          "requirement": "A hash selects its block even when it is not canonical, as in eth_call: the call runs on branch B\u2019s block 0x2d, or is an error when the client no longer holds that block (-32001) or its state (4444 recommended); never on the canonical branch.",
           "witness": {
             "NUMBER": {
               "word": 0
@@ -2040,7 +2057,8 @@
             "state": "a branch B state (witness balance \u20265)",
             "environment": "branch B\u2019s block 0x2d environment"
           },
-          "or_unavailable": 4444
+          "or_unavailable": 4444,
+          "or_dropped": "restored/block-b-held"
         }
       ]
     },
@@ -2287,7 +2305,7 @@
         {
           "topic": "H32",
           "kind": "state",
-          "requirement": "A hash selects its block even when it is not canonical, as in eth_call: the call runs on branch B\u2019s block 0x2d, or is an error when the client no longer holds that state (4444 recommended); never on the canonical branch.",
+          "requirement": "A hash selects its block even when it is not canonical, as in eth_call: the call runs on branch B\u2019s block 0x2d, or is an error when the client no longer holds that block (-32001) or its state (4444 recommended); never on the canonical branch.",
           "witness": {
             "NUMBER": {
               "word": 0
@@ -2348,6 +2366,7 @@
             "environment": "branch B\u2019s block 0x2d environment"
           },
           "or_unavailable": 4444,
+          "or_dropped": "restored/block-b-held",
           "index": 0
         }
       ]
@@ -2381,7 +2400,7 @@
         {
           "topic": "H32",
           "kind": "state",
-          "requirement": "A hash selects its block even when it is not canonical, as in eth_call: the call runs on branch B\u2019s block 0x2d, or is an error when the client no longer holds that state (4444 recommended); never on the canonical branch.",
+          "requirement": "A hash selects its block even when it is not canonical, as in eth_call: the call runs on branch B\u2019s block 0x2d, or is an error when the client no longer holds that block (-32001) or its state (4444 recommended); never on the canonical branch.",
           "witness": {
             "NUMBER": {
               "word": 0
@@ -2442,6 +2461,7 @@
             "environment": "branch B\u2019s block 0x2d environment"
           },
           "or_unavailable": 4444,
+          "or_dropped": "restored/block-b-held",
           "index": 0
         }
       ]
@@ -2480,6 +2500,18 @@
           "required": -32001
         }
       ]
+    },
+    {
+      "name": "restored/block-b-held",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByHash",
+        "params": [
+          "0xb75975dcf8dc29c9d8f63272511a20eb5c16c8466634e83f6b840d3baaa54110",
+          false
+        ]
+      }
     },
     {
       "name": "restored/transaction-tail",

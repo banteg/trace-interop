@@ -305,8 +305,13 @@ def evaluate(case, observation, peers, invalid_params=None):
             checks.append({'topic': 'H01', 'status': 'unsupported', 'requirement': method,
                            'detail': 'Method coverage remains a profile decision.'})
             return checks
+        late = 'A failure found after output exists is one complete JSON-RPC error with no partial result, or an aborted transport.'
+        if status == 'transport_error' and 'late_failure' in case:
+            check('H25', True, late, 'Aborted the transport without completing a response. '+case['late_failure'])
         if status in ['harness_error', 'transport_error']:
             return checks
+        if status == 'rpc_error' and 'late_failure' in case:
+            check('H25', True, late, 'Returned one complete error. '+case['late_failure'])
         if method == 'trace_rawTransaction' or embedded_error(response) or status in ['malformed_json','invalid_envelope']:
             check('H25', status not in ['malformed_json', 'invalid_envelope'] and not embedded_error(response),
                   'Return one complete JSON-RPC response; never wrap an error envelope as a successful result.')

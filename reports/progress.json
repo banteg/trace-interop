@@ -3,26 +3,26 @@
     {
       "builds": {
         "development": {
-          "agree": 21,
+          "agree": 20,
           "build": [
             "26.12-develop \u00b7 affbd0b3"
           ],
           "gained": 0,
-          "lost": 0
+          "lost": 1
         },
         "release": {
-          "agree": 20,
+          "agree": 19,
           "build": [
             "26.11.3 \u00b7 88978bb4"
           ],
           "gained": 0,
-          "lost": 0
+          "lost": 1
         }
       },
       "client": "besu",
       "counts": {
-        "agree": 21,
-        "converged": 9,
+        "agree": 20,
+        "converged": 10,
         "fix": 2,
         "policy": 0,
         "review": 0,

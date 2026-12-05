@@ -177,6 +177,17 @@ class FeePolicyTests(unittest.TestCase):
             checks=evaluate(self.case(name),obs,{})
             self.assertFalse(any(c['topic']=='H16' for c in checks))
 
+    def test_a_late_bundle_failure_is_a_complete_error_or_an_aborted_transport(self):
+        case = self.case('sequential-funding-large/many/vmTrace')
+        integrity = lambda observation: [c['status'] for c in evaluate(case, observation, {}) if c['topic'] == 'H25']
+        rejected = {'status': 'rpc_error', 'response': {'jsonrpc': '2.0', 'id': 1, 'error': {'code': -38014, 'message': 'insufficient funds'}}}
+        self.assertEqual(integrity(rejected), ['matches'])
+        self.assertEqual(integrity({'status': 'transport_error', 'detail': '0 responses', 'raw_log': 'connection reset by peer'}), ['matches'])
+        self.assertEqual(integrity({'status': 'malformed_json', 'raw_response': '{"jsonrpc":"2.0","id":1,"result":[{"output":"0x"'}), ['change_needed'])
+        # An aborted transport proves nothing about a request that has no late failure.
+        self.assertEqual([c for c in evaluate(self.case('sequential-funding/many/vmTrace'), {'status': 'transport_error', 'detail': '0 responses'}, {})
+                          if c['topic'] == 'H25'], [])
+
     def test_stateless_defect_takes_precedence_over_the_base_fee(self):
         # A zero cap with a positive tip exceeds the cap and is below the base fee; the priority
         # fee above the cap is invalid regardless of state, so it is the violation to report (H14).

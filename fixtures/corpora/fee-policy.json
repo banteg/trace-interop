@@ -23500,6 +23500,7 @@
         ],
         "reason": "Second call funding must use the post-fee balance of the first call, whose trace is large."
       },
+      "late_failure": "The first call has run, and its trace exists, when the second call fails validation.",
       "name": "sequential-funding-large/many/none",
       "request": {
         "id": 1,
@@ -23542,6 +23543,7 @@
         ],
         "reason": "Second call funding must use the post-fee balance of the first call, whose trace is large."
       },
+      "late_failure": "The first call has run, and its trace exists, when the second call fails validation.",
       "name": "sequential-funding-large/many/trace",
       "request": {
         "id": 1,
@@ -23588,6 +23590,7 @@
         ],
         "reason": "Second call funding must use the post-fee balance of the first call, whose trace is large."
       },
+      "late_failure": "The first call has run, and its trace exists, when the second call fails validation.",
       "name": "sequential-funding-large/many/stateDiff",
       "request": {
         "id": 1,
@@ -23634,6 +23637,7 @@
         ],
         "reason": "Second call funding must use the post-fee balance of the first call, whose trace is large."
       },
+      "late_failure": "The first call has run, and its trace exists, when the second call fails validation.",
       "name": "sequential-funding-large/many/vmTrace",
       "request": {
         "id": 1,
@@ -23680,6 +23684,7 @@
         ],
         "reason": "Second call funding must use the post-fee balance of the first call, whose trace is large."
       },
+      "late_failure": "The first call has run, and its trace exists, when the second call fails validation.",
       "name": "sequential-funding-large/many/trace-stateDiff",
       "request": {
         "id": 1,
@@ -23728,6 +23733,7 @@
         ],
         "reason": "Second call funding must use the post-fee balance of the first call, whose trace is large."
       },
+      "late_failure": "The first call has run, and its trace exists, when the second call fails validation.",
       "name": "sequential-funding-large/many/trace-vmTrace",
       "request": {
         "id": 1,
@@ -23776,6 +23782,7 @@
         ],
         "reason": "Second call funding must use the post-fee balance of the first call, whose trace is large."
       },
+      "late_failure": "The first call has run, and its trace exists, when the second call fails validation.",
       "name": "sequential-funding-large/many/stateDiff-vmTrace",
       "request": {
         "id": 1,
@@ -23824,6 +23831,7 @@
         ],
         "reason": "Second call funding must use the post-fee balance of the first call, whose trace is large."
       },
+      "late_failure": "The first call has run, and its trace exists, when the second call fails validation.",
       "name": "sequential-funding-large/many/trace-stateDiff-vmTrace",
       "request": {
         "id": 1,

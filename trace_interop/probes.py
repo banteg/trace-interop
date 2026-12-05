@@ -17,7 +17,8 @@ extension evidence, which does not hold a topic's verdict open (presentation.ver
 `control` (a reason) records its outcome as supporting evidence, such as an eth_call parity twin,
 which neither judges the build nor holds the topic open.
 A `state` probe names the state and block environment a request ran against; with `or_unavailable` (a
-recommended code) an error for state the client no longer holds also meets it. A `found` probe requires a
+recommended code) an error for state the client no longer holds also meets it, and with `or_dropped` (a case
+reading the block by hash) so does -32001 from a client that no longer holds the block. A `found` probe requires a
 non-null result and a `result` probe its exact `expected` value.
 A `block-hash` probe (H33) classifies which block a trace_filter blockHash selected. An
 `extra-charge` probe compares an account's stateDiff balance change with a reference twin's
@@ -117,7 +118,7 @@ def candidate(candidates, values):
                  if all(values.get(k) is not None and values[k] == quantity(v) for k, v in want.items())), None)
 
 
-def state_check(probe, status, response, result):
+def state_check(probe, status, response, result, dropped=False):
     """Which state, and with `environments` which block environment, a request ran against (H12, H32).
     An `observe` probe classifies an explicit selector against its `expected` and `default` (the
     two-argument choice) candidates as honored, ignored or rejected; otherwise the expected
@@ -139,6 +140,9 @@ def state_check(probe, status, response, result):
         if 'or_unavailable' in probe and status == 'rpc_error' and unavailable_state(error):
             return {'topic': probe['topic'], 'status': 'matches', 'requirement': probe['requirement'], 'role': 'rejection',
                     'detail': prefix+f'Reported the state as unavailable ({code}: {message})'+recommended_note(code, probe['or_unavailable'])+'.'}
+        if dropped and status == 'rpc_error' and code == -32001:
+            return {'topic': probe['topic'], 'status': 'matches', 'requirement': probe['requirement'], 'role': 'rejection',
+                    'detail': prefix+f'No longer holds the block (eth_getBlockByHash returns null) and reported it as unknown ({code}: {message}).'}
         return {'topic': probe['topic'], 'status': 'change_needed', 'requirement': probe['requirement'],
                 'detail': prefix+'Expected an execution; '+detail, 'role': 'result'}
     values = witness_values(probe['witness'], result)
@@ -297,7 +301,9 @@ def assess(case, observation, peers):
         topic, kind = probe['topic'], probe['kind']
         requirement = probe['requirement']
         if kind == 'state':
-            checks.append(state_check(probe, status, response, envelope(probe['index']) if 'index' in probe else result))
+            held = mapping(peers.get(probe.get('or_dropped')))
+            checks.append(state_check(probe, status, response, envelope(probe['index']) if 'index' in probe else result,
+                                      held.get('status') == 'result' and mapping(held.get('response')).get('result') is None))
             continue
         if kind == 'block-hash':
             reference = peer_result(probe['reference']) if 'reference' in probe else None

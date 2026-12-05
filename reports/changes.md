@@ -22,7 +22,7 @@ Captured check verdicts per decision and build: the current matrix (builds check
 
 ## Verdict changes
 
-18 verdicts changed for 5 clients: 11 by client build, 7 by test coverage.
+20 verdicts changed for 6 clients: 11 by client build, 9 by test coverage.
 
 ### [Anvil](clients/anvil.md)
 
@@ -30,6 +30,13 @@ Captured check verdicts per decision and build: the current matrix (builds check
 | --- | --- | --- | --- | --- |
 | [H33 · Single-block hash selection in trace_filter](decisions/H33.md) | Anvil stable | ⚠️ Differs | 🟡 Partially assessed | Client build |
 | [H33 · Single-block hash selection in trace_filter](decisions/H33.md) | Anvil dev | ⚠️ Differs | 🟡 Partially assessed | Client build |
+
+### [Besu](clients/besu.md)
+
+| Decision | Build | Previous | Current | Cause |
+| --- | --- | --- | --- | --- |
+| [H32 · Trace block tags and pending state](decisions/H32.md) | Besu stable | ✅ Checked cases agree | ⚠️ Differs | Test coverage |
+| [H32 · Trace block tags and pending state](decisions/H32.md) | Besu dev | ✅ Checked cases agree | ⚠️ Differs | Test coverage |
 
 ### [Erigon](clients/erigon.md)
 

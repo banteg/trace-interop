@@ -49,13 +49,13 @@ def build():
         ('typed-zero-cap-positive-tip', typed(0, 1), 'reject'),
     ]
     selections = [list(c) for n in range(4) for c in combinations(['trace', 'stateDiff', 'vmTrace'], n)]
-    def emit(name, calls, programs, admission='accept', reason='', both=False):
+    def emit(name, calls, programs, admission='accept', reason='', both=False, **extra):
         for modes in selections:
             suffix = '-'.join(modes) or 'none'
             policy = dict(admission=admission, programs=programs, reason=reason)
             if both:
-                add(name+'/call/'+suffix, 'trace_call', [calls[0], modes, 'latest'], fee_policy=policy)
-            add(name+'/many/'+suffix, 'trace_callMany', [[[tx, modes] for tx in calls], 'latest'], fee_policy=policy)
+                add(name+'/call/'+suffix, 'trace_call', [calls[0], modes, 'latest'], fee_policy=policy, **extra)
+            add(name+'/many/'+suffix, 'trace_callMany', [[[tx, modes] for tx in calls], 'latest'], fee_policy=policy, **extra)
     for name, fees, admission in variants:
         emit(name, [call(fees)], ['environment'], admission, 'Positive cap/price below BASEFEE or priority cap above total cap.', both=True)
     for family, fees in [('legacy', legacy(base+1)), ('typed', typed(2*base, 1)), ('free', legacy(0)), ('typed-free', typed(0, 0))]:
@@ -92,7 +92,8 @@ def build():
          'Second call funding must use the post-fee balance of the first call.')
     # The same late failure after megabytes of vmTrace: the one error must arrive whole, not after committed output.
     emit('sequential-funding-large', [call(legacy(base+1), 'loop', value='0x0'), second], ['loop', 'transfer'], 'reject',
-         'Second call funding must use the post-fee balance of the first call, whose trace is large.')
+         'Second call funding must use the post-fee balance of the first call, whose trace is large.',
+         late_failure='The first call has run, and its trace exists, when the second call fails validation.')
     # Omitted fee fields default to zero, as in eth_call and eth_simulateV1.
     for name, fees, admission in [('omitted', {}, 'accept'), ('cap-only-zero', {'maxFeePerGas':'0x0'}, 'accept'),
                                   ('cap-only-positive', {'maxFeePerGas':hex(2*base)}, 'accept'),

@@ -41,7 +41,7 @@ Coverage below counts all selected trace observations, including missing respons
 
 | Coverage | Observations |
 | --- | --- |
-| 🔎 Assessed | 16666 |
+| 🔎 Assessed | 16930 |
 | 🟡 Partial | 31 |
 | ⚪ Unassessed | 0 |
 | 🚧 Blocked | 0 |
@@ -665,12 +665,12 @@ Capture completeness records whether requests finished, not whether their result
 | [precompile-values](../evidence/2026-12-05/eval/precompile-values/manifest.json) | precompile-values | ✅ Yes |
 | [raw-validation](../evidence/2026-12-05/eval/raw-validation/manifest.json) | raw-validation | ✅ Yes |
 | [coverage](../evidence/2026-12-05/eval/coverage/manifest.json) | coverage | ✅ Yes |
-| [fee-policy](../evidence/2026-12-05/eval/fee-policy/manifest.json) | fee-policy | ✅ Yes |
+| [fee-policy](../evidence/2026-12-06/coverage/fee-policy/manifest.json) | fee-policy | ⚠️ No |
 | [fee-compat](../evidence/2026-12-05/eval/fee-compat/manifest.json) | fee-compat | ✅ Yes |
 | [callmany-isolation](../evidence/2026-12-05/eval/callmany-isolation/manifest.json) | callmany-isolation | ✅ Yes |
 | [h30](../evidence/2026-12-05/eval/h30/manifest.json) | h30 | ✅ Yes |
 | [pending](../evidence/2026-12-05/eval/pending/manifest.json) | pending | ✅ Yes |
-| [raw-selector](../evidence/2026-12-05/eval/raw-selector/manifest.json) | raw-selector | ✅ Yes |
+| [raw-selector](../evidence/2026-12-06/coverage/raw-selector/manifest.json) | raw-selector | ✅ Yes |
 | [probes-prague](../evidence/2026-12-05/eval/probes-prague/manifest.json) | probes-prague | ✅ Yes |
 | [probes-forks](../evidence/2026-12-05/eval/probes-forks/manifest.json) | probes-forks | ✅ Yes |
 | [mined-probes](../evidence/2026-12-05/eval/mined-probes/manifest.json) | mined-probes | ✅ Yes |

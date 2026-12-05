@@ -10,18 +10,18 @@ Violations are reported here and are not decision verdicts: most repeat a differ
 
 | Law | Statement | Pairs checked | Builds with violations |
 | --- | --- | --- | --- |
-| **L01** Tree shape | Every frame list is a preorder tree: one root, unique dense paths, subtraces equal to the number of children, and no frame using more gas than it was given. | 8432 | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
-| **L02** Changed values | A stateDiff `*` entry changes its value: `from` differs from `to`. | 15431 | — |
-| **L03** Root output | A successful root call frame reports the envelope output. | 1588 | Besu 26.11.3 · 88978bb4 |
-| **L04** Selection is a projection | Requests that differ only in their trace types return the same output and the same value for every component both select. | 27902 | — |
+| **L01** Tree shape | Every frame list is a preorder tree: one root, unique dense paths, subtraces equal to the number of children, and no frame using more gas than it was given. | 8560 | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
+| **L02** Changed values | A stateDiff `*` entry changes its value: `from` differs from `to`. | 15455 | — |
+| **L03** Root output | A successful root call frame reports the envelope output. | 1596 | Besu 26.11.3 · 88978bb4 |
+| **L04** Selection is a projection | Requests that differ only in their trace types return the same output and the same value for every component both select. | 27958 | — |
 | **L05** trace_get selects from trace_transaction | A record trace_get returns is one of the trace_transaction records, unchanged; under the trace profile it is the requested traceAddress, or null for an absent path. | 89 | — |
 | **L06** trace_transaction is a slice of trace_block | trace_transaction(tx) equals the trace_block records carrying its hash, in order. | 154 | — |
 | **L07** Stored and replayed frames agree | The frames of trace_transaction and trace_block equal the replayed trace of the same transaction, apart from localization fields. | 848 | — |
 | **L08** Single and block replay agree | trace_replayTransaction(tx) equals the block replay envelope of that transaction for every shared selected component; under the trace profile that envelope must exist at its transaction index and carry its hash. | 253 | — |
-| **L09** A bundle item is a call | trace_callMany items equal the same items replayed as a shorter bundle, and a first item equals trace_call on the same block. | 4498 | — |
+| **L09** A bundle item is a call | trace_callMany items equal the same items replayed as a shorter bundle, and a first item equals trace_call on the same block. | 4536 | — |
 | **L10** Filters select block records | trace_filter over an explicit range returns block records, unchanged and in block order; without addresses or paging it returns all of them. | 766 | Besu 26.12-develop · affbd0b3, Besu 26.11.3 · 88978bb4 |
 | **L11** Paging slices the filter | trace_filter with after and count returns that slice of the same filter without them. | 110 | — |
-| **L12** Equivalent block and address spellings | The same request, or one that differs only in address letter case or in naming one block by number, hash or head tag, returns the same result. | 11 | — |
+| **L12** Equivalent block and address spellings | The same request, or one that differs only in address letter case or in naming one block by number, hash or head tag, returns the same result. | 29 | — |
 
 ## Violations
 

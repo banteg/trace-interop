@@ -176,10 +176,10 @@
     }
   },
   {
-    "complete": true,
+    "complete": false,
     "corpus": "fee-policy",
-    "digest": "57285c671e3e1c900ab9c937c4f325a8d2b41b9ca4de477ac52ad4b6f8f0131a",
-    "manifest": "../evidence/2026-12-05/eval/fee-policy/manifest.json",
+    "digest": "59001ad234cb4f65361c41d240b34fda0a52dfc354908328f32c4d39aeba7024",
+    "manifest": "../evidence/2026-12-06/coverage/fee-policy/manifest.json",
     "name": "fee-policy",
     "versions": {
       "anvil_development": "anvil Version: 1.10.2-nightly+ff1ee578",
@@ -276,8 +276,8 @@
   {
     "complete": true,
     "corpus": "raw-selector",
-    "digest": "1e873fdf1b1236586c2c1d9c0ccc46aef4601c450afabd44e885e0eecf65e97b",
-    "manifest": "../evidence/2026-12-05/eval/raw-selector/manifest.json",
+    "digest": "07eb6be9f984a6611834416fa233f10ecbbec53968377658d8f1caf830f9bac7",
+    "manifest": "../evidence/2026-12-06/coverage/raw-selector/manifest.json",
     "name": "raw-selector",
     "versions": {
       "anvil_development": "anvil Version: 1.10.2-nightly+ff1ee578",

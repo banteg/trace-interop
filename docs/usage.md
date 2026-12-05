@@ -93,7 +93,7 @@ uv run python scripts/run_matrix.py --output runs/current-matrix
 
 This is the default command for a new comparison. It discovers the latest published
 stable release of each native client and of Foundry (for Anvil) through GitHub, pulls the moving development
-images, and builds the current `banteg/go-ethereum` `feat/trace` head in an isolated
+images, and builds the current head of upstream Geth's `master` in an isolated
 cache. Before any corpus starts, a live preflight checks release references, image
 digests and the Geth branch head again. Missing network/registry data and stale
 builds stop the suite. No old lock is used as a fallback.
@@ -323,17 +323,19 @@ already counts as agreement by implementation for its client and decisions, so i
 here; a recorded position takes precedence and keeps the PR among its sources. Decision pages and
 the [decision index](../decisions/README.md) show the positions, with “no response” for the rest.
 
-## Evaluate the Geth fork
+## Evaluate Geth
 
-The experimental `banteg/go-ethereum` branch `feat/trace` is built locally on Linux.
-It is identified separately from upstream Geth and evaluated with the same cases,
-schemas and assertions. The runner adds `trace` to the pinned Hive Geth adapter's
+Geth has the namespace on `master` since
+[#35791](https://github.com/ethereum/go-ethereum/pull/35791) and in no release yet, so
+its head is built locally on Linux and evaluated with the same cases, schemas and
+assertions. Matrices before 2026-12-05 built the draft branch `banteg/go-ethereum`
+`feat/trace` instead. The runner adds `trace` to the pinned Hive Geth adapter's
 HTTP/WebSocket API lists. It does not change any running node configuration.
 
 ```sh
-git clone --branch feat/trace https://github.com/banteg/go-ethereum ../geth-trace
+git clone https://github.com/ethereum/go-ethereum ../geth-trace
 # For an exact reproduction, check out source.commit from the recorded Geth lock.
-uv run python scripts/build_geth.py --source ../geth-trace \
+uv run python scripts/build_geth.py --source ../geth-trace --ref refs/heads/master \
   --output runs/geth.lock.json
 uv run trace-interop run --lock runs/geth.lock.json \
   --corpus initial --output runs/geth-initial

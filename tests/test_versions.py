@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 from trace_interop.cli import HIVE
-from trace_interop.versions import current_references, check_current, lagging_development, matrix_lock, NAMES
+from trace_interop.versions import current_references, check_current, lagging_development, matrix_lock, GETH, NAMES
 
 
 class VersionTests(unittest.TestCase):
@@ -35,13 +35,13 @@ class VersionTests(unittest.TestCase):
     def lock(self):
         return dict(hive_commit=HIVE, clients={
             'reth_release': dict(requested='ghcr.io/paradigmxyz/reth:v2.0.0', image_id='sha256:one', digest='repo@sha256:one'),
-            'go-ethereum_trace': dict(image_id='sha256:geth', source=dict(commit='a'*40, dirty=False))})
+            'go-ethereum_trace': dict(image_id='sha256:geth', source=dict(GETH, commit='a'*40, dirty=False))})
 
     def command(self, *args, **kwargs):
         if args[:3] == ('docker','image','inspect'):
             return json.dumps([dict(Id='sha256:one', RepoDigests=['repo@sha256:one'])])
         if args[:2] == ('git','ls-remote'):
-            return 'a'*40+'\trefs/heads/feat/trace\n'
+            return 'a'*40+'\t'+GETH['ref']+'\n'
         return ''
 
     @patch('trace_interop.versions.github_json')
@@ -64,8 +64,8 @@ class VersionTests(unittest.TestCase):
             ('reth_release','requested','ghcr.io/paradigmxyz/reth:v1.0.0'),
             ('reth_release','image_id','sha256:old'),
             ('reth_release','digest','repo@sha256:old'),
-            ('go-ethereum_trace','source',dict(commit='b'*40, dirty=False)),
-            ('go-ethereum_trace','source',dict(commit='a'*40, dirty=True)),
+            ('go-ethereum_trace','source',dict(GETH, commit='b'*40, dirty=False)),
+            ('go-ethereum_trace','source',dict(GETH, commit='a'*40, dirty=True)),
         ]:
             lock = self.lock()
             lock['clients'][client][key] = value

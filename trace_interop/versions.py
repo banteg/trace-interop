@@ -77,23 +77,25 @@ def resolve_native(output, names=None):
     return lock
 
 
+GETH = dict(repository='https://github.com/ethereum/go-ethereum', ref='refs/heads/master')
+
+
 def resolve_geth(output):
-    """Build the current remote draft branch in a harness-owned isolated cache."""
+    """Build the head of upstream Geth, which has no release with the namespace yet, in a harness-owned isolated cache."""
     from .cli import ROOT, run, read
     import sys
     source = ROOT/'.cache/geth-current'
-    repository = 'https://github.com/banteg/go-ethereum'
     if not source.exists():
         source.mkdir(parents=True)
         run('git','init','-q',str(source))
-        run('git','remote','add','origin',repository,cwd=source)
-    if run('git','remote','get-url','origin',cwd=source,capture=True).strip()!=repository:
+        run('git','remote','add','origin',GETH['repository'],cwd=source)
+    if run('git','remote','get-url','origin',cwd=source,capture=True).strip()!=GETH['repository']:
         raise ValueError('unexpected Geth cache origin')
     if run('git','status','--porcelain',cwd=source,capture=True).strip():
         raise ValueError('Geth resolver cache is dirty; refusing to replace local work')
-    run('git','fetch','--depth=1','origin','refs/heads/feat/trace',cwd=source)
+    run('git','fetch','--depth=1','origin',GETH['ref'],cwd=source)
     run('git','checkout','--detach','FETCH_HEAD',cwd=source)
-    run(sys.executable,str(ROOT/'scripts/build_geth.py'),'--source',str(source),'--output',str(output))
+    run(sys.executable,str(ROOT/'scripts/build_geth.py'),'--source',str(source),'--ref',GETH['ref'],'--output',str(output))
     return read(output)
 
 
@@ -105,7 +107,7 @@ def matrix_lock(output, reproduce=None):
     if reproduce:
         lock = read(reproduce)
         if set(lock['clients']) != set(NAMES)|{'go-ethereum_trace'}:
-            raise ValueError('reproduction requires a lock with every native build and the Geth fork')
+            raise ValueError('reproduction requires a lock with every native build and Geth')
     else:
         lock = resolve_native(output.parent/'native.lock.json')
         geth = resolve_geth(output.parent/'geth.lock.json')
@@ -136,7 +138,7 @@ def lagging_development(clients):
 
 
 def check_current(lock):
-    """Live preflight: stale references/digests or a moved draft head fail closed.
+    """Live preflight: stale references/digests or a moved Geth head fail closed.
 
     A suite checks once before its first corpus and uses that immutable snapshot
     throughout. Moving tags are never re-resolved in the middle of a matrix.
@@ -160,11 +162,12 @@ def check_current(lock):
             stale.append(f'{name}: published image moved from {pinned.get("image_id")} to {meta["Id"]}')
     geth = lock['clients'].get('go-ethereum_trace')
     if geth:
-        refs = run('git','ls-remote','https://github.com/banteg/go-ethereum','refs/heads/feat/trace',capture=True).splitlines()
-        if len(refs)!=1 or not re.fullmatch(r'[0-9a-f]{40}\s+refs/heads/feat/trace',refs[0]):
-            raise ValueError('could not establish current Geth draft head')
+        source = geth['source']
+        refs = run('git','ls-remote',source['repository'],source['ref'],capture=True).splitlines()
+        if len(refs)!=1 or not re.fullmatch(r'[0-9a-f]{40}\s+'+re.escape(source['ref']),refs[0]):
+            raise ValueError('could not establish the current Geth head')
         head = refs[0].split()[0]
-        if geth.get('source',{}).get('dirty') or geth.get('source',{}).get('commit') != head:
+        if source['dirty'] or source['commit'] != head:
             stale.append(f'go-ethereum_trace: source moved to {head}')
     if stale:
         raise ValueError('stale client lock; resolve a fresh matrix or explicitly reproduce history:\n'+'\n'.join(stale))

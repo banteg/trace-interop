@@ -17,6 +17,7 @@ def output(*args, cwd=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, required=True)
+    parser.add_argument('--ref', required=True, help='the remote ref the source was fetched from, such as refs/heads/master')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--reference', type=Path, help='rebuild the source and base image pinned by an existing Geth lock')
     parser.add_argument('--allow-dirty', action='store_true', help='label a development build explicitly')
@@ -30,6 +31,7 @@ def main():
     if dirty and not args.allow_dirty:
         parser.error('commit the source first, or use --allow-dirty for a development capture')
     commit = output('git', 'rev-parse', 'HEAD', cwd=source)
+    repository = output('git', 'remote', 'get-url', 'origin', cwd=source)
     date = output('git', 'show', '-s', '--format=%cs', 'HEAD', cwd=source)
     reference = json.loads(args.reference.read_text())['clients']['go-ethereum_trace'] if args.reference else None
     if reference and (dirty or commit != reference['source']['commit']):
@@ -76,9 +78,9 @@ def main():
     from trace_interop.cli import HIVE
     hive = HIVE
     lock = {'hive_commit':hive,'resolved_at':dt.datetime.now(dt.timezone.utc).isoformat(),
-            'clients':{'go-ethereum_trace':{'client':'go-ethereum','requested':'banteg/go-ethereum:feat/trace',
+            'clients':{'go-ethereum_trace':{'client':'go-ethereum','requested':repository.split('github.com/')[1]+':'+args.ref.rsplit('/',1)[1],
                 'local_image':tag,'image_id':meta['Id'],'architecture':meta['Architecture'],
-                'source':{'repository':'https://github.com/banteg/go-ethereum','commit':commit,'dirty':dirty,'tree_sha256':tree.hexdigest()},
+                'source':{'repository':repository,'ref':args.ref,'commit':commit,'dirty':dirty,'tree_sha256':tree.hexdigest()},
                 'build':{'toolchain':'go1.26.1','cgo':False,'binary_sha256':binary_sha,'base_image':base,'dockerfile':recipe,
                          'script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}}}}
     args.output.parent.mkdir(parents=True,exist_ok=True)

@@ -137,7 +137,7 @@ def run(code, frame):
                 frame.spilled -= moved
             stack.append(0 if child.error else 1)
             frame.ops.append({'pc': pc, 'op': NAMES[op], 'cost': charged + forwarded, 'state': NEW_ACCOUNT,
-                              'used': frame.gas, 'reservoir': frame.reservoir})
+                              'used': frame.gas, 'reservoir': frame.reservoir, 'child': child})
             pc += 1
             continue
         elif op in (0x00, 0xf3, 0xfd):

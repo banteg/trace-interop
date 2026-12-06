@@ -1,11 +1,12 @@
 """H15 oracle counterexamples; fixtures never learn expected fees from clients."""
 import copy
+import json
 import unittest
 
-from trace_interop.cli import ROOT, read, load_observations
+from trace_interop.cli import ROOT, read, load_observations, parse_exchange
 from trace_interop.coverage import supplement
 from trace_interop.fee_policy import assess, expected_steps, gas_used, SENDER, MINER, BALANCE, GAS
-from trace_interop.rules import evaluate
+from trace_interop.rules import evaluate, inconclusive
 from scripts.build_fee_policy_fixtures import build
 
 
@@ -182,7 +183,24 @@ class FeePolicyTests(unittest.TestCase):
         integrity = lambda observation: [c['status'] for c in evaluate(case, observation, {}) if c['topic'] == 'H25']
         rejected = {'status': 'rpc_error', 'response': {'jsonrpc': '2.0', 'id': 1, 'error': {'code': -38014, 'message': 'insufficient funds'}}}
         self.assertEqual(integrity(rejected), ['matches'])
-        self.assertEqual(integrity({'status': 'transport_error', 'detail': '0 responses', 'raw_log': 'connection reset by peer'}), ['matches'])
+        request = '>>  {"id": 1}\n'
+        aborted = {'status': 'transport_error', 'detail': '0 responses', 'raw_log': request
+                   + 'response aborted after status 200 and 61 body bytes "{\\"jsonrpc\\":\\"2.0\\"": read tcp 1.2.3.4:5->6.7.8.9:8545: read: connection reset by peer\n'}
+        self.assertEqual(integrity(aborted), ['matches'])
+        self.assertFalse(inconclusive(aborted))
+        # A failure that shows no response under way proves no abort: it is left unjudged, and the capture is incomplete.
+        for failure in ['write error: Post "http://6.7.8.9:8545": dial tcp 6.7.8.9:8545: connect: connection refused',
+                        'write error: Post "http://6.7.8.9:8545": read tcp 1.2.3.4:5->6.7.8.9:8545: read: connection reset by peer',
+                        'response timed out after status 200 and 0 body bytes "": context deadline exceeded (Client.Timeout or context cancellation while reading body)',
+                        'read tcp 1.2.3.4:5->6.7.8.9:8545: read: connection reset by peer']:
+            unshown = {'status': 'transport_error', 'detail': '0 responses', 'raw_log': request + failure + '\n'}
+            self.assertEqual(integrity(unshown), [], failure)
+            self.assertTrue(inconclusive(unshown), failure)
+            self.assertEqual([c['status'] for c in supplement(case, unshown, {}, evaluate(case, unshown, {}), ['H25']) if c['topic'] == 'H25'], ['blocked'])
+        # Two replies to one request are a response completed wrongly, not a failed transport.
+        reply = '{"jsonrpc":"2.0","id":1,"result":[]}'
+        twice = parse_exchange(f'>>  {json.dumps(case["request"])}\n<<  {reply}\n<<  {reply}\n', case['request'])
+        self.assertEqual((twice['status'], integrity(twice), inconclusive(twice)), ('invalid_envelope', ['change_needed'], False))
         self.assertEqual(integrity({'status': 'malformed_json', 'raw_response': '{"jsonrpc":"2.0","id":1,"result":[{"output":"0x"'}), ['change_needed'])
         # A client that completes the bundle has no failure to report: the acceptance is another decision's.
         accepted = {'status': 'result', 'response': {'jsonrpc': '2.0', 'id': 1, 'result': [{'output': '0x', 'trace': []}]*2}}

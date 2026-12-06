@@ -1188,8 +1188,13 @@ def amsterdam():
         return [record] + [f for i, child in enumerate(frame.children) for f in frames(child, (*address, i))]
 
     def steps(frame):
-        return [{'pc': o['pc'], 'op': o['op'], 'cost': o['cost'], 'stateGasCost': o['state'], 'used': o['used'], 'stateUsed': o['reservoir']}
-                for o in frame.ops]
+        # A step that entered a child frame carries the child's steps.
+        return [{'pc': o['pc'], 'op': o['op'], 'cost': o['cost'], 'stateGasCost': o['state'], 'used': o['used'], 'stateUsed': o['reservoir'],
+                 **({'sub': steps(o['child'])} if 'child' in o else {})} for o in frame.ops]
+
+    def silent(listed):
+        """The steps with no state gas, in every frame."""
+        return [dict(s, stateGasCost=0, stateUsed=0, **({'sub': silent(s['sub'])} if 'sub' in s else {})) for s in listed]
 
     def shape(frame, address=()):
         """The frames without any state gas member, as before the fork."""
@@ -1214,7 +1219,7 @@ def amsterdam():
             case(cases, f'before/{prefix}-{label}', method, types(hex(before['number'])), probes=[
                 probe('H10', 'frames', 'Before Amsterdam no frame carries stateGasReservoir or stateGasUsed.', expected=shape(ran), **fields),
                 probe('H21', 'omits-zero', 'Before Amsterdam no step carries stateGasCost or ex.stateUsed.',
-                      expected=[dict(s, stateGasCost=0, stateUsed=0) for s in steps(ran)], **fields)])
+                      expected=silent(steps(ran)), **fields)])
     # Above the transaction gas limit a signed transaction keeps the excess as its state reservoir; an unsigned call may lift the limit.
     code = programs['create-deposit'][0]
     for prefix, method, params, fields in simulations({'gas': hex(above), 'data': '0x'+code}):

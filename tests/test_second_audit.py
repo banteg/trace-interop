@@ -155,13 +155,15 @@ class IsolationScenario(unittest.TestCase):
             hive=Path(tmp);sim=hive/'simulators/ethereum/rpc-compat';(sim/'tests').mkdir(parents=True)
             for path in ['clients/reth','clients/besu','clients/nethermind','clients/erigon','clients/go-ethereum']:(hive/path).mkdir(parents=True)
             def original(args,**kwargs):
-                if args[-1].endswith('/main.go'):return b'sendForkchoiceUpdated(t, c)\nrunAllTests(t, c, c.Type)\n'
+                if args[-1].endswith('/main.go'):return b'sendForkchoiceUpdated(t, c)\nrunAllTests(t, c, c.Type)\nreturn io.ReadAll(resp.Body)\n'
                 return b''
             with patch('trace_interop.scenarios.subprocess.check_output',side_effect=original):
                 prepare(hive,corpus,'callmany-isolation',{},'0xhead')
             self.assertEqual(read(sim/'tests/ordered.json'),['_control']+corpus['scenario_phases'])
             self.assertNotIn('runAllTests', (sim/'main.go').read_text())
             self.assertIn('runInteropOrdered(t, c)',(sim/'main.go').read_text())
+            self.assertIn('return readInteropBody(resp)',(sim/'main.go').read_text())
+            self.assertIn('func readInteropBody',(sim/'interop_transport.go').read_text())
             self.assertIn('for _,phase:=range phases',ORDERED)
             self.assertIn('t.Run(hivesim.TestSpec',ORDERED)
 

@@ -475,8 +475,11 @@ def parse_exchange(log, expected):
         (requests if match[1] == '>>' else replies).append((raw, value))
     if len(requests) != 1 or requests[0][1] != expected:
         return {'status': 'harness_error', 'detail': 'request mismatch', 'raw_log': log}
-    if len(replies) != 1:
-        return {'status': 'transport_error', 'detail': f'{len(replies)} responses', 'raw_log': log}
+    if len(replies) > 1:
+        # One request has one reply: more is a response the client completed wrongly, not a failed transport.
+        return {'status': 'invalid_envelope', 'detail': f'{len(replies)} responses', 'raw_response': '\n'.join(raw for raw, _ in replies)}
+    if not replies:
+        return {'status': 'transport_error', 'detail': '0 responses', 'raw_log': log}
     return classify(replies[0][0], expected)
 
 
@@ -561,7 +564,10 @@ def collect(out):
         eligibility[client] = ok
         scenario_status[client] = {'verified': ok, 'detail': detail}
     missing = [[case, client] for case in cases for client in manifest['clients'] if client not in observations[case]]
-    transport = [[case, client] for case, clients in observations.items() for client, obs in clients.items() if obs['status'] in ['harness_error', 'transport_error']]
+    # An exchange the client aborted after its response began is an observation of the client, as scored; any
+    # other failed exchange shows nothing of it and leaves the capture incomplete.
+    from .rules import inconclusive
+    transport = [[case, client] for case, clients in observations.items() for client, obs in clients.items() if inconclusive(obs)]
     summary = {'versions': versions, 'scenario': scenario_status, 'eligible': eligibility, 'missing': missing,
                'transport_errors': transport, 'launches': launches,
                'complete': not missing and not transport and all(eligibility.values()) and all(x['pass'] for x in launches),

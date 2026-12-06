@@ -11,11 +11,16 @@ CASES = {c['name']: c for c in read(ROOT/'fixtures/corpora/amsterdam.json')['cas
 STORE, DEPOSIT = '600160005500', '6460206000f36000526005601b6000f000'
 
 
+def operations(steps):
+    return [{'pc': s['pc'], 'op': s['op'], 'cost': s['cost'], 'sub': {'code': '0x', 'ops': operations(s['sub'])} if 'sub' in s else None,
+             **({'stateGasCost': s['stateGasCost']} if s['stateGasCost'] else {}),
+             'ex': {'used': s['used'], 'push': [], 'mem': None, 'store': None, **({'stateUsed': s['stateUsed']} if s['stateUsed'] else {})}}
+            for s in steps]
+
+
 def response(case, frames, steps):
-    """A trace response carrying `frames` and root vmTrace `steps` as a client reports them."""
-    ops = [{'pc': s['pc'], 'op': s['op'], 'cost': s['cost'], 'sub': None, **({'stateGasCost': s['stateGasCost']} if s['stateGasCost'] else {}),
-            'ex': {'used': s['used'], 'push': [], 'mem': None, 'store': None, **({'stateUsed': s['stateUsed']} if s['stateUsed'] else {})}}
-           for s in steps]
+    """A trace response carrying `frames` and vmTrace `steps`, child frames included, as a client reports them."""
+    ops = operations(steps)
     envelope = {'output': '0x', 'stateDiff': None, 'trace': copy.deepcopy(frames), 'vmTrace': {'code': '0x', 'ops': ops}}
     for frame in envelope['trace']:
         for part in frame.keys() & {'action', 'result'}:
@@ -118,12 +123,30 @@ class ProbeTests(unittest.TestCase):
             checks = assess(case, response(case, expected(case, 'frames', variant), expected(case, 'steps', variant)), {})
             self.assertEqual({c['status'] for c in checks}, {'matches'})
             self.assertTrue(all(c['detail'].startswith(('Lifted', 'Kept')[variant]) for c in checks))
-        mixed = response(case, expected(case, 'frames', 0), expected(case, 'steps', 1))
-        self.assertEqual({c['status'] for c in assess(case, mixed, {})}, {'matches'})
         capped = expected(case, 'frames', 1)
         self.assertGreater(int(capped[0]['action']['stateGasReservoir'], 16), 0)
         # The child receives all that is left once its own account is paid for.
         self.assertEqual(int(capped[1]['action']['stateGasReservoir'], 16), int(capped[0]['action']['stateGasReservoir'], 16) - 183600)
+
+    def test_frames_and_steps_follow_one_budget_split(self):
+        case = CASES['fork/call-reservoir']
+        for frames, steps in [(0, 1), (1, 0)]:
+            mixed = response(case, expected(case, 'frames', frames), expected(case, 'steps', steps))
+            self.assertEqual(verdicts(case, mixed), {'H10': 'change_needed', 'H20': 'matches', 'H21': 'matches'})
+        # A child frame's steps belong to the same split as the root's.
+        steps = expected(case, 'steps', 0)
+        next(s for s in steps if 'sub' in s)['sub'] = next(s for s in expected(case, 'steps', 1) if 'sub' in s)['sub']
+        self.assertEqual(verdicts(case, response(case, expected(case, 'frames', 0), steps))['H20'], 'change_needed')
+
+    def test_a_child_frame_step_is_held_to_the_model(self):
+        for name in ['fork/call-create-revert', 'fork/call-create-deposit', 'fork/call-reservoir']:
+            with self.subTest(name):
+                case = CASES[name]
+                steps = expected(case, 'steps')
+                push = next(s for s in next(s for s in steps if 'sub' in s)['sub'] if s['op'].startswith('PUSH'))
+                push['stateGasCost'] = 999999
+                self.assertEqual(verdicts(case, response(case, expected(case, 'frames'), steps)),
+                                 {'H10': 'matches', 'H20': 'change_needed', 'H21': 'change_needed'})
 
     def test_before_the_fork_every_state_gas_member_must_be_absent(self):
         case, twin = CASES['before/call-sstore-new'], CASES['fork/call-sstore-new']

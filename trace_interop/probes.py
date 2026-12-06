@@ -95,25 +95,34 @@ def first_difference(actual, expected):
     return ''
 
 
-def step_difference(ops, expected):
-    """The first vmTrace step whose execution cost, signed state cost or balances after the step differ.
+def step_difference(ops, expected, path=''):
+    """The first vmTrace step whose execution cost, signed state cost or balances after the step differ,
+    in the frame or in a child frame a step entered (`sub`, compared the same way).
     An omitted state member reads as zero; `omission_difference` owns whether it is omitted."""
     if [mapping(o).get('pc') for o in ops] != [e['pc'] for e in expected]:
-        return f'expected steps at pc {[e["pc"] for e in expected]}, got {[mapping(o).get("pc") for o in ops]}'
+        return f'{path}expected steps at pc {[e["pc"] for e in expected]}, got {[mapping(o).get("pc") for o in ops]}'
     for op, want in zip(ops, expected):
         ex = mapping(op.get('ex'))
         got = {'cost': op.get('cost'), 'stateGasCost': op.get('stateGasCost', 0), 'used': ex.get('used'), 'stateUsed': ex.get('stateUsed', 0)}
         if got != {k: want[k] for k in got}:
-            return f'pc {want["pc"]} {want["op"]}: expected {({k: want[k] for k in got})}, got {got}'
+            return f'{path}pc {want["pc"]} {want["op"]}: expected {({k: want[k] for k in got})}, got {got}'
+        if 'sub' in want:
+            inner = step_difference(sequence(mapping(op.get('sub')).get('ops')), want['sub'], f'{path}pc {want["pc"]} {want["op"]} sub, ')
+            if inner:
+                return inner
     return ''
 
 
-def omission_difference(ops, expected):
-    """The first step that reports a zero state member, or omits a nonzero one."""
+def omission_difference(ops, expected, path=''):
+    """The first step, in the frame or a child frame, that reports a zero state member or omits a nonzero one."""
     for op, want in zip(ops, expected):
         for holder, member in [(mapping(op), 'stateGasCost'), (mapping(mapping(op).get('ex')), 'stateUsed')]:
             if (member in holder) != (want[member] != 0):
-                return f'pc {want["pc"]} {want["op"]}: {member} is {"reported as "+str(holder[member]) if member in holder else "omitted"}; expected {want[member]}'
+                return f'{path}pc {want["pc"]} {want["op"]}: {member} is {"reported as "+str(holder[member]) if member in holder else "omitted"}; expected {want[member]}'
+        if 'sub' in want:
+            inner = omission_difference(sequence(mapping(mapping(op).get('sub')).get('ops')), want['sub'], f'{path}pc {want["pc"]} {want["op"]} sub, ')
+            if inner:
+                return inner
     return ''
 
 
@@ -434,17 +443,22 @@ def assess(case, observation, peers):
                 f'Expected {probe["expected"]} wei beyond the reference charge {reference}; '
                 + (f'charged {got}, {got - reference:+} against the reference.' if got is not None else 'no readable balance change was returned.'))
         elif kind in ['frames', 'steps', 'omits-zero']:
-            # With `alternatives` ({label, expected}) any one may hold, and the detail names it.
-            if kind == 'frames':
-                frames = envelope(probe.get('index')).get('trace')
-                difference = lambda expected: first_difference(frames, expected)
-            else:
+            def difference(probe, expected):
+                if probe['kind'] == 'frames':
+                    return first_difference(envelope(probe.get('index')).get('trace'), expected)
                 ops = sequence(mapping(envelope(probe.get('index')).get('vmTrace')).get('ops'))
-                difference = lambda expected: (step_difference if kind == 'steps' else omission_difference)(ops, expected)
-            variants = probe.get('alternatives') or [{'label': '', 'expected': probe['expected']}]
-            details = [difference(v['expected']) for v in variants]
-            held = next((v['label'] for v, d in zip(variants, details) if not d), None)
-            add(topic, held is not None, requirement, details[0] if held is None else held)
+                return (step_difference if probe['kind'] == 'steps' else omission_difference)(ops, expected)
+            if 'alternatives' not in probe:
+                detail = difference(probe, probe['expected'])
+                add(topic, not detail, requirement, detail)
+                continue
+            # `alternatives` ({label, expected}) are whole accountings of the response. One of them holds for
+            # every probe that offers it: the one the fewest of them differ from, the first listed on a tie.
+            offering = [p for p in case['probes'] if 'alternatives' in p]
+            differing = lambda label: sum(bool(difference(p, v['expected'])) for p in offering for v in p['alternatives'] if v['label'] == label)
+            label = min([v['label'] for v in probe['alternatives']], key=differing)
+            detail = difference(probe, next(v['expected'] for v in probe['alternatives'] if v['label'] == label))
+            add(topic, not detail, requirement, f'{detail}. The rest of the response follows this accounting: {label}' if detail else label)
         elif kind == 'frame':
             # One frame's fields, where another probe owns whether the frame exists.
             listed = result if method == 'trace_transaction' else envelope(probe.get('index')).get('trace')

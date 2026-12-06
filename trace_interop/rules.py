@@ -281,6 +281,20 @@ def calltree_frames(method, params, result, context):
             if any(isinstance(f, dict) and f.get('traceAddress') == [] for f in frames)]
 
 
+def aborted(observation):
+    """The status and the count of body bytes that had arrived when the client closed the connection on a
+    response it had begun, as the capture's simulator records them; None for any other failed exchange.
+    A refused connection, a reply that never began and a timeout show no abort."""
+    match = re.search(r'response aborted after status (\d+) and (\d+) body bytes', observation.get('raw_log', ''))
+    return match and tuple(map(int, match.groups()))
+
+
+def inconclusive(observation):
+    """Whether a failed exchange shows nothing of the client: a harness fault, or a transport failure
+    other than a demonstrated abort. Scoring leaves it unjudged and the capture counts it as a gap."""
+    return observation['status'] == 'harness_error' or observation['status'] == 'transport_error' and not aborted(observation)
+
+
 def evaluate(case, observation, peers, invalid_params=None):
     """Return independently scoped rule checks; absence means no automated assertion."""
     name, request = case['name'], case['request']
@@ -308,8 +322,9 @@ def evaluate(case, observation, peers, invalid_params=None):
                            'detail': 'Method coverage remains a profile decision.'})
             return checks
         late = 'A failure found after output exists is one complete JSON-RPC error with no partial result, or an aborted transport.'
-        if status == 'transport_error' and 'late_failure' in case:
-            check('H25', True, late, 'Aborted the transport without completing a response. '+case['late_failure'])
+        if status == 'transport_error' and 'late_failure' in case and aborted(observation):
+            check('H25', True, late, 'Aborted the transport after status %d and %d body bytes of the response had arrived. ' % aborted(observation)
+                  + case['late_failure'])
         if status in ['harness_error', 'transport_error']:
             return checks
         if status == 'rpc_error' and 'late_failure' in case:

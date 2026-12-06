@@ -11,14 +11,18 @@ the same corpus, and adds `amsterdam`. Captured on Fedora.
 | Corpus | Harness commit | Responses | Builds |
 | --- | --- | --- | --- |
 | [raw-selector](raw-selector/summary.json) | `cc7ab80e` | 352 | all eleven |
-| [fee-policy](fee-policy/summary.json) | `cc7ab80e` | 8404 | all eleven |
+| [fee-policy](fee-policy/summary.json) | `556beddc` | 8404 | all eleven |
 | [reorg-safe](reorg-safe/summary.json) | `e5ada2ec` | 585 | nine, without Anvil |
 | [pruned](pruned/summary.json) | `e5ada2ec` | 120 | Besu, Erigon, Nethermind, Reth |
 | [amsterdam](amsterdam/summary.json) | `e5ada2ec` | 243 | nine, without Anvil |
 
-Every build passed the setup controls of every run. `fee-policy` is marked incomplete because both
-Nethermind builds reset the connection on the `vmTrace` variants of the late-failure bundle, which
-is a permitted answer to it.
+Every build passed the setup controls of every run, and every run is complete. `fee-policy` was
+captured again the same day from `556beddc`, whose simulator records the status and the body bytes
+that had arrived when a response is cut off. The first capture (`cc7ab80e`, in this folder's
+history) recorded only a reset connection for both Nethermind builds on the `vmTrace` variants of
+the late-failure bundle, which does not show whether a response had begun. The second shows it:
+each sends status 200 and 3.6 MB of the first call's trace, then resets the connection, an abort
+after output was committed, which the draft permits.
 
 ## Cases
 

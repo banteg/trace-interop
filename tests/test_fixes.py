@@ -76,7 +76,7 @@ class FixCatalogTests(unittest.TestCase):
                        {'merged_at': '2026-09-23T00:00:00Z'}, {'url': 'https://github.com/unknown/repo/pull/1'},
                        {'url': 'https://example.org/pull/1'}, {'partial': ['H09']}, {'awaiting_uptake': True},
                        {'uptake': {'merge_commit': 'f' * 40}}, {'depends_on': [f'{BESU}9']}, {'depends_on': [f'{BESU}1']},
-                       {'conflicts_with': [f'{BESU}1']}, {'depends_on': [f'{BESU}2', f'{BESU}2']}, {'verified_cases': ['one']}]:
+                       {'conflicts_with': [f'{BESU}1']}, {'depends_on': [f'{BESU}2', f'{BESU}2']}, {'verified_cases': ['one']}, {'verified_cases': []}]:
             with self.subTest(change=change), self.assertRaises(ValueError):
                 catalog(change, {})
         with self.assertRaises(ValueError):

@@ -198,7 +198,8 @@
           "affbd0b321929648195d3d7ced5bd414a4453ed2": true,
           "88978bb4849f97fc0413636d243bbbe0b90c47f1": false
         }
-      }
+      },
+      "note": "no captured case isolates it: an immediate INVALID or stack-underflow halt in a child and repeated failed calls at one pc are covered by its own HTTP regressions only"
     },
     {
       "url": "https://github.com/besu-eth/besu/pull/11353",
@@ -1097,7 +1098,10 @@
           "7f868247be9f2284992a017705f336fb7a89e4a9": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
-      }
+      },
+      "verified_cases": [
+        "initial/get-missing-tx"
+      ]
     },
     {
       "url": "https://github.com/NethermindEth/nethermind/pull/13677",
@@ -1118,7 +1122,10 @@
           "7f868247be9f2284992a017705f336fb7a89e4a9": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
-      }
+      },
+      "verified_cases": [
+        "pruned/old-filter"
+      ]
     },
     {
       "url": "https://github.com/NethermindEth/nethermind/pull/13750",
@@ -1392,7 +1399,7 @@
       "partial": [
         "H32"
       ],
-      "note": "answers the pending tag with -32602 in place of -32000; the rejection itself predates it",
+      "note": "answers the pending tag with -32602 in place of -32000; the rejection itself predates it; the draft only recommends the code, so no check tells the fix from the earlier rejection",
       "uptake": {
         "merge_commit": "c881f89ebabaa34debd37b6ebeaaf2537927b62d",
         "builds": {
@@ -1444,7 +1451,8 @@
           "b71642373f144808fdebe7deaf4336940618265d": true,
           "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": true
         }
-      }
+      },
+      "note": "no captured raw transaction reads GASLIMIT, so no case confirms it"
     },
     {
       "url": "https://github.com/NethermindEth/nethermind/pull/13897",
@@ -1734,7 +1742,14 @@
           "e8dbfd2f01fdd05ecf721eb48ecb1f5c61280b16": true,
           "b9abbcc1b982755baa9021e6874e2e58936ca65f": true
         }
-      }
+      },
+      "verified_cases": [
+        "pruned/old-block",
+        "pruned/old-filter",
+        "pruned/old-replay",
+        "pruned/old-transaction"
+      ],
+      "note": "Reth 2.11.0 contains it and still answers the pruned cases with -32603"
     },
     {
       "url": "https://github.com/paradigmxyz/revm-inspectors/pull/504",
@@ -2077,7 +2092,7 @@
       "state": "merged",
       "draft": false,
       "merged_at": "2026-09-25T18:32:20Z",
-      "note": "Fixes buffered vmTrace null dereference on failed top-level precompiles; guards both gas callbacks, including the no-instruction path in #13551.",
+      "note": "Fixes buffered vmTrace null dereference on failed top-level precompiles; guards both gas callbacks, including the no-instruction path in #13551; precompiles/root-failed asks for vmTrace and returns a trace, but carries no H20 check, so no case confirms it",
       "uptake": {
         "merge_commit": "f9412dd335f0975e1c459b579740742391a7674d",
         "builds": {
@@ -2339,7 +2354,11 @@
           "affbd0b321929648195d3d7ced5bd414a4453ed2": true,
           "88978bb4849f97fc0413636d243bbbe0b90c47f1": true
         }
-      }
+      },
+      "verified_cases": [
+        "a/missing-block-block",
+        "a/missing-block-replay"
+      ]
     },
     {
       "url": "https://github.com/foundry-rs/foundry/pull/17106",
@@ -2628,7 +2647,7 @@
       "state": "merged",
       "draft": false,
       "merged_at": "2026-09-30T00:02:08Z",
-      "note": "Preserves signed gas when the RPC cap is disabled or sufficient; rejects over-cap raw transactions rather than silently clamping. Reproduced on latest master; 278 TraceRpcModule tests passed. Commit author corrected to the requested GitHub noreply identity.",
+      "note": "Preserves signed gas when the RPC cap is disabled or sufficient; rejects over-cap raw transactions rather than silently clamping. Reproduced on latest master; 278 TraceRpcModule tests passed. Commit author corrected to the requested GitHub noreply identity; no capture configures an RPC gas cap below a signed gas limit, so no case confirms it",
       "uptake": {
         "merge_commit": "ec3d1c6b1f51ef257a8db79e9a7e05c968ad1d2c",
         "builds": {
@@ -3377,14 +3396,18 @@
       "state": "merged",
       "draft": false,
       "merged_at": "2026-10-05T09:56:44Z",
-      "note": "rejects pending in trace_block and trace_replayBlockTransactions instead of evaluating it as latest; safe and earliest trace_filter bounds still need Alloy's TraceFilter to accept tags",
+      "note": "rejects pending in trace_block and trace_replayBlockTransactions instead of evaluating it as latest; safe and earliest trace_filter bounds still need Alloy's TraceFilter to accept tags; the Anvil lane replays chains and does not run the pending scenario, so no measured build confirms it",
       "uptake": {
         "merge_commit": "c642191591077fbfa25160aaa08f3804d332e31e",
         "builds": {
           "ff1ee578073c301ffef8b8c69eb8e2a15856d052": true,
           "7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378": true
         }
-      }
+      },
+      "verified_cases": [
+        "pending/trace/block",
+        "pending/trace/replay"
+      ]
     },
     {
       "url": "https://github.com/foundry-rs/foundry/pull/17310",
@@ -3829,7 +3852,17 @@
       "state": "open",
       "draft": false,
       "merged_at": null,
-      "note": "evm2#744 (mattsse, merged 2026-10-29) made the step cost follow geth: CALL costs include the forwarded gas, CREATE costs leave it out in both struct logs and vmTrace; reworked on 2026-11-01 so the parity builder adds the child gas limit to a CREATE/CREATE2 cost (also after a failed precheck) and pairs steps only with children of their kind; Reth 2.10.1's pinned evm2 does not include #744, so its root CALL still costs 9,396 instead of 71,624; the Reth nightly 5efe80f5 takes evm2 past #744 and reports 71,624, while its CREATE still costs 32,002 instead of 480,269; Anvil consumes the same evm2 inspectors through Foundry, so the fix reaches both"
+      "note": "evm2#744 (mattsse, merged 2026-10-29) made the step cost follow geth: CALL costs include the forwarded gas, CREATE costs leave it out in both struct logs and vmTrace; reworked on 2026-11-01 so the parity builder adds the child gas limit to a CREATE/CREATE2 cost (also after a failed precheck) and pairs steps only with children of their kind; Reth 2.10.1's pinned evm2 does not include #744, so its root CALL still costs 9,396 instead of 71,624; the Reth nightly 5efe80f5 takes evm2 past #744 and reports 71,624, while its CREATE still costs 32,002 instead of 480,269; Anvil consumes the same evm2 inspectors through Foundry, so the fix reaches both; it does not add the Amsterdam state gas members, which fail ten of the nightly's fifteen H20 cases (paradigmxyz/reth#28966)",
+      "partial": [
+        "H20"
+      ],
+      "verified_cases": [
+        "initial/call-tree-vmTrace",
+        "initial/call-tree-vmTrace-priced",
+        "initial/replay-block-tree",
+        "initial/replay-tree-vmTrace",
+        "probes-prague/precheck-create-value"
+      ]
     },
     {
       "url": "https://github.com/alloy-rs/evm2/pull/876",

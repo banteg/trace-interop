@@ -1,5 +1,5 @@
 {
-  "complete": false,
+  "complete": true,
   "eligible": {
     "anvil_development": true,
     "anvil_release": true,
@@ -109,40 +109,7 @@
       "verified": true
     }
   },
-  "transport_errors": [
-    [
-      "sequential-funding-large/many/vmTrace",
-      "nethermind_development"
-    ],
-    [
-      "sequential-funding-large/many/vmTrace",
-      "nethermind_release"
-    ],
-    [
-      "sequential-funding-large/many/trace-vmTrace",
-      "nethermind_development"
-    ],
-    [
-      "sequential-funding-large/many/trace-vmTrace",
-      "nethermind_release"
-    ],
-    [
-      "sequential-funding-large/many/stateDiff-vmTrace",
-      "nethermind_development"
-    ],
-    [
-      "sequential-funding-large/many/stateDiff-vmTrace",
-      "nethermind_release"
-    ],
-    [
-      "sequential-funding-large/many/trace-stateDiff-vmTrace",
-      "nethermind_development"
-    ],
-    [
-      "sequential-funding-large/many/trace-stateDiff-vmTrace",
-      "nethermind_release"
-    ]
-  ],
+  "transport_errors": [],
   "versions": {
     "anvil_development": "anvil Version: 1.10.2-nightly+ff1ee578",
     "anvil_release": "anvil Version: 1.10.1+7c15a1dd",

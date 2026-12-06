@@ -7,7 +7,7 @@ import os
 import re
 
 from .cli import write
-from .fixtures import SPEC
+from .fixtures import SPEC, standing
 from .progress import BUCKETS, bucket, pr_counts, svg, work_svg
 from .versions import lagging_development
 from .status import decision_status, harmonization_blockers, BLOCKERS, LEGEND, NATIVE_CLIENTS, REPORTED_CLIENTS, POSITIONS, NO_POSITION, POSITION_LEGEND, check_positions, client_positions, position_source
@@ -189,6 +189,7 @@ def check_fixes(fixes, decisions, families):
                 or pr['state'] not in ('open', 'merged', 'closed') or (pr['state'] == 'merged') != bool(pr['merged_at'])
                 or not set(pr) <= PR_FIELDS or ('uptake' in pr and pr['state'] != 'merged')
                 or any(len(values) != len(set(values)) for values in lists.values())
+                or pr.get('verified_cases') == []
                 or not set(edges) <= set(urls) or pr['url'] in edges
                 or not all(re.fullmatch(r'[\w.-]+(/[\w.-]+)+', case) for case in lists['verified_cases'])
                 or any(not other.startswith(f'https://github.com/{match[1]}/pull/') for other in pr.get('backports', []))):
@@ -586,9 +587,8 @@ def finish_lines(statuses, converged, fixes, replay):
     drafts = ' and '.join(f'[{pr["label"]}]({pr["url"]}) is {pr["state"]}' for pr in fixes['prs'] if pr['url'].startswith(SPEC + '/'))
     shipped = ''
     if replay:
-        releases = [build['passed'] for name, build in replay['builds'].items() if name.endswith('_release')]
-        shipped = (f' {sum(passed == len(replay["fixtures"]) for passed in releases)} of {len(releases)} replayed stable releases pass all '
-                   f'{len(replay["fixtures"])} [upstream fixtures](fixtures.md).')
+        passing, releases = standing(replay, 'release')
+        shipped = f' {passing} of {releases} replayed stable releases pass all {len(replay["fixtures"])} [upstream fixtures](fixtures.md).'
     return ('## Finish lines\n\nThe project has three finish lines, measured separately. The progress count above is none of them: it counts '
             'each client’s decisions one by one, on the cases that were captured.\n\n' + table(['Finish line', 'Reached when', 'Now'], [
                 ['**Standardized**', 'The specification is accepted, with a reviewed contract and upstream fixtures anyone can regenerate.',

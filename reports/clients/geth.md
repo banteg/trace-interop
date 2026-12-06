@@ -12,7 +12,7 @@ Each decision on the development build, grouped as in the [progress chart](../RE
 
 | Tested version | Commit | Commit date (UTC) | Tested (UTC) |
 | --- | --- | --- | --- |
-| `1.17.12-unstable` | [`91bc0a94`](https://github.com/ethereum/go-ethereum/commit/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1) | 2026-12-05 | [2026-12-05](../../evidence/2026-12-05/eval/initial/manifest.json) |
+| `1.17.12-unstable` | [`91bc0a94`](https://github.com/ethereum/go-ethereum/commit/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1) | 2026-12-05 | [2026-12-05](../../evidence/2026-12-05/eval/initial/manifest.json)<br>[2026-12-06](../../evidence/2026-12-06/coverage/fee-policy/manifest.json) |
 
 Code links use the tested development sources (master for Geth). These are proposed changes for the tested builds. “Checked cases agree” refers to the linked examples, not every behavior of a method. [Test status key](../technical.md#test-status-key).
 

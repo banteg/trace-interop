@@ -6,7 +6,7 @@ Start with failed-frame reporting, precompile output and inclusion, and range-fi
 
 | Tested version | Commit | Commit date (UTC) | Tested (UTC) |
 | --- | --- | --- | --- |
-| `26.11.3` | [`88978bb4`](https://github.com/besu-eth/besu/commit/88978bb4849f97fc0413636d243bbbe0b90c47f1) | 2026-11-27 | [2026-12-05](../../evidence/2026-12-05/eval/initial/manifest.json) |
+| `26.11.3` | [`88978bb4`](https://github.com/besu-eth/besu/commit/88978bb4849f97fc0413636d243bbbe0b90c47f1) | 2026-11-27 | [2026-12-05](../../evidence/2026-12-05/eval/initial/manifest.json)<br>[2026-12-06](../../evidence/2026-12-06/coverage/fee-policy/manifest.json) |
 
 Code links use the tested development sources (master for Geth). These are proposed changes for the tested builds. “Checked cases agree” refers to the linked examples, not every behavior of a method. [Test status key](../technical.md#test-status-key).
 

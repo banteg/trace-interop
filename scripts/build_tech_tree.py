@@ -66,11 +66,13 @@ def pr_facts(spec, prs):
 
 
 def replay_facts(spec, fixtures, clients):
-    """How many of the draft's fixtures each replayed build of the node's channel passes in upstream Hive."""
+    """How many of the draft's fixtures each replayed build of the node's channel passes in upstream Hive.
+    `reached` once every such build passes every one; never with no fixture or no build."""
     total, channel = len(fixtures['fixtures']), spec['replay']['build']
     passed = {name.rsplit('_', 1)[0]: build['passed'] for name, build in fixtures['builds'].items() if name.endswith('_' + channel)}
     versions = {client: clients[client]['builds'][channel]['build'][0].split(' · ')[0] for client in passed}
-    return {'progress': [sum(count == total for count in passed.values()), len(passed), spec['replay']['label']],
+    passing = sum(count == total > 0 for count in passed.values())
+    return {'progress': [passing, len(passed), spec['replay']['label']], 'reached': 0 < len(passed) == passing,
             'summary': f'Of the draft’s {total} fixtures, ' + ', '.join(
                 f'{clients[client]["name"]} {versions[client]} passes {count}' for client, count in sorted(passed.items(), key=lambda item: -item[1])) + '.'}
 
@@ -109,6 +111,9 @@ def build(tree, progress, fixes, status, captured, fixtures):
         if 'done_with' in spec and nodes[spec['done_with']]['status'] == 'done':
             node['status'] = 'done'
         waiting = [nodes[other] for other in spec.get('locked_until', []) if nodes[other]['status'] != 'done']
+        # A replayed suite is done once its gates are and every build of its channel passes every fixture.
+        if node.pop('reached', False) and not waiting:
+            node['status'] = 'done'
         if waiting and node['status'] != 'done':
             node |= {'status': 'locked', 'label': f'waits on {waiting[0]["title"]}'}
     # Medals in the order dev builds were first done; a stable sort breaks ties by file order.

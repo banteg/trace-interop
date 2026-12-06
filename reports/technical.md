@@ -692,7 +692,7 @@ Capture completeness records whether requests finished, not whether their result
 | [precompile-values](../evidence/2026-12-05/eval/precompile-values/manifest.json) | precompile-values | ✅ Yes |
 | [raw-validation](../evidence/2026-12-05/eval/raw-validation/manifest.json) | raw-validation | ✅ Yes |
 | [coverage](../evidence/2026-12-05/eval/coverage/manifest.json) | coverage | ✅ Yes |
-| [fee-policy](../evidence/2026-12-06/coverage/fee-policy/manifest.json) | fee-policy | ⚠️ No |
+| [fee-policy](../evidence/2026-12-06/coverage/fee-policy/manifest.json) | fee-policy | ✅ Yes |
 | [fee-compat](../evidence/2026-12-05/eval/fee-compat/manifest.json) | fee-compat | ✅ Yes |
 | [callmany-isolation](../evidence/2026-12-05/eval/callmany-isolation/manifest.json) | callmany-isolation | ✅ Yes |
 | [h30](../evidence/2026-12-05/eval/h30/manifest.json) | h30 | ✅ Yes |

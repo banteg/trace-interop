@@ -60,7 +60,7 @@
 <rect class="b-fix" x="16" y="116" width="44" height="18" rx="4"/>
 <text class="n-fix" x="38" y="129" text-anchor="middle">H20</text>
 <text class="label" x="70" y="129">vmTrace step timing and deltas</text>
-<rect class="pr" x="400" y="116" width="75" height="18" rx="4"/>
+<rect class="pr edge partial" x="400" y="116" width="75" height="18" rx="4"/>
 <text class="label" x="437.5" y="129" text-anchor="middle">evm2 #876</text>
 <rect class="b-agree edge partial" x="481" y="116" width="55" height="18" rx="4"/>
 <text class="n-agree" x="508.5" y="129" text-anchor="middle">#27668</text>

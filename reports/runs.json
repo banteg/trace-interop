@@ -176,9 +176,9 @@
     }
   },
   {
-    "complete": false,
+    "complete": true,
     "corpus": "fee-policy",
-    "digest": "59001ad234cb4f65361c41d240b34fda0a52dfc354908328f32c4d39aeba7024",
+    "digest": "23c3eda0206d591e3a8e4ff89c710c76771fcd9aede9344883c071b47828f02f",
     "manifest": "../evidence/2026-12-06/coverage/fee-policy/manifest.json",
     "name": "fee-policy",
     "versions": {

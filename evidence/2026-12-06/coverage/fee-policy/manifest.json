@@ -265,8 +265,8 @@
     }
   },
   "corpus": "fee-policy",
-  "finished_at": "2026-12-05T22:09:37.579381+00:00",
-  "fixture_manifest_sha256": "a56f6817d843f8440aea4dd60b29a82c51d73b3799becd7a411ecd6174fcafe8",
+  "finished_at": "2026-12-06T16:46:38.245130+00:00",
+  "fixture_manifest_sha256": "9d01accf1a41410a65550f0c9be2341fde7b248e0bbf6459e1d5f445729f3de1",
   "format": 1,
   "head": {
     "baseFeePerGas": "0x2da282a8",
@@ -294,7 +294,7 @@
     "transactionsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
     "withdrawalsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421"
   },
-  "hive_binary_sha256": "709da2d08e2affb39b26ab90bb55d7b37c5f27eae65e4abfb6bbc29a2070ece5",
+  "hive_binary_sha256": "7d63d4cc49aabbd24b901734d43d5a191a7dc401a69741f246d94c6382a5918d",
   "hive_commit": "43ea47bef5761351e3da7b726050ea80ab362c52",
   "replica": {
     "anvil_development": {
@@ -386,7 +386,7 @@
   },
   "replica_sha256": "2bee51bb825cf7cac318e4fa25afbf3000af43b5f5c027bb11e62bb4912d4e96",
   "runner_exit_code": 1,
-  "runner_sha256": "ef650033c017892a38e6cb1f3fed4a2e55ccf013d8189fdb0e333ad7008bf6a9",
+  "runner_sha256": "5ab445cd9ae9c87fb1b83eb9bd4053281b66c1821bbf2be9de25649ca8d93aec",
   "selected_cases": [
     {
       "name": "_control/head",
@@ -23921,6 +23921,7 @@
         ],
         "reason": "Second call funding must use the post-fee balance of the first call, whose trace is large."
       },
+      "late_failure": "The first call has run, and its trace exists, when the second call fails validation.",
       "name": "sequential-funding-large/many/none",
       "request": {
         "id": 1,
@@ -23963,6 +23964,7 @@
         ],
         "reason": "Second call funding must use the post-fee balance of the first call, whose trace is large."
       },
+      "late_failure": "The first call has run, and its trace exists, when the second call fails validation.",
       "name": "sequential-funding-large/many/trace",
       "request": {
         "id": 1,
@@ -24009,6 +24011,7 @@
         ],
         "reason": "Second call funding must use the post-fee balance of the first call, whose trace is large."
       },
+      "late_failure": "The first call has run, and its trace exists, when the second call fails validation.",
       "name": "sequential-funding-large/many/stateDiff",
       "request": {
         "id": 1,
@@ -24055,6 +24058,7 @@
         ],
         "reason": "Second call funding must use the post-fee balance of the first call, whose trace is large."
       },
+      "late_failure": "The first call has run, and its trace exists, when the second call fails validation.",
       "name": "sequential-funding-large/many/vmTrace",
       "request": {
         "id": 1,
@@ -24101,6 +24105,7 @@
         ],
         "reason": "Second call funding must use the post-fee balance of the first call, whose trace is large."
       },
+      "late_failure": "The first call has run, and its trace exists, when the second call fails validation.",
       "name": "sequential-funding-large/many/trace-stateDiff",
       "request": {
         "id": 1,
@@ -24149,6 +24154,7 @@
         ],
         "reason": "Second call funding must use the post-fee balance of the first call, whose trace is large."
       },
+      "late_failure": "The first call has run, and its trace exists, when the second call fails validation.",
       "name": "sequential-funding-large/many/trace-vmTrace",
       "request": {
         "id": 1,
@@ -24197,6 +24203,7 @@
         ],
         "reason": "Second call funding must use the post-fee balance of the first call, whose trace is large."
       },
+      "late_failure": "The first call has run, and its trace exists, when the second call fails validation.",
       "name": "sequential-funding-large/many/stateDiff-vmTrace",
       "request": {
         "id": 1,
@@ -24245,6 +24252,7 @@
         ],
         "reason": "Second call funding must use the post-fee balance of the first call, whose trace is large."
       },
+      "late_failure": "The first call has run, and its trace exists, when the second call fails validation.",
       "name": "sequential-funding-large/many/trace-stateDiff-vmTrace",
       "request": {
         "id": 1,
@@ -26701,7 +26709,7 @@
       }
     }
   ],
-  "source_commit": "cc7ab80e8ee775d41d2b50c11caada586256b073",
+  "source_commit": "556beddc1c4aff752acbb86907a6997fe2a11263",
   "source_dirty": false,
   "spec": {
     "branch": "feat/trace",
@@ -26710,5 +26718,5 @@
     "notes_sha256": "083709032391796b8eabf80009278440139ecb63bb85662f5cf8469826f0bcf7",
     "repository": "https://github.com/banteg/execution-apis"
   },
-  "started_at": "2026-12-05T22:07:52.642041+00:00"
+  "started_at": "2026-12-06T16:43:32.796955+00:00"
 }

@@ -70,9 +70,12 @@ lookups for a transaction of the replaced tail
 The draft requires one complete JSON-RPC error before result bytes are committed, and an explicit
 transport abort after. `fee-policy/sequential-funding-large` provokes the late failure: its first
 call runs a long loop, so its trace exists when the second call fails validation. One complete
-error or an aborted transport agrees; a response that completed malformed differs, as the
-[Nethermind truncated responses](nethermind-streamed-errors.md) did. A client that accepts the
-bundle has no failure to report, and the acceptance is H15's. Missing:
+error agrees, and so does an aborted transport once the capture shows that the response had begun:
+the simulator records the status and the body bytes that arrived before the connection closed. A
+refused connection, a reset before any status line and a timeout show no abort, so they stay
+unjudged and leave the capture incomplete. A response that completed malformed, or more than one
+reply, differs, as the [Nethermind truncated responses](nethermind-streamed-errors.md) did. A
+client that accepts the bundle has no failure to report, and the acceptance is H15's. Missing:
 
 - a result large enough to cross a client's response or time limit, which must be an error and not a
   clamped or truncated result.
@@ -86,3 +89,18 @@ root frame.
 Besu reports a reverted root with a null result (H09), which leaves the fee accounting of that call
 without the root's gas. The accounting then takes the gas from the bounded VM model, which gives
 the gas the other clients' roots report.
+
+## Fixes without a case
+
+Five merged fixes change behaviour that no captured case isolates, so no build can confirm them
+([client fixes](client-fixes.md) shows them without a verified stage):
+
+- Besu #11352: an immediate `INVALID` or stack-underflow halt in a child frame, and repeated failed
+  calls at one pc, in `vmTrace`;
+- Erigon #24352: a `trace_rawTransaction` whose code reads `GASLIMIT`;
+- Nethermind #13847: `vmTrace` of a failing precompile called at the root, which
+  `precompiles/root-failed` requests without an H20 check;
+- Nethermind #14060: a signed gas limit above a configured RPC gas cap, which needs a capture
+  with that cap set;
+- Erigon #24345: the code of a rejected `pending` tag, which the draft only recommends, so there
+  is nothing to require.

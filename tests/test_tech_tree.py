@@ -118,6 +118,22 @@ class TechTreeTests(unittest.TestCase):
         self.assertEqual(hive()['summary'], 'Of the draft’s 2 fixtures, X 1.9.0 passes 1.')
         self.assertIsNone(hive(fixtures=None)['progress'])
 
+    def test_hive_is_done_only_when_its_gate_is_and_every_release_passes_every_fixture(self):
+        passing = {'fixtures': ['trace_get/root'], 'builds': {'x_release': {'passed': 1, 'failed': []}}}
+        hive = lambda **files: states(tech_tree.build(tree(), **tracker(geth='merged', spec='merged') | files))['hive'][0]
+        self.assertEqual(hive(fixtures=passing), 'done')
+        self.assertEqual(states(tech_tree.build(tree(), **tracker() | {'fixtures': passing}))['hive'][0], 'locked')
+        # No fixture, no replayed release and no replay at all are not a pass.
+        for unproven in [{'fixtures': [], 'builds': {'x_release': {'passed': 0, 'failed': []}}},
+                         {'fixtures': ['trace_get/root'], 'builds': {'x_development': {'passed': 1, 'failed': []}}}, None]:
+            self.assertEqual(hive(fixtures=unproven), 'active')
+
+    def test_a_completed_project_has_every_node_done(self):
+        passing = {'fixtures': ['trace_get/root'], 'builds': {'x_release': {'passed': 1, 'failed': []}, 'x_development': {'passed': 1, 'failed': []}}}
+        data = tech_tree.build(tree(), **tracker(geth='merged', spec='merged') | {'fixtures': passing})
+        self.assertEqual({status for status, _ in states(data).values()}, {'done'})
+        self.assertIsNone(data['researching'])
+
     def test_medals_follow_the_date_each_dev_build_was_done(self):
         t = tree()
         t['node'] += [node('late', [1, 2], client='x', build='development', agreed_on='2026-10-20'),

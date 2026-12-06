@@ -3,5 +3,32 @@
   "branch": "feat/trace",
   "commit": "06461c881ee0bddc1d7bbe2776ae091199e9fe32",
   "generated_sha256": "639e4114596ef8e29a70d3ac498b6519d8ecf9da8b8547e6688abbda3ec9e514",
-  "notes_sha256": "083709032391796b8eabf80009278440139ecb63bb85662f5cf8469826f0bcf7"
+  "notes_sha256": "083709032391796b8eabf80009278440139ecb63bb85662f5cf8469826f0bcf7",
+  "fixtures": [
+    "trace_block/trace-block-call-tree",
+    "trace_block/trace-block-rewards",
+    "trace_block/trace-block-unknown",
+    "trace_call/trace-call-amsterdam-state-gas",
+    "trace_call/trace-call-call-tree",
+    "trace_call/trace-call-create",
+    "trace_call/trace-call-create-vm-trace",
+    "trace_call/trace-call-state-diff",
+    "trace_callMany/trace-call-many-selfdestruct-storage",
+    "trace_callMany/trace-call-many-sequence",
+    "trace_filter/trace-filter-block-hash",
+    "trace_filter/trace-filter-page",
+    "trace_filter/trace-filter-range",
+    "trace_filter/trace-filter-to-address",
+    "trace_get/trace-get-child",
+    "trace_get/trace-get-missing-path",
+    "trace_get/trace-get-root",
+    "trace_rawTransaction/trace-raw-transfer",
+    "trace_replayBlockTransactions/trace-replay-block",
+    "trace_replayTransaction/trace-replay-call-tree",
+    "trace_replayTransaction/trace-replay-unknown",
+    "trace_replayTransaction/trace-replay-vm-trace",
+    "trace_transaction/trace-transaction-call-tree",
+    "trace_transaction/trace-transaction-revert",
+    "trace_transaction/trace-transaction-unknown"
+  ]
 }

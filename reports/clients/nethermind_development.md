@@ -6,7 +6,7 @@
 
 | Tested version | Commit | Commit date (UTC) | Tested (UTC) |
 | --- | --- | --- | --- |
-| `2.4.0-preview` | [`7f868247`](https://github.com/NethermindEth/nethermind/commit/7f868247be9f2284992a017705f336fb7a89e4a9) | 2026-12-04 | [2026-12-05](../../evidence/2026-12-05/eval/initial/manifest.json) |
+| `2.4.0-preview` | [`7f868247`](https://github.com/NethermindEth/nethermind/commit/7f868247be9f2284992a017705f336fb7a89e4a9) | 2026-12-04 | [2026-12-05](../../evidence/2026-12-05/eval/initial/manifest.json)<br>[2026-12-06](../../evidence/2026-12-06/coverage/fee-policy/manifest.json) |
 
 Code links use the tested development sources (master for Geth). These are proposed changes for the tested builds. “Checked cases agree” refers to the linked examples, not every behavior of a method. [Test status key](../technical.md#test-status-key).
 

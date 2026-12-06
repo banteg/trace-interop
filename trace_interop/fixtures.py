@@ -35,29 +35,44 @@ def checkout():
     return path
 
 
-def summarize(result):
-    """{build: {version, passed, failed}} from one Hive suite result; a fixture a build never ran counts as failed."""
+def hosted(lock):
+    """The builds of a clients lock that Hive hosts, which a replay of that lock has to cover."""
+    from .replica import REPLICA_CLIENTS
+    return sorted(name for name, info in lock['clients'].items() if info['client'] not in REPLICA_CLIENTS)
+
+
+def summarize(result, fixtures, builds):
+    """{fixtures, builds: {build: {version, passed, failed}}} from one Hive suite result, over the draft's pinned
+    `fixtures` and the `builds` the lock names. Whatever the suite never ran counts as failed, a fixture or
+    a whole build; a trace fixture or a build outside the pins belongs to another draft or another matrix."""
     outcomes = {}
     for case in result['testCases'].values():
         if (match := CASE.fullmatch(case['name'])):
             outcomes.setdefault(match[2], {})[match[1]] = case['summaryResult']['pass']
-    fixtures = sorted({name for ran in outcomes.values() for name in ran})
-    return {'fixtures': fixtures,
-            'builds': {build: {'version': version.strip(), 'passed': sum(outcomes.get(build, {}).values()),
-                               'failed': [name for name in fixtures if not outcomes.get(build, {}).get(name)]}
-                       for build, version in sorted(result['clientVersions'].items())}}
+    unpinned = sorted({name for ran in outcomes.values() for name in ran} - set(fixtures)) + sorted(outcomes.keys() - set(builds))
+    if unpinned or not fixtures or not builds:
+        raise ValueError('the replay does not match its pins: ' + (', '.join(unpinned) or 'no fixture or no build is pinned'))
+    return {'fixtures': sorted(fixtures),
+            'builds': {build: {'version': result['clientVersions'].get(build, '').strip(), 'passed': sum(outcomes.get(build, {}).get(name, False) for name in fixtures),
+                               'failed': [name for name in sorted(fixtures) if not outcomes.get(build, {}).get(name)]}
+                       for build in sorted(builds)}}
+
+
+def standing(summary, channel):
+    """(builds of `channel` that pass every pinned fixture, builds of the channel). The channel has reached
+    the suite when the two are equal and not zero."""
+    builds = [build for name, build in summary['builds'].items() if name.endswith('_' + channel)]
+    return sum(not build['failed'] and build['passed'] == len(summary['fixtures']) > 0 for build in builds), len(builds)
 
 
 def replay(lock_path, spec, output):
     """Run the suite against every build of the lock that Hive hosts and write the evidence folder."""
     from .cli import docker_state, read, remove_capture_leftovers, run, sha, verified_image, write
-    from .replica import REPLICA_CLIENTS
     output.mkdir(parents=True)
     hive = checkout()
-    entries, created = [], []
-    for name, info in read(lock_path)['clients'].items():
-        if info['client'] in REPLICA_CLIENTS:
-            continue
+    lock, entries, created = read(lock_path), [], []
+    for name in hosted(lock):
+        info = lock['clients'][name]
         image, local, tag = verified_image(name, info), 'trace-interop/'+info['client'], info['image_id'].split(':')[1]
         if 'local_image' not in info and subprocess.run(['docker', 'image', 'inspect', f'{local}:{tag}'], capture_output=True).returncode:
             created.append(f'{local}:{tag}')
@@ -73,5 +88,5 @@ def replay(lock_path, spec, output):
     result, = [p for p in (output/'hive').glob('*.json') if p.name != 'hive.json']
     write(output/'summary.json', {'spec': {'repository': SPEC, 'commit': spec['commit']}, 'hive': HIVE, 'suite': SUITE, 'limit': LIMIT,
                                   'lock_sha256': sha(lock_path), 'result': str(result.relative_to(output)), 'result_sha256': sha(result),
-                                  'runner_exit_code': process.returncode, **summarize(json.loads(result.read_text()))})
+                                  'runner_exit_code': process.returncode, **summarize(json.loads(result.read_text()), spec['fixtures'], hosted(lock))})
     return read(output/'summary.json')

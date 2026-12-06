@@ -149,6 +149,12 @@ Engine API and is left out. The folder keeps Hive's result, its logs and `summar
 folder as `fixtures` in `reports.lock.json` publishes it as
 `reports/fixtures.md`.
 
+The summary counts against two pins, not against what the run contained: the fixture names that
+`scripts/pin_spec.py` records in `spec.lock.json` from the draft's `tests/trace_*`, and the
+Hive-hosted builds of the lock. A fixture or a build the suite never ran counts as failed, a
+fixture or a build outside the pins is an error, and a channel has reached the suite only when it
+has builds and each passes every pinned fixture.
+
 ## Replica captures
 
 Anvil has no Engine API, so Hive cannot import a chain into it. Its builds are instead
@@ -208,8 +214,10 @@ build is not another independent client vote.
 `run` is an observation operation. It uses Hive's request/response logging with deliberate
 placeholder expectations. Hive's raw failed-test count is therefore **not a conformance
 result**. The command succeeds when all requested observations and scenario controls are
-complete, even when clients disagree or return malformed JSON. Missing transport exchanges
-or failed state setup produce a nonzero exit and retain the evidence.
+complete, even when clients disagree, return malformed JSON or abort a response they had begun
+(the simulator records the status and body bytes that arrived). An exchange that shows no response,
+such as a refused connection or a timeout, or failed state setup produces a nonzero exit and
+retains the evidence.
 
 `report` groups exact observations and separately applies explicitly coded proposed
 assertions plus the pinned result schemas. It never adopts a majority response as an
@@ -317,7 +325,8 @@ the current reports, whether the build contains it (merge-commit ancestry, or it
 library PR). A PR merged into another PR’s branch counts through that PR’s merge. Report generation
 stays offline and fails when a measured build has no recorded facts. A PR is verified on a build
 that contains it when every decision it covers completely agrees there; a partial PR, or one with no
-decisions, needs `verified_cases` (`corpus/case` ids whose checks on its decisions must all match).
+decisions, needs `verified_cases` (`corpus/case` ids whose checks on its decisions must all match;
+never an empty list). A fix that no captured case isolates has none and says so in its note.
 
 Report generation renders [client fixes](client-fixes.md) from it, one section per client with
 its stages and a Mermaid diagram of release steps and PR order, and shows 🛠️ Fix submitted for a

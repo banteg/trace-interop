@@ -6,7 +6,7 @@ Foundry’s development node, captured by replaying each chain instead of throug
 
 | Tested version | Commit | Commit date (UTC) | Tested (UTC) |
 | --- | --- | --- | --- |
-| `1.10.2-nightly` | [`ff1ee578`](https://github.com/foundry-rs/foundry/commit/ff1ee578073c301ffef8b8c69eb8e2a15856d052) | 2026-12-05 | [2026-12-05](../../evidence/2026-12-05/eval/initial/manifest.json) |
+| `1.10.2-nightly` | [`ff1ee578`](https://github.com/foundry-rs/foundry/commit/ff1ee578073c301ffef8b8c69eb8e2a15856d052) | 2026-12-05 | [2026-12-05](../../evidence/2026-12-05/eval/initial/manifest.json)<br>[2026-12-06](../../evidence/2026-12-06/coverage/fee-policy/manifest.json) |
 
 Code links use the tested development sources (master for Geth). These are proposed changes for the tested builds. “Checked cases agree” refers to the linked examples, not every behavior of a method. [Test status key](../technical.md#test-status-key).
 

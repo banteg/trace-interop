@@ -10,7 +10,7 @@ from .cli import write
 from .fixtures import SPEC, standing
 from .progress import BUCKETS, bucket, pr_counts, svg, work_svg
 from .versions import lagging_development
-from .status import decision_status, harmonization_blockers, BLOCKERS, LEGEND, NATIVE_CLIENTS, REPORTED_CLIENTS, POSITIONS, NO_POSITION, POSITION_LEGEND, check_positions, client_positions, position_source
+from .status import decision_status, harmonization_blockers, BLOCKERS, LEGEND, NATIVE_CLIENTS, REPORTED_CLIENTS, SEPARATE_BUILDS, POSITIONS, NO_POSITION, POSITION_LEGEND, check_positions, client_positions, position_source
 
 
 SOURCE_GROUPS = {
@@ -64,7 +64,7 @@ def save(path, text):
 
 
 def family(client):
-    return 'geth' if client == 'go-ethereum_trace' else client.split('_')[0]
+    return next((f for f, build in SEPARATE_BUILDS.items() if build == client), client.split('_')[0])
 
 
 def source_revision(client, version, revisions):
@@ -75,7 +75,7 @@ def source_revision(client, version, revisions):
 
 
 def version_label(version):
-    compact = version.removeprefix('Reth Version: ').removeprefix('anvil Version: ').removeprefix('besu/v').removeprefix('Geth/v').split('/')[0]
+    compact = version.removeprefix('Reth Version: ').removeprefix('anvil Version: ').removeprefix('besu/v').removeprefix('Geth/v').removeprefix('Nimbus/v').split('/')[0]
     return re.sub(r'[+-][0-9a-f]{7,40}(?:-\d{4}-\d{2}-\d{2})?$', '', compact)
 
 
@@ -571,6 +571,7 @@ def fixtures_page(summary, folder, editorial, revisions, output):
              f'([result]({relative(folder/summary["result"], output)}), [summary]({relative(folder/"summary.json", output)})). '
              'Hive compares each response with the fixture exactly, error messages aside, so a build passes only when it returns the pinned form, '
              'and a fixture a build never ran counts as failed. This is the suite upstream CI runs once the draft merges. '
+             'Nimbus is absent because Hive\'s Nimbus adapter does not enable the `trace` namespace at this revision. '
              'The [decision matrix](../decisions/README.md) measures the same builds against this repository\'s cases and models, which cover more behaviour than the fixtures do.\n\n')
     text += table(['Build', 'Version', 'Passed'], [[name(c), build_label(c, summary['builds'][c]['version'], revisions),
                                                     f'{summary["builds"][c]["passed"]}/{total}'] for c in builds])
@@ -732,9 +733,9 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
     families = sorted({family(c) for c in clients})
     names = {c: editorial['clients'][family(c)]['name'] for c in clients}
 
-    # Progress is measured on each client's development build (master for Geth, its only build).
+    # Progress is measured on each client's development build (master for Geth and Nimbus, their only builds).
     converged = {t for t in decisions if positions.get(t, {}).get('policy') == 'converged'}
-    progress_build = lambda f: 'go-ethereum_trace' if f == 'geth' else f + '_development'
+    progress_build = lambda f: SEPARATE_BUILDS.get(f, f + '_development')
     agreed = lambda checks: {t for t in decisions if verdict(checks.get(t, [])) == 'Checked cases agree'}
     progress = {}
     for f in families:
@@ -838,7 +839,7 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
         for build_note in profile.get('build_notes', []):
             if versions and versions <= set(build_note['versions']):
                 text += build_note['text'] + '\n\n'
-        text += 'Code links use the tested development sources (master for Geth). These are proposed changes for the tested builds. “Checked cases agree” refers to the linked examples, not every behavior of a method. [Test status key](../technical.md#test-status-key).\n\n'
+        text += 'Code links use the tested development sources (master for Geth and Nimbus). These are proposed changes for the tested builds. “Checked cases agree” refers to the linked examples, not every behavior of a method. [Test status key](../technical.md#test-status-key).\n\n'
         rows = []
         placed = placements(selected, by_client, decisions)
         observations, partial, matched, untested = (placed[s] for s in ('observations', 'gaps', 'agree', 'unchecked'))
@@ -1001,7 +1002,7 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
             for f in shown])
         text += ('Each client has one outcome per decision on its development build. A difference with no submitted fix is the rough measure of pending work; '
                  'one decision can need several changes, and a PR can cover part of a decision or several. “Converged” and “under review” refer to the decision’s policy status. “In dev, not stable” counts agreements that the stable release does not share yet. '
-                 'Fix PRs are upstream PRs attributed to the client, including its libraries; closed PRs are excluded. Geth is built from master, where the namespace is merged and unreleased; it was written against the draft and is not counted. Anvil, Foundry’s development node, is captured by replaying the fixture chains, so its fork-transition and reorg scenarios stay unmeasured. '
+                 'Fix PRs are upstream PRs attributed to the client, including its libraries; closed PRs are excluded. Geth and Nimbus are captured from master, where the namespace is merged and unreleased; both follow the draft and are not counted. Anvil, Foundry’s development node, is captured by replaying the fixture chains, so its fork-transition and reorg scenarios stay unmeasured. '
                  '[Status key](technical.md#test-status-key) · [Policy status](../decisions/README.md#status-key)\n\n')
     else:
         (output/'progress.svg').unlink(missing_ok=True)
@@ -1045,7 +1046,7 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
     else:
         (output/'changes.md').unlink(missing_ok=True)
 
-    text = '# Client source guide\n\nEntry points for reviewing the proposed changes. Links are pinned to the tested development revisions (master for Geth), so line numbers remain stable. They identify relevant code, not necessarily the full fix.\n\n'
+    text = '# Client source guide\n\nEntry points for reviewing the proposed changes. Links are pinned to the tested development revisions (master for Geth and Nimbus), so line numbers remain stable. They identify relevant code, not necessarily the full fix.\n\n'
     for f in families:
         text += f'## {editorial["clients"][f]["name"]}\n\n'
         text += table(['Area', 'Source', 'Revision'], [[group.capitalize(), f'[{ref["label"]}]({source_url(ref)})', f'`{ref["commit"][:12]}`'] for group, ref in sources[f].items()])
@@ -1055,7 +1056,8 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
     text = '# Technical appendix\n\n[Back to the maintainer overview](README.md)\n\n'
     text += freshness
     text += 'The human reports summarize selected assertions against a proposed specification. Agreement is not full conformance, and an RPC error can be the correct result for an invalid-input case. Setup failures are excluded from semantic assessment. Version and commit labels identify captured builds; channel identifiers in raw artifacts describe how updates are discovered.\n\n'
-    text += 'Geth’s implementation was written against the draft, so its agreement is not an independent vote for the decisions. No verified pruning scenario is included for Geth.\n\n'
+    text += ('Geth’s and Nimbus’s implementations were written against the draft, so their agreement is not an independent vote for the decisions. '
+             'No verified pruning scenario is included for either. Nimbus master reports the version of its latest release, so its commit identifies the build.\n\n')
     text += ('Anvil has no Engine API, so it is captured by [replaying each chain](../docs/usage.md#replica-captures) rather than through Hive. '
              'Every replayed block is compared with the fixture header; chains whose forks activate after genesis, reorgs and pruning are not captured for it.\n\n')
     text += ('## Test status key\n\n'
@@ -1117,7 +1119,7 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
     save(output/'technical.md', text)
     if output == (root/'reports').resolve():
         text = '# Trace API decisions\n\n[Client reports](../reports/README.md) · [Tested builds and coverage](../reports/technical.md) · [Source guide](../reports/sources.md)\n\n'
-        index_families = ['besu', 'erigon', 'nethermind', 'reth', 'geth', 'anvil']
+        index_families = [*NATIVE_CLIENTS, *SEPARATE_BUILDS, *REPORTED_CLIENTS]
         text += ('The target is a useful, precise contract. Historical implementations explain compatibility costs, '
                  'but do not decide the recommendation. Intentional departures need a concrete benefit and an '
                  'explicit migration cost; observed agreement alone does not establish correctness.\n\n')
@@ -1126,8 +1128,8 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
         def channel_symbols(topic, channel):
             symbols = []
             for f in index_families:
-                client = 'go-ethereum_trace' if f == 'geth' else f'{f}_{channel}'
-                symbols.append('—' if f == 'geth' and channel == 'release' else build_verdict(client, topic).split(' ', 1)[0])
+                client = SEPARATE_BUILDS.get(f, f'{f}_{channel}')
+                symbols.append('—' if f in SEPARATE_BUILDS and channel == 'release' else build_verdict(client, topic).split(' ', 1)[0])
             return ''.join(symbols)
         text += table(['Decision', 'Status', 'Positions', 'Question', 'Stable', 'Dev'], [
             [f'[{t}](../reports/decisions/{t}.md)', statuses[t],
@@ -1135,7 +1137,7 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
              f'**{d["title"]}**<br>{d["question"]}', channel_symbols(t, 'release'), channel_symbols(t, 'development')]
             for t,d in decisions.items()])
         text += '## Status key\n\n### Client checks\n\n'
-        text += '**Client order:** ' + ' → '.join(f'[{editorial["clients"][f]["name"]}](../reports/clients/{f}.md)' for f in index_families) + '. Geth is built from master, where the namespace is merged and unreleased; — marks its absent stable build. Anvil is Foundry’s development node, reported alongside but outside harmonization and positions.\n\n'
+        text += '**Client order:** ' + ' → '.join(f'[{editorial["clients"][f]["name"]}](../reports/clients/{f}.md)' for f in index_families) + '. Geth and Nimbus are captured from master, where the namespace is merged and unreleased; — marks their absent stable builds. Anvil is Foundry’s development node, reported alongside but outside harmonization and positions.\n\n'
         text += ('Stable/dev symbols describe captured checks: ✅ agree · ⚠️ differ · 🛠️ fix submitted · ⛔ unavailable · '
                  '🟡 partial · ⚪ unassessed · 🚧 blocked · ❔ policy open · 🔎 control/N/A. '
                  '🛠️ replaces ⚠️, ⛔ or 🟡 while [related PRs](../docs/client-fixes.md) for that client and decision cover the measured difference '

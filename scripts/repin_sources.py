@@ -1,4 +1,4 @@
-"""Re-pin decisions/sources.json to the measured development builds (master for Geth).
+"""Re-pin decisions/sources.json to the measured development builds (master for Geth and Nimbus).
 
 Each reference names a file, a line and that line's text (`anchor`). For a reference in the client's own
 repository, the script fetches the file at the measured build's commit, finds the anchor again and rewrites

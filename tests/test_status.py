@@ -2,7 +2,7 @@ import copy
 from pathlib import Path
 import unittest
 
-from trace_interop.presentation import check_fixes, merged_fixes
+from trace_interop.presentation import check_fixes, family, merged_fixes
 from trace_interop.status import check_positions, client_positions, decision_status, NATIVE_CLIENTS, position_source
 
 
@@ -61,6 +61,10 @@ class DecisionStatusTests(unittest.TestCase):
         records = copy.deepcopy(self.records)
         records[0]['client'] = 'go-ethereum_trace'
         self.assertEqual(self.label(records), '🤝 Converged')
+
+    def test_separately_reported_builds_have_their_own_families(self):
+        self.assertEqual([family(c) for c in ['go-ethereum_trace', 'nimbus-el_development', 'reth_development', 'besu_release']],
+                         ['geth', 'nimbus', 'reth', 'besu'])
 
     def test_policy_conclusions_require_provenance(self):
         for position in [{'policy': 'converged'}, {'policy': 'diverging'}, {'policy': 'typo'}]:

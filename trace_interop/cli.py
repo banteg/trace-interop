@@ -538,7 +538,8 @@ def collect(out):
         suite = read(file)
         if not isinstance(suite, dict) or 'testCases' not in suite:
             continue
-        versions.update(suite.get('clientVersions', {}))
+        # Nimbus prints its license after the version line.
+        versions.update({client: version.partition('\n')[0] for client, version in suite.get('clientVersions', {}).items()})
         logbytes = log_bytes(out / 'hive' / suite['testDetailsLog'])
         for test in suite['testCases'].values():
             result = test['summaryResult']

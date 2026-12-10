@@ -16,6 +16,8 @@ SPEC = 'https://github.com/ethereum/execution-apis'
 SUITE = 'ethereum/rpc-compat'
 # `testing_*` fixtures commit blocks before the trace fixtures run, so they are replayed and not counted.
 LIMIT = '/(testing_|trace_)'
+# Hive clients whose adapter does not serve the trace namespace at that revision, which unmodified Hive cannot replay.
+UNSERVED = {'nimbus-el'}
 CASE = re.compile(r'(trace_\w+/[\w-]+) \((.+)\)')
 
 
@@ -38,7 +40,7 @@ def checkout():
 def hosted(lock):
     """The builds of a clients lock that Hive hosts, which a replay of that lock has to cover."""
     from .replica import REPLICA_CLIENTS
-    return sorted(name for name, info in lock['clients'].items() if info['client'] not in REPLICA_CLIENTS)
+    return sorted(name for name, info in lock['clients'].items() if info['client'] not in REPLICA_CLIENTS | UNSERVED)
 
 
 def summarize(result, fixtures, builds):
@@ -53,7 +55,7 @@ def summarize(result, fixtures, builds):
     if unpinned or not fixtures or not builds:
         raise ValueError('the replay does not match its pins: ' + (', '.join(unpinned) or 'no fixture or no build is pinned'))
     return {'fixtures': sorted(fixtures),
-            'builds': {build: {'version': result['clientVersions'].get(build, '').strip(), 'passed': sum(outcomes.get(build, {}).get(name, False) for name in fixtures),
+            'builds': {build: {'version': result['clientVersions'].get(build, '').strip().partition('\n')[0], 'passed': sum(outcomes.get(build, {}).get(name, False) for name in fixtures),
                                'failed': [name for name in sorted(fixtures) if not outcomes.get(build, {}).get(name)]}
                        for build in sorted(builds)}}
 

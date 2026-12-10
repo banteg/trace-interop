@@ -177,7 +177,7 @@ PRUNED = {'reth': ('clients/reth/reth.sh', '# Launch the main client.', PRUNE, '
 def prepare(hive, corpus, name, clients, head_hash):
     sim=hive/'simulators/ethereum/rpc-compat'
     # Only restore files this adapter owns inside our dedicated dependency checkout.
-    for relative in ['simulators/ethereum/rpc-compat/main.go','clients/go-ethereum/geth.sh',*(adapter[0] for adapter in PRUNED.values())]:
+    for relative in ['simulators/ethereum/rpc-compat/main.go','clients/go-ethereum/geth.sh','clients/nimbus-el/nimbus.sh',*(adapter[0] for adapter in PRUNED.values())]:
         original=subprocess.check_output(['git','show','HEAD:'+relative],cwd=hive)
         (hive/relative).write_bytes(original)
     if any(c['client']=='go-ethereum' for c in clients.values()):
@@ -185,6 +185,11 @@ def prepare(hive, corpus, name, clients, head_hash):
         needle='admin,debug,eth,miner'
         if text.count(needle)!=2:raise ValueError('pinned Geth API flags changed')
         p.write_text(text.replace(needle,'admin,debug,trace,eth,miner'))
+    if any(c['client']=='nimbus-el' for c in clients.values()):
+        p=hive/'clients/nimbus-el/nimbus.sh';text=p.read_text()
+        needle='-api:eth,debug,admin'
+        if text.count(needle)!=2:raise ValueError('pinned Nimbus API flags changed')
+        p.write_text(text.replace(needle,needle+',trace'))
     (sim/'interop_scenario.go').unlink(missing_ok=True)
     (sim/'interop_readiness.go').write_text(READINESS)
     p=sim/'main.go';text=p.read_text();needle='sendForkchoiceUpdated(t, c)'

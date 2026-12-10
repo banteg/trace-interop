@@ -477,6 +477,80 @@
       "sha256": "13d68161d37588da94dab7f968a84b43e62d8fb0998b7ade63969e8bbdf48e03"
     }
   },
+  "nimbus": {
+    "lookup": {
+      "label": "Trace lookup",
+      "repository": "https://github.com/status-im/nimbus-eth1",
+      "commit": "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44",
+      "path": "execution_chain/rpc/trace.nim",
+      "line": 487,
+      "anchor": "proc trace_get(txHash: Hash32, positions: seq[string]): JsonNode {.raises: [RpcResponseError].} =",
+      "sha256": "e8f63b0d74e35a04ce1fac1e85868b6f00c43cb24d908c4eff3a813db03e82a1"
+    },
+    "filter": {
+      "label": "Address filtering",
+      "repository": "https://github.com/status-im/nimbus-eth1",
+      "commit": "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44",
+      "path": "execution_chain/rpc/trace.nim",
+      "line": 96,
+      "anchor": "func matchesFilter(t: TraceObject, f: TraceFilterRequest): bool =",
+      "sha256": "e8f63b0d74e35a04ce1fac1e85868b6f00c43cb24d908c4eff3a813db03e82a1"
+    },
+    "call": {
+      "label": "Call simulation",
+      "repository": "https://github.com/status-im/nimbus-eth1",
+      "commit": "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44",
+      "path": "execution_chain/rpc/trace.nim",
+      "line": 382,
+      "anchor": "proc trace_call(args: TransactionArgs, traceTypes: seq[string],",
+      "sha256": "e8f63b0d74e35a04ce1fac1e85868b6f00c43cb24d908c4eff3a813db03e82a1"
+    },
+    "raw": {
+      "label": "Signed transaction replay",
+      "repository": "https://github.com/status-im/nimbus-eth1",
+      "commit": "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44",
+      "path": "execution_chain/rpc/trace.nim",
+      "line": 575,
+      "anchor": "proc trace_rawTransaction(txData: seq[byte],",
+      "sha256": "e8f63b0d74e35a04ce1fac1e85868b6f00c43cb24d908c4eff3a813db03e82a1"
+    },
+    "replay": {
+      "label": "Replay results",
+      "repository": "https://github.com/status-im/nimbus-eth1",
+      "commit": "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44",
+      "path": "execution_chain/rpc/trace.nim",
+      "line": 304,
+      "anchor": "proc replayTx(com: CommonRef, chain: ForkedChainRef, blk: Block,",
+      "sha256": "e8f63b0d74e35a04ce1fac1e85868b6f00c43cb24d908c4eff3a813db03e82a1"
+    },
+    "frames": {
+      "label": "Call frames and precompiles",
+      "repository": "https://github.com/status-im/nimbus-eth1",
+      "commit": "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44",
+      "path": "execution_chain/evm/tracer/parity_tracer.nim",
+      "line": 272,
+      "anchor": "method captureEnter*(ctx: ParityTracer, comp: Computation, op: Op,",
+      "sha256": "441a3f2f07a7262f5d2ccc03e4ee25cf964c0e55dfdae58775bddf2ba38fa6fb"
+    },
+    "vm": {
+      "label": "VM execution deltas",
+      "repository": "https://github.com/status-im/nimbus-eth1",
+      "commit": "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44",
+      "path": "execution_chain/evm/tracer/parity_tracer.nim",
+      "line": 332,
+      "anchor": "method captureOpStart*(ctx: ParityTracer, comp: Computation,",
+      "sha256": "441a3f2f07a7262f5d2ccc03e4ee25cf964c0e55dfdae58775bddf2ba38fa6fb"
+    },
+    "state": {
+      "label": "State differences",
+      "repository": "https://github.com/status-im/nimbus-eth1",
+      "commit": "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44",
+      "path": "execution_chain/evm/tracer/parity_tracer.nim",
+      "line": 531,
+      "anchor": "proc finalizeStateDiff*(ctx: ParityTracer, ledger: LedgerRef) =",
+      "sha256": "441a3f2f07a7262f5d2ccc03e4ee25cf964c0e55dfdae58775bddf2ba38fa6fb"
+    }
+  },
   "anvil": {
     "lookup": {
       "label": "Trace lookup",

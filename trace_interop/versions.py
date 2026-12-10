@@ -18,8 +18,11 @@ CLIENTS = {
     # Foundry's `stable` tag lags its releases, so the release channel uses the version tag.
     'anvil': dict(repository='foundry-rs/foundry', release_image='ghcr.io/foundry-rs/foundry',
                   development='ghcr.io/foundry-rs/foundry:nightly', prefix='v'),
+    # Named as Hive names it. No Nimbus release has the namespace yet, so it has a development build only.
+    'nimbus-el': dict(repository='status-im/nimbus-eth1', development='statusim/nimbus-eth1:master'),
 }
-NAMES = [f'{client}_{channel}' for client in CLIENTS for channel in ['release','development']]
+NAMES = [f'{client}_{channel}' for client, config in CLIENTS.items() for channel in ['release','development']
+         if channel == 'development' or 'release_image' in config]
 
 
 def github_json(path):

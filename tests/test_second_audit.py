@@ -153,12 +153,14 @@ class IsolationScenario(unittest.TestCase):
         corpus=read(ROOT/'fixtures/corpora/callmany-isolation.json')
         with tempfile.TemporaryDirectory() as tmp:
             hive=Path(tmp);sim=hive/'simulators/ethereum/rpc-compat';(sim/'tests').mkdir(parents=True)
-            for path in ['clients/reth','clients/besu','clients/nethermind','clients/erigon','clients/go-ethereum']:(hive/path).mkdir(parents=True)
+            for path in ['clients/reth','clients/besu','clients/nethermind','clients/erigon','clients/go-ethereum','clients/nimbus-el']:(hive/path).mkdir(parents=True)
             def original(args,**kwargs):
                 if args[-1].endswith('/main.go'):return b'sendForkchoiceUpdated(t, c)\nrunAllTests(t, c, c.Type)\nreturn io.ReadAll(resp.Body)\n'
+                if args[-1].endswith('/nimbus.sh'):return b'--rpc --rpc-api:eth,debug,admin\n--ws --ws-api:eth,debug,admin\n'
                 return b''
             with patch('trace_interop.scenarios.subprocess.check_output',side_effect=original):
-                prepare(hive,corpus,'callmany-isolation',{},'0xhead')
+                prepare(hive,corpus,'callmany-isolation',{'nimbus-el_development':{'client':'nimbus-el'}},'0xhead')
+            self.assertEqual((hive/'clients/nimbus-el/nimbus.sh').read_text(),'--rpc --rpc-api:eth,debug,admin,trace\n--ws --ws-api:eth,debug,admin,trace\n')
             self.assertEqual(read(sim/'tests/ordered.json'),['_control']+corpus['scenario_phases'])
             self.assertNotIn('runAllTests', (sim/'main.go').read_text())
             self.assertIn('runInteropOrdered(t, c)',(sim/'main.go').read_text())

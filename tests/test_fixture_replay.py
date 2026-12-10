@@ -50,8 +50,9 @@ class FixtureReplayTests(unittest.TestCase):
                       finish_lines(statuses, list(statuses), {'prs': []}, done))
         self.assertIn(' 0 of 1 replayed stable releases pass all 2', finish_lines(statuses, list(statuses), {'prs': []}, summarize(RESULT, PINNED, BUILDS)))
 
-    def test_hosted_builds_leave_out_replica_clients(self):
-        lock = {'clients': {'reth_release': {'client': 'reth'}, 'anvil_development': {'client': 'anvil'}, 'besu_development': {'client': 'besu'}}}
+    def test_hosted_builds_leave_out_replicas_and_clients_hive_does_not_serve(self):
+        lock = {'clients': {'reth_release': {'client': 'reth'}, 'anvil_development': {'client': 'anvil'}, 'besu_development': {'client': 'besu'},
+                            'nimbus-el_development': {'client': 'nimbus-el'}}}
         self.assertEqual(hosted(lock), BUILDS)
 
     def test_page_shows_totals_and_each_failure(self):

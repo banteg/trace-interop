@@ -22,6 +22,14 @@ class VersionTests(unittest.TestCase):
         self.assertEqual(refs['erigon_development']['requested'], 'erigontech/erigon:main-latest')
         self.assertEqual(refs['nethermind_release']['release']['published_at'], '2026-09-22T00:00:00Z')
 
+    def test_a_client_without_a_release_image_has_a_development_build_only(self):
+        self.assertIn('nimbus-el_development', NAMES)
+        self.assertNotIn('nimbus-el_release', NAMES)
+        refs = current_references(['nimbus-el_development'], self.release)
+        self.assertEqual(refs['nimbus-el_development']['requested'], 'statusim/nimbus-eth1:master')
+        with self.assertRaises(ValueError):
+            current_references(['nimbus-el_release'], self.release)
+
     def test_discovery_fails_closed(self):
         for names in ([], ['unknown'], ['reth_release'] * 2):
             with self.assertRaises(ValueError):

@@ -41,6 +41,12 @@
       "repository": "https://github.com/paradigmxyz/reth",
       "commit": "b9abbcc1b982755baa9021e6874e2e58936ca65f",
       "committed_at": "2026-11-11T10:03:27Z"
+    },
+    {
+      "version": "Reth Version: 2.12.1+749867fe",
+      "repository": "https://github.com/paradigmxyz/reth",
+      "commit": "749867fecaafa39bdc1b176976df0cee2c8f8f37",
+      "committed_at": "2026-12-08T09:44:36Z"
     }
   ],
   "reth_development": [
@@ -169,6 +175,12 @@
       "repository": "https://github.com/paradigmxyz/reth",
       "commit": "e8dbfd2f01fdd05ecf721eb48ecb1f5c61280b16",
       "committed_at": "2026-12-04T19:23:12Z"
+    },
+    {
+      "version": "Reth Version: 2.12.1+94cda3c9",
+      "repository": "https://github.com/paradigmxyz/reth",
+      "commit": "94cda3c9c353696cee0f924874681818088a494b",
+      "committed_at": "2026-12-09T16:48:14Z"
     }
   ],
   "erigon_release": [
@@ -359,6 +371,12 @@
       "repository": "https://github.com/erigontech/erigon",
       "commit": "b71642373f144808fdebe7deaf4336940618265d",
       "committed_at": "2026-12-05T15:27:00Z"
+    },
+    {
+      "version": "3.10.0-dev-6eb5bc7c",
+      "repository": "https://github.com/erigontech/erigon",
+      "commit": "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8",
+      "committed_at": "2026-12-10T12:05:21Z"
     }
   ],
   "besu_release": [
@@ -531,6 +549,12 @@
       "repository": "https://github.com/besu-eth/besu",
       "commit": "affbd0b321929648195d3d7ced5bd414a4453ed2",
       "committed_at": "2026-12-04T22:01:20Z"
+    },
+    {
+      "version": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25",
+      "repository": "https://github.com/besu-eth/besu",
+      "commit": "af034515666c69744ad34bdfff7d0adf643ee8b5",
+      "committed_at": "2026-12-10T12:09:11Z"
     }
   ],
   "nethermind_release": [
@@ -745,6 +769,12 @@
       "repository": "https://github.com/NethermindEth/nethermind",
       "commit": "7f868247be9f2284992a017705f336fb7a89e4a9",
       "committed_at": "2026-12-04T23:30:50Z"
+    },
+    {
+      "version": "2.4.0-preview+167b641f",
+      "repository": "https://github.com/NethermindEth/nethermind",
+      "commit": "167b641fb469d55589d2830b1e15e1a94a9d7e75",
+      "committed_at": "2026-12-10T13:06:24Z"
     }
   ],
   "go-ethereum_trace": [
@@ -843,6 +873,12 @@
       "repository": "https://github.com/ethereum/go-ethereum",
       "commit": "91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1",
       "committed_at": "2026-12-05T00:24:21Z"
+    },
+    {
+      "version": "Geth/v1.17.12-unstable-a136837b-2026-12-10/linux-amd64/go1.26.1",
+      "repository": "https://github.com/ethereum/go-ethereum",
+      "commit": "a136837b399c6a120d2c36a6d486a33603493ead",
+      "committed_at": "2026-12-10T14:18:29Z"
     }
   ],
   "anvil_release": [
@@ -997,6 +1033,20 @@
       "repository": "https://github.com/foundry-rs/foundry",
       "commit": "ff1ee578073c301ffef8b8c69eb8e2a15856d052",
       "committed_at": "2026-12-05T00:36:53Z"
+    },
+    {
+      "version": "anvil Version: 1.10.2-nightly+ebcdcce9",
+      "repository": "https://github.com/foundry-rs/foundry",
+      "commit": "ebcdcce9ad70e8d9aa62ec99847d4d4d4cb2fd77",
+      "committed_at": "2026-12-10T00:10:40Z"
+    }
+  ],
+  "nimbus-el_development": [
+    {
+      "version": "Nimbus/v0.4.5-e2f4acfe/linux-amd64/Nim-2.2.14",
+      "repository": "https://github.com/status-im/nimbus-eth1",
+      "commit": "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44",
+      "committed_at": "2026-12-10T08:19:04Z"
     }
   ]
 }

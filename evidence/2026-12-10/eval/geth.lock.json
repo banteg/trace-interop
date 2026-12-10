@@ -1,0 +1,28 @@
+{
+  "clients": {
+    "go-ethereum_trace": {
+      "architecture": "amd64",
+      "build": {
+        "base_image": "alpine@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2",
+        "binary_sha256": "15b4f8c891f2a07d17ce7b85d4136f5de528c8ac39006254935f1483f5475b69",
+        "cgo": false,
+        "dockerfile": "FROM alpine@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2\nCOPY geth /usr/local/bin/geth\nENTRYPOINT [\"/usr/local/bin/geth\"]\n",
+        "script_sha256": "aa2e5992d7c7d7d73ac610a103fe915ba20f05c8e84196e1089ed74dbf23c0c4",
+        "toolchain": "go1.26.1"
+      },
+      "client": "go-ethereum",
+      "image_id": "sha256:ae5952da74556bbf0d4d05bd565550973cf2de2fec94adccafeb30193db4186e",
+      "local_image": "trace-interop/geth-source:15b4f8c891f2a07d17ce7b85d4136f5de528c8ac39006254935f1483f5475b69",
+      "requested": "ethereum/go-ethereum:master",
+      "source": {
+        "commit": "a136837b399c6a120d2c36a6d486a33603493ead",
+        "dirty": false,
+        "ref": "refs/heads/master",
+        "repository": "https://github.com/ethereum/go-ethereum",
+        "tree_sha256": "a2d92ad304be5bd5cf2367d199aa9379922d3655fcb2dca7e04ea5f3d37ef370"
+      }
+    }
+  },
+  "hive_commit": "43ea47bef5761351e3da7b726050ea80ab362c52",
+  "resolved_at": "2026-12-10T14:34:45.746230+00:00"
+}

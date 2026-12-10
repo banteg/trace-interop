@@ -5,9 +5,9 @@
         "development": {
           "agree": 20,
           "build": [
-            "26.12-develop \u00b7 affbd0b3"
+            "26.12-develop \u00b7 af034515"
           ],
-          "gained": 1,
+          "gained": 2,
           "lost": 0
         },
         "release": {
@@ -31,16 +31,16 @@
       "dev_only": 2,
       "name": "Besu",
       "prs": {
-        "merged": 21,
-        "open": 5
+        "merged": 23,
+        "open": 3
       }
     },
     {
       "builds": {
         "development": {
-          "agree": 32,
+          "agree": 33,
           "build": [
-            "3.10.0-dev \u00b7 b7164237"
+            "3.10.0-dev \u00b7 6eb5bc7c"
           ],
           "gained": 8,
           "lost": 0
@@ -50,58 +50,23 @@
           "build": [
             "3.8.3 \u00b7 0c8ba465"
           ],
-          "gained": 5,
+          "gained": 4,
           "lost": 0
         }
       },
       "client": "erigon",
       "counts": {
-        "agree": 32,
+        "agree": 33,
         "converged": 0,
-        "fix": 1,
-        "policy": 0,
-        "review": 0,
-        "unmeasured": 0
-      },
-      "dev_only": 3,
-      "name": "Erigon",
-      "prs": {
-        "merged": 28,
-        "open": 1
-      }
-    },
-    {
-      "builds": {
-        "development": {
-          "agree": 26,
-          "build": [
-            "2.4.0-preview \u00b7 7f868247"
-          ],
-          "gained": 2,
-          "lost": 1
-        },
-        "release": {
-          "agree": 26,
-          "build": [
-            "2.3.0 \u00b7 8b187c8c"
-          ],
-          "gained": 4,
-          "lost": 1
-        }
-      },
-      "client": "nethermind",
-      "counts": {
-        "agree": 26,
-        "converged": 7,
         "fix": 0,
         "policy": 0,
         "review": 0,
         "unmeasured": 0
       },
-      "dev_only": 0,
-      "name": "Nethermind",
+      "dev_only": 4,
+      "name": "Erigon",
       "prs": {
-        "merged": 51,
+        "merged": 31,
         "open": 0
       }
     },
@@ -110,17 +75,52 @@
         "development": {
           "agree": 27,
           "build": [
-            "2.11.0 \u00b7 e8dbfd2f"
+            "2.4.0-preview \u00b7 167b641f"
           ],
           "gained": 3,
           "lost": 0
         },
         "release": {
-          "agree": 23,
+          "agree": 26,
           "build": [
-            "2.11.0 \u00b7 b9abbcc1"
+            "2.3.0 \u00b7 8b187c8c"
           ],
           "gained": 2,
+          "lost": 0
+        }
+      },
+      "client": "nethermind",
+      "counts": {
+        "agree": 27,
+        "converged": 6,
+        "fix": 0,
+        "policy": 0,
+        "review": 0,
+        "unmeasured": 0
+      },
+      "dev_only": 1,
+      "name": "Nethermind",
+      "prs": {
+        "merged": 52,
+        "open": 0
+      }
+    },
+    {
+      "builds": {
+        "development": {
+          "agree": 27,
+          "build": [
+            "2.12.1 \u00b7 94cda3c9"
+          ],
+          "gained": 3,
+          "lost": 0
+        },
+        "release": {
+          "agree": 26,
+          "build": [
+            "2.12.1 \u00b7 749867fe"
+          ],
+          "gained": 5,
           "lost": 0
         }
       },
@@ -133,7 +133,7 @@
         "review": 0,
         "unmeasured": 0
       },
-      "dev_only": 4,
+      "dev_only": 1,
       "name": "Reth",
       "prs": {
         "merged": 28,
@@ -145,7 +145,7 @@
         "development": {
           "agree": 18,
           "build": [
-            "1.10.2-nightly \u00b7 ff1ee578"
+            "1.10.2-nightly \u00b7 ebcdcce9"
           ],
           "gained": 1,
           "lost": 0

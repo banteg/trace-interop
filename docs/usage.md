@@ -93,7 +93,7 @@ uv run python scripts/run_matrix.py --output runs/current-matrix
 
 This is the default command for a new comparison. It discovers the latest published
 stable release of each native client and of Foundry (for Anvil) through GitHub, pulls the moving development
-images, and builds the current head of upstream Geth's `master` in an isolated
+images, Nimbus's `master` image among them, and builds the current head of upstream Geth's `master` in an isolated
 cache. Before any corpus starts, a live preflight checks release references, image
 digests and the Geth branch head again. Missing network/registry data and stale
 builds stop the suite. No old lock is used as a fallback.
@@ -217,7 +217,11 @@ result**. The command succeeds when all requested observations and scenario cont
 complete, even when clients disagree, return malformed JSON or abort a response they had begun
 (the simulator records the status and body bytes that arrived). An exchange that shows no response,
 such as a refused connection or a timeout, or failed state setup produces a nonzero exit and
-retains the evidence.
+retains the evidence. A response body with a line break is logged as one JSON string on a
+`<<quoted` line, so a body of several lines is captured whole.
+
+The harness adds `trace` to the API lists of Hive's Geth and Nimbus adapters, which do not enable
+the namespace at the pinned Hive revision.
 
 `report` groups exact observations and separately applies explicitly coded proposed
 assertions plus the pinned result schemas. It never adopts a majority response as an

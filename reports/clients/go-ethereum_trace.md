@@ -1,14 +1,14 @@
 # Geth: changes to review
 
-Built from upstream master, which merged the namespace as #35791 on 2026-12-03 and has not released it. Matrices before 2026-12-05 measured the draft branch banteg/go-ethereum feat/trace, whose trace code master carries unchanged. 91bc0a94 agrees on 32 decisions and passes all 25 of the draft’s fixtures in upstream Hive; H06 is partially assessed because the pruned-history scenario cannot be captured on Geth: it rebuilds state within 128 blocks, more than the scenario’s chain holds. It applies positional state and block overrides in trace_call and trace_callMany, runs pending simulations and pending block traces in a real pending environment that holds pooled transactions, and rejects the H12 raw-transaction block argument, an extension outside the baseline. The implementation was written against the draft, so its agreement is not an independent vote. Filtering remains a bounded scan. It matches every block-hash selector, reorg lookup and Amsterdam state gas case added on 2026-12-06.
+Built from upstream master, which merged the namespace as #35791 on 2026-12-03 and has not released it. Matrices before 2026-12-05 measured the draft branch banteg/go-ethereum feat/trace, whose trace code master carries unchanged. 91bc0a94 agrees on 32 decisions and passes all 25 of the draft’s fixtures in upstream Hive; H06 is partially assessed because the pruned-history scenario cannot be captured on Geth: it rebuilds state within 128 blocks, more than the scenario’s chain holds. It applies positional state and block overrides in trace_call and trace_callMany, runs pending simulations and pending block traces in a real pending environment that holds pooled transactions, and rejects the H12 raw-transaction block argument, an extension outside the baseline. The implementation was written against the draft, so its agreement is not an independent vote. Filtering remains a bounded scan. It matches every block-hash selector, reorg lookup and Amsterdam state gas case added on 2026-12-06. a136837b measures the same: 32 decisions and all 25 fixtures.
 
 [All clients](../README.md) · [Client fixes](../../docs/client-fixes.md) · [Source guide](../sources.md)
 
 | Tested version | Commit | Commit date (UTC) | Tested (UTC) |
 | --- | --- | --- | --- |
-| `1.17.12-unstable` | [`91bc0a94`](https://github.com/ethereum/go-ethereum/commit/91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1) | 2026-12-05 | [2026-12-05](../../evidence/2026-12-05/eval/initial/manifest.json)<br>[2026-12-06](../../evidence/2026-12-06/coverage/fee-policy/manifest.json) |
+| `1.17.12-unstable` | [`a136837b`](https://github.com/ethereum/go-ethereum/commit/a136837b399c6a120d2c36a6d486a33603493ead) | 2026-12-10 | [2026-12-10](../../evidence/2026-12-10/eval/initial/manifest.json) |
 
-Code links use the tested development sources (master for Geth). These are proposed changes for the tested builds. “Checked cases agree” refers to the linked examples, not every behavior of a method. [Test status key](../technical.md#test-status-key).
+Code links use the tested development sources (master for Geth and Nimbus). These are proposed changes for the tested builds. “Checked cases agree” refers to the linked examples, not every behavior of a method. [Test status key](../technical.md#test-status-key).
 
 ## Changes to discuss
 
@@ -20,13 +20,13 @@ These results record behavior whose policy is unresolved. Passing a checked part
 
 | Build | Decision | Observed | Example |
 | --- | --- | --- | --- |
-| 1.17.12-unstable · 91bc0a94 | [Raw-transaction block argument](../decisions/H12.md) | 6 extension cases. Selector block 0x0 by number: rejected as invalid params (-32602: too many arguments, want at most 2). Selector latest: rejected as invalid params (-32602: too many arguments, want at most 2). Selector block 0x19 by number: rejected as invalid params (-32602: too many arguments, want at most 2). Selector block 0x19 by hash: rejected as invalid params (-32602: too many arguments, want at most 2). Selector block 0x19 as an EIP-1898 object: rejected as invalid params (-32602: too many arguments, want at most 2). Selector pending: rejected as invalid params (-32602: too many arguments, want at most 2). | [Raw valid](../cases/initial/raw-valid.md) · [Raw state hash](../cases/raw-selector/raw-state-hash.md) |
+| 1.17.12-unstable · a136837b | [Raw-transaction block argument](../decisions/H12.md) | 6 extension cases. Selector block 0x0 by number: rejected as invalid params (-32602: too many arguments, want at most 2). Selector latest: rejected as invalid params (-32602: too many arguments, want at most 2). Selector block 0x19 by number: rejected as invalid params (-32602: too many arguments, want at most 2). Selector block 0x19 by hash: rejected as invalid params (-32602: too many arguments, want at most 2). Selector block 0x19 as an EIP-1898 object: rejected as invalid params (-32602: too many arguments, want at most 2). Selector pending: rejected as invalid params (-32602: too many arguments, want at most 2). | [Raw valid](../cases/initial/raw-valid.md) · [Raw state hash](../cases/raw-selector/raw-state-hash.md) |
 
 ## Assessment gaps
 
 | Decision | Build | Reason | Example |
 | --- | --- | --- | --- |
-| [Missing transactions and paths](../decisions/H06.md) | 1.17.12-unstable · 91bc0a94 | 4 unassessed cases: Declared case not captured for this build. | [Old block](../cases/pruned/old-block.md) · [Old filter](../cases/pruned/old-filter.md) |
+| [Missing transactions and paths](../decisions/H06.md) | 1.17.12-unstable · a136837b | 4 unassessed cases: Declared case not captured for this build. | [Old block](../cases/pruned/old-block.md) · [Old filter](../cases/pruned/old-filter.md) |
 
 <details><summary>✅ Behaviors with no difference in the checked cases</summary>
 

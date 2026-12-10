@@ -1,0 +1,18 @@
+{
+ "host": "fedora",
+ "task_workspace": "/home/banteg/dev/trace-eval-1210",
+ "workspace_removed": true,
+ "task_log_removed": true,
+ "other_workspaces_removed": "/home/banteg/dev/trace-nimbus-spike and its two logs: the Nimbus trial captures that preceded the matrix, not retained as evidence",
+ "dangling_images_removed": "docker image prune: 8.67GB reclaimed, including the 2026-12-05 eval's superseded development images; builder cache older than 24h pruned (875.7MB); tagged trace-interop/* source builds kept",
+ "task_client_containers_remaining": 0,
+ "containers_before": 4,
+ "containers_after": 4,
+ "volumes_before": 58,
+ "volumes_after": 3,
+ "volumes_removed": "55 anonymous dangling volumes, left by the Nimbus containers of the trial captures, the matrix and one manual fixture run",
+ "docker_images_bytes_before": "85.45GB",
+ "docker_images_bytes_after": "76.78GB",
+ "root_filesystem_used_before": 337694576640,
+ "root_filesystem_used_after": 325141622784
+}

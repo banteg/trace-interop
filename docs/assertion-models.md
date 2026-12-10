@@ -310,5 +310,5 @@ build context. It resolves current builds, checks freshness, freezes their ident
 for the suite, retains failed/incomplete runs, and exits
 nonzero if any capture is incomplete. Run output should remain under ignored
 `runs/` until it is frozen into evidence, so generated logs do not mark later
-captures as dirty. Geth, built from master, participates separately; only the
-two Reth builds use the verified pruning adapter.
+captures as dirty. Geth and Nimbus, captured from master, participate separately; the
+pruning scenario runs on the clients that have a verified adapter.

@@ -1,0 +1,406 @@
+[
+  {
+    "complete": true,
+    "corpus": "initial",
+    "eligible": {
+      "anvil_development": true,
+      "anvil_release": true,
+      "besu_development": true,
+      "besu_release": true,
+      "erigon_development": true,
+      "erigon_release": true,
+      "go-ethereum_trace": true,
+      "nethermind_development": true,
+      "nethermind_release": true,
+      "nimbus-el_development": true,
+      "reth_development": true,
+      "reth_release": true
+    },
+    "exchanges": 912,
+    "exit_code": 0
+  },
+  {
+    "complete": false,
+    "corpus": "a",
+    "eligible": {
+      "anvil_development": true,
+      "anvil_release": true,
+      "besu_development": true,
+      "besu_release": true,
+      "erigon_development": true,
+      "erigon_release": true,
+      "go-ethereum_trace": true,
+      "nethermind_development": true,
+      "nethermind_release": true,
+      "nimbus-el_development": true,
+      "reth_development": true,
+      "reth_release": true
+    },
+    "exchanges": 1128,
+    "exit_code": 1
+  },
+  {
+    "complete": true,
+    "corpus": "repeat",
+    "eligible": {
+      "anvil_development": true,
+      "anvil_release": true,
+      "besu_development": true,
+      "besu_release": true,
+      "erigon_development": true,
+      "erigon_release": true,
+      "go-ethereum_trace": true,
+      "nethermind_development": true,
+      "nethermind_release": true,
+      "nimbus-el_development": true,
+      "reth_development": true,
+      "reth_release": true
+    },
+    "exchanges": 528,
+    "exit_code": 0
+  },
+  {
+    "complete": true,
+    "corpus": "forks",
+    "eligible": {
+      "besu_development": true,
+      "besu_release": true,
+      "erigon_development": true,
+      "erigon_release": true,
+      "go-ethereum_trace": true,
+      "nethermind_development": true,
+      "nethermind_release": true,
+      "nimbus-el_development": true,
+      "reth_development": true,
+      "reth_release": true
+    },
+    "exchanges": 920,
+    "exit_code": 0
+  },
+  {
+    "complete": true,
+    "corpus": "fork-followup",
+    "eligible": {
+      "besu_development": true,
+      "besu_release": true,
+      "erigon_development": true,
+      "erigon_release": true,
+      "go-ethereum_trace": true,
+      "nethermind_development": true,
+      "nethermind_release": true,
+      "nimbus-el_development": true,
+      "reth_development": true,
+      "reth_release": true
+    },
+    "exchanges": 240,
+    "exit_code": 0
+  },
+  {
+    "complete": true,
+    "corpus": "precompiles",
+    "eligible": {
+      "anvil_development": true,
+      "anvil_release": true,
+      "besu_development": true,
+      "besu_release": true,
+      "erigon_development": true,
+      "erigon_release": true,
+      "go-ethereum_trace": true,
+      "nethermind_development": true,
+      "nethermind_release": true,
+      "nimbus-el_development": true,
+      "reth_development": true,
+      "reth_release": true
+    },
+    "exchanges": 228,
+    "exit_code": 0
+  },
+  {
+    "complete": true,
+    "corpus": "precompile-values",
+    "eligible": {
+      "anvil_development": true,
+      "anvil_release": true,
+      "besu_development": true,
+      "besu_release": true,
+      "erigon_development": true,
+      "erigon_release": true,
+      "go-ethereum_trace": true,
+      "nethermind_development": true,
+      "nethermind_release": true,
+      "nimbus-el_development": true,
+      "reth_development": true,
+      "reth_release": true
+    },
+    "exchanges": 180,
+    "exit_code": 0
+  },
+  {
+    "complete": true,
+    "corpus": "raw-validation",
+    "eligible": {
+      "anvil_development": true,
+      "anvil_release": true,
+      "besu_development": true,
+      "besu_release": true,
+      "erigon_development": true,
+      "erigon_release": true,
+      "go-ethereum_trace": true,
+      "nethermind_development": true,
+      "nethermind_release": true,
+      "nimbus-el_development": true,
+      "reth_development": true,
+      "reth_release": true
+    },
+    "exchanges": 852,
+    "exit_code": 0
+  },
+  {
+    "complete": true,
+    "corpus": "coverage",
+    "eligible": {
+      "anvil_development": true,
+      "anvil_release": true,
+      "besu_development": true,
+      "besu_release": true,
+      "erigon_development": true,
+      "erigon_release": true,
+      "go-ethereum_trace": true,
+      "nethermind_development": true,
+      "nethermind_release": true,
+      "nimbus-el_development": true,
+      "reth_development": true,
+      "reth_release": true
+    },
+    "exchanges": 288,
+    "exit_code": 0
+  },
+  {
+    "complete": true,
+    "corpus": "fee-policy",
+    "eligible": {
+      "anvil_development": true,
+      "anvil_release": true,
+      "besu_development": true,
+      "besu_release": true,
+      "erigon_development": true,
+      "erigon_release": true,
+      "go-ethereum_trace": true,
+      "nethermind_development": true,
+      "nethermind_release": true,
+      "nimbus-el_development": true,
+      "reth_development": true,
+      "reth_release": true
+    },
+    "exchanges": 9168,
+    "exit_code": 0
+  },
+  {
+    "complete": true,
+    "corpus": "fee-compat",
+    "eligible": {
+      "anvil_development": true,
+      "anvil_release": true,
+      "besu_development": true,
+      "besu_release": true,
+      "erigon_development": true,
+      "erigon_release": true,
+      "go-ethereum_trace": true,
+      "nethermind_development": true,
+      "nethermind_release": true,
+      "nimbus-el_development": true,
+      "reth_development": true,
+      "reth_release": true
+    },
+    "exchanges": 3600,
+    "exit_code": 0
+  },
+  {
+    "complete": true,
+    "corpus": "callmany-isolation",
+    "eligible": {
+      "anvil_development": true,
+      "anvil_release": true,
+      "besu_development": true,
+      "besu_release": true,
+      "erigon_development": true,
+      "erigon_release": true,
+      "go-ethereum_trace": true,
+      "nethermind_development": true,
+      "nethermind_release": true,
+      "nimbus-el_development": true,
+      "reth_development": true,
+      "reth_release": true
+    },
+    "exchanges": 120,
+    "exit_code": 0
+  },
+  {
+    "complete": true,
+    "corpus": "h30",
+    "eligible": {
+      "anvil_development": true,
+      "anvil_release": true,
+      "besu_development": true,
+      "besu_release": true,
+      "erigon_development": true,
+      "erigon_release": true,
+      "go-ethereum_trace": true,
+      "nethermind_development": true,
+      "nethermind_release": true,
+      "nimbus-el_development": true,
+      "reth_development": true,
+      "reth_release": true
+    },
+    "exchanges": 516,
+    "exit_code": 0
+  },
+  {
+    "complete": true,
+    "corpus": "pending",
+    "eligible": {
+      "besu_development": true,
+      "besu_release": true,
+      "erigon_development": true,
+      "erigon_release": true,
+      "go-ethereum_trace": true,
+      "nethermind_development": true,
+      "nethermind_release": true,
+      "nimbus-el_development": true,
+      "reth_development": true,
+      "reth_release": true
+    },
+    "exchanges": 70,
+    "exit_code": 0
+  },
+  {
+    "complete": true,
+    "corpus": "raw-selector",
+    "eligible": {
+      "anvil_development": true,
+      "anvil_release": true,
+      "besu_development": true,
+      "besu_release": true,
+      "erigon_development": true,
+      "erigon_release": true,
+      "go-ethereum_trace": true,
+      "nethermind_development": true,
+      "nethermind_release": true,
+      "nimbus-el_development": true,
+      "reth_development": true,
+      "reth_release": true
+    },
+    "exchanges": 384,
+    "exit_code": 0
+  },
+  {
+    "complete": true,
+    "corpus": "probes-prague",
+    "eligible": {
+      "anvil_development": true,
+      "anvil_release": true,
+      "besu_development": true,
+      "besu_release": true,
+      "erigon_development": true,
+      "erigon_release": true,
+      "go-ethereum_trace": true,
+      "nethermind_development": true,
+      "nethermind_release": true,
+      "nimbus-el_development": true,
+      "reth_development": true,
+      "reth_release": true
+    },
+    "exchanges": 1668,
+    "exit_code": 0
+  },
+  {
+    "complete": true,
+    "corpus": "probes-forks",
+    "eligible": {
+      "besu_development": true,
+      "besu_release": true,
+      "erigon_development": true,
+      "erigon_release": true,
+      "go-ethereum_trace": true,
+      "nethermind_development": true,
+      "nethermind_release": true,
+      "nimbus-el_development": true,
+      "reth_development": true,
+      "reth_release": true
+    },
+    "exchanges": 740,
+    "exit_code": 0
+  },
+  {
+    "complete": true,
+    "corpus": "mined-probes",
+    "eligible": {
+      "anvil_development": true,
+      "anvil_release": true,
+      "besu_development": true,
+      "besu_release": true,
+      "erigon_development": true,
+      "erigon_release": true,
+      "go-ethereum_trace": true,
+      "nethermind_development": true,
+      "nethermind_release": true,
+      "nimbus-el_development": true,
+      "reth_development": true,
+      "reth_release": true
+    },
+    "exchanges": 1068,
+    "exit_code": 0
+  },
+  {
+    "complete": false,
+    "corpus": "reorg-safe",
+    "eligible": {
+      "besu_development": true,
+      "besu_release": true,
+      "erigon_development": true,
+      "erigon_release": true,
+      "go-ethereum_trace": true,
+      "nethermind_development": true,
+      "nethermind_release": true,
+      "nimbus-el_development": false,
+      "reth_development": true,
+      "reth_release": true
+    },
+    "exchanges": 628,
+    "exit_code": 1
+  },
+  {
+    "complete": true,
+    "corpus": "pruned",
+    "eligible": {
+      "besu_development": true,
+      "besu_release": true,
+      "erigon_development": true,
+      "erigon_release": true,
+      "nethermind_development": true,
+      "nethermind_release": true,
+      "reth_development": true,
+      "reth_release": true
+    },
+    "exchanges": 120,
+    "exit_code": 0
+  },
+  {
+    "complete": true,
+    "corpus": "amsterdam",
+    "eligible": {
+      "besu_development": true,
+      "besu_release": true,
+      "erigon_development": true,
+      "erigon_release": true,
+      "go-ethereum_trace": true,
+      "nethermind_development": true,
+      "nethermind_release": true,
+      "nimbus-el_development": true,
+      "reth_development": true,
+      "reth_release": true
+    },
+    "exchanges": 270,
+    "exit_code": 0
+  }
+]

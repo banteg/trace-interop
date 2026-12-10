@@ -14,7 +14,7 @@
         "violated": 6
       },
       "besu_release": {
-        "held": 784,
+        "held": 785,
         "violated": 6
       },
       "erigon_development": {
@@ -22,7 +22,7 @@
         "violated": 0
       },
       "erigon_release": {
-        "held": 812,
+        "held": 814,
         "violated": 0
       },
       "go-ethereum_trace": {
@@ -37,12 +37,16 @@
         "held": 819,
         "violated": 0
       },
+      "nimbus-el_development": {
+        "held": 904,
+        "violated": 0
+      },
       "reth_development": {
         "held": 963,
         "violated": 0
       },
       "reth_release": {
-        "held": 966,
+        "held": 965,
         "violated": 0
       }
     },
@@ -76,11 +80,15 @@
         "violated": 0
       },
       "nethermind_development": {
-        "held": 1442,
+        "held": 1441,
         "violated": 0
       },
       "nethermind_release": {
         "held": 1442,
+        "violated": 0
+      },
+      "nimbus-el_development": {
+        "held": 1602,
         "violated": 0
       },
       "reth_development": {
@@ -106,7 +114,7 @@
         "violated": 0
       },
       "besu_release": {
-        "held": 154,
+        "held": 155,
         "violated": 1
       },
       "erigon_development": {
@@ -114,7 +122,7 @@
         "violated": 0
       },
       "erigon_release": {
-        "held": 155,
+        "held": 157,
         "violated": 0
       },
       "go-ethereum_trace": {
@@ -127,6 +135,10 @@
       },
       "nethermind_release": {
         "held": 153,
+        "violated": 0
+      },
+      "nimbus-el_development": {
+        "held": 164,
         "violated": 0
       },
       "reth_development": {
@@ -175,6 +187,10 @@
         "held": 2384,
         "violated": 0
       },
+      "nimbus-el_development": {
+        "held": 3280,
+        "violated": 0
+      },
       "reth_development": {
         "held": 3251,
         "violated": 0
@@ -221,12 +237,16 @@
         "held": 8,
         "violated": 0
       },
+      "nimbus-el_development": {
+        "held": 6,
+        "violated": 0
+      },
       "reth_development": {
         "held": 8,
         "violated": 0
       },
       "reth_release": {
-        "held": 9,
+        "held": 8,
         "violated": 0
       }
     },
@@ -265,6 +285,10 @@
       },
       "nethermind_release": {
         "held": 14,
+        "violated": 0
+      },
+      "nimbus-el_development": {
+        "held": 13,
         "violated": 0
       },
       "reth_development": {
@@ -310,6 +334,10 @@
         "violated": 0
       },
       "nethermind_release": {
+        "held": 82,
+        "violated": 0
+      },
+      "nimbus-el_development": {
         "held": 82,
         "violated": 0
       },
@@ -359,6 +387,10 @@
         "held": 23,
         "violated": 0
       },
+      "nimbus-el_development": {
+        "held": 23,
+        "violated": 0
+      },
       "reth_development": {
         "held": 23,
         "violated": 0
@@ -403,6 +435,10 @@
       },
       "nethermind_release": {
         "held": 405,
+        "violated": 0
+      },
+      "nimbus-el_development": {
+        "held": 502,
         "violated": 0
       },
       "reth_development": {
@@ -451,12 +487,16 @@
         "held": 75,
         "violated": 0
       },
+      "nimbus-el_development": {
+        "held": 65,
+        "violated": 0
+      },
       "reth_development": {
         "held": 75,
         "violated": 0
       },
       "reth_release": {
-        "held": 70,
+        "held": 75,
         "violated": 0
       }
     },
@@ -495,6 +535,10 @@
       },
       "nethermind_release": {
         "held": 10,
+        "violated": 0
+      },
+      "nimbus-el_development": {
+        "held": 2,
         "violated": 0
       },
       "reth_development": {
@@ -540,6 +584,10 @@
         "violated": 0
       },
       "nethermind_release": {
+        "held": 3,
+        "violated": 0
+      },
+      "nimbus-el_development": {
         "held": 3,
         "violated": 0
       },
@@ -625,7 +673,7 @@
       "detail": "[0] (create) reports gasUsed 18446744073709537321 of 900602 gas",
       "law": "L01",
       "run": "amsterdam",
-      "version": "besu/v26.12-develop-affbd0b/linux-x86_64/openjdk-java-25"
+      "version": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25"
     },
     {
       "cases": [
@@ -636,7 +684,7 @@
       "detail": "[0] [0] (create) reports gasUsed 18446744073709537321 of 900602 gas",
       "law": "L01",
       "run": "amsterdam",
-      "version": "besu/v26.12-develop-affbd0b/linux-x86_64/openjdk-java-25"
+      "version": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25"
     },
     {
       "cases": [
@@ -647,7 +695,7 @@
       "detail": "[0] (create) reports gasUsed 18446744073709539424 of 768105 gas",
       "law": "L01",
       "run": "amsterdam",
-      "version": "besu/v26.12-develop-affbd0b/linux-x86_64/openjdk-java-25"
+      "version": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25"
     },
     {
       "cases": [
@@ -658,7 +706,7 @@
       "detail": "[0] [0] (create) reports gasUsed 18446744073709539424 of 768105 gas",
       "law": "L01",
       "run": "amsterdam",
-      "version": "besu/v26.12-develop-affbd0b/linux-x86_64/openjdk-java-25"
+      "version": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25"
     },
     {
       "cases": [
@@ -669,7 +717,7 @@
       "detail": "[0] (create) reports gasUsed 18446744073709526259 of 1977046 gas; [1, \u2026 1025 deep] (create) reports gasUsed 18446744073709529377 of 1401257 gas",
       "law": "L01",
       "run": "probes-forks",
-      "version": "besu/v26.12-develop-affbd0b/linux-x86_64/openjdk-java-25"
+      "version": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25"
     },
     {
       "cases": [
@@ -680,7 +728,7 @@
       "detail": "[0] (create) reports gasUsed 18446744073709528071 of 1976632 gas",
       "law": "L01",
       "run": "probes-forks",
-      "version": "besu/v26.12-develop-affbd0b/linux-x86_64/openjdk-java-25"
+      "version": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25"
     },
     {
       "cases": [
@@ -770,7 +818,7 @@
       "detail": "list has 8 vs 16 entries",
       "law": "L10",
       "run": "forks",
-      "version": "besu/v26.12-develop-affbd0b/linux-x86_64/openjdk-java-25"
+      "version": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25"
     },
     {
       "cases": [
@@ -783,7 +831,7 @@
       "detail": "[3].action.gas present on one side only",
       "law": "L10",
       "run": "forks",
-      "version": "besu/v26.12-develop-affbd0b/linux-x86_64/openjdk-java-25"
+      "version": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25"
     },
     {
       "cases": [
@@ -796,7 +844,7 @@
       "detail": "[4].action.gas present on one side only",
       "law": "L10",
       "run": "forks",
-      "version": "besu/v26.12-develop-affbd0b/linux-x86_64/openjdk-java-25"
+      "version": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25"
     },
     {
       "cases": [
@@ -811,7 +859,7 @@
       "detail": "record 8, call at 0xc70e083ed6a62ac7edb4cfb179bddcdbe6110531183e00b5b1935a5ac7d2bea7 [], is not the next block record",
       "law": "L10",
       "run": "probes-forks",
-      "version": "besu/v26.12-develop-affbd0b/linux-x86_64/openjdk-java-25"
+      "version": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25"
     },
     {
       "cases": [
@@ -826,7 +874,7 @@
       "detail": "record 2, call at 0xc70e083ed6a62ac7edb4cfb179bddcdbe6110531183e00b5b1935a5ac7d2bea7 [], is not the next block record",
       "law": "L10",
       "run": "probes-forks",
-      "version": "besu/v26.12-develop-affbd0b/linux-x86_64/openjdk-java-25"
+      "version": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25"
     },
     {
       "cases": [

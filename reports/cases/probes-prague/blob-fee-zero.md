@@ -6,17 +6,18 @@
 
 | Build | Returned | Compared with draft | Evidence |
 | --- | --- | --- | --- |
-| [Anvil · 1.10.1 · 7c15a1dd](../../clients/anvil_release.md) | 2 call frames; nonempty output | ✅ Checked cases agree | [Response](../../../evidence/2026-12-05/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-05/eval/probes-prague/manifest.json) |
-| [Anvil · 1.10.2-nightly · ff1ee578](../../clients/anvil_development.md) | 2 call frames; nonempty output | ✅ Checked cases agree | [Response](../../../evidence/2026-12-05/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-05/eval/probes-prague/manifest.json) |
-| [Besu · 26.11.3 · 88978bb4](../../clients/besu_release.md) | 2 call frames; nonempty output | ✅ Checked cases agree | [Response](../../../evidence/2026-12-05/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-05/eval/probes-prague/manifest.json) |
-| [Besu · 26.12-develop · affbd0b3](../../clients/besu_development.md) | 2 call frames; nonempty output | ✅ Checked cases agree | [Response](../../../evidence/2026-12-05/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-05/eval/probes-prague/manifest.json) |
-| [Erigon · 3.8.3 · 0c8ba465](../../clients/erigon_release.md) | 2 call frames; nonempty output | ✅ Checked cases agree | [Response](../../../evidence/2026-12-05/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-05/eval/probes-prague/manifest.json) |
-| [Erigon · 3.10.0-dev · b7164237](../../clients/erigon_development.md) | 2 call frames; nonempty output | ✅ Checked cases agree | [Response](../../../evidence/2026-12-05/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-05/eval/probes-prague/manifest.json) |
-| [Geth · 1.17.12-unstable · 91bc0a94](../../clients/go-ethereum_trace.md) | 2 call frames; nonempty output | ✅ Checked cases agree | [Response](../../../evidence/2026-12-05/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-05/eval/probes-prague/manifest.json) |
-| [Nethermind · 2.3.0 · 8b187c8c](../../clients/nethermind_release.md) | 2 call frames; nonempty output | ✅ Checked cases agree | [Response](../../../evidence/2026-12-05/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-05/eval/probes-prague/manifest.json) |
-| [Nethermind · 2.4.0-preview · 7f868247](../../clients/nethermind_development.md) | 2 call frames; nonempty output | ✅ Checked cases agree | [Response](../../../evidence/2026-12-05/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-05/eval/probes-prague/manifest.json) |
-| [Reth · 2.11.0 · b9abbcc1](../../clients/reth_release.md) | RPC error `-32003` | ⚠️ Differs | [Response](../../../evidence/2026-12-05/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-05/eval/probes-prague/manifest.json) |
-| [Reth · 2.11.0 · e8dbfd2f](../../clients/reth_development.md) | RPC error `-32003` | ⚠️ Differs | [Response](../../../evidence/2026-12-05/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-05/eval/probes-prague/manifest.json) |
+| [Anvil · 1.10.1 · 7c15a1dd](../../clients/anvil_release.md) | 2 call frames; nonempty output | ✅ Checked cases agree | [Response](../../../evidence/2026-12-10/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/probes-prague/manifest.json) |
+| [Anvil · 1.10.2-nightly · ebcdcce9](../../clients/anvil_development.md) | 2 call frames; nonempty output | ✅ Checked cases agree | [Response](../../../evidence/2026-12-10/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/probes-prague/manifest.json) |
+| [Besu · 26.11.3 · 88978bb4](../../clients/besu_release.md) | 2 call frames; nonempty output | ✅ Checked cases agree | [Response](../../../evidence/2026-12-10/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/probes-prague/manifest.json) |
+| [Besu · 26.12-develop · af034515](../../clients/besu_development.md) | 2 call frames; nonempty output | ✅ Checked cases agree | [Response](../../../evidence/2026-12-10/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/probes-prague/manifest.json) |
+| [Erigon · 3.8.3 · 0c8ba465](../../clients/erigon_release.md) | 2 call frames; nonempty output | ✅ Checked cases agree | [Response](../../../evidence/2026-12-10/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/probes-prague/manifest.json) |
+| [Erigon · 3.10.0-dev · 6eb5bc7c](../../clients/erigon_development.md) | 2 call frames; nonempty output | ✅ Checked cases agree | [Response](../../../evidence/2026-12-10/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/probes-prague/manifest.json) |
+| [Geth · 1.17.12-unstable · a136837b](../../clients/go-ethereum_trace.md) | 2 call frames; nonempty output | ✅ Checked cases agree | [Response](../../../evidence/2026-12-10/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/probes-prague/manifest.json) |
+| [Nethermind · 2.3.0 · 8b187c8c](../../clients/nethermind_release.md) | 2 call frames; nonempty output | ✅ Checked cases agree | [Response](../../../evidence/2026-12-10/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/probes-prague/manifest.json) |
+| [Nethermind · 2.4.0-preview · 167b641f](../../clients/nethermind_development.md) | 2 call frames; nonempty output | ✅ Checked cases agree | [Response](../../../evidence/2026-12-10/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/probes-prague/manifest.json) |
+| [Nimbus · 0.4.5 · e2f4acfe](../../clients/nimbus-el_development.md) | 2 call frames; nonempty output | ⚠️ Differs | [Response](../../../evidence/2026-12-10/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/probes-prague/manifest.json) |
+| [Reth · 2.12.1 · 749867fe](../../clients/reth_release.md) | RPC error `-32003` | ⚠️ Differs | [Response](../../../evidence/2026-12-10/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/probes-prague/manifest.json) |
+| [Reth · 2.12.1 · 94cda3c9](../../clients/reth_development.md) | RPC error `-32003` | ⚠️ Differs | [Response](../../../evidence/2026-12-10/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/probes-prague/manifest.json) |
 
 <details><summary>Request and assertion details</summary>
 
@@ -46,11 +47,15 @@
 }
 ```
 
-**Reth · 2.11.0 · e8dbfd2f** (`Reth Version: 2.11.0+e8dbfd2f`)
+**Nimbus · 0.4.5 · e2f4acfe** (`Nimbus/v0.4.5-e2f4acfe/linux-amd64/Nim-2.2.14`)
+
+- [H15](../../decisions/H15.md): An explicit zero maxFeePerBlobGas is accepted, not rejected, and runs with BLOBBASEFEE 0. The factory's CREATE2 child deploys the word it read. Expected {'error': None, 'result': {'code': '0x0000000000000000000000000000000000000000000000000000000000000000'}}; got {'action': {'creationMethod': 'create2', 'from': '0x4e59b44847b379578588920ca78fbf26c0b4956c', 'gas': '0x3b49f', 'init': '0x4a60005260206000f3', 'value': '0x0'}, 'result': {'address': '0xab5f25204fcd3dd3bdd4739b52bdeb75e30ed223', 'code': '0x0000000000000000000000000000000000000000000000000000000000000001', 'gasUsed': '0x1911'}, 'subtraces': 0, 'traceAddress': [0], 'type': 'create'}
+
+**Reth · 2.12.1 · 94cda3c9** (`Reth Version: 2.12.1+94cda3c9`)
 
 - [H15](../../decisions/H15.md): An explicit zero maxFeePerBlobGas is accepted, not rejected, and runs with BLOBBASEFEE 0. The factory's CREATE2 child deploys the word it read. Expected a result; observed rpc_error -32003 max fee per blob gas less than block blob gas fee
 
-**Reth · 2.11.0 · b9abbcc1** (`Reth Version: 2.11.0+b9abbcc1`)
+**Reth · 2.12.1 · 749867fe** (`Reth Version: 2.12.1+749867fe`)
 
 - [H15](../../decisions/H15.md): An explicit zero maxFeePerBlobGas is accepted, not rejected, and runs with BLOBBASEFEE 0. The factory's CREATE2 child deploys the word it read. Expected a result; observed rpc_error -32003 max fee per blob gas less than block blob gas fee
 

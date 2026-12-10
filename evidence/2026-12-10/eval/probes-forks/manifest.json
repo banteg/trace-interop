@@ -1,0 +1,3087 @@
+{
+  "clients": {
+    "besu_development": {
+      "architecture": "amd64",
+      "channel": "development",
+      "client": "besu",
+      "created": "2026-12-10T12:22:01.347644096Z",
+      "digest": "hyperledger/besu@sha256:909e3562cc7ed7f57556fdb57d1d180f11a28c1f0dc836d0c8f558aec3ff0a4b",
+      "image_id": "sha256:09d5a6ff6c68e5138e5a70b32d01c8bace9d6223dd1e601e70dff92334268ac4",
+      "labels": {
+        "org.opencontainers.image.created": "",
+        "org.opencontainers.image.description": "Enterprise Ethereum client",
+        "org.opencontainers.image.licenses": "Apache 2.0",
+        "org.opencontainers.image.revision": "af034515666c69744ad34bdfff7d0adf643ee8b5",
+        "org.opencontainers.image.source": "https://github.com/besu-eth/besu.git",
+        "org.opencontainers.image.title": "Besu",
+        "org.opencontainers.image.url": "https://besu.hyperledger.org/",
+        "org.opencontainers.image.vendor": "Hyperledger",
+        "org.opencontainers.image.version": "develop"
+      },
+      "repository": "https://github.com/besu-eth/besu",
+      "requested": "hyperledger/besu:develop"
+    },
+    "besu_release": {
+      "architecture": "amd64",
+      "channel": "release",
+      "client": "besu",
+      "created": "2026-11-27T11:44:21.807326284Z",
+      "digest": "hyperledger/besu@sha256:7d09df61d7d00e32084af11906125cfc5735a0c8925d503064c54141006a6152",
+      "image_id": "sha256:20b0ca0b583ad8f4ff57bbb4ce1c802bf844b0aa3b709a8cf689d2151d9e0dd2",
+      "labels": {
+        "org.opencontainers.image.created": "",
+        "org.opencontainers.image.description": "Enterprise Ethereum client",
+        "org.opencontainers.image.licenses": "Apache 2.0",
+        "org.opencontainers.image.revision": "88978bb4849f97fc0413636d243bbbe0b90c47f1",
+        "org.opencontainers.image.source": "https://github.com/besu-eth/besu.git",
+        "org.opencontainers.image.title": "Besu",
+        "org.opencontainers.image.url": "https://besu.hyperledger.org/",
+        "org.opencontainers.image.vendor": "Hyperledger",
+        "org.opencontainers.image.version": "26.11.3"
+      },
+      "release": {
+        "published_at": "2026-11-27T11:45:40Z",
+        "tag": "26.11.3",
+        "url": "https://github.com/besu-eth/besu/releases/tag/26.11.3"
+      },
+      "repository": "https://github.com/besu-eth/besu",
+      "requested": "hyperledger/besu:26.11.3"
+    },
+    "erigon_development": {
+      "architecture": "amd64",
+      "channel": "development",
+      "client": "erigon",
+      "created": "2026-12-10T12:45:40.27523179Z",
+      "digest": "erigontech/erigon@sha256:1de7f73c5f759d7514f93cb6af9725b432a888cf6b26aa53884eaf65bdd13ce1",
+      "image_id": "sha256:f712f11e2d5c72c043e7468006b5b4cc60eb18a210a7eaa54bab5e2e09b8e538",
+      "labels": {
+        "org.opencontainers.image.authors": "https://github.com/erigontech/erigon/graphs/contributors",
+        "org.opencontainers.image.base.name": "debian:13-slim",
+        "org.opencontainers.image.created": "2026-12-10T12:43:39Z",
+        "org.opencontainers.image.description": "[docker image built on the last commit id from the main branch] Erigon is an implementation of Ethereum (execution layer with embeddable consensus layer), on the efficiency frontier. Archive Node by default.",
+        "org.opencontainers.image.documentation": "https://docs.erigon.tech/",
+        "org.opencontainers.image.revision": "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8",
+        "org.opencontainers.image.source": "https://github.com/erigontech/erigon",
+        "org.opencontainers.image.url": "https://github.com/erigontech/erigon/blob/refs/heads/main/Dockerfile",
+        "org.opencontainers.image.vcs-ref-short": "6eb5bc7",
+        "org.opencontainers.image.vendor": "erigontech",
+        "org.opencontainers.image.version": "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8"
+      },
+      "repository": "https://github.com/erigontech/erigon",
+      "requested": "erigontech/erigon:main-latest"
+    },
+    "erigon_release": {
+      "architecture": "amd64",
+      "channel": "release",
+      "client": "erigon",
+      "created": "2026-12-02T09:54:05.448558083Z",
+      "digest": "erigontech/erigon@sha256:5db97c21d55efbb0d0c6e76d97cd55d4224b5d66595f8731a3da6ecbb027d6e2",
+      "image_id": "sha256:30c4004b6a0d696273aeeaec64060f6ee21ff8a38b176fcecbcfcf8c3b99ece0",
+      "labels": {
+        "org.opencontainers.image.authors": "https://github.com/erigontech/erigon/graphs/contributors",
+        "org.opencontainers.image.base.name": "debian:12-slim",
+        "org.opencontainers.image.created": "2026-12-02T09:51:36Z",
+        "org.opencontainers.image.description": "Erigon is an implementation of Ethereum (execution layer with embeddable consensus layer), on the efficiency frontier. Archive Node by default.",
+        "org.opencontainers.image.documentation": "https://docs.erigon.tech/",
+        "org.opencontainers.image.revision": "",
+        "org.opencontainers.image.source": "https://github.com/erigontech/erigon",
+        "org.opencontainers.image.url": "https://github.com/erigontech/erigon/tree/release/3.8",
+        "org.opencontainers.image.vcs-ref-short": "",
+        "org.opencontainers.image.vendor": "erigontech",
+        "org.opencontainers.image.version": "v3.8.3"
+      },
+      "release": {
+        "published_at": "2026-12-02T14:32:42Z",
+        "tag": "v3.8.3",
+        "url": "https://github.com/erigontech/erigon/releases/tag/v3.8.3"
+      },
+      "repository": "https://github.com/erigontech/erigon",
+      "requested": "erigontech/erigon:v3.8.3"
+    },
+    "go-ethereum_trace": {
+      "architecture": "amd64",
+      "build": {
+        "base_image": "alpine@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2",
+        "binary_sha256": "15b4f8c891f2a07d17ce7b85d4136f5de528c8ac39006254935f1483f5475b69",
+        "cgo": false,
+        "dockerfile": "FROM alpine@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2\nCOPY geth /usr/local/bin/geth\nENTRYPOINT [\"/usr/local/bin/geth\"]\n",
+        "script_sha256": "aa2e5992d7c7d7d73ac610a103fe915ba20f05c8e84196e1089ed74dbf23c0c4",
+        "toolchain": "go1.26.1"
+      },
+      "client": "go-ethereum",
+      "image_id": "sha256:ae5952da74556bbf0d4d05bd565550973cf2de2fec94adccafeb30193db4186e",
+      "local_image": "trace-interop/geth-source:15b4f8c891f2a07d17ce7b85d4136f5de528c8ac39006254935f1483f5475b69",
+      "requested": "ethereum/go-ethereum:master",
+      "source": {
+        "commit": "a136837b399c6a120d2c36a6d486a33603493ead",
+        "dirty": false,
+        "ref": "refs/heads/master",
+        "repository": "https://github.com/ethereum/go-ethereum",
+        "tree_sha256": "a2d92ad304be5bd5cf2367d199aa9379922d3655fcb2dca7e04ea5f3d37ef370"
+      }
+    },
+    "nethermind_development": {
+      "architecture": "amd64",
+      "channel": "development",
+      "client": "nethermind",
+      "created": "2026-12-10T13:06:24Z",
+      "digest": "nethermindeth/nethermind@sha256:30003561fb6af3d3d04adcb7dcbec10b72fb0615d455cd23e74e5fdb4ad9cf8d",
+      "image_id": "sha256:e8e1752704cb383fbd52fc3079e8ff2c3ce0564b676ee7c439852c0a1cb6f448",
+      "labels": {
+        "org.opencontainers.image.created": "2026-12-10T13:06:24Z",
+        "org.opencontainers.image.description": "A robust execution client for Ethereum node operators.",
+        "org.opencontainers.image.documentation": "https://docs.nethermind.io",
+        "org.opencontainers.image.licenses": "LGPL-3.0-only",
+        "org.opencontainers.image.revision": "167b641fb469d55589d2830b1e15e1a94a9d7e75",
+        "org.opencontainers.image.source": "https://github.com/NethermindEth/nethermind",
+        "org.opencontainers.image.title": "Nethermind",
+        "org.opencontainers.image.url": "https://nethermind.io/nethermind-client",
+        "org.opencontainers.image.vendor": "Demerzel Solutions Limited",
+        "org.opencontainers.image.version": "2.4.0-preview"
+      },
+      "repository": "https://github.com/NethermindEth/nethermind",
+      "requested": "nethermindeth/nethermind:master"
+    },
+    "nethermind_release": {
+      "architecture": "amd64",
+      "channel": "release",
+      "client": "nethermind",
+      "created": "2026-12-01T01:49:21Z",
+      "digest": "nethermind/nethermind@sha256:659265e18d98c0d0acd3876d54d2c5177f5a57b0ab18c8ede66c19a8292bbd6f",
+      "image_id": "sha256:5f6dd5d051292ee23a6d427e9a9a5a2af707a2e67549241269141bd1b3ce3377",
+      "labels": {
+        "org.opencontainers.image.created": "2026-12-01T01:49:21Z",
+        "org.opencontainers.image.description": "A robust execution client for Ethereum node operators.",
+        "org.opencontainers.image.documentation": "https://docs.nethermind.io",
+        "org.opencontainers.image.licenses": "LGPL-3.0-only",
+        "org.opencontainers.image.revision": "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e",
+        "org.opencontainers.image.source": "https://github.com/NethermindEth/nethermind",
+        "org.opencontainers.image.title": "Nethermind",
+        "org.opencontainers.image.url": "https://nethermind.io/nethermind-client",
+        "org.opencontainers.image.vendor": "Demerzel Solutions Limited",
+        "org.opencontainers.image.version": "2.3.0"
+      },
+      "release": {
+        "published_at": "2026-12-02T15:21:33Z",
+        "tag": "2.3.0",
+        "url": "https://github.com/NethermindEth/nethermind/releases/tag/2.3.0"
+      },
+      "repository": "https://github.com/NethermindEth/nethermind",
+      "requested": "nethermind/nethermind:2.3.0"
+    },
+    "nimbus-el_development": {
+      "architecture": "amd64",
+      "channel": "development",
+      "client": "nimbus-el",
+      "created": "2026-12-10T08:53:07.676891412Z",
+      "digest": "statusim/nimbus-eth1@sha256:e3d3076feb46ca706d7b0e214a7728af8a12e8e4150071ccd5a003eda2a5224f",
+      "image_id": "sha256:5fedd3c6bd1dbf382809cf5d3dc46177dd299622fb88c19d83737bacb0e24e15",
+      "labels": {
+        "org.opencontainers.image.created": "2026-12-10T08:19:16.214Z",
+        "org.opencontainers.image.description": "Nimbus: an Ethereum Execution Client for Resource-Restricted Devices",
+        "org.opencontainers.image.licenses": "Apache-2.0",
+        "org.opencontainers.image.revision": "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44",
+        "org.opencontainers.image.source": "https://github.com/status-im/nimbus-eth1",
+        "org.opencontainers.image.title": "nimbus-eth1",
+        "org.opencontainers.image.url": "https://github.com/status-im/nimbus-eth1",
+        "org.opencontainers.image.version": "master"
+      },
+      "repository": "https://github.com/status-im/nimbus-eth1",
+      "requested": "statusim/nimbus-eth1:master"
+    },
+    "reth_development": {
+      "architecture": "amd64",
+      "channel": "development",
+      "client": "reth",
+      "created": "2026-12-10T01:25:19.242527299Z",
+      "digest": "ghcr.io/paradigmxyz/reth@sha256:11d1f115de8010863b2ec42326655189c6c22fd06ff56c9d3f817e49094f20aa",
+      "image_id": "sha256:1b5ca4f99b6e9dff17c5c7d7176f07628cd4d49a3829dddd8feb60da04ca2779",
+      "labels": {
+        "org.opencontainers.image.version": "24.04"
+      },
+      "repository": "https://github.com/paradigmxyz/reth",
+      "requested": "ghcr.io/paradigmxyz/reth:nightly"
+    },
+    "reth_release": {
+      "architecture": "amd64",
+      "channel": "release",
+      "client": "reth",
+      "created": "2026-12-08T09:59:52.764558108Z",
+      "digest": "ghcr.io/paradigmxyz/reth@sha256:196fb068635d1364c58b8a0982ddcb975c6f04a0d74e0c6b47797e1b0e28586c",
+      "image_id": "sha256:1c6d4ab3b1922afbdaabdb19333ed78bad9aef17ee1b03b19b33be667dceb60f",
+      "labels": {
+        "org.opencontainers.image.version": "24.04"
+      },
+      "release": {
+        "published_at": "2026-12-08T11:43:51Z",
+        "tag": "v2.12.1",
+        "url": "https://github.com/paradigmxyz/reth/releases/tag/v2.12.1"
+      },
+      "repository": "https://github.com/paradigmxyz/reth",
+      "requested": "ghcr.io/paradigmxyz/reth:v2.12.1"
+    }
+  },
+  "corpus": "probes-forks",
+  "finished_at": "2026-12-10T14:58:09.281523+00:00",
+  "fixture_manifest_sha256": "4c0ea29d34a1e308c4e196d0aff30e6d3cd234ff5c31ef04b5c8259beee0b6b1",
+  "format": 1,
+  "head": {
+    "baseFeePerGas": "0x7d97fd",
+    "blobGasUsed": "0x20000",
+    "blockAccessListHash": null,
+    "difficulty": "0x0",
+    "excessBlobGas": "0x0",
+    "extraData": "0x",
+    "gasLimit": "0xbebc200",
+    "gasUsed": "0x18d04",
+    "hash": "0xb3ba0330884cb90c46699588aab05619155565a21fecf9b9f9482693556f2316",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004000000000000200000002000000000000000000002000000000000000000000000000800000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000009000000000000000000000000000000000000000800000000000800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000400000",
+    "miner": "0x0000000000000000000000000000000000000000",
+    "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "nonce": "0x0000000000000000",
+    "number": "0x48",
+    "parentBeaconBlockRoot": "0x47c896f5986ec29f58ec60eec56ed176910779e9fc9cf45c3c090126aeb21acd",
+    "parentHash": "0x7964ce394f9773783863d05cf0826d125024c5f5dac03c07d5d7832c551a40de",
+    "receiptsRoot": "0x8242a788eddcd94326c2acb0a6cb547ca411104a65e3c6c5f751ce1c7f14cd15",
+    "requestsHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+    "slotNumber": null,
+    "stateRoot": "0x42da2e489b18e750a877106cd83e76fd16d4234d530e8290eda403582c50aac4",
+    "timestamp": "0x2d0",
+    "transactionsRoot": "0x4a0b6fa744634b80a04463acab0cad7eb4aa563337ed6f95ec3728d7ef745a99",
+    "withdrawalsRoot": "0xe0ab3dbb84deba21eca1dff9c98528bd2f6a427acd3d30f09ca504c7f0ef0a3b"
+  },
+  "hive_binary_sha256": "e9c979fa883464458fc83ec48a4bdd23cf688b9f64fd1f1a956fd46fd9f44c9b",
+  "hive_commit": "43ea47bef5761351e3da7b726050ea80ab362c52",
+  "runner_exit_code": 1,
+  "runner_sha256": "c9df003635913f4dff39307389106e8420e119d4974ae7ce8b51068bb6e19e55",
+  "selected_cases": [
+    {
+      "name": "_control/head",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x48",
+          false
+        ]
+      }
+    },
+    {
+      "name": "_control/latest",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "latest",
+          false
+        ]
+      }
+    },
+    {
+      "name": "_control/version",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "web3_clientVersion",
+        "params": []
+      }
+    },
+    {
+      "name": "many-write-delete-storage",
+      "probes": [
+        {
+          "address": "0x8a700907005c5c3b442322abfb6bec88772ebd11",
+          "expected": {
+            "balance": {
+              "-": "0x0"
+            },
+            "code": {
+              "-": "0x36156008576000ff5b602a60005500"
+            },
+            "nonce": {
+              "-": "0x1"
+            }
+          },
+          "index": 2,
+          "kind": "account",
+          "requirement": "Before Cancun the final item deletes the account created by an earlier item.",
+          "topic": "H26"
+        },
+        {
+          "address": "0x8a700907005c5c3b442322abfb6bec88772ebd11",
+          "index": 2,
+          "kind": "deleted-storage",
+          "requirement": "Account deletion wipes all storage, so the deleted account reports storage {}, although the preceding item wrote slot zero to 42.",
+          "topic": "H26"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x600f80600b6000396000f336156008576000ff5b602a60005500",
+                "from": "0x0c2c51a0990aee1d73c1228de158688341557508",
+                "gas": "0x493e0",
+                "gasPrice": "0x77359400"
+              },
+              [
+                "trace",
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "data": "0x",
+                "from": "0x0c2c51a0990aee1d73c1228de158688341557508",
+                "gas": "0x493e0",
+                "gasPrice": "0x77359400",
+                "to": "0x8a700907005c5c3b442322abfb6bec88772ebd11"
+              },
+              [
+                "trace",
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "data": "0x01",
+                "from": "0x0c2c51a0990aee1d73c1228de158688341557508",
+                "gas": "0x493e0",
+                "gasPrice": "0x77359400",
+                "to": "0x8a700907005c5c3b442322abfb6bec88772ebd11"
+              },
+              [
+                "trace",
+                "stateDiff"
+              ]
+            ]
+          ],
+          "0x37"
+        ]
+      }
+    },
+    {
+      "name": "many-rewrite-delete-storage",
+      "probes": [
+        {
+          "address": "0x8a700907005c5c3b442322abfb6bec88772ebd11",
+          "expected": {
+            "balance": {
+              "-": "0x0"
+            },
+            "code": {
+              "-": "0x3615600d5760076000556000ff5b602a60005500"
+            },
+            "nonce": {
+              "-": "0x1"
+            }
+          },
+          "index": 2,
+          "kind": "account",
+          "requirement": "Before Cancun the final item deletes the account created by an earlier item.",
+          "topic": "H26"
+        },
+        {
+          "address": "0x8a700907005c5c3b442322abfb6bec88772ebd11",
+          "index": 2,
+          "kind": "deleted-storage",
+          "requirement": "Account deletion wipes all storage, so the deleted account reports storage {}, although the preceding item wrote slot zero to 42 and the deleting call rewrote it to 7.",
+          "topic": "H26"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x601480600b6000396000f33615600d5760076000556000ff5b602a60005500",
+                "from": "0x0c2c51a0990aee1d73c1228de158688341557508",
+                "gas": "0x493e0",
+                "gasPrice": "0x77359400"
+              },
+              [
+                "trace",
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "data": "0x",
+                "from": "0x0c2c51a0990aee1d73c1228de158688341557508",
+                "gas": "0x493e0",
+                "gasPrice": "0x77359400",
+                "to": "0x8a700907005c5c3b442322abfb6bec88772ebd11"
+              },
+              [
+                "trace",
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "data": "0x01",
+                "from": "0x0c2c51a0990aee1d73c1228de158688341557508",
+                "gas": "0x493e0",
+                "gasPrice": "0x77359400",
+                "to": "0x8a700907005c5c3b442322abfb6bec88772ebd11"
+              },
+              [
+                "trace",
+                "stateDiff"
+              ]
+            ]
+          ],
+          "0x37"
+        ]
+      }
+    },
+    {
+      "name": "_control/beacon-timestamp-55",
+      "probes": [
+        {
+          "expected": [
+            "0x0000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "kind": "outputs",
+          "requirement": "State at block 55 predates block 56's beacon-root write: the timestamp slot reads zero.",
+          "topic": "H28"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getStorageAt",
+        "params": [
+          "0x000F3df6D732807Ef1319fB7B8bB8522d0Beac02",
+          "0x230",
+          "0x37"
+        ]
+      }
+    },
+    {
+      "name": "_control/beacon-root-55",
+      "probes": [
+        {
+          "expected": [
+            "0x0000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "kind": "outputs",
+          "requirement": "State at block 55 predates block 56's beacon-root write: the root slot reads zero.",
+          "topic": "H28"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getStorageAt",
+        "params": [
+          "0x000F3df6D732807Ef1319fB7B8bB8522d0Beac02",
+          "0x222f",
+          "0x37"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x0000000000000000000000000000000000000000000000000000000000000230",
+      "name": "_control/beacon-timestamp-56",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getStorageAt",
+        "params": [
+          "0x000F3df6D732807Ef1319fB7B8bB8522d0Beac02",
+          "0x230",
+          "0x38"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x83472eda6eb475906aeeb7f09e757ba9f6663b9f6a5bf8611d6306f677f67ebd",
+      "name": "_control/beacon-root-56",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getStorageAt",
+        "params": [
+          "0x000F3df6D732807Ef1319fB7B8bB8522d0Beac02",
+          "0x222f",
+          "0x38"
+        ]
+      }
+    },
+    {
+      "name": "rewards-to",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "block",
+                "value": "0x4563918244f40000"
+              },
+              "blockHash": "0x395e712438dd92dc5d88276418e20a940d2ce71bd6a5c28cc62dab41acdd6436",
+              "blockNumber": 2,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            },
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "block",
+                "value": "0x49b9ca9a69434000"
+              },
+              "blockHash": "0x2cd37cf31e57ceb56e7d009ffda233a84acf52ae9a630ee91600b0f17099d092",
+              "blockNumber": 3,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            },
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "uncle",
+                "value": "0x3cb71f51fc558000"
+              },
+              "blockHash": "0x2cd37cf31e57ceb56e7d009ffda233a84acf52ae9a630ee91600b0f17099d092",
+              "blockNumber": 3,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            },
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "uncle",
+                "value": "0x3cb71f51fc558000"
+              },
+              "blockHash": "0x2cd37cf31e57ceb56e7d009ffda233a84acf52ae9a630ee91600b0f17099d092",
+              "blockNumber": 3,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            },
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "block",
+                "value": "0x478eae0e571ba000"
+              },
+              "blockHash": "0x7056a4af2966270142db7e76b0b51756578858880e2904948e7d2af43d021a65",
+              "blockNumber": 4,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            },
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "uncle",
+                "value": "0x3cb71f51fc558000"
+              },
+              "blockHash": "0x7056a4af2966270142db7e76b0b51756578858880e2904948e7d2af43d021a65",
+              "blockNumber": 4,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            },
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "block",
+                "value": "0x478eae0e571ba000"
+              },
+              "blockHash": "0x0a728c95283c121447117e4783e3f20acb8cc6274b8594e73ccd1537d6f744c7",
+              "blockNumber": 5,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            },
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "uncle",
+                "value": "0x3cb71f51fc558000"
+              },
+              "blockHash": "0x0a728c95283c121447117e4783e3f20acb8cc6274b8594e73ccd1537d6f744c7",
+              "blockNumber": 5,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            }
+          ],
+          "kind": "records",
+          "requirement": "A reward matches toAddress by author, after its block's transactions: block reward, then uncle rewards in ommer order.",
+          "topic": "H23"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_filter",
+        "params": [
+          {
+            "fromBlock": "0x2",
+            "toAddress": [
+              "0x0000000000000000000000000000000000000000"
+            ],
+            "toBlock": "0x5"
+          }
+        ]
+      }
+    },
+    {
+      "name": "rewards-intersection",
+      "probes": [
+        {
+          "depends": {
+            "reason": "The request names the default mode explicitly, so a server that rejects the mode field fails before matching rewards.",
+            "topic": "H03"
+          },
+          "expected": [],
+          "kind": "records",
+          "requirement": "A reward has no from side, so an intersection with a populated fromAddress excludes it.",
+          "topic": "H23"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_filter",
+        "params": [
+          {
+            "fromAddress": [
+              "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f"
+            ],
+            "fromBlock": "0x2",
+            "mode": "intersection",
+            "toAddress": [
+              "0x0000000000000000000000000000000000000000"
+            ],
+            "toBlock": "0x5"
+          }
+        ]
+      }
+    },
+    {
+      "name": "rewards-intersection-default",
+      "probes": [
+        {
+          "expected": [],
+          "kind": "records",
+          "requirement": "A reward has no from side, so an intersection with a populated fromAddress excludes it. Intersection is the default mode.",
+          "topic": "H23"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_filter",
+        "params": [
+          {
+            "fromAddress": [
+              "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f"
+            ],
+            "fromBlock": "0x2",
+            "toAddress": [
+              "0x0000000000000000000000000000000000000000"
+            ],
+            "toBlock": "0x5"
+          }
+        ]
+      }
+    },
+    {
+      "name": "rewards-union",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "callType": "call",
+                "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+                "to": "0x7dcd17433742f4c0ca53122ab541d0ba67fc27df",
+                "value": "0x2"
+              },
+              "blockHash": "0x395e712438dd92dc5d88276418e20a940d2ce71bd6a5c28cc62dab41acdd6436",
+              "blockNumber": 2,
+              "subtraces": 0,
+              "traceAddress": [],
+              "transactionHash": "0x20f1a75baf485b3e05dbcf13ffeb10dfe11fae25e85c994900d918ad7225015e",
+              "transactionPosition": 0,
+              "type": "call"
+            },
+            {
+              "action": {
+                "callType": "call",
+                "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+                "to": "0x4a0f1452281bcec5bd90c3dce6162a5995bfe9df",
+                "value": "0x1"
+              },
+              "blockHash": "0x395e712438dd92dc5d88276418e20a940d2ce71bd6a5c28cc62dab41acdd6436",
+              "blockNumber": 2,
+              "subtraces": 0,
+              "traceAddress": [],
+              "transactionHash": "0x8422e05f9445c7ccabda85615c4ec61664212e8e30a3d45301485bc42e948797",
+              "transactionPosition": 1,
+              "type": "call"
+            },
+            {
+              "action": {
+                "callType": "call",
+                "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+                "to": "0x7dcd17433742f4c0ca53122ab541d0ba67fc27df",
+                "value": "0x2"
+              },
+              "blockHash": "0x395e712438dd92dc5d88276418e20a940d2ce71bd6a5c28cc62dab41acdd6436",
+              "blockNumber": 2,
+              "subtraces": 0,
+              "traceAddress": [],
+              "transactionHash": "0xd88e8a0fc694c17e0275588011931da84242dd1e72da3eb1144a6a8c648a4564",
+              "transactionPosition": 2,
+              "type": "call"
+            },
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "block",
+                "value": "0x4563918244f40000"
+              },
+              "blockHash": "0x395e712438dd92dc5d88276418e20a940d2ce71bd6a5c28cc62dab41acdd6436",
+              "blockNumber": 2,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            },
+            {
+              "action": {
+                "callType": "call",
+                "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+                "to": "0xc7b99a164efd027a93f147376cc7da7c67c6bbe0",
+                "value": "0x1"
+              },
+              "blockHash": "0x2cd37cf31e57ceb56e7d009ffda233a84acf52ae9a630ee91600b0f17099d092",
+              "blockNumber": 3,
+              "subtraces": 0,
+              "traceAddress": [],
+              "transactionHash": "0x93c6066fa11cf4a0f8988644cf740fed9df2ad4a0dadd5aded7a02ecc4be4685",
+              "transactionPosition": 0,
+              "type": "call"
+            },
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "block",
+                "value": "0x49b9ca9a69434000"
+              },
+              "blockHash": "0x2cd37cf31e57ceb56e7d009ffda233a84acf52ae9a630ee91600b0f17099d092",
+              "blockNumber": 3,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            },
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "uncle",
+                "value": "0x3cb71f51fc558000"
+              },
+              "blockHash": "0x2cd37cf31e57ceb56e7d009ffda233a84acf52ae9a630ee91600b0f17099d092",
+              "blockNumber": 3,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            },
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "uncle",
+                "value": "0x3cb71f51fc558000"
+              },
+              "blockHash": "0x2cd37cf31e57ceb56e7d009ffda233a84acf52ae9a630ee91600b0f17099d092",
+              "blockNumber": 3,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            }
+          ],
+          "kind": "records",
+          "requirement": "In union mode a toAddress match by author suffices for a reward; sender roots precede their block's rewards.",
+          "topic": "H23"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_filter",
+        "params": [
+          {
+            "fromAddress": [
+              "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f"
+            ],
+            "fromBlock": "0x2",
+            "mode": "union",
+            "toAddress": [
+              "0x0000000000000000000000000000000000000000"
+            ],
+            "toBlock": "0x3"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sender-skip",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "callType": "call",
+                "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+                "to": "0x7dcd17433742f4c0ca53122ab541d0ba67fc27df",
+                "value": "0x2"
+              },
+              "blockHash": "0x395e712438dd92dc5d88276418e20a940d2ce71bd6a5c28cc62dab41acdd6436",
+              "blockNumber": 2,
+              "subtraces": 0,
+              "traceAddress": [],
+              "transactionHash": "0xd88e8a0fc694c17e0275588011931da84242dd1e72da3eb1144a6a8c648a4564",
+              "transactionPosition": 2,
+              "type": "call"
+            },
+            {
+              "action": {
+                "callType": "call",
+                "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+                "to": "0xc7b99a164efd027a93f147376cc7da7c67c6bbe0",
+                "value": "0x1"
+              },
+              "blockHash": "0x2cd37cf31e57ceb56e7d009ffda233a84acf52ae9a630ee91600b0f17099d092",
+              "blockNumber": 3,
+              "subtraces": 0,
+              "traceAddress": [],
+              "transactionHash": "0x93c6066fa11cf4a0f8988644cf740fed9df2ad4a0dadd5aded7a02ecc4be4685",
+              "transactionPosition": 0,
+              "type": "call"
+            },
+            {
+              "action": {
+                "callType": "call",
+                "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+                "to": "0x7dcd17433742f4c0ca53122ab541d0ba67fc27df",
+                "value": "0x2"
+              },
+              "blockHash": "0x7056a4af2966270142db7e76b0b51756578858880e2904948e7d2af43d021a65",
+              "blockNumber": 4,
+              "subtraces": 0,
+              "traceAddress": [],
+              "transactionHash": "0xc70e083ed6a62ac7edb4cfb179bddcdbe6110531183e00b5b1935a5ac7d2bea7",
+              "transactionPosition": 0,
+              "type": "call"
+            }
+          ],
+          "kind": "records",
+          "requirement": "Filter first, then skip after matching records and take count, across block boundaries.",
+          "topic": "H03"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_filter",
+        "params": [
+          {
+            "after": 2,
+            "count": 3,
+            "fromAddress": [
+              "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f"
+            ],
+            "fromBlock": "0x2",
+            "toBlock": "0x5"
+          }
+        ]
+      }
+    },
+    {
+      "name": "rewards-window",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "block",
+                "value": "0x4563918244f40000"
+              },
+              "blockHash": "0x395e712438dd92dc5d88276418e20a940d2ce71bd6a5c28cc62dab41acdd6436",
+              "blockNumber": 2,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            },
+            {
+              "action": {
+                "callType": "call",
+                "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+                "to": "0xc7b99a164efd027a93f147376cc7da7c67c6bbe0",
+                "value": "0x1"
+              },
+              "blockHash": "0x2cd37cf31e57ceb56e7d009ffda233a84acf52ae9a630ee91600b0f17099d092",
+              "blockNumber": 3,
+              "subtraces": 0,
+              "traceAddress": [],
+              "transactionHash": "0x93c6066fa11cf4a0f8988644cf740fed9df2ad4a0dadd5aded7a02ecc4be4685",
+              "transactionPosition": 0,
+              "type": "call"
+            },
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "block",
+                "value": "0x49b9ca9a69434000"
+              },
+              "blockHash": "0x2cd37cf31e57ceb56e7d009ffda233a84acf52ae9a630ee91600b0f17099d092",
+              "blockNumber": 3,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            },
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "uncle",
+                "value": "0x3cb71f51fc558000"
+              },
+              "blockHash": "0x2cd37cf31e57ceb56e7d009ffda233a84acf52ae9a630ee91600b0f17099d092",
+              "blockNumber": 3,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            },
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "uncle",
+                "value": "0x3cb71f51fc558000"
+              },
+              "blockHash": "0x2cd37cf31e57ceb56e7d009ffda233a84acf52ae9a630ee91600b0f17099d092",
+              "blockNumber": 3,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            }
+          ],
+          "kind": "records",
+          "requirement": "A page over matching records crosses a block boundary and reward records in block, transaction, reward order.",
+          "topic": "H03"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_filter",
+        "params": [
+          {
+            "after": 3,
+            "count": 5,
+            "fromAddress": [
+              "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f"
+            ],
+            "fromBlock": "0x2",
+            "mode": "union",
+            "toAddress": [
+              "0x0000000000000000000000000000000000000000"
+            ],
+            "toBlock": "0x4"
+          }
+        ]
+      }
+    },
+    {
+      "name": "range-reversed",
+      "probes": [
+        {
+          "kind": "error",
+          "recommended": -32602,
+          "requirement": "An explicit fromBlock above toBlock is rejected (-32602 recommended), as eth_getLogs does.",
+          "topic": "H06"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_filter",
+        "params": [
+          {
+            "fromBlock": "0x3",
+            "toBlock": "0x2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "genesis-block",
+      "probes": [
+        {
+          "expected": [],
+          "kind": "records",
+          "requirement": "The genesis block has no transaction or reward records.",
+          "topic": "H05"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_block",
+        "params": [
+          "0x0"
+        ]
+      }
+    },
+    {
+      "name": "genesis-replay",
+      "probes": [
+        {
+          "expected": [],
+          "kind": "records",
+          "requirement": "The genesis block has no transaction or reward records. Block replay returns [].",
+          "topic": "H05"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayBlockTransactions",
+        "params": [
+          "0x0",
+          [
+            "trace"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "genesis-filter",
+      "probes": [
+        {
+          "expected": [],
+          "kind": "records",
+          "requirement": "The genesis block has no transaction or reward records.",
+          "topic": "H05"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_filter",
+        "params": [
+          {
+            "fromBlock": "0x0",
+            "toBlock": "0x0"
+          }
+        ]
+      }
+    },
+    {
+      "name": "genesis-range-rewards",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "block",
+                "value": "0x4563918244f40000"
+              },
+              "blockHash": "0xca7c8aea26c81f9bdb4d4a3e9ededebaa234273e58973c278705573b99ca4c97",
+              "blockNumber": 1,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            },
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "block",
+                "value": "0x4563918244f40000"
+              },
+              "blockHash": "0x395e712438dd92dc5d88276418e20a940d2ce71bd6a5c28cc62dab41acdd6436",
+              "blockNumber": 2,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            }
+          ],
+          "kind": "records",
+          "requirement": "A range from genesis contributes no genesis reward; blocks 1 and 2 contribute their block rewards.",
+          "topic": "H05"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_filter",
+        "params": [
+          {
+            "fromBlock": "0x0",
+            "toAddress": [
+              "0x0000000000000000000000000000000000000000"
+            ],
+            "toBlock": "0x2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "beacon-trace-55",
+      "probes": [
+        {
+          "expected": [
+            "0x"
+          ],
+          "kind": "outputs",
+          "requirement": "trace_call at block 55 reads the beacon root of timestamp 560 only if block 55 stored it.",
+          "topic": "H28"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x0000000000000000000000000000000000000000000000000000000000000230",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x927c0",
+            "gasPrice": "0x77359400",
+            "to": "0x000F3df6D732807Ef1319fB7B8bB8522d0Beac02"
+          },
+          [
+            "trace"
+          ],
+          "0x37"
+        ]
+      }
+    },
+    {
+      "name": "beacon-many-55",
+      "probes": [
+        {
+          "expected": [
+            "0x"
+          ],
+          "kind": "outputs",
+          "requirement": "The first trace_callMany item at block 55 runs on the same post-block state as trace_call.",
+          "topic": "H28"
+        },
+        {
+          "index": 0,
+          "kind": "same-output",
+          "reference": "beacon-trace-55",
+          "requirement": "The one-item trace_callMany output equals trace_call at the same block.",
+          "topic": "H28"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x0000000000000000000000000000000000000000000000000000000000000230",
+                "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+                "gas": "0x927c0",
+                "gasPrice": "0x77359400",
+                "to": "0x000F3df6D732807Ef1319fB7B8bB8522d0Beac02"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          "0x37"
+        ]
+      }
+    },
+    {
+      "name": "beacon-trace-56",
+      "probes": [
+        {
+          "expected": [
+            "0x83472eda6eb475906aeeb7f09e757ba9f6663b9f6a5bf8611d6306f677f67ebd"
+          ],
+          "kind": "outputs",
+          "requirement": "trace_call at block 56 reads the beacon root of timestamp 560 only if block 56 stored it.",
+          "topic": "H28"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x0000000000000000000000000000000000000000000000000000000000000230",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x927c0",
+            "gasPrice": "0x77359400",
+            "to": "0x000F3df6D732807Ef1319fB7B8bB8522d0Beac02"
+          },
+          [
+            "trace"
+          ],
+          "0x38"
+        ]
+      }
+    },
+    {
+      "name": "beacon-many-56",
+      "probes": [
+        {
+          "expected": [
+            "0x83472eda6eb475906aeeb7f09e757ba9f6663b9f6a5bf8611d6306f677f67ebd"
+          ],
+          "kind": "outputs",
+          "requirement": "The first trace_callMany item at block 56 runs on the same post-block state as trace_call.",
+          "topic": "H28"
+        },
+        {
+          "index": 0,
+          "kind": "same-output",
+          "reference": "beacon-trace-56",
+          "requirement": "The one-item trace_callMany output equals trace_call at the same block.",
+          "topic": "H28"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x0000000000000000000000000000000000000000000000000000000000000230",
+                "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+                "gas": "0x927c0",
+                "gasPrice": "0x77359400",
+                "to": "0x000F3df6D732807Ef1319fB7B8bB8522d0Beac02"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          "0x38"
+        ]
+      }
+    },
+    {
+      "name": "filter-null-members",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "callType": "call",
+                "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+                "to": "0x7dcd17433742f4c0ca53122ab541d0ba67fc27df",
+                "value": "0x2"
+              },
+              "blockHash": "0x395e712438dd92dc5d88276418e20a940d2ce71bd6a5c28cc62dab41acdd6436",
+              "blockNumber": 2,
+              "subtraces": 0,
+              "traceAddress": [],
+              "transactionHash": "0x20f1a75baf485b3e05dbcf13ffeb10dfe11fae25e85c994900d918ad7225015e",
+              "transactionPosition": 0,
+              "type": "call"
+            },
+            {
+              "action": {
+                "callType": "call",
+                "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+                "to": "0x4a0f1452281bcec5bd90c3dce6162a5995bfe9df",
+                "value": "0x1"
+              },
+              "blockHash": "0x395e712438dd92dc5d88276418e20a940d2ce71bd6a5c28cc62dab41acdd6436",
+              "blockNumber": 2,
+              "subtraces": 0,
+              "traceAddress": [],
+              "transactionHash": "0x8422e05f9445c7ccabda85615c4ec61664212e8e30a3d45301485bc42e948797",
+              "transactionPosition": 1,
+              "type": "call"
+            },
+            {
+              "action": {
+                "callType": "call",
+                "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+                "to": "0x7dcd17433742f4c0ca53122ab541d0ba67fc27df",
+                "value": "0x2"
+              },
+              "blockHash": "0x395e712438dd92dc5d88276418e20a940d2ce71bd6a5c28cc62dab41acdd6436",
+              "blockNumber": 2,
+              "subtraces": 0,
+              "traceAddress": [],
+              "transactionHash": "0xd88e8a0fc694c17e0275588011931da84242dd1e72da3eb1144a6a8c648a4564",
+              "transactionPosition": 2,
+              "type": "call"
+            },
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "block",
+                "value": "0x4563918244f40000"
+              },
+              "blockHash": "0x395e712438dd92dc5d88276418e20a940d2ce71bd6a5c28cc62dab41acdd6436",
+              "blockNumber": 2,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            },
+            {
+              "action": {
+                "callType": "call",
+                "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+                "to": "0xc7b99a164efd027a93f147376cc7da7c67c6bbe0",
+                "value": "0x1"
+              },
+              "blockHash": "0x2cd37cf31e57ceb56e7d009ffda233a84acf52ae9a630ee91600b0f17099d092",
+              "blockNumber": 3,
+              "subtraces": 0,
+              "traceAddress": [],
+              "transactionHash": "0x93c6066fa11cf4a0f8988644cf740fed9df2ad4a0dadd5aded7a02ecc4be4685",
+              "transactionPosition": 0,
+              "type": "call"
+            },
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "block",
+                "value": "0x49b9ca9a69434000"
+              },
+              "blockHash": "0x2cd37cf31e57ceb56e7d009ffda233a84acf52ae9a630ee91600b0f17099d092",
+              "blockNumber": 3,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            },
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "uncle",
+                "value": "0x3cb71f51fc558000"
+              },
+              "blockHash": "0x2cd37cf31e57ceb56e7d009ffda233a84acf52ae9a630ee91600b0f17099d092",
+              "blockNumber": 3,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            },
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "uncle",
+                "value": "0x3cb71f51fc558000"
+              },
+              "blockHash": "0x2cd37cf31e57ceb56e7d009ffda233a84acf52ae9a630ee91600b0f17099d092",
+              "blockNumber": 3,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            },
+            {
+              "action": {
+                "callType": "call",
+                "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+                "to": "0x7dcd17433742f4c0ca53122ab541d0ba67fc27df",
+                "value": "0x2"
+              },
+              "blockHash": "0x7056a4af2966270142db7e76b0b51756578858880e2904948e7d2af43d021a65",
+              "blockNumber": 4,
+              "subtraces": 0,
+              "traceAddress": [],
+              "transactionHash": "0xc70e083ed6a62ac7edb4cfb179bddcdbe6110531183e00b5b1935a5ac7d2bea7",
+              "transactionPosition": 0,
+              "type": "call"
+            },
+            {
+              "action": {
+                "callType": "call",
+                "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+                "to": "0x654aa64f5fbefb84c270ec74211b81ca8c44a72e",
+                "value": "0x1"
+              },
+              "blockHash": "0x7056a4af2966270142db7e76b0b51756578858880e2904948e7d2af43d021a65",
+              "blockNumber": 4,
+              "subtraces": 0,
+              "traceAddress": [],
+              "transactionHash": "0x56986d49e0794b39fb138c69bfb50002af01cff27e10648c7b1b5ec61efa44ef",
+              "transactionPosition": 1,
+              "type": "call"
+            },
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "block",
+                "value": "0x478eae0e571ba000"
+              },
+              "blockHash": "0x7056a4af2966270142db7e76b0b51756578858880e2904948e7d2af43d021a65",
+              "blockNumber": 4,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            },
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "uncle",
+                "value": "0x3cb71f51fc558000"
+              },
+              "blockHash": "0x7056a4af2966270142db7e76b0b51756578858880e2904948e7d2af43d021a65",
+              "blockNumber": 4,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            },
+            {
+              "action": {
+                "callType": "call",
+                "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+                "to": "0x7dcd17433742f4c0ca53122ab541d0ba67fc27df",
+                "value": "0x2"
+              },
+              "blockHash": "0x0a728c95283c121447117e4783e3f20acb8cc6274b8594e73ccd1537d6f744c7",
+              "blockNumber": 5,
+              "subtraces": 0,
+              "traceAddress": [],
+              "transactionHash": "0xa3c11aae6b85617de77a09ce890b50546f904f8636bd4980ba504232d11486e5",
+              "transactionPosition": 0,
+              "type": "call"
+            },
+            {
+              "action": {
+                "callType": "call",
+                "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+                "to": "0xd803681e487e6ac18053afc5a6cd813c86ec3e4d",
+                "value": "0x1"
+              },
+              "blockHash": "0x0a728c95283c121447117e4783e3f20acb8cc6274b8594e73ccd1537d6f744c7",
+              "blockNumber": 5,
+              "subtraces": 0,
+              "traceAddress": [],
+              "transactionHash": "0xc70350195cb3501cc832a074062ca6f8e4e3e1c93b7fe777ad58a7c7f826f68a",
+              "transactionPosition": 1,
+              "type": "call"
+            },
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "block",
+                "value": "0x478eae0e571ba000"
+              },
+              "blockHash": "0x0a728c95283c121447117e4783e3f20acb8cc6274b8594e73ccd1537d6f744c7",
+              "blockNumber": 5,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            },
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "uncle",
+                "value": "0x3cb71f51fc558000"
+              },
+              "blockHash": "0x0a728c95283c121447117e4783e3f20acb8cc6274b8594e73ccd1537d6f744c7",
+              "blockNumber": 5,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            }
+          ],
+          "kind": "records",
+          "requirement": "Null mode, after, count and address lists are omitted, so blocks 2-5 return every record.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_filter",
+        "params": [
+          {
+            "after": null,
+            "count": null,
+            "fromAddress": null,
+            "fromBlock": "0x2",
+            "mode": null,
+            "toAddress": null,
+            "toBlock": "0x5"
+          }
+        ]
+      }
+    },
+    {
+      "name": "filter-case-variant-member",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "callType": "call",
+                "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+                "to": "0x7dcd17433742f4c0ca53122ab541d0ba67fc27df",
+                "value": "0x2"
+              },
+              "blockHash": "0x395e712438dd92dc5d88276418e20a940d2ce71bd6a5c28cc62dab41acdd6436",
+              "blockNumber": 2,
+              "subtraces": 0,
+              "traceAddress": [],
+              "transactionHash": "0x20f1a75baf485b3e05dbcf13ffeb10dfe11fae25e85c994900d918ad7225015e",
+              "transactionPosition": 0,
+              "type": "call"
+            },
+            {
+              "action": {
+                "callType": "call",
+                "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+                "to": "0x4a0f1452281bcec5bd90c3dce6162a5995bfe9df",
+                "value": "0x1"
+              },
+              "blockHash": "0x395e712438dd92dc5d88276418e20a940d2ce71bd6a5c28cc62dab41acdd6436",
+              "blockNumber": 2,
+              "subtraces": 0,
+              "traceAddress": [],
+              "transactionHash": "0x8422e05f9445c7ccabda85615c4ec61664212e8e30a3d45301485bc42e948797",
+              "transactionPosition": 1,
+              "type": "call"
+            },
+            {
+              "action": {
+                "callType": "call",
+                "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+                "to": "0x7dcd17433742f4c0ca53122ab541d0ba67fc27df",
+                "value": "0x2"
+              },
+              "blockHash": "0x395e712438dd92dc5d88276418e20a940d2ce71bd6a5c28cc62dab41acdd6436",
+              "blockNumber": 2,
+              "subtraces": 0,
+              "traceAddress": [],
+              "transactionHash": "0xd88e8a0fc694c17e0275588011931da84242dd1e72da3eb1144a6a8c648a4564",
+              "transactionPosition": 2,
+              "type": "call"
+            },
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "block",
+                "value": "0x4563918244f40000"
+              },
+              "blockHash": "0x395e712438dd92dc5d88276418e20a940d2ce71bd6a5c28cc62dab41acdd6436",
+              "blockNumber": 2,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            },
+            {
+              "action": {
+                "callType": "call",
+                "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+                "to": "0xc7b99a164efd027a93f147376cc7da7c67c6bbe0",
+                "value": "0x1"
+              },
+              "blockHash": "0x2cd37cf31e57ceb56e7d009ffda233a84acf52ae9a630ee91600b0f17099d092",
+              "blockNumber": 3,
+              "subtraces": 0,
+              "traceAddress": [],
+              "transactionHash": "0x93c6066fa11cf4a0f8988644cf740fed9df2ad4a0dadd5aded7a02ecc4be4685",
+              "transactionPosition": 0,
+              "type": "call"
+            },
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "block",
+                "value": "0x49b9ca9a69434000"
+              },
+              "blockHash": "0x2cd37cf31e57ceb56e7d009ffda233a84acf52ae9a630ee91600b0f17099d092",
+              "blockNumber": 3,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            },
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "uncle",
+                "value": "0x3cb71f51fc558000"
+              },
+              "blockHash": "0x2cd37cf31e57ceb56e7d009ffda233a84acf52ae9a630ee91600b0f17099d092",
+              "blockNumber": 3,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            },
+            {
+              "action": {
+                "author": "0x0000000000000000000000000000000000000000",
+                "rewardType": "uncle",
+                "value": "0x3cb71f51fc558000"
+              },
+              "blockHash": "0x2cd37cf31e57ceb56e7d009ffda233a84acf52ae9a630ee91600b0f17099d092",
+              "blockNumber": 3,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "reward"
+            }
+          ],
+          "kind": "records",
+          "or_rejected": -32602,
+          "requirement": "TOBLOCK takes effect as toBlock, so blocks 2-3 return every record, or the request is rejected (-32602 recommended); never ignored, which would widen the range to the head.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_filter",
+        "params": [
+          {
+            "TOBLOCK": "0x3",
+            "fromBlock": "0x2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "filter-omitted-toBlock",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_filter",
+        "params": [
+          {
+            "fromBlock": "0x2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "filter-null-toBlock",
+      "probes": [
+        {
+          "kind": "same-result",
+          "reference": "filter-omitted-toBlock",
+          "requirement": "A null toBlock is omitted, so it resolves to the same latest head.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_filter",
+        "params": [
+          {
+            "fromBlock": "0x2",
+            "toBlock": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "filter-omitted-fromBlock",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_filter",
+        "params": [
+          {
+            "toBlock": "0x48"
+          }
+        ]
+      }
+    },
+    {
+      "name": "filter-null-fromBlock",
+      "probes": [
+        {
+          "kind": "same-result",
+          "reference": "filter-omitted-fromBlock",
+          "requirement": "A null fromBlock is omitted, so it resolves to the same latest head.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_filter",
+        "params": [
+          {
+            "fromBlock": null,
+            "toBlock": "0x48"
+          }
+        ]
+      }
+    },
+    {
+      "name": "depth-limit",
+      "probes": [
+        {
+          "attempts": [
+            "call",
+            "create"
+          ],
+          "depth": 1024,
+          "kind": "depth",
+          "requirement": "Under the deepest executed frame, at depth 1024, the CALL and CREATE that fail the depth precheck each emit a failed frame with no result and no subtraces.",
+          "topic": "H29"
+        },
+        {
+          "attempts": [
+            "call",
+            "create"
+          ],
+          "depth": 1024,
+          "kind": "depth",
+          "labels": [
+            "Max call depth exceeded",
+            "Max call depth exceeded"
+          ],
+          "requirement": "A CALL or CREATE that fails the depth precheck has error \"Max call depth exceeded\".",
+          "topic": "H09"
+        },
+        {
+          "kind": "gas-bound",
+          "requirement": "No frame of the recursion reports more gasUsed than the gas it was given.",
+          "topic": "H09"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x60296022600039602960006000f060006000600060006000856102005a03f1505000601e80600b6000396000f360006000600060006000306102005a03f1601c57600060006000f0505b00",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x200000",
+            "gasPrice": "0x0"
+          },
+          [
+            "trace"
+          ],
+          "0x3"
+        ]
+      }
+    },
+    {
+      "name": "depth-limit-precompile",
+      "probes": [
+        {
+          "attempts": [
+            "call"
+          ],
+          "depth": 1024,
+          "kind": "depth",
+          "requirement": "Under the deepest executed frame, at depth 1024, the CALL that fails the depth precheck emits a failed frame, and the zero-value call to a precompile that fails the same check emits none.",
+          "topic": "H29"
+        },
+        {
+          "kind": "gas-bound",
+          "requirement": "No frame of the recursion reports more gasUsed than the gas it was given.",
+          "topic": "H09"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x60326022600039603260006000f060006000600060006000856102005a03f1505000602780600b6000396000f360006000600060006000306102005a03f1602557600060006000600060006004610100f1505b00",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x200000",
+            "gasPrice": "0x0"
+          },
+          [
+            "trace"
+          ],
+          "0x3"
+        ]
+      }
+    },
+    {
+      "name": "fork-access-list-before",
+      "probes": [
+        {
+          "kind": "error",
+          "recommended": -32003,
+          "requirement": "The access-list fields at block 31, before Berlin (block 32) name a feature not active at the selected block, so the call is rejected (-32003 recommended).",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "accessList": [
+              {
+                "address": "0x00000000000000000000000000000000000000ee",
+                "storageKeys": []
+              }
+            ],
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "to": "0x00000000000000000000000000000000000000ee"
+          },
+          [
+            "trace"
+          ],
+          "0x1f"
+        ]
+      }
+    },
+    {
+      "name": "fork-access-list-before-eth-call",
+      "probes": [
+        {
+          "control": "eth_call parity control for fork-access-list-before.",
+          "kind": "error",
+          "recommended": -32003,
+          "requirement": "The access-list fields at block 31, before Berlin (block 32) name a feature not active at the selected block, so the call is rejected (-32003 recommended).",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "accessList": [
+              {
+                "address": "0x00000000000000000000000000000000000000ee",
+                "storageKeys": []
+              }
+            ],
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "to": "0x00000000000000000000000000000000000000ee"
+          },
+          "0x1f"
+        ]
+      }
+    },
+    {
+      "name": "fork-access-list-at",
+      "probes": [
+        {
+          "expected": [
+            "0x"
+          ],
+          "kind": "outputs",
+          "requirement": "The access-list fields run at block 32, at Berlin (block 32).",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "accessList": [
+              {
+                "address": "0x00000000000000000000000000000000000000ee",
+                "storageKeys": []
+              }
+            ],
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "to": "0x00000000000000000000000000000000000000ee"
+          },
+          [
+            "trace"
+          ],
+          "0x20"
+        ]
+      }
+    },
+    {
+      "name": "fork-access-list-at-eth-call",
+      "probes": [
+        {
+          "control": "eth_call parity control for fork-access-list-at.",
+          "expected": [
+            "0x"
+          ],
+          "kind": "outputs",
+          "requirement": "The access-list fields run at block 32, at Berlin (block 32).",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "accessList": [
+              {
+                "address": "0x00000000000000000000000000000000000000ee",
+                "storageKeys": []
+              }
+            ],
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "to": "0x00000000000000000000000000000000000000ee"
+          },
+          "0x20"
+        ]
+      }
+    },
+    {
+      "name": "fork-type1-before",
+      "probes": [
+        {
+          "expected": [
+            "0x"
+          ],
+          "kind": "outputs",
+          "requirement": "An explicit type 1 with no access-list fields runs at block 31, before Berlin (block 32): type is not a feature.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "to": "0x00000000000000000000000000000000000000ee",
+            "type": "0x1"
+          },
+          [
+            "trace"
+          ],
+          "0x1f"
+        ]
+      }
+    },
+    {
+      "name": "fork-type1-before-eth-call",
+      "probes": [
+        {
+          "control": "eth_call parity control for fork-type1-before.",
+          "expected": [
+            "0x"
+          ],
+          "kind": "outputs",
+          "requirement": "An explicit type 1 with no access-list fields runs at block 31, before Berlin (block 32): type is not a feature.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "to": "0x00000000000000000000000000000000000000ee",
+            "type": "0x1"
+          },
+          "0x1f"
+        ]
+      }
+    },
+    {
+      "name": "fork-dynamic-fees-before",
+      "probes": [
+        {
+          "kind": "error",
+          "recommended": -32003,
+          "requirement": "The dynamic-fees fields at block 35, before London (block 36) name a feature not active at the selected block, so the call is rejected (-32003 recommended).",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "maxFeePerGas": "0x0",
+            "maxPriorityFeePerGas": "0x0",
+            "to": "0x00000000000000000000000000000000000000ee"
+          },
+          [
+            "trace"
+          ],
+          "0x23"
+        ]
+      }
+    },
+    {
+      "name": "fork-dynamic-fees-before-eth-call",
+      "probes": [
+        {
+          "control": "eth_call parity control for fork-dynamic-fees-before.",
+          "kind": "error",
+          "recommended": -32003,
+          "requirement": "The dynamic-fees fields at block 35, before London (block 36) name a feature not active at the selected block, so the call is rejected (-32003 recommended).",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "maxFeePerGas": "0x0",
+            "maxPriorityFeePerGas": "0x0",
+            "to": "0x00000000000000000000000000000000000000ee"
+          },
+          "0x23"
+        ]
+      }
+    },
+    {
+      "name": "fork-dynamic-fees-at",
+      "probes": [
+        {
+          "expected": [
+            "0x"
+          ],
+          "kind": "outputs",
+          "requirement": "The dynamic-fees fields run at block 36, at London (block 36).",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "maxFeePerGas": "0x0",
+            "maxPriorityFeePerGas": "0x0",
+            "to": "0x00000000000000000000000000000000000000ee"
+          },
+          [
+            "trace"
+          ],
+          "0x24"
+        ]
+      }
+    },
+    {
+      "name": "fork-dynamic-fees-at-eth-call",
+      "probes": [
+        {
+          "control": "eth_call parity control for fork-dynamic-fees-at.",
+          "expected": [
+            "0x"
+          ],
+          "kind": "outputs",
+          "requirement": "The dynamic-fees fields run at block 36, at London (block 36).",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "maxFeePerGas": "0x0",
+            "maxPriorityFeePerGas": "0x0",
+            "to": "0x00000000000000000000000000000000000000ee"
+          },
+          "0x24"
+        ]
+      }
+    },
+    {
+      "name": "fork-type2-before",
+      "probes": [
+        {
+          "expected": [
+            "0x"
+          ],
+          "kind": "outputs",
+          "requirement": "An explicit type 2 with no dynamic-fees fields runs at block 35, before London (block 36): type is not a feature.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "to": "0x00000000000000000000000000000000000000ee",
+            "type": "0x2"
+          },
+          [
+            "trace"
+          ],
+          "0x23"
+        ]
+      }
+    },
+    {
+      "name": "fork-type2-before-eth-call",
+      "probes": [
+        {
+          "control": "eth_call parity control for fork-type2-before.",
+          "expected": [
+            "0x"
+          ],
+          "kind": "outputs",
+          "requirement": "An explicit type 2 with no dynamic-fees fields runs at block 35, before London (block 36): type is not a feature.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "to": "0x00000000000000000000000000000000000000ee",
+            "type": "0x2"
+          },
+          "0x23"
+        ]
+      }
+    },
+    {
+      "name": "fork-blob-before",
+      "probes": [
+        {
+          "kind": "error",
+          "recommended": -32003,
+          "requirement": "The blob fields at block 55, before Cancun (block 56) name a feature not active at the selected block, so the call is rejected (-32003 recommended).",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "blobVersionedHashes": [
+              "0x015a4cab4911426699ed34483de6640cf55a568afc5c5edffdcbd8bcd4452f68"
+            ],
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "maxFeePerGas": "0x0",
+            "maxPriorityFeePerGas": "0x0",
+            "to": "0x00000000000000000000000000000000000000ee"
+          },
+          [
+            "trace"
+          ],
+          "0x37"
+        ]
+      }
+    },
+    {
+      "name": "fork-blob-before-eth-call",
+      "probes": [
+        {
+          "control": "eth_call parity control for fork-blob-before.",
+          "kind": "error",
+          "recommended": -32003,
+          "requirement": "The blob fields at block 55, before Cancun (block 56) name a feature not active at the selected block, so the call is rejected (-32003 recommended).",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "blobVersionedHashes": [
+              "0x015a4cab4911426699ed34483de6640cf55a568afc5c5edffdcbd8bcd4452f68"
+            ],
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "maxFeePerGas": "0x0",
+            "maxPriorityFeePerGas": "0x0",
+            "to": "0x00000000000000000000000000000000000000ee"
+          },
+          "0x37"
+        ]
+      }
+    },
+    {
+      "name": "fork-blob-at",
+      "probes": [
+        {
+          "expected": [
+            "0x"
+          ],
+          "kind": "outputs",
+          "requirement": "The blob fields run at block 56, at Cancun (block 56).",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "blobVersionedHashes": [
+              "0x015a4cab4911426699ed34483de6640cf55a568afc5c5edffdcbd8bcd4452f68"
+            ],
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "maxFeePerGas": "0x0",
+            "maxPriorityFeePerGas": "0x0",
+            "to": "0x00000000000000000000000000000000000000ee"
+          },
+          [
+            "trace"
+          ],
+          "0x38"
+        ]
+      }
+    },
+    {
+      "name": "fork-blob-at-eth-call",
+      "probes": [
+        {
+          "control": "eth_call parity control for fork-blob-at.",
+          "expected": [
+            "0x"
+          ],
+          "kind": "outputs",
+          "requirement": "The blob fields run at block 56, at Cancun (block 56).",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "blobVersionedHashes": [
+              "0x015a4cab4911426699ed34483de6640cf55a568afc5c5edffdcbd8bcd4452f68"
+            ],
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "maxFeePerGas": "0x0",
+            "maxPriorityFeePerGas": "0x0",
+            "to": "0x00000000000000000000000000000000000000ee"
+          },
+          "0x38"
+        ]
+      }
+    },
+    {
+      "name": "fork-type3-before",
+      "probes": [
+        {
+          "expected": [
+            "0x"
+          ],
+          "kind": "outputs",
+          "requirement": "An explicit type 3 with no blob fields runs at block 55, before Cancun (block 56): type is not a feature.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "to": "0x00000000000000000000000000000000000000ee",
+            "type": "0x3"
+          },
+          [
+            "trace"
+          ],
+          "0x37"
+        ]
+      }
+    },
+    {
+      "name": "fork-type3-before-eth-call",
+      "probes": [
+        {
+          "control": "eth_call parity control for fork-type3-before.",
+          "expected": [
+            "0x"
+          ],
+          "kind": "outputs",
+          "requirement": "An explicit type 3 with no blob fields runs at block 55, before Cancun (block 56): type is not a feature.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "to": "0x00000000000000000000000000000000000000ee",
+            "type": "0x3"
+          },
+          "0x37"
+        ]
+      }
+    },
+    {
+      "name": "fork-authorization-before",
+      "probes": [
+        {
+          "kind": "error",
+          "recommended": -32003,
+          "requirement": "The authorization fields at block 59, before Prague (block 60) name a feature not active at the selected block, so the call is rejected (-32003 recommended).",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "authorizationList": [
+              {
+                "address": "0x00000000000000000000000000000000000000ee",
+                "chainId": "0xc72dd9d5e883e",
+                "nonce": "0x0",
+                "r": "0x86af3a52abd32c04ce6704ee2710dab8447f7af79930e97d893a2ec773c02964",
+                "s": "0x4043b2933aefee93438b1a0599d16ee5f806844140a43d4883e5a2f99423862b",
+                "yParity": "0x1"
+              }
+            ],
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "maxFeePerGas": "0x0",
+            "maxPriorityFeePerGas": "0x0",
+            "to": "0x00000000000000000000000000000000000000ee"
+          },
+          [
+            "trace"
+          ],
+          "0x3b"
+        ]
+      }
+    },
+    {
+      "name": "fork-authorization-before-eth-call",
+      "probes": [
+        {
+          "control": "eth_call parity control for fork-authorization-before.",
+          "kind": "error",
+          "recommended": -32003,
+          "requirement": "The authorization fields at block 59, before Prague (block 60) name a feature not active at the selected block, so the call is rejected (-32003 recommended).",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "authorizationList": [
+              {
+                "address": "0x00000000000000000000000000000000000000ee",
+                "chainId": "0xc72dd9d5e883e",
+                "nonce": "0x0",
+                "r": "0x86af3a52abd32c04ce6704ee2710dab8447f7af79930e97d893a2ec773c02964",
+                "s": "0x4043b2933aefee93438b1a0599d16ee5f806844140a43d4883e5a2f99423862b",
+                "yParity": "0x1"
+              }
+            ],
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "maxFeePerGas": "0x0",
+            "maxPriorityFeePerGas": "0x0",
+            "to": "0x00000000000000000000000000000000000000ee"
+          },
+          "0x3b"
+        ]
+      }
+    },
+    {
+      "name": "fork-authorization-at",
+      "probes": [
+        {
+          "expected": [
+            "0x"
+          ],
+          "kind": "outputs",
+          "requirement": "The authorization fields run at block 60, at Prague (block 60).",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "authorizationList": [
+              {
+                "address": "0x00000000000000000000000000000000000000ee",
+                "chainId": "0xc72dd9d5e883e",
+                "nonce": "0x0",
+                "r": "0x86af3a52abd32c04ce6704ee2710dab8447f7af79930e97d893a2ec773c02964",
+                "s": "0x4043b2933aefee93438b1a0599d16ee5f806844140a43d4883e5a2f99423862b",
+                "yParity": "0x1"
+              }
+            ],
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "maxFeePerGas": "0x0",
+            "maxPriorityFeePerGas": "0x0",
+            "to": "0x00000000000000000000000000000000000000ee"
+          },
+          [
+            "trace"
+          ],
+          "0x3c"
+        ]
+      }
+    },
+    {
+      "name": "fork-authorization-at-eth-call",
+      "probes": [
+        {
+          "control": "eth_call parity control for fork-authorization-at.",
+          "expected": [
+            "0x"
+          ],
+          "kind": "outputs",
+          "requirement": "The authorization fields run at block 60, at Prague (block 60).",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "authorizationList": [
+              {
+                "address": "0x00000000000000000000000000000000000000ee",
+                "chainId": "0xc72dd9d5e883e",
+                "nonce": "0x0",
+                "r": "0x86af3a52abd32c04ce6704ee2710dab8447f7af79930e97d893a2ec773c02964",
+                "s": "0x4043b2933aefee93438b1a0599d16ee5f806844140a43d4883e5a2f99423862b",
+                "yParity": "0x1"
+              }
+            ],
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "maxFeePerGas": "0x0",
+            "maxPriorityFeePerGas": "0x0",
+            "to": "0x00000000000000000000000000000000000000ee"
+          },
+          "0x3c"
+        ]
+      }
+    },
+    {
+      "name": "fork-type4-before",
+      "probes": [
+        {
+          "expected": [
+            "0x"
+          ],
+          "kind": "outputs",
+          "requirement": "An explicit type 4 with no authorization fields runs at block 59, before Prague (block 60): type is not a feature.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "to": "0x00000000000000000000000000000000000000ee",
+            "type": "0x4"
+          },
+          [
+            "trace"
+          ],
+          "0x3b"
+        ]
+      }
+    },
+    {
+      "name": "fork-type4-before-eth-call",
+      "probes": [
+        {
+          "control": "eth_call parity control for fork-type4-before.",
+          "expected": [
+            "0x"
+          ],
+          "kind": "outputs",
+          "requirement": "An explicit type 4 with no authorization fields runs at block 59, before Prague (block 60): type is not a feature.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "to": "0x00000000000000000000000000000000000000ee",
+            "type": "0x4"
+          },
+          "0x3b"
+        ]
+      }
+    },
+    {
+      "name": "fork-dynamic-fees-priced-before",
+      "probes": [
+        {
+          "kind": "error",
+          "recommended": -32003,
+          "requirement": "Dynamic fee fields at block 35, before London (block 36), name a feature not active at the selected block, so the call is rejected (-32003 recommended), never run with the fees ignored or reinterpreted.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x3a60005260206000f3",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "maxFeePerGas": "0x77359400",
+            "maxPriorityFeePerGas": "0x3b9aca00"
+          },
+          [
+            "trace"
+          ],
+          "0x23"
+        ]
+      }
+    },
+    {
+      "name": "fork-dynamic-fees-priced-before-eth-call",
+      "probes": [
+        {
+          "control": "eth_call parity control for fork-dynamic-fees-priced-before.",
+          "kind": "error",
+          "recommended": -32003,
+          "requirement": "Dynamic fee fields at block 35, before London (block 36), name a feature not active at the selected block, so the call is rejected (-32003 recommended), never run with the fees ignored or reinterpreted.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "data": "0x3a60005260206000f3",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "maxFeePerGas": "0x77359400",
+            "maxPriorityFeePerGas": "0x3b9aca00"
+          },
+          "0x23"
+        ]
+      }
+    },
+    {
+      "name": "fork-dynamic-fees-priced-at",
+      "probes": [
+        {
+          "expected": [
+            "0x0000000000000000000000000000000000000000000000000000000077359400"
+          ],
+          "kind": "outputs",
+          "requirement": "At London (block 36) the dynamic fees run at GASPRICE 2000000000, min(tip + base fee, cap).",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x3a60005260206000f3",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "maxFeePerGas": "0x77359400",
+            "maxPriorityFeePerGas": "0x3b9aca00"
+          },
+          [
+            "trace"
+          ],
+          "0x24"
+        ]
+      }
+    },
+    {
+      "name": "fork-dynamic-fees-priced-at-eth-call",
+      "probes": [
+        {
+          "control": "eth_call parity control for fork-dynamic-fees-priced-at.",
+          "expected": [
+            "0x0000000000000000000000000000000000000000000000000000000077359400"
+          ],
+          "kind": "outputs",
+          "requirement": "At London (block 36) the dynamic fees run at GASPRICE 2000000000, min(tip + base fee, cap).",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "data": "0x3a60005260206000f3",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "maxFeePerGas": "0x77359400",
+            "maxPriorityFeePerGas": "0x3b9aca00"
+          },
+          "0x24"
+        ]
+      }
+    },
+    {
+      "name": "fork-blob-fee-only-before",
+      "probes": [
+        {
+          "kind": "error",
+          "names": "blob_hashes",
+          "recommended": -32602,
+          "requirement": "A maxFeePerBlobGas without blobVersionedHashes at block 55, before Cancun (block 56) describes no transaction, so the call is rejected for that defect (-32602 recommended), never run with the field ignored. The defect is invalid regardless of state, so it takes precedence over the inactive blob feature.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "maxFeePerBlobGas": "0x1",
+            "maxFeePerGas": "0x0",
+            "maxPriorityFeePerGas": "0x0",
+            "to": "0x00000000000000000000000000000000000000ee"
+          },
+          [
+            "trace"
+          ],
+          "0x37"
+        ]
+      }
+    },
+    {
+      "name": "fork-blob-fee-only-before-eth-call",
+      "probes": [
+        {
+          "control": "eth_call parity control for fork-blob-fee-only-before.",
+          "kind": "error",
+          "names": "blob_hashes",
+          "recommended": -32602,
+          "requirement": "A maxFeePerBlobGas without blobVersionedHashes at block 55, before Cancun (block 56) describes no transaction, so the call is rejected for that defect (-32602 recommended), never run with the field ignored. The defect is invalid regardless of state, so it takes precedence over the inactive blob feature.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "maxFeePerBlobGas": "0x1",
+            "maxFeePerGas": "0x0",
+            "maxPriorityFeePerGas": "0x0",
+            "to": "0x00000000000000000000000000000000000000ee"
+          },
+          "0x37"
+        ]
+      }
+    },
+    {
+      "name": "fork-blob-fee-only-at",
+      "probes": [
+        {
+          "kind": "error",
+          "names": "blob_hashes",
+          "recommended": -32602,
+          "requirement": "A maxFeePerBlobGas without blobVersionedHashes at block 56, at Cancun (block 56) describes no transaction, so the call is rejected for that defect (-32602 recommended), never run with the field ignored.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "maxFeePerBlobGas": "0x1",
+            "maxFeePerGas": "0x0",
+            "maxPriorityFeePerGas": "0x0",
+            "to": "0x00000000000000000000000000000000000000ee"
+          },
+          [
+            "trace"
+          ],
+          "0x38"
+        ]
+      }
+    },
+    {
+      "name": "fork-blob-fee-only-at-eth-call",
+      "probes": [
+        {
+          "control": "eth_call parity control for fork-blob-fee-only-at.",
+          "kind": "error",
+          "names": "blob_hashes",
+          "recommended": -32602,
+          "requirement": "A maxFeePerBlobGas without blobVersionedHashes at block 56, at Cancun (block 56) describes no transaction, so the call is rejected for that defect (-32602 recommended), never run with the field ignored.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "maxFeePerBlobGas": "0x1",
+            "maxFeePerGas": "0x0",
+            "maxPriorityFeePerGas": "0x0",
+            "to": "0x00000000000000000000000000000000000000ee"
+          },
+          "0x38"
+        ]
+      }
+    },
+    {
+      "name": "fork-blob-empty-before",
+      "probes": [
+        {
+          "kind": "error",
+          "names": "blob_hashes",
+          "recommended": -32602,
+          "requirement": "An empty blobVersionedHashes list at block 55, before Cancun (block 56) describes no transaction, so the call is rejected for that defect (-32602 recommended), never run with the field ignored. The defect is invalid regardless of state, so it takes precedence over the inactive blob feature.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "blobVersionedHashes": [],
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "maxFeePerGas": "0x0",
+            "maxPriorityFeePerGas": "0x0",
+            "to": "0x00000000000000000000000000000000000000ee"
+          },
+          [
+            "trace"
+          ],
+          "0x37"
+        ]
+      }
+    },
+    {
+      "name": "fork-blob-empty-before-eth-call",
+      "probes": [
+        {
+          "control": "eth_call parity control for fork-blob-empty-before.",
+          "kind": "error",
+          "names": "blob_hashes",
+          "recommended": -32602,
+          "requirement": "An empty blobVersionedHashes list at block 55, before Cancun (block 56) describes no transaction, so the call is rejected for that defect (-32602 recommended), never run with the field ignored. The defect is invalid regardless of state, so it takes precedence over the inactive blob feature.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "blobVersionedHashes": [],
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "maxFeePerGas": "0x0",
+            "maxPriorityFeePerGas": "0x0",
+            "to": "0x00000000000000000000000000000000000000ee"
+          },
+          "0x37"
+        ]
+      }
+    },
+    {
+      "name": "fork-blob-empty-at",
+      "probes": [
+        {
+          "kind": "error",
+          "names": "blob_hashes",
+          "recommended": -32602,
+          "requirement": "An empty blobVersionedHashes list at block 56, at Cancun (block 56) describes no transaction, so the call is rejected for that defect (-32602 recommended), never run with the field ignored.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "blobVersionedHashes": [],
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "maxFeePerGas": "0x0",
+            "maxPriorityFeePerGas": "0x0",
+            "to": "0x00000000000000000000000000000000000000ee"
+          },
+          [
+            "trace"
+          ],
+          "0x38"
+        ]
+      }
+    },
+    {
+      "name": "fork-blob-empty-at-eth-call",
+      "probes": [
+        {
+          "control": "eth_call parity control for fork-blob-empty-at.",
+          "kind": "error",
+          "names": "blob_hashes",
+          "recommended": -32602,
+          "requirement": "An empty blobVersionedHashes list at block 56, at Cancun (block 56) describes no transaction, so the call is rejected for that defect (-32602 recommended), never run with the field ignored.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "blobVersionedHashes": [],
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "maxFeePerGas": "0x0",
+            "maxPriorityFeePerGas": "0x0",
+            "to": "0x00000000000000000000000000000000000000ee"
+          },
+          "0x38"
+        ]
+      }
+    },
+    {
+      "name": "_reference/block/0x1",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_block",
+        "params": [
+          "0x1"
+        ]
+      },
+      "role": "reference"
+    },
+    {
+      "name": "_reference/block/0x2",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_block",
+        "params": [
+          "0x2"
+        ]
+      },
+      "role": "reference"
+    },
+    {
+      "name": "_reference/block/0x3",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_block",
+        "params": [
+          "0x3"
+        ]
+      },
+      "role": "reference"
+    },
+    {
+      "name": "_reference/block/0x4",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_block",
+        "params": [
+          "0x4"
+        ]
+      },
+      "role": "reference"
+    },
+    {
+      "name": "_reference/block/0x5",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_block",
+        "params": [
+          "0x5"
+        ]
+      },
+      "role": "reference"
+    },
+    {
+      "name": "_reference/block/0x48",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_block",
+        "params": [
+          "0x48"
+        ]
+      },
+      "role": "reference"
+    }
+  ],
+  "source_commit": "ac79f278021b16932737a339b7daecde3f2a99c7",
+  "source_dirty": false,
+  "spec": {
+    "branch": "feat/trace",
+    "commit": "06461c881ee0bddc1d7bbe2776ae091199e9fe32",
+    "fixtures": [
+      "trace_block/trace-block-call-tree",
+      "trace_block/trace-block-rewards",
+      "trace_block/trace-block-unknown",
+      "trace_call/trace-call-amsterdam-state-gas",
+      "trace_call/trace-call-call-tree",
+      "trace_call/trace-call-create",
+      "trace_call/trace-call-create-vm-trace",
+      "trace_call/trace-call-state-diff",
+      "trace_callMany/trace-call-many-selfdestruct-storage",
+      "trace_callMany/trace-call-many-sequence",
+      "trace_filter/trace-filter-block-hash",
+      "trace_filter/trace-filter-page",
+      "trace_filter/trace-filter-range",
+      "trace_filter/trace-filter-to-address",
+      "trace_get/trace-get-child",
+      "trace_get/trace-get-missing-path",
+      "trace_get/trace-get-root",
+      "trace_rawTransaction/trace-raw-transfer",
+      "trace_replayBlockTransactions/trace-replay-block",
+      "trace_replayTransaction/trace-replay-call-tree",
+      "trace_replayTransaction/trace-replay-unknown",
+      "trace_replayTransaction/trace-replay-vm-trace",
+      "trace_transaction/trace-transaction-call-tree",
+      "trace_transaction/trace-transaction-revert",
+      "trace_transaction/trace-transaction-unknown"
+    ],
+    "generated_sha256": "639e4114596ef8e29a70d3ac498b6519d8ecf9da8b8547e6688abbda3ec9e514",
+    "notes_sha256": "083709032391796b8eabf80009278440139ecb63bb85662f5cf8469826f0bcf7",
+    "repository": "https://github.com/banteg/execution-apis"
+  },
+  "started_at": "2026-12-10T14:56:33.823893+00:00"
+}

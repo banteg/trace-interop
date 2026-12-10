@@ -619,6 +619,8 @@
         "probes-prague/field-chain-id",
         "probes-prague/field-chain-id-mismatch",
         "probes-prague/override-state-exclusive",
+        "probes-prague/override-unknown-member",
+        "probes-prague/override-unknown-member-many",
         "probes-prague/field-null-members",
         "probes-prague/field-null-block",
         "probes-prague/callmany-null-block",

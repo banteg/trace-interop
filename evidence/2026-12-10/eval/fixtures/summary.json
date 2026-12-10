@@ -1,0 +1,135 @@
+{
+  "builds": {
+    "besu_development": {
+      "failed": [
+        "trace_block/trace-block-call-tree",
+        "trace_block/trace-block-unknown",
+        "trace_call/trace-call-amsterdam-state-gas",
+        "trace_call/trace-call-call-tree",
+        "trace_call/trace-call-create-vm-trace",
+        "trace_callMany/trace-call-many-sequence",
+        "trace_filter/trace-filter-block-hash",
+        "trace_filter/trace-filter-to-address",
+        "trace_rawTransaction/trace-raw-transfer",
+        "trace_replayBlockTransactions/trace-replay-block",
+        "trace_replayTransaction/trace-replay-call-tree",
+        "trace_replayTransaction/trace-replay-vm-trace",
+        "trace_transaction/trace-transaction-call-tree",
+        "trace_transaction/trace-transaction-revert"
+      ],
+      "passed": 11,
+      "version": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25"
+    },
+    "besu_release": {
+      "failed": [
+        "trace_block/trace-block-call-tree",
+        "trace_block/trace-block-unknown",
+        "trace_call/trace-call-amsterdam-state-gas",
+        "trace_call/trace-call-call-tree",
+        "trace_call/trace-call-create-vm-trace",
+        "trace_callMany/trace-call-many-sequence",
+        "trace_filter/trace-filter-block-hash",
+        "trace_filter/trace-filter-to-address",
+        "trace_rawTransaction/trace-raw-transfer",
+        "trace_replayBlockTransactions/trace-replay-block",
+        "trace_replayTransaction/trace-replay-call-tree",
+        "trace_replayTransaction/trace-replay-vm-trace",
+        "trace_transaction/trace-transaction-call-tree",
+        "trace_transaction/trace-transaction-revert"
+      ],
+      "passed": 11,
+      "version": "besu/v26.11.3/linux-x86_64/openjdk-java-25"
+    },
+    "erigon_development": {
+      "failed": [],
+      "passed": 25,
+      "version": "3.10.0-dev-6eb5bc7c"
+    },
+    "erigon_release": {
+      "failed": [
+        "trace_call/trace-call-amsterdam-state-gas",
+        "trace_rawTransaction/trace-raw-transfer"
+      ],
+      "passed": 23,
+      "version": "3.8.3-0c8ba465"
+    },
+    "go-ethereum_trace": {
+      "failed": [],
+      "passed": 25,
+      "version": "Geth/v1.17.12-unstable-a136837b-2026-12-10/linux-amd64/go1.26.1"
+    },
+    "nethermind_development": {
+      "failed": [
+        "trace_call/trace-call-amsterdam-state-gas",
+        "trace_rawTransaction/trace-raw-transfer"
+      ],
+      "passed": 23,
+      "version": "2.4.0-preview+167b641f"
+    },
+    "nethermind_release": {
+      "failed": [
+        "trace_call/trace-call-amsterdam-state-gas",
+        "trace_callMany/trace-call-many-selfdestruct-storage",
+        "trace_rawTransaction/trace-raw-transfer"
+      ],
+      "passed": 22,
+      "version": "2.3.0+8b187c8c"
+    },
+    "reth_development": {
+      "failed": [
+        "trace_call/trace-call-amsterdam-state-gas",
+        "trace_call/trace-call-create-vm-trace",
+        "trace_rawTransaction/trace-raw-transfer"
+      ],
+      "passed": 22,
+      "version": "Reth Version: 2.12.1+94cda3c9"
+    },
+    "reth_release": {
+      "failed": [
+        "trace_call/trace-call-amsterdam-state-gas",
+        "trace_call/trace-call-create-vm-trace",
+        "trace_rawTransaction/trace-raw-transfer"
+      ],
+      "passed": 22,
+      "version": "Reth Version: 2.12.1+749867fe"
+    }
+  },
+  "fixtures": [
+    "trace_block/trace-block-call-tree",
+    "trace_block/trace-block-rewards",
+    "trace_block/trace-block-unknown",
+    "trace_call/trace-call-amsterdam-state-gas",
+    "trace_call/trace-call-call-tree",
+    "trace_call/trace-call-create",
+    "trace_call/trace-call-create-vm-trace",
+    "trace_call/trace-call-state-diff",
+    "trace_callMany/trace-call-many-selfdestruct-storage",
+    "trace_callMany/trace-call-many-sequence",
+    "trace_filter/trace-filter-block-hash",
+    "trace_filter/trace-filter-page",
+    "trace_filter/trace-filter-range",
+    "trace_filter/trace-filter-to-address",
+    "trace_get/trace-get-child",
+    "trace_get/trace-get-missing-path",
+    "trace_get/trace-get-root",
+    "trace_rawTransaction/trace-raw-transfer",
+    "trace_replayBlockTransactions/trace-replay-block",
+    "trace_replayTransaction/trace-replay-call-tree",
+    "trace_replayTransaction/trace-replay-unknown",
+    "trace_replayTransaction/trace-replay-vm-trace",
+    "trace_transaction/trace-transaction-call-tree",
+    "trace_transaction/trace-transaction-revert",
+    "trace_transaction/trace-transaction-unknown"
+  ],
+  "hive": "3d79c09493e2d22b771bfc5e321d64e652a1a3f4",
+  "limit": "/(testing_|trace_)",
+  "lock_sha256": "2e36e0b36607d8a8776dc9cf54612ce44a08847d5f7b0ccaea7e3398c39602aa",
+  "result": "hive/1796915386-1cce8a54884d3b3d2910a7094ce639be.json",
+  "result_sha256": "fdc930a025e4ae0e5226ea00264cb5c109f6581e53a35491250d8201592098fe",
+  "runner_exit_code": 1,
+  "spec": {
+    "commit": "06461c881ee0bddc1d7bbe2776ae091199e9fe32",
+    "repository": "https://github.com/ethereum/execution-apis"
+  },
+  "suite": "ethereum/rpc-compat"
+}

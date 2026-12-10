@@ -1,0 +1,17 @@
+{
+  "host": "Darwin arm64",
+  "capture_host": "Fedora x86_64",
+  "capture_source": "ac79f278021b16932737a339b7daecde3f2a99c7",
+  "assessment_source": "ac79f278 plus this commit's rules, simulator logging, ledger and data updates",
+  "check": {
+    "command": "bash scripts/check.sh",
+    "exit_code": 0,
+    "tests": 501,
+    "schemas": 9,
+    "generated_reports_stable": true
+  },
+  "report_assessment_sha256": "a4d0cc797eb058794be359936cf88f36104829e64740275a13c75b84294acfba",
+  "files": {
+    "check.log.gz": "e0db3ebe3948dc3cbe805dd1e2061fd9c8f2ac98ee770fbe361d66d738020e63"
+  }
+}

@@ -736,11 +736,22 @@ class OverrideTests(Probe):
         methods = {m['name']: m for m in read(ROOT/'spec/trace-openrpc.json')['methods']}
         case = PRAGUE['override-state-exclusive']
         self.assertTrue(request_errors(case['request'], methods))
-        for name in [n for n in PRAGUE if n.startswith('override-') and n != case['name']]:
+        unknown = [PRAGUE['override-unknown-member'], PRAGUE['override-unknown-member-many']]
+        for name in [n for n in PRAGUE if n.startswith('override-') and PRAGUE[n] not in [case, *unknown]]:
             self.assertEqual(request_errors(PRAGUE[name]['request'], methods), [], name)
         self.assertMatches(case, rejected(-32602, "account has both 'state' and 'stateDiff'"))
         # Nethermind 2.2.2 runs the code override and ignores the conflict.
         self.assertDiffers(case, result({'output': '0x'+f'{42:064x}', 'trace': []}))
+
+    def test_an_unknown_override_member_is_rejected(self):
+        from trace_interop.validation import request_errors
+        methods = {m['name']: m for m in read(ROOT/'spec/trace-openrpc.json')['methods']}
+        for name, ignored in [('override-unknown-member', {'output': '0x', 'trace': []}), ('override-unknown-member-many', [{'output': '0x', 'trace': []}])]:
+            case = PRAGUE[name]
+            self.assertTrue(request_errors(case['request'], methods), name)
+            self.assertMatches(case, rejected(-32602, 'unknown field "stateOverride"'))
+            # Erigon 3.8.3 drops the misspelled wrapper member and traces the call without the override.
+            self.assertDiffers(case, result(ignored))
 
 
 class RawSelectorTests(Probe):

@@ -547,6 +547,12 @@ def prague():
     case(cases, 'override-state-exclusive', 'trace_call',
          [reached, ['trace'], 'latest', {empty_probe: {'code': '0x'+ret42, 'state': {}, 'stateDiff': {}}}],
          probes=[probe('H14', 'error', 'An account override with both state and stateDiff is rejected (-32602 recommended).', recommended=-32602)])
+    # A member that is neither an address nor a wrapper key is an unsupported shape, so the override is never silently dropped.
+    misspelled = {'stateOverride': {empty_probe: {'code': '0x'+ret42}}}
+    for name, method, params in [('override-unknown-member', 'trace_call', [reached, ['trace'], 'latest', misspelled]),
+                                 ('override-unknown-member-many', 'trace_callMany', [[[reached, ['trace']]], 'latest', misspelled])]:
+        case(cases, name, method, params, probes=[
+            probe('H14', 'error', 'An override object with an unknown member is rejected (-32602 recommended).', recommended=-32602)])
     return {'description': 'Programs on the raw-validation chain: vmTrace push, store and code end; precheck failures, collision, reverted and undeployable CREATEs; callMany item isolation; call-object fields; blob fee and nonce handling; positional overrides.',
                 'model_nonce': nonce, 'cases': cases}
 

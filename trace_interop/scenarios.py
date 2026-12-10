@@ -37,11 +37,14 @@ func waitInteropHead(t *hivesim.T,c *hivesim.Client,want string) {
 
 TRANSPORT = r'''package main
 import (
+ "encoding/json"
  "errors"
  "fmt"
  "io"
  "net"
  "net/http"
+ "strings"
+ "github.com/ethereum/hive/hivesim"
 )
 // A response whose status line arrived and whose body then failed records what had arrived, so a capture
 // tells a response the client aborted from one that never began or that the simulator stopped waiting for.
@@ -53,6 +56,12 @@ func readInteropBody(resp *http.Response) ([]byte, error) {
   return nil,fmt.Errorf("response timed out after status %d and %d body bytes %q: %v",resp.StatusCode,len(body),body,err)
  }
  return nil,fmt.Errorf("response aborted after status %d and %d body bytes %q: %v",resp.StatusCode,len(body),body,err)
+}
+// The test log is read back by line, so a body with a line break is logged as one JSON string: all of it is captured.
+func logInteropResponse(t *hivesim.T, resp string) {
+ if !strings.ContainsAny(resp,"\r\n") {t.Log("<< ",resp);return}
+ quoted,_:=json.Marshal(resp)
+ t.Log("<<quoted ",string(quoted))
 }
 '''
 
@@ -199,6 +208,9 @@ def prepare(hive, corpus, name, clients, head_hash):
     text=p.read_text();needle='return io.ReadAll(resp.Body)'
     if text.count(needle)!=1:raise ValueError('pinned Hive response read changed')
     p.write_text(text.replace(needle,'return readInteropBody(resp)'))
+    text=p.read_text();needle='t.Log("<< ", resp)'
+    if text.count(needle)!=1:raise ValueError('pinned Hive response log changed')
+    p.write_text(text.replace(needle,'logInteropResponse(t, resp)'))
     if name in ['reorg','reorg-safe']:
         # A complete scenario is small; case-level selection still needs all phase controls.
         (sim/'tests/reorg.json').write_text(json.dumps(corpus['plan'])+'\n')

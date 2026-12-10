@@ -464,10 +464,11 @@ def parse_exchange(log, expected):
     requests, replies = [], []
     invalid_json = object()
     for line in log.splitlines():
-        match = re.search(r'(>>|<<)\s+(.*)$', line)
+        match = re.search(r'(>>|<<quoted|<<)\s+(.*)$', line)
         if not match:
             continue
-        raw = match[2]
+        # The simulator logs a body with a line break as one JSON string.
+        raw = json.loads(match[2]) if match[1] == '<<quoted' else match[2]
         try:
             value = decode_response(raw)
         except ValueError:

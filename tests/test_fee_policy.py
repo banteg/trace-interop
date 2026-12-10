@@ -201,6 +201,13 @@ class FeePolicyTests(unittest.TestCase):
         reply = '{"jsonrpc":"2.0","id":1,"result":[]}'
         twice = parse_exchange(f'>>  {json.dumps(case["request"])}\n<<  {reply}\n<<  {reply}\n', case['request'])
         self.assertEqual((twice['status'], integrity(twice), inconclusive(twice)), ('invalid_envelope', ['change_needed'], False))
+        # A body with a line break arrives quoted on one line: two envelopes in it are not a JSON-RPC response,
+        # and a response spread over several lines is the response it encodes.
+        logged = lambda body: parse_exchange(f'>>  {json.dumps(case["request"])}\n<<quoted  {json.dumps(body)}\nresponse differs\n', case['request'])
+        joined = logged(reply + '\n' + reply)
+        self.assertEqual((joined['status'], joined['raw_response'], integrity(joined)), ('malformed_json', reply + '\n' + reply, ['change_needed']))
+        self.assertEqual(logged(json.dumps(json.loads(reply), indent=2)), parse_exchange(f'>>  {json.dumps(case["request"])}\n<<  {reply}\n', case['request'])
+                         | {'raw_response': json.dumps(json.loads(reply), indent=2)})
         self.assertEqual(integrity({'status': 'malformed_json', 'raw_response': '{"jsonrpc":"2.0","id":1,"result":[{"output":"0x"'}), ['change_needed'])
         # A client that completes the bundle has no failure to report: the acceptance is another decision's.
         accepted = {'status': 'result', 'response': {'jsonrpc': '2.0', 'id': 1, 'result': [{'output': '0x', 'trace': []}]*2}}

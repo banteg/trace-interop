@@ -152,12 +152,15 @@ def violation(message):
     for kind, pattern in [('fee_fields', r'both gasprice and'),
                           ('blob_hashes', r'(?:missing|without|requires|at least (?:one|1)) blob|blob count'),
                           ('nonce_low', r'nonce too low'), ('nonce_high', r'nonce too high'),
-                          ('chain', r'chain ?id'), ('intrinsic', r'intrinsic gas'),
-                          ('funds', r'insufficient (?:funds|balance)|exceeds account balance'),
+                          ('chain', r'chain ?id'), ('intrinsic', r'intrinsic gas|not enough gas to perform calculation'),
+                          ('funds', r'insufficient (?:funds|balance)|exceeds account balance|not enough cash'),
                           ('priority', r'(?:priority|\btip\b).*(?:fee|cap)'),
                           ('base_fee', r'base ?fee'), ('sender', r'\beoa\b|sender (?:0x[0-9a-f]+ )?has deployed code')]:
         if re.search(pattern, message):
             return kind
+    # Nimbus reports either nonce order with one message that carries both nonces.
+    if (nonces := re.search(r'nonce mismatch\. txnonce=(\d+), accnonce=(\d+)', message)):
+        return 'nonce_low' if int(nonces[1]) < int(nonces[2]) else 'nonce_high'
     return None
 
 

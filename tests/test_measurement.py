@@ -51,6 +51,15 @@ class RuleSafetyTests(unittest.TestCase):
         self.assertEqual([c['status'] for c in checks], ['matches'])
         self.assertIn('(2 or -32003 recommended)', checks[0]['detail'])
 
+    def test_nimbus_rejection_wordings_name_their_violation(self):
+        from trace_interop.rules import violation
+        for message, kind in [('invalid tx: account nonce mismatch. txNonce=9, accNonce=10', 'nonce_low'),
+                              ('invalid tx: account nonce mismatch. txNonce=134, accNonce=133', 'nonce_high'),
+                              ('invalid tx: not enough cash for gas. avail=0, require=42000000000000', 'funds'),
+                              ('invalid tx: not enough cash to send. avail=1000000000000000000, availMinusGas=999923437499900000, require=10000000000000', 'funds'),
+                              ('invalid tx: not enough gas to perform calculation. avail=20999, require=21000', 'intrinsic')]:
+            self.assertEqual(violation(message), kind, message)
+
     def test_eip3607_rejection_wordings_name_the_sender_violation(self):
         from trace_interop.cli import ROOT, read
         cases = {c['name']: c for c in read(ROOT/'fixtures/corpora/raw-validation.json')['cases']}

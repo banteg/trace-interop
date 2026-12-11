@@ -191,6 +191,8 @@ def assess_runs(root, runs, output, decisions, pinned):
         lock_link, evidence_link = link(folder/'manifest.json',root), link(observations_file(folder),output/'clients')
         for client in manifest['clients']:
             eligible, scenario_detail=verify_setup(manifest,context,obs,client,summary.get('launches',[]))
+            if manifest['corpus'] == 'rpc-limits':
+                rule_context = dict(context, cases=cases, _limits=manifest.get('rpc_limits', {}).get(manifest['clients'][client]['client'], {}))
             peers={name:clients.get(client,{}) for name,clients in obs.items()}
             if eligible:
                 laws += [dict(law, run=folder.name, corpus=manifest['corpus'], client=client, version=summary['versions'].get(client, 'unknown'))

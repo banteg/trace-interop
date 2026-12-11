@@ -76,6 +76,8 @@
   "corpora/reorg-safe.json": "2bcaf189d79c2679c45a7285629803c9fdb9fc74050279d6fe63e8c3021139b7",
   "corpora/reorg.json": "8e8641dbb520f47b8ac8d9622eb6816869a1657bed366c64cc347c04149ffe22",
   "corpora/repeat.json": "30cd3ef3f6a587ed14dd498dd825ffeb5142612801c604736807c751f0d5edab",
+  "corpora/rpc-limits.json": "948859335740403d525f92addb017a16ce9e4e4fbabf0eeba45ce49899d677e1",
+  "corpora/vm-edges.json": "b8da5a894a27e4935bd780b5a53e3ae04b2980189ca2de9a887f4a945ec1b6c9",
   "generators/h13_test.go": "ae5da0050252c5ca9a57c04eaa1151b1d0ea5e6a96392eebba650dadfeefe403",
   "generators/mined_probes_test.go": "79d3235436241d8ff4a72584788c5984bac3a8cbefb93c883c3900b9e81e3ea5"
 }

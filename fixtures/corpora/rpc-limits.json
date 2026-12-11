@@ -1,0 +1,137 @@
+{
+  "cases": [
+    {
+      "name": "signed-below",
+      "probes": [
+        {
+          "expected": "0x00000000000000000000000000000000000000000000000000000000001db4fb",
+          "gas": 1999999,
+          "kind": "signed-cap",
+          "requirement": "A signed transaction within the limit executes with its original gas budget. Above the configured cap it is rejected without clamping (-38026 recommended).",
+          "topic": "H13"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_rawTransaction",
+        "params": [
+          "0xf860808477359400831e847f8080895a60005260206000f38718e5bb3abd109fa0a096d0dfe02f0ba1398b176dcd521589dfc87e853dbd9e7372930aedfa4c7dc7a06bd7ab16109128a8aac2818f36f0f3066dd8ca0c5d3f55e1014f577cfe64476b",
+          [
+            "trace"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "signed-at",
+      "probes": [
+        {
+          "expected": "0x00000000000000000000000000000000000000000000000000000000001db4fc",
+          "gas": 2000000,
+          "kind": "signed-cap",
+          "requirement": "A signed transaction within the limit executes with its original gas budget. Above the configured cap it is rejected without clamping (-38026 recommended).",
+          "topic": "H13"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_rawTransaction",
+        "params": [
+          "0xf860808477359400831e84808080895a60005260206000f38718e5bb3abd109fa0212d8e9797f30890762ce167d58a91f0b287215a363b2c73e8dde617fc468106a0103b79d848a06bad7efb96587f80deec386aab7f8efa01dc1d75f3062ca80b60",
+          [
+            "trace"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "signed-above",
+      "probes": [
+        {
+          "expected": "0x00000000000000000000000000000000000000000000000000000000001db4fd",
+          "gas": 2000001,
+          "kind": "signed-cap",
+          "requirement": "A signed transaction within the limit executes with its original gas budget. Above the configured cap it is rejected without clamping (-38026 recommended).",
+          "topic": "H13"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_rawTransaction",
+        "params": [
+          "0xf860808477359400831e84818080895a60005260206000f38718e5bb3abd109fa0f8b8e51ef1717d839f4c20db057b81185a55d9a7e7d14737b0fa03b460b40feea03d0d8379310b29530100ec694a8d15163a765830ff3e5f583f57c627c435147e",
+          [
+            "trace"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "response-small",
+      "probes": [
+        {
+          "code": "0x611000604060003900",
+          "kind": "response-size",
+          "requirement": "A complete CODECOPY trace contains the exact destination and a final STOP. An enforced response limit requires an explicit error or an abort after output begins.",
+          "size": 4096,
+          "topic": "H25"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x611000604060003900",
+            "gas": "0x1e8480"
+          },
+          [
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "late_failure": "The CODECOPY delta alone exceeds a one MiB response budget.",
+      "name": "response-large",
+      "probes": [
+        {
+          "code": "0x62081000604060003900",
+          "kind": "response-size",
+          "requirement": "A complete CODECOPY trace contains the exact destination and a final STOP. An enforced response limit requires an explicit error or an abort after output begins.",
+          "size": 528384,
+          "topic": "H25"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x62081000604060003900",
+            "gas": "0x1e8480"
+          },
+          [
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    }
+  ],
+  "rpc_limits": {
+    "nethermind": {
+      "gas": 2000000
+    },
+    "reth": {
+      "gas": 2000000,
+      "response_mib": 1
+    }
+  }
+}

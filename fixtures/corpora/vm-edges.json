@@ -1,0 +1,820 @@
+{
+  "cases": [
+    {
+      "name": "call-window-0",
+      "probes": [
+        {
+          "following": null,
+          "kind": "call-window",
+          "mem": [
+            null
+          ],
+          "output": "0xaabbccdd",
+          "pc": 28,
+          "requirement": "The call reports only its own output window or the exact copied prefix. The next operation has independent memory effects and the caller returns the preserved tail.",
+          "topic": "H20"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x602a60005263aabbccdd6020526000603c6001601f6000600461c350f1506004603cf3",
+            "gas": "0xf4240"
+          },
+          [
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "call-window-0-mstore8",
+      "probes": [
+        {
+          "following": {
+            "data": "0x55",
+            "off": 1
+          },
+          "kind": "call-window",
+          "mem": [
+            null
+          ],
+          "output": "0xaabbccdd",
+          "pc": 30,
+          "requirement": "The call reports only its own output window or the exact copied prefix. The next operation has independent memory effects and the caller returns the preserved tail.",
+          "topic": "H20"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x602a60005263aabbccdd60205260556000603c6001601f6000600461c350f1536004603cf3",
+            "gas": "0xf4240"
+          },
+          [
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "call-window-1",
+      "probes": [
+        {
+          "following": null,
+          "kind": "call-window",
+          "mem": [
+            {
+              "data": "0x2a",
+              "off": 60
+            }
+          ],
+          "output": "0x2abbccdd",
+          "pc": 28,
+          "requirement": "The call reports only its own output window or the exact copied prefix. The next operation has independent memory effects and the caller returns the preserved tail.",
+          "topic": "H20"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x602a60005263aabbccdd6020526001603c6001601f6000600461c350f1506004603cf3",
+            "gas": "0xf4240"
+          },
+          [
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "call-window-1-mstore8",
+      "probes": [
+        {
+          "following": {
+            "data": "0x55",
+            "off": 1
+          },
+          "kind": "call-window",
+          "mem": [
+            {
+              "data": "0x2a",
+              "off": 60
+            }
+          ],
+          "output": "0x2abbccdd",
+          "pc": 30,
+          "requirement": "The call reports only its own output window or the exact copied prefix. The next operation has independent memory effects and the caller returns the preserved tail.",
+          "topic": "H20"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x602a60005263aabbccdd60205260556001603c6001601f6000600461c350f1536004603cf3",
+            "gas": "0xf4240"
+          },
+          [
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "call-window-4",
+      "probes": [
+        {
+          "following": null,
+          "kind": "call-window",
+          "mem": [
+            {
+              "data": "0x2abbccdd",
+              "off": 60
+            },
+            {
+              "data": "0x2a",
+              "off": 60
+            }
+          ],
+          "output": "0x2abbccdd",
+          "pc": 28,
+          "requirement": "The call reports only its own output window or the exact copied prefix. The next operation has independent memory effects and the caller returns the preserved tail.",
+          "topic": "H20"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x602a60005263aabbccdd6020526004603c6001601f6000600461c350f1506004603cf3",
+            "gas": "0xf4240"
+          },
+          [
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "call-window-4-mstore8",
+      "probes": [
+        {
+          "following": {
+            "data": "0x55",
+            "off": 1
+          },
+          "kind": "call-window",
+          "mem": [
+            {
+              "data": "0x2abbccdd",
+              "off": 60
+            },
+            {
+              "data": "0x2a",
+              "off": 60
+            }
+          ],
+          "output": "0x2abbccdd",
+          "pc": 30,
+          "requirement": "The call reports only its own output window or the exact copied prefix. The next operation has independent memory effects and the caller returns the preserved tail.",
+          "topic": "H20"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x602a60005263aabbccdd60205260556004603c6001601f6000600461c350f1536004603cf3",
+            "gas": "0xf4240"
+          },
+          [
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "delegatecall-window-0",
+      "probes": [
+        {
+          "following": null,
+          "kind": "call-window",
+          "mem": [
+            null
+          ],
+          "output": "0xaabbccdd",
+          "pc": 26,
+          "requirement": "The call reports only its own output window or the exact copied prefix. The next operation has independent memory effects and the caller returns the preserved tail.",
+          "topic": "H20"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x602a60005263aabbccdd6020526000603c6001601f600461c350f4506004603cf3",
+            "gas": "0xf4240"
+          },
+          [
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "delegatecall-window-0-mstore8",
+      "probes": [
+        {
+          "following": {
+            "data": "0x55",
+            "off": 1
+          },
+          "kind": "call-window",
+          "mem": [
+            null
+          ],
+          "output": "0xaabbccdd",
+          "pc": 28,
+          "requirement": "The call reports only its own output window or the exact copied prefix. The next operation has independent memory effects and the caller returns the preserved tail.",
+          "topic": "H20"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x602a60005263aabbccdd60205260556000603c6001601f600461c350f4536004603cf3",
+            "gas": "0xf4240"
+          },
+          [
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "delegatecall-window-1",
+      "probes": [
+        {
+          "following": null,
+          "kind": "call-window",
+          "mem": [
+            {
+              "data": "0x2a",
+              "off": 60
+            }
+          ],
+          "output": "0x2abbccdd",
+          "pc": 26,
+          "requirement": "The call reports only its own output window or the exact copied prefix. The next operation has independent memory effects and the caller returns the preserved tail.",
+          "topic": "H20"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x602a60005263aabbccdd6020526001603c6001601f600461c350f4506004603cf3",
+            "gas": "0xf4240"
+          },
+          [
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "delegatecall-window-1-mstore8",
+      "probes": [
+        {
+          "following": {
+            "data": "0x55",
+            "off": 1
+          },
+          "kind": "call-window",
+          "mem": [
+            {
+              "data": "0x2a",
+              "off": 60
+            }
+          ],
+          "output": "0x2abbccdd",
+          "pc": 28,
+          "requirement": "The call reports only its own output window or the exact copied prefix. The next operation has independent memory effects and the caller returns the preserved tail.",
+          "topic": "H20"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x602a60005263aabbccdd60205260556001603c6001601f600461c350f4536004603cf3",
+            "gas": "0xf4240"
+          },
+          [
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "delegatecall-window-4",
+      "probes": [
+        {
+          "following": null,
+          "kind": "call-window",
+          "mem": [
+            {
+              "data": "0x2abbccdd",
+              "off": 60
+            },
+            {
+              "data": "0x2a",
+              "off": 60
+            }
+          ],
+          "output": "0x2abbccdd",
+          "pc": 26,
+          "requirement": "The call reports only its own output window or the exact copied prefix. The next operation has independent memory effects and the caller returns the preserved tail.",
+          "topic": "H20"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x602a60005263aabbccdd6020526004603c6001601f600461c350f4506004603cf3",
+            "gas": "0xf4240"
+          },
+          [
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "delegatecall-window-4-mstore8",
+      "probes": [
+        {
+          "following": {
+            "data": "0x55",
+            "off": 1
+          },
+          "kind": "call-window",
+          "mem": [
+            {
+              "data": "0x2abbccdd",
+              "off": 60
+            },
+            {
+              "data": "0x2a",
+              "off": 60
+            }
+          ],
+          "output": "0x2abbccdd",
+          "pc": 28,
+          "requirement": "The call reports only its own output window or the exact copied prefix. The next operation has independent memory effects and the caller returns the preserved tail.",
+          "topic": "H20"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x602a60005263aabbccdd60205260556004603c6001601f600461c350f4536004603cf3",
+            "gas": "0xf4240"
+          },
+          [
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "zero-mcopy",
+      "probes": [
+        {
+          "following": null,
+          "kind": "call-window",
+          "mem": [
+            {
+              "data": "0x2a",
+              "off": 60
+            }
+          ],
+          "output": "0x2abbccdd",
+          "pc": 32,
+          "requirement": "The call reports only its own output window or the exact copied prefix. The next operation has independent memory effects and the caller returns the preserved tail.",
+          "topic": "H20"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x602a60005263aabbccdd602052600060006001603c6001601f6000600461c350f15e6004603cf3",
+            "gas": "0xf4240"
+          },
+          [
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "zero-calldatacopy",
+      "probes": [
+        {
+          "following": null,
+          "kind": "call-window",
+          "mem": [
+            {
+              "data": "0x2a",
+              "off": 60
+            }
+          ],
+          "output": "0x2abbccdd",
+          "pc": 32,
+          "requirement": "The call reports only its own output window or the exact copied prefix. The next operation has independent memory effects and the caller returns the preserved tail.",
+          "topic": "H20"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x602a60005263aabbccdd602052600060006001603c6001601f6000600461c350f1376004603cf3",
+            "gas": "0xf4240"
+          },
+          [
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "zero-codecopy",
+      "probes": [
+        {
+          "following": null,
+          "kind": "call-window",
+          "mem": [
+            {
+              "data": "0x2a",
+              "off": 60
+            }
+          ],
+          "output": "0x2abbccdd",
+          "pc": 32,
+          "requirement": "The call reports only its own output window or the exact copied prefix. The next operation has independent memory effects and the caller returns the preserved tail.",
+          "topic": "H20"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x602a60005263aabbccdd602052600060006001603c6001601f6000600461c350f1396004603cf3",
+            "gas": "0xf4240"
+          },
+          [
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "zero-extcodecopy",
+      "probes": [
+        {
+          "following": null,
+          "kind": "call-window",
+          "mem": [
+            {
+              "data": "0x2a",
+              "off": 60
+            }
+          ],
+          "output": "0x2abbccdd",
+          "pc": 34,
+          "requirement": "The call reports only its own output window or the exact copied prefix. The next operation has independent memory effects and the caller returns the preserved tail.",
+          "topic": "H20"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x602a60005263aabbccdd6020526000600060006001603c6001601f6000600461c350f13c6004603cf3",
+            "gas": "0xf4240"
+          },
+          [
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "zero-returndatacopy",
+      "probes": [
+        {
+          "following": null,
+          "kind": "call-window",
+          "mem": [
+            {
+              "data": "0x2a",
+              "off": 60
+            }
+          ],
+          "output": "0x2abbccdd",
+          "pc": 32,
+          "requirement": "The call reports only its own output window or the exact copied prefix. The next operation has independent memory effects and the caller returns the preserved tail.",
+          "topic": "H20"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x602a60005263aabbccdd602052600060006001603c6001601f6000600461c350f13e6004603cf3",
+            "gas": "0xf4240"
+          },
+          [
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "empty-account",
+      "probes": [
+        {
+          "following": null,
+          "kind": "call-window",
+          "mem": [
+            {
+              "data": "0xaabbccdd",
+              "off": 60
+            },
+            null
+          ],
+          "output": "0xaabbccdd",
+          "pc": 29,
+          "requirement": "The call reports only its own output window or the exact copied prefix. The next operation has independent memory effects and the caller returns the preserved tail.",
+          "topic": "H20"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x602a60005263aabbccdd6020526004603c6001601f600061feed61c350f1506004603cf3",
+            "gas": "0xf4240"
+          },
+          [
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "funded-eoa",
+      "probes": [
+        {
+          "following": null,
+          "kind": "call-window",
+          "mem": [
+            {
+              "data": "0xaabbccdd",
+              "off": 60
+            },
+            null
+          ],
+          "output": "0xaabbccdd",
+          "pc": 47,
+          "requirement": "The call reports only its own output window or the exact copied prefix. The next operation has independent memory effects and the caller returns the preserved tail.",
+          "topic": "H20"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x602a60005263aabbccdd6020526004603c6001601f60007384e75c28348fb86acea1a93a39426d7d60f4cc4661c350f1506004603cf3",
+            "gas": "0xf4240"
+          },
+          [
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "repeat-invalid",
+      "probes": [
+        {
+          "child": "0xfe",
+          "cost": 10100,
+          "kind": "failed-children",
+          "pc": 45,
+          "requirement": "Both calls at the same pc retain separate empty child traces, the forwarded gas charge and the parent continuation.",
+          "stop": 56,
+          "topic": "H20"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x6b600180600b6000396000f3fe600052600c60146000f060005260025b60006000600060006000600051612710f1506001900380601c575000",
+            "gas": "0xf4240"
+          },
+          [
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "repeat-underflow",
+      "probes": [
+        {
+          "child": "0x01",
+          "cost": 10100,
+          "kind": "failed-children",
+          "pc": 45,
+          "requirement": "Both calls at the same pc retain separate empty child traces, the forwarded gas charge and the parent continuation.",
+          "stop": 56,
+          "topic": "H20"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x6b600180600b6000396000f301600052600c60146000f060005260025b60006000600060006000600051612710f1506001900380601c575000",
+            "gas": "0xf4240"
+          },
+          [
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "root-bn254",
+      "probes": [
+        {
+          "kind": "precompile-halt",
+          "requirement": "An exceptional root precompile halt returns empty output, with no revertReason or success result.",
+          "topic": "H09"
+        },
+        {
+          "kind": "empty-vm",
+          "requirement": "A root precompile has empty code and no VM instructions even on failure.",
+          "topic": "H20"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x000000000000000000000000000000000000000000000000000000000000002a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "gas": "0xf4240",
+            "to": "0x0000000000000000000000000000000000000006"
+          },
+          [
+            "trace",
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "root-bls",
+      "probes": [
+        {
+          "kind": "precompile-halt",
+          "requirement": "An exceptional root precompile halt returns empty output, with no revertReason or success result.",
+          "topic": "H09"
+        },
+        {
+          "kind": "empty-vm",
+          "requirement": "A root precompile has empty code and no VM instructions even on failure.",
+          "topic": "H20"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x01",
+            "gas": "0xf4240",
+            "to": "0x000000000000000000000000000000000000000b"
+          },
+          [
+            "trace",
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "signed-gaslimit",
+      "probes": [
+        {
+          "expected": [
+            "0x0000000000000000000000000000000000000000000000000000000005f5e100"
+          ],
+          "kind": "outputs",
+          "requirement": "GASLIMIT in a signed simulation reads the selected block gas limit, independent of the transaction budget.",
+          "topic": "H15"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_rawTransaction",
+        "params": [
+          "0xf86080847735940083030d408080894560005260206000f38718e5bb3abd109fa0b2a755dda3369d2af6dca1e2482cd61ff398b2333778857e30d7a876afcf2b5da0660680c8b9ee537e77bf76c677156a9f53d4ffb9a63e22f6c49b1a6ed441bcd8",
+          [
+            "trace"
+          ]
+        ]
+      }
+    }
+  ]
+}

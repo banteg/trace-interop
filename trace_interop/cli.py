@@ -19,7 +19,8 @@ CHAINS = {'initial': 'initial', 'a': 'a', 'repeat': 'a', 'fixed': 'a',
           'forks': 'forks', 'fork-followup': 'forks', 'boundary-repeat': 'forks',
           'reorg': 'a', 'reorg-safe': 'a', 'pruned': 'a', 'precompiles': 'a', 'precompile-values': 'a', 'raw-validation': 'raw-validation', 'coverage': 'raw-validation', 'fee-policy': 'raw-validation', 'fee-compat': 'raw-validation', 'callmany-isolation': 'a', 'h30': 'a', 'raw-selector': 'a',
           'probes-prague': 'raw-validation', 'probes-forks': 'forks',
-          'mined-probes': 'mined-probes', 'pending': 'a', 'amsterdam': 'spec'}
+          'mined-probes': 'mined-probes', 'pending': 'a', 'amsterdam': 'spec',
+          'vm-edges': 'a', 'rpc-limits': 'a'}
 # Corpora whose setup exists only as a Hive scenario adapter (Engine API reorgs, pruning).
 HIVE_SCENARIOS = {'reorg', 'reorg-safe', 'pruned', 'pending'}
 from .versions import NAMES
@@ -394,6 +395,8 @@ def execute(args):
                 'runner_sha256': sha(Path(__file__)), 'hive_binary_sha256': None, 'spec': read(ROOT / 'spec.lock.json') if (ROOT / 'spec.lock.json').exists() else None}
     if corpus.get('scenario_phases'):
         manifest['scenario_phases'] = corpus['scenario_phases']
+    if args.corpus == 'rpc-limits':
+        manifest['rpc_limits'] = corpus['rpc_limits']
     write(out / 'manifest.json', manifest)
     if hosted:
         manifest.update(capture_hive(out, args, corpus, chain, cases, {n: lock['clients'][n] for n in hosted}, head, manifest))

@@ -230,6 +230,24 @@ def prepare(hive, corpus, name, clients, head_hash):
             text=p.read_text();needle='runAllTests(t, c, c.Type)'
             if text.count(needle)!=1:raise ValueError('pinned Hive ordered insertion point changed')
             p.write_text(text.replace(needle,'runInteropOrdered(t, c)'))
+    if name == 'rpc-limits':
+        # These flags affect only the disposable clients in this corpus. They
+        # are removed by restoring the pinned scripts at the next prepare().
+        for client in sorted({c['client'] for c in clients.values()} & corpus['rpc_limits'].keys()):
+            limits = corpus['rpc_limits'][client]
+            if client == 'reth':
+                marker = '# Launch the main client.'
+                replacement = f'FLAGS="$FLAGS --rpc.gascap {int(limits["gas"])} --rpc.max-response-size {int(limits["response_mib"])}"\n{marker}'
+            elif client == 'nethermind':
+                marker = '/nethermind/nethermind --config /configs/test.json $LOG_FLAG'
+                replacement = marker + f' --JsonRpc.GasCap {int(limits["gas"])}'
+            else:
+                raise ValueError(f'no RPC limits adapter for {client}')
+            script = hive/f'clients/{client}/{client}.sh'
+            source = script.read_text()
+            if source.count(marker) != 1:
+                raise ValueError(f'pinned {client} launch script changed')
+            script.write_text(source.replace(marker, replacement))
     if name=='pruned':
         selected={c['client'] for c in clients.values()}
         if selected-PRUNED.keys():
@@ -295,6 +313,8 @@ def verify_state(corpus_name, corpus, observations, client, kind='reth'):
 
 def verify_setup(manifest, corpus, observations, client, launches=()):
     """Require correlated controls for both imported identity and canonical RPC head."""
+    if manifest.get('corpus') == 'rpc-limits' and (not corpus.get('rpc_limits') or manifest.get('rpc_limits') != corpus['rpc_limits']):
+        return False, 'RPC limits were not recorded or differ from the frozen scenario'
     # A scenario that stopped at an Engine API step reports that step's error, not the
     # first control it never reached.
     for launch in launches:

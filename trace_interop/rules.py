@@ -862,7 +862,7 @@ def evaluate(case, observation, peers, invalid_params=None):
     if name in ['beacon-call-55','beacon-call-56']:
         h=next((h for h in context.get('headers',[]) if h.get('number')=='0x38'),None)
         if h:check('H28', isinstance(result,dict) and result.get('output')==('0x' if name.endswith('55') else h['parentBeaconBlockRoot']), 'Historical trace_call uses only system changes through the selected block.', role='result')
-    if context.get('_chain')=='pruned' and method.startswith('trace_') and name.startswith('old-'):
+    if context.get('_chain') in ('pruned','pruned-long') and method.startswith('trace_') and name.startswith('old-'):
         rejected('H06', 'Unavailable historical state returns an error (4444, pruned history, recommended), never a result or null.', 4444)
     # A reference that contradicts its anchored fixture actions is a client
     # difference, not an unestablished inventory.

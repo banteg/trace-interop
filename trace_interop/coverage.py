@@ -65,7 +65,7 @@ def properties(case, observation, peers, checks, expected):
     def covered(topic):
         return any(c['topic'] == topic for c in checks)
 
-    if case.get('role')=='reference' and context.get('_chain')=='pruned':
+    if case.get('role')=='reference' and context.get('_chain') in ('pruned','pruned-long'):
         explain('H27','not_applicable','The pruned scenario’s history is unavailable by design; its filters are not compared block by block.')
     elif case.get('role')=='reference':
         explain('H27','control' if status=='result' else 'blocked',
@@ -207,7 +207,7 @@ def properties(case, observation, peers, checks, expected):
     # Independently decoded transaction roots make reference-only pages useful
     # without adopting the client's own list as its inventory.
     # Pruned history is judged as unavailable, so it has no inventory to compare.
-    pruned=context.get('_chain')=='pruned' and name.startswith('old-')
+    pruned=context.get('_chain') in ('pruned','pruned-long') and name.startswith('old-')
     if method in ['trace_transaction','trace_block'] and status=='result' and blocks and not pruned:
         selected_blocks=context.get('_alternate_blocks',{}) if name.startswith('after/') else blocks
         if method=='trace_transaction':

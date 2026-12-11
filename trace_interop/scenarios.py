@@ -69,8 +69,13 @@ REORG = r'''package main
 import (
  "encoding/json"
  "fmt"
+ "io"
+ "net"
+ "net/http"
+ "net/http/httptrace"
  "os"
  "regexp"
+ "strings"
  "time"
  "github.com/ethereum/hive/hivesim"
 )
@@ -78,7 +83,7 @@ type interopRequest struct { Method string `json:"method"`; Params []any `json:"
 func runInteropScenario(t *hivesim.T, c *hivesim.Client) bool {
  data,err:=os.ReadFile("tests/reorg.json")
  if os.IsNotExist(err) { return false }; if err!=nil { t.Fatal(err) }
- var plan struct { Payloads []interopRequest `json:"payloads"`; Switch interopRequest `json:"switch"`; Restore interopRequest `json:"restore"` }
+ var plan struct { Payloads []interopRequest `json:"payloads"`; Switch interopRequest `json:"switch"`; Restore interopRequest `json:"restore"`; Moving bool }
  if err:=json.Unmarshal(data,&plan);err!=nil { t.Fatal(err) }
  phase:=func(name string) {
   for _,test:=range loadTests(t,"tests/interop/"+name,regexp.MustCompile(".*")) {
@@ -104,7 +109,43 @@ func runInteropScenario(t *hivesim.T, c *hivesim.Client) bool {
   }
   t.Fatal("forkchoice timed out")
  }
- move(plan.Switch); phase("after"); move(plan.Restore); phase("restored")
+ // Start forkchoice only once the HTTP request is on the wire. Record a
+ // common monotonic clock so even a very fast reply cannot fake an overlap.
+ cross:=func(name string, update interopRequest) {
+  if !plan.Moving { move(update);return }
+  tests:=loadTests(t,"tests/interop/moving",regexp.MustCompile("^"+name+"$"))
+  if len(tests)!=1 {t.Fatal("missing moving-head request",name)}
+  raw:=tests[0].messages[0].data
+  t.Run(hivesim.TestSpec{Name:fmt.Sprintf("interop/moving/%s (%s)",name,c.Type),Run:func(test *hivesim.T){
+   test.Log(">> ",raw)
+   req,err:=http.NewRequest("POST","http://"+net.JoinHostPort(c.IP.String(),"8545"),strings.NewReader(raw))
+   if err!=nil {test.Fatal(err)}
+   req.Header.Set("Content-Type","application/json")
+   epoch:=time.Now()
+   now:=func()int64{return time.Since(epoch).Nanoseconds()}
+   sent:=make(chan int64,1)
+   hook:=&httptrace.ClientTrace{WroteRequest:func(info httptrace.WroteRequestInfo){ if info.Err==nil {sent<-now()} }}
+   req=req.WithContext(httptrace.WithClientTrace(req.Context(),hook))
+   type outcome struct{body []byte;err error;done int64}
+   reply:=make(chan outcome,1)
+   go func(){
+    resp,err:=(&http.Client{Timeout:10*time.Second}).Do(req)
+    var body []byte
+    if err==nil {defer resp.Body.Close();body,err=io.ReadAll(resp.Body)}
+    reply<-outcome{body,err,now()}
+   }()
+   var written int64
+   select {case written=<-sent: case <-time.After(10*time.Second):test.Fatal("request was not written")}
+   start:=now()
+   move(update)
+   visible:=now()
+   answer:=<-reply
+   test.Logf("interop overlap ns: %d %d %d %d",written,start,answer.done,visible)
+   if answer.err!=nil {test.Fatal(answer.err)}
+   logInteropResponse(test,strings.TrimSpace(string(answer.body)))
+  }})
+ }
+ cross("switch",plan.Switch); phase("after"); cross("restore",plan.Restore); phase("restored")
  return true
 }
 '''
@@ -182,6 +223,11 @@ PRUNED = {'reth': ('clients/reth/reth.sh', '# Launch the main client.', PRUNE, '
           'erigon': ('clients/erigon/erigon.sh', '# Launch the main client.', PRUNE_ERIGON, 'old-nonce'),
           'nethermind': ('clients/nethermind/nethermind.sh', 'echo "test.json"', PRUNE_NETHERMIND, 'old-nonce')}
 
+# Configure history before importing, so the path database can actually
+# discard old layers. Only the long chain extends past Geth's live trie window.
+LONG_HISTORY = PRUNED | {'go-ethereum': ('clients/go-ethereum/geth.sh', '$geth $FLAGS import /chain.rlp',
+                                          'FLAGS="$FLAGS --gcmode=full --history.state=2"\n    ', 'old-nonce')}
+
 
 def prepare(hive, corpus, name, clients, head_hash):
     sim=hive/'simulators/ethereum/rpc-compat'
@@ -211,7 +257,7 @@ def prepare(hive, corpus, name, clients, head_hash):
     text=p.read_text();needle='t.Log("<< ", resp)'
     if text.count(needle)!=1:raise ValueError('pinned Hive response log changed')
     p.write_text(text.replace(needle,'logInteropResponse(t, resp)'))
-    if name in ['reorg','reorg-safe']:
+    if name in ['reorg','reorg-safe','reinclude']:
         # A complete scenario is small; case-level selection still needs all phase controls.
         (sim/'tests/reorg.json').write_text(json.dumps(corpus['plan'])+'\n')
         if 'initial_fcu' in corpus:
@@ -248,12 +294,13 @@ def prepare(hive, corpus, name, clients, head_hash):
             if source.count(marker) != 1:
                 raise ValueError(f'pinned {client} launch script changed')
             script.write_text(source.replace(marker, replacement))
-    if name=='pruned':
+    if name in ('pruned', 'pruned-long'):
+        adapters = PRUNED if name == 'pruned' else LONG_HISTORY
         selected={c['client'] for c in clients.values()}
-        if selected-PRUNED.keys():
-            raise ValueError('pruned scenario needs a verified adapter; select '+', '.join(sorted(PRUNED))+' clients')
+        if selected-adapters.keys():
+            raise ValueError('pruned scenario needs a verified adapter; select '+', '.join(sorted(adapters))+' clients')
         for client in sorted(selected):
-            script,needle,snippet,_=PRUNED[client]
+            script,needle,snippet,_=adapters[client]
             p=hive/script;text=p.read_text()
             if text.count(needle)!=1:raise ValueError(f'pinned {client} pruning insertion point changed')
             p.write_text(text.replace(needle,snippet+needle))
@@ -290,7 +337,7 @@ def verify_state(corpus_name, corpus, observations, client, kind='reth'):
         ok = bool(controls) and all(result(name) == expected for name, expected in controls.items())
         ok = ok and isinstance(head, dict) and head.get('baseFeePerGas') == corpus['base_fee']
         return ok, 'requires independently verified nonce, balance, sender code, chain ID, base fee and marker code/storage'
-    if corpus_name in ['reorg','reorg-safe']:
+    if corpus_name in ['reorg','reorg-safe','reinclude']:
         for phase,key in [('before','heads_a'),('after','heads_b'),('restored','heads_a')]:
             header=result(phase+'/head')
             if not isinstance(header,dict) or header.get('hash')!=corpus[key][-1]['hash']:
@@ -302,11 +349,16 @@ def verify_state(corpus_name, corpus, observations, client, kind='reth'):
             and result('_control/target-nonce') == '0x0'
             and result('_control/target-code') == '0x')
         return ok, 'requires sender nonce 133 and an empty, unfunded future creation address'
-    if corpus_name=='pruned':
+    if corpus_name in ('pruned', 'pruned-long'):
         header,receipt,latest=result('old-header'),result('old-receipt'),result('latest-call')
-        valid=isinstance(header,dict) and header.get('number')=='0x2' and isinstance(receipt,dict) and isinstance(latest,dict) and latest.get('output')=='0x'+f'{42:064x}'
-        state=observations.get(PRUNED[kind][3],{}).get(client,{})
-        valid=valid and state.get('status')=='rpc_error' and unavailable_state(mapping(state.get('response')).get('error'))
+        valid=isinstance(header,dict) and header.get('number')=='0x2' and isinstance(receipt,dict) and isinstance(latest,dict) and latest.get('output')==corpus.get('latest_output', '0x'+f'{42:064x}')
+        if corpus_name == 'pruned-long':
+            valid = (valid and receipt.get('transactionHash') == corpus['old_tx'] and receipt.get('blockNumber') == '0x2'
+                     and receipt.get('blockHash') == header.get('hash') and result('latest-nonce') == '0xa0')
+        state=observations.get(LONG_HISTORY[kind][3],{}).get(client,{})
+        error = mapping(mapping(state.get('response')).get('error'))
+        valid=valid and state.get('status')=='rpc_error' and (unavailable_state(error) or
+              kind == 'go-ethereum' and 'state not available' in str(error.get('message', '')).lower())
         return bool(valid), 'requires retained old header/receipt, successful latest call, and independently unavailable old state'
     return True, 'ordinary imported-chain scenario'
 

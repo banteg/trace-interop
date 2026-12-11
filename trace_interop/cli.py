@@ -20,9 +20,9 @@ CHAINS = {'initial': 'initial', 'a': 'a', 'repeat': 'a', 'fixed': 'a',
           'reorg': 'a', 'reorg-safe': 'a', 'pruned': 'a', 'precompiles': 'a', 'precompile-values': 'a', 'raw-validation': 'raw-validation', 'coverage': 'raw-validation', 'fee-policy': 'raw-validation', 'fee-compat': 'raw-validation', 'callmany-isolation': 'a', 'h30': 'a', 'raw-selector': 'a',
           'probes-prague': 'raw-validation', 'probes-forks': 'forks',
           'mined-probes': 'mined-probes', 'pending': 'a', 'amsterdam': 'spec',
-          'vm-edges': 'a', 'rpc-limits': 'a'}
+          'vm-edges': 'a', 'rpc-limits': 'a', 'pruned-long': 'history', 'reinclude': 'reinclude-a'}
 # Corpora whose setup exists only as a Hive scenario adapter (Engine API reorgs, pruning).
-HIVE_SCENARIOS = {'reorg', 'reorg-safe', 'pruned', 'pending'}
+HIVE_SCENARIOS = {'reorg', 'reorg-safe', 'reinclude', 'pruned', 'pruned-long', 'pending'}
 from .versions import NAMES
 from .replica import REPLICA_CLIENTS
 
@@ -274,9 +274,9 @@ def checkout():
 def compatible(corpus, info):
     """Whether a locked build can capture a corpus: pruning needs a verified adapter, and a
     replica needs an ordinary single-fork chain."""
-    if corpus == 'pruned':
-        from .scenarios import PRUNED
-        return info['client'] in PRUNED
+    if corpus in ('pruned', 'pruned-long'):
+        from .scenarios import PRUNED, LONG_HISTORY
+        return info['client'] in (PRUNED if corpus == 'pruned' else LONG_HISTORY)
     if info['client'] in REPLICA_CLIENTS:
         from .replica import hardfork
         return corpus not in HIVE_SCENARIOS and hardfork(read(ROOT/'fixtures/chains'/CHAINS[corpus]/'genesis.json')) is not None
@@ -339,7 +339,7 @@ def execute(args):
     hosted = [n for n in names if n not in replicas]
     corpus = read(ROOT / 'fixtures/corpora' / (args.corpus + '.json'))
     cases = selected_cases(corpus, args.case)
-    if args.corpus in ['reorg', 'reorg-safe']:
+    if args.corpus in ['reorg', 'reorg-safe', 'reinclude']:
         cases = corpus['cases']  # Canonical transitions require all three phases.
     elif any(c['request']['method'] in ['trace_filter', 'trace_get'] for c in cases):
         names_selected = {c['name'] for c in cases}
@@ -365,7 +365,7 @@ def execute(args):
         elif request['method'] == 'trace_replayBlockTransactions':
             txhashes.update(t['hash'] for t in blocks.get(request['params'][0],{}).get('transactions',[]))
     cases += [{'name':'_control/receipt/'+h, 'request':{'jsonrpc':'2.0','id':1,'method':'eth_getTransactionReceipt','params':[h]}} for h in sorted(txhashes)]
-    if args.corpus not in ['reorg','reorg-safe','pruned'] and not corpus.get('scenario_phases'):
+    if args.corpus not in HIVE_SCENARIOS and not corpus.get('scenario_phases'):
         needed = set()
         for case in cases:
             request=case['request']
@@ -557,6 +557,10 @@ def collect(out):
             if name not in cases or client not in manifest['clients'] or client in observations[name]:
                 raise ValueError(f'unexpected or duplicate result: {name}/{client}')
             observations[name][client] = parse_exchange(log, cases[name])
+            if manifest.get('corpus') == 'reinclude' and name.startswith('moving/'):
+                times = re.findall(r'interop overlap ns: (\d+) (\d+) (\d+) (\d+)', log)
+                if len(times) == 1:
+                    observations[name][client]['overlap_ns'] = list(map(int, times[0]))
     for client, record in manifest.get('replica', {}).items():
         versions[client] = record['version']
         for name, observation in replica_observations(out, manifest, client).items():

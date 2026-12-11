@@ -40,8 +40,9 @@ def run_context(root, manifest):
     context['txinfo'] = dict(context.get('txinfo', {}), _decoded=[
         {'txhash':t['hash'],'sender':t['sender'],'block':number,'indexInBlock':i}
         for number,b in context['_blocks'].items() for i,t in enumerate(b['transactions'])])
-    if manifest['corpus'] in ['reorg','reorg-safe']:
-        context['_alternate_blocks'] = load_chain(root/'fixtures/chains/b/chain.rlp')
+    if manifest['corpus'] in ['reorg','reorg-safe','reinclude']:
+        alternate = 'reinclude-b' if manifest['corpus'] == 'reinclude' else 'b'
+        context['_alternate_blocks'] = load_chain(root/'fixtures/chains'/alternate/'chain.rlp')
     context['_environment'] = {k:int(header[v],16) for k,v in [('BASEFEE','baseFeePerGas'),('NUMBER','number'),('TIMESTAMP','timestamp'),('GASLIMIT','gasLimit')] if v in header}
     return context
 

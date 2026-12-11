@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": "fcu160",
+  "method": "engine_forkchoiceUpdatedV3",
+  "params": [
+    {
+      "headBlockHash": "0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62",
+      "safeBlockHash": "0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62",
+      "finalizedBlockHash": "0xc835977f8f80e3ef632e5b09f14abc7c18ba71b3600614e3c3110c6cb9201f79"
+    },
+    null
+  ]
+}

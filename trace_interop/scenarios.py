@@ -23,15 +23,17 @@ func waitInteropEngine(t *hivesim.T, c *hivesim.Client) {
 }
 // An accepted forkchoice can precede publication to the ordinary RPC cache.
 func waitInteropHead(t *hivesim.T,c *hivesim.Client,want string) {
+ var last string
  for deadline:=time.Now().Add(30*time.Second);time.Now().Before(deadline); {
   ctx,cancel:=context.WithTimeout(context.Background(),2*time.Second)
   var head struct { Hash string `json:"hash"` }
   err:=c.RPC().CallContext(ctx,&head,"eth_getBlockByNumber","latest",false)
   cancel()
   if err==nil && head.Hash==want {return}
+  if err==nil {last=head.Hash} else {last=err.Error()}
   time.Sleep(100*time.Millisecond)
  }
- t.Fatal(fmt.Sprintf("canonical RPC head did not become %s",want))
+ t.Fatal(fmt.Sprintf("canonical RPC head did not become %s (last observed %s)",want,last))
 }
 '''
 
@@ -143,14 +145,19 @@ func runInteropScenario(t *hivesim.T, c *hivesim.Client) bool {
    engineHook:=&httptrace.ClientTrace{WroteRequest:func(info httptrace.WroteRequestInfo){
     if info.Err==nil {select {case updates<-now():default:}}
    }}
+   // If forkchoice fails or its head never becomes visible, keep the actual
+   // HTTP reply. A zero visibility time cannot establish a successful switch.
+   var visible int64
+   defer func(){
+    answer:=<-reply
+    var start int64
+    select {case start=<-updates:default:}
+    test.Logf("interop overlap ns: %d %d %d %d",written,start,answer.done,visible)
+    if answer.err!=nil {test.Fatal(answer.err)}
+    logInteropResponse(test,strings.TrimSpace(string(answer.body)))
+   }()
    move(httptrace.WithClientTrace(context.Background(),engineHook),update)
-   visible:=now()
-   answer:=<-reply
-   var start int64
-   select {case start=<-updates:default:}
-   test.Logf("interop overlap ns: %d %d %d %d",written,start,answer.done,visible)
-   if answer.err!=nil {test.Fatal(answer.err)}
-   logInteropResponse(test,strings.TrimSpace(string(answer.body)))
+   visible=now()
   }})
  }
  phase("_control"); phase("before")

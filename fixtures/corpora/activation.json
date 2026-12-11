@@ -1,0 +1,170 @@
+{
+  "cases": [
+    {
+      "name": "before-cancun",
+      "probes": [
+        {
+          "expected": [
+            {
+              "error": null,
+              "subtraces": 2,
+              "traceAddress": [],
+              "type": "create"
+            },
+            {
+              "action": {
+                "to": "0x000000000000000000000000000000000000000a",
+                "value": "0x0"
+              },
+              "error": null,
+              "traceAddress": [
+                0
+              ],
+              "type": "call"
+            },
+            {
+              "action": {
+                "to": "0x000000000000000000000000000000000000feed",
+                "value": "0x0"
+              },
+              "error": null,
+              "traceAddress": [
+                1
+              ],
+              "type": "call"
+            }
+          ],
+          "kind": "frames",
+          "requirement": "Only an active precompile suppresses a nested zero-value call. The following ordinary call has the next visible sibling index.",
+          "topic": "H29"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x60006000600060006000600a620186a0f1506000600060006000600061feed620186a0f15000",
+            "gas": "0x7a120"
+          },
+          [
+            "trace"
+          ],
+          "0x37"
+        ]
+      }
+    },
+    {
+      "name": "active-cancun",
+      "probes": [
+        {
+          "expected": [
+            {
+              "error": null,
+              "subtraces": 1,
+              "traceAddress": [],
+              "type": "create"
+            },
+            {
+              "action": {
+                "to": "0x000000000000000000000000000000000000feed",
+                "value": "0x0"
+              },
+              "error": null,
+              "traceAddress": [
+                0
+              ],
+              "type": "call"
+            }
+          ],
+          "kind": "frames",
+          "requirement": "Only an active precompile suppresses a nested zero-value call. The following ordinary call has the next visible sibling index.",
+          "topic": "H29"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x60006000600060006000600a620186a0f1506000600060006000600061feed620186a0f15000",
+            "gas": "0x7a120"
+          },
+          [
+            "trace"
+          ],
+          "0x38"
+        ]
+      }
+    },
+    {
+      "name": "before-push0",
+      "probes": [
+        {
+          "expected": [
+            {
+              "error": "Bad instruction",
+              "result": null,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "create"
+            }
+          ],
+          "kind": "frames",
+          "requirement": "PUSH0 is invalid before Shanghai and succeeds at activation.",
+          "topic": "H09"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x5f00",
+            "gas": "0x7a120"
+          },
+          [
+            "trace"
+          ],
+          "0x33"
+        ]
+      }
+    },
+    {
+      "name": "active-push0",
+      "probes": [
+        {
+          "expected": [
+            {
+              "error": null,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "create"
+            }
+          ],
+          "kind": "frames",
+          "requirement": "PUSH0 is invalid before Shanghai and succeeds at activation.",
+          "topic": "H09"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x5f00",
+            "gas": "0x7a120"
+          },
+          [
+            "trace"
+          ],
+          "0x34"
+        ]
+      }
+    }
+  ]
+}

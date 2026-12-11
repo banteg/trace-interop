@@ -20,6 +20,7 @@ CHAINS = {'initial': 'initial', 'a': 'a', 'repeat': 'a', 'fixed': 'a',
           'reorg': 'a', 'reorg-safe': 'a', 'pruned': 'a', 'precompiles': 'a', 'precompile-values': 'a', 'raw-validation': 'raw-validation', 'coverage': 'raw-validation', 'fee-policy': 'raw-validation', 'fee-compat': 'raw-validation', 'callmany-isolation': 'a', 'h30': 'a', 'raw-selector': 'a',
           'probes-prague': 'raw-validation', 'probes-forks': 'forks',
           'mined-probes': 'mined-probes', 'pending': 'a', 'amsterdam': 'spec', 'amsterdam-signed': 'spec',
+          'transition': 'transition', 'activation': 'forks', 'activation-osaka': 'spec',
           'vm-edges': 'a', 'rpc-limits': 'a', 'pruned-long': 'history', 'reinclude': 'reinclude-a'}
 # Corpora whose setup exists only as a Hive scenario adapter (Engine API reorgs, pruning).
 HIVE_SCENARIOS = {'reorg', 'reorg-safe', 'reinclude', 'pruned', 'pruned-long', 'pending'}

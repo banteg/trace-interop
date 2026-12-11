@@ -75,6 +75,8 @@
   "chains/transition/headblock.json": "bc25b82d62637f2a20f0f970af79473643631038103ab1a656ab6bf98b736ce5",
   "chains/transition/headfcu.json": "458542648b7e5f356c47b8501a0e5b6a095989979c0481f0c66cc6215a36db7f",
   "corpora/a.json": "a655d91a19289d9f4473e5e415ceab1c5c6f5b754588ceab5fb64ea5e0bcffd2",
+  "corpora/activation-osaka.json": "69be7ed64e782a88e9346e3d2fc6193807156f7def209e8567e291486d0c5b8c",
+  "corpora/activation.json": "70bc59f33a2630b6ccb5af6b53c9464bcf83aa402bcc94a19d8a4bdb23d8669f",
   "corpora/amsterdam-signed.json": "eb257fa0e70289cc4ac85e1d918d5550ddbd4b6d3db612eb6f4a325f61b502f8",
   "corpora/amsterdam.json": "86170f6e2653285427f117b8ee3e9ad2794dc7d8dc7123d55f9b2784aa1ff015",
   "corpora/boundary-repeat.json": "ed447439017fcbef6d3753a8addadd86ea1cae96b0f10c4eec5cc49c24b7ac95",
@@ -102,6 +104,7 @@
   "corpora/reorg.json": "8e8641dbb520f47b8ac8d9622eb6816869a1657bed366c64cc347c04149ffe22",
   "corpora/repeat.json": "30cd3ef3f6a587ed14dd498dd825ffeb5142612801c604736807c751f0d5edab",
   "corpora/rpc-limits.json": "d2820c397801abb429a4e4e5f941249efce8d8e6cbd2ed66f36ba694180244aa",
+  "corpora/transition.json": "d81629f1db2db280f6e266afe39eae57c80e3008c0561994aeb1bf08c20e13fa",
   "corpora/vm-edges.json": "b8da5a894a27e4935bd780b5a53e3ae04b2980189ca2de9a887f4a945ec1b6c9",
   "generators/h13_test.go": "ae5da0050252c5ca9a57c04eaa1151b1d0ea5e6a96392eebba650dadfeefe403",
   "generators/mined_probes_test.go": "79d3235436241d8ff4a72584788c5984bac3a8cbefb93c883c3900b9e81e3ea5"

@@ -278,6 +278,10 @@ def properties(case, observation, peers, checks, expected):
                 code = call.get('data', call.get('input', '0x'))
             else:
                 code = context.get('_codes', {}).get(call['to'].lower())
+                # EIP-7702 resolves exactly one level. A second indicator is
+                # executable data (beginning with invalid 0xef), never a pointer.
+                if isinstance(code, str) and re.fullmatch('0xef0100[0-9a-fA-F]{40}', code):
+                    code = context['_codes'].get('0x'+code[8:].lower(), '0x')
         modes = params[1] if len(params) > 1 else []
         # This model prices steps as before Amsterdam; a case that runs from the fork carries its own
         # expectations from state_gas.

@@ -481,7 +481,34 @@ def assess(case, observation, peers):
                 continue
             add(topic, False, requirement, f'Expected a result; observed {observed}', role='result')
             continue
-        if kind == 're-included':
+        if kind == 'withdrawal':
+            # H05 owns synthetic rewards. Check all transaction records against
+            # both the funded spend and the canonical single-block projections.
+            def transactions(value):
+                return [r for r in value if mapping(r).get('type') != 'reward'] if isinstance(value, list) else None
+            actual = transactions(result)
+            detail = first_difference(actual, probe['expected'])
+            refs = [transactions(peer_result(n)) for n in probe.get('blocks', [])]
+            if not detail and refs:
+                if None in refs:
+                    checks.append(dict(topic=topic, status='blocked', requirement=requirement,
+                                       detail='The single-block comparison is unavailable.'))
+                    continue
+                if not exact(actual, [rec for records in refs for rec in records]):
+                    detail = 'The ordered range differs from its per-block transactions.'
+            add(topic, not detail, requirement, detail, role='result')
+        elif kind == 'resolved':
+            e = envelope(probe.get('index'))
+            vm = mapping(e.get('vmTrace'))
+            if 'pc' in probe:
+                children = [mapping(op).get('sub') for op in sequence(vm.get('ops')) if mapping(op).get('pc') == probe['pc']]
+                vm = mapping(children[0]) if len(children) == 1 else {}
+            frames = sequence(e.get('trace'))
+            ok = (vm.get('code') == probe['code'] and e.get('output') == probe['output'] and frames
+                  and bool(mapping(frames[0]).get('error')) == probe.get('failed', False)
+                  and isinstance(vm.get('ops'), list) and bool(vm['ops']) == (probe['code'] != '0x' and not probe.get('failed')))
+            add(topic, ok, requirement, f'Expected {probe["code"]}, observed {str(vm.get("code"))[:100]}, output {str(e.get("output"))[:100]}.')
+        elif kind == 're-included':
             detail = inclusion_difference(method, result, probe['expected'])
             add(topic, not detail, requirement, detail)
         elif kind == 'empty-vm':

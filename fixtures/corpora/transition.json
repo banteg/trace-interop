@@ -1,0 +1,552 @@
+{
+  "cases": [
+    {
+      "expected_control": "0x0",
+      "name": "_control/before-withdrawal",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBalance",
+        "params": [
+          "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+          "0x1"
+        ]
+      }
+    },
+    {
+      "expected_control_fields": {
+        "blockNumber": "0x3",
+        "status": "0x1",
+        "transactionHash": "0xdf1bf2738bd515894b06811f406bd26e6bb33b8e5eebd9579fec3d877eebd196"
+      },
+      "name": "_control/withdrawal-spent",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xdf1bf2738bd515894b06811f406bd26e6bb33b8e5eebd9579fec3d877eebd196"
+        ]
+      }
+    },
+    {
+      "name": "block-2",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+                "to": "0x0000000000000000000000000000000000001002",
+                "value": "0x0"
+              },
+              "blockHash": "0x3ed7fd08938ed27b74688bda54c244ce29f006478cddd8bd73e789e310043e0e",
+              "blockNumber": 2,
+              "error": null,
+              "result": {
+                "output": "0x0000000000000000000000000000000000000000000000000000000000000000"
+              },
+              "subtraces": 0,
+              "traceAddress": [],
+              "transactionHash": "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
+              "transactionPosition": 0,
+              "type": "call"
+            }
+          ],
+          "kind": "withdrawal",
+          "requirement": "Execution sees the credit only after block 2, and the sender prepays the next transaction.",
+          "topic": "H27"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_block",
+        "params": [
+          "0x2"
+        ]
+      }
+    },
+    {
+      "name": "block-3",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+                "to": "0x0000000000000000000000000000000000001002",
+                "value": "0x0"
+              },
+              "blockHash": "0x24a235f9a6ae3336ed9dbcfa4203469eca76a1150837c9b30a15585af3ace2f6",
+              "blockNumber": 3,
+              "error": null,
+              "result": {
+                "output": "0x0000000000000000000000000000000000000000000000000de0b6b3a7640000"
+              },
+              "subtraces": 0,
+              "traceAddress": [],
+              "transactionHash": "0xcd375ad516bbeeaea924b6e78e80f308a6e43b77bdf1ab96ad903a2f06f9437f",
+              "transactionPosition": 0,
+              "type": "call"
+            },
+            {
+              "action": {
+                "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+                "to": "0x0000000000000000000000000000000000001002",
+                "value": "0x2a"
+              },
+              "blockHash": "0x24a235f9a6ae3336ed9dbcfa4203469eca76a1150837c9b30a15585af3ace2f6",
+              "blockNumber": 3,
+              "error": null,
+              "result": {
+                "output": "0x0000000000000000000000000000000000000000000000000de0498ffa047fd6"
+              },
+              "subtraces": 0,
+              "traceAddress": [],
+              "transactionHash": "0xdf1bf2738bd515894b06811f406bd26e6bb33b8e5eebd9579fec3d877eebd196",
+              "transactionPosition": 1,
+              "type": "call"
+            }
+          ],
+          "kind": "withdrawal",
+          "requirement": "Execution sees the credit only after block 2, and the sender prepays the next transaction.",
+          "topic": "H27"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_block",
+        "params": [
+          "0x3"
+        ]
+      }
+    },
+    {
+      "name": "filter-credit",
+      "probes": [
+        {
+          "blocks": [
+            "block-2",
+            "block-3"
+          ],
+          "expected": [
+            {
+              "action": {
+                "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+                "to": "0x0000000000000000000000000000000000001002",
+                "value": "0x0"
+              },
+              "blockHash": "0x3ed7fd08938ed27b74688bda54c244ce29f006478cddd8bd73e789e310043e0e",
+              "blockNumber": 2,
+              "error": null,
+              "result": {
+                "output": "0x0000000000000000000000000000000000000000000000000000000000000000"
+              },
+              "subtraces": 0,
+              "traceAddress": [],
+              "transactionHash": "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
+              "transactionPosition": 0,
+              "type": "call"
+            },
+            {
+              "action": {
+                "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+                "to": "0x0000000000000000000000000000000000001002",
+                "value": "0x0"
+              },
+              "blockHash": "0x24a235f9a6ae3336ed9dbcfa4203469eca76a1150837c9b30a15585af3ace2f6",
+              "blockNumber": 3,
+              "error": null,
+              "result": {
+                "output": "0x0000000000000000000000000000000000000000000000000de0b6b3a7640000"
+              },
+              "subtraces": 0,
+              "traceAddress": [],
+              "transactionHash": "0xcd375ad516bbeeaea924b6e78e80f308a6e43b77bdf1ab96ad903a2f06f9437f",
+              "transactionPosition": 0,
+              "type": "call"
+            },
+            {
+              "action": {
+                "from": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+                "to": "0x0000000000000000000000000000000000001002",
+                "value": "0x2a"
+              },
+              "blockHash": "0x24a235f9a6ae3336ed9dbcfa4203469eca76a1150837c9b30a15585af3ace2f6",
+              "blockNumber": 3,
+              "error": null,
+              "result": {
+                "output": "0x0000000000000000000000000000000000000000000000000de0498ffa047fd6"
+              },
+              "subtraces": 0,
+              "traceAddress": [],
+              "transactionHash": "0xdf1bf2738bd515894b06811f406bd26e6bb33b8e5eebd9579fec3d877eebd196",
+              "transactionPosition": 1,
+              "type": "call"
+            }
+          ],
+          "kind": "withdrawal",
+          "requirement": "The range equals the transaction traces of its blocks in order, including the spend funded only by the withdrawal.",
+          "topic": "H27"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_filter",
+        "params": [
+          {
+            "fromBlock": "0x2",
+            "toBlock": "0x3"
+          }
+        ]
+      }
+    },
+    {
+      "expected_control": "0x602a60005260206000f3",
+      "name": "_control/code-1100",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x0000000000000000000000000000000000001100",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x602a60005500",
+      "name": "_control/code-1101",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x0000000000000000000000000000000000001101",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0xef01000000000000000000000000000000000000001100",
+      "name": "_control/code-1102",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x0000000000000000000000000000000000001102",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0xef01000000000000000000000000000000000000001102",
+      "name": "_control/code-1103",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x0000000000000000000000000000000000001103",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0xef01000000000000000000000000000000000000000004",
+      "name": "_control/code-1104",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x0000000000000000000000000000000000001104",
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "delegate-marker",
+      "probes": [
+        {
+          "code": "0x602a60005260206000f3",
+          "failed": false,
+          "kind": "resolved",
+          "output": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "requirement": "One EIP-7702 lookup selects the executed code. A precompile target has empty code.",
+          "topic": "H19"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0xaabb",
+            "gas": "0x7a120",
+            "to": "0x0000000000000000000000000000000000001102"
+          },
+          [
+            "trace",
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "delegate-one-hop",
+      "probes": [
+        {
+          "code": "0xef01000000000000000000000000000000000000001100",
+          "failed": true,
+          "kind": "resolved",
+          "output": "0x",
+          "requirement": "One EIP-7702 lookup selects the executed code. A precompile target has empty code.",
+          "topic": "H19"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0xaabb",
+            "gas": "0x7a120",
+            "to": "0x0000000000000000000000000000000000001103"
+          },
+          [
+            "trace",
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "delegate-to-precompile",
+      "probes": [
+        {
+          "code": "0x",
+          "failed": false,
+          "kind": "resolved",
+          "output": "0x",
+          "requirement": "One EIP-7702 lookup selects the executed code. A precompile target has empty code.",
+          "topic": "H19"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0xaabb",
+            "gas": "0x7a120",
+            "to": "0x0000000000000000000000000000000000001104"
+          },
+          [
+            "trace",
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "nested-call",
+      "probes": [
+        {
+          "expected": [
+            {
+              "error": null,
+              "subtraces": 1,
+              "traceAddress": [],
+              "type": "create"
+            },
+            {
+              "action": {
+                "callType": "call",
+                "to": "0x0000000000000000000000000000000000001102"
+              },
+              "error": null,
+              "result": {
+                "output": "0x000000000000000000000000000000000000000000000000000000000000002a"
+              },
+              "traceAddress": [
+                0
+              ],
+              "type": "call"
+            }
+          ],
+          "kind": "frames",
+          "requirement": "The nested call identifies the delegated EOA as its target and executes its implementation.",
+          "topic": "H10"
+        },
+        {
+          "code": "0x602a60005260206000f3",
+          "kind": "resolved",
+          "output": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "pc": 17,
+          "requirement": "The nested VM contains the resolved implementation code and returns its marker.",
+          "topic": "H19"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x60206000600060006000611102620186a0f15060206000f3",
+            "gas": "0x7a120"
+          },
+          [
+            "trace",
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "nested-delegatecall",
+      "probes": [
+        {
+          "expected": [
+            {
+              "error": null,
+              "subtraces": 1,
+              "traceAddress": [],
+              "type": "create"
+            },
+            {
+              "action": {
+                "callType": "delegatecall",
+                "to": "0x0000000000000000000000000000000000001102"
+              },
+              "error": null,
+              "result": {
+                "output": "0x000000000000000000000000000000000000000000000000000000000000002a"
+              },
+              "traceAddress": [
+                0
+              ],
+              "type": "call"
+            }
+          ],
+          "kind": "frames",
+          "requirement": "The nested call identifies the delegated EOA as its target and executes its implementation.",
+          "topic": "H10"
+        },
+        {
+          "code": "0x602a60005260206000f3",
+          "kind": "resolved",
+          "output": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "pc": 15,
+          "requirement": "The nested VM contains the resolved implementation code and returns its marker.",
+          "topic": "H19"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x6020600060006000611102620186a0f45060206000f3",
+            "gas": "0x7a120"
+          },
+          [
+            "trace",
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "static-write",
+      "probes": [
+        {
+          "expected": [
+            {
+              "error": null,
+              "subtraces": 1,
+              "traceAddress": [],
+              "type": "create"
+            },
+            {
+              "error": "Mutable Call In Static Context",
+              "result": null,
+              "traceAddress": [
+                0
+              ],
+              "type": "call"
+            }
+          ],
+          "kind": "frames",
+          "requirement": "SSTORE in a static frame halts that child and leaves the caller successful.",
+          "topic": "H09"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x6000600060006000611101620186a0fa5000",
+            "gas": "0x7a120"
+          },
+          [
+            "trace",
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "builtin-halt",
+      "probes": [
+        {
+          "expected": [
+            {
+              "error": "Built-in failed",
+              "result": null,
+              "traceAddress": [],
+              "type": "call"
+            }
+          ],
+          "kind": "frames",
+          "requirement": "A failed BLS precompile reports the draft failure label and no success result.",
+          "topic": "H09"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x01",
+            "gas": "0x7a120",
+            "to": "0x000000000000000000000000000000000000000b"
+          },
+          [
+            "trace",
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    }
+  ]
+}

@@ -386,6 +386,10 @@ def execute(args):
                 needed.update(hex(n) for n in range(start,end+1) if hex(n) in blocks)
         present={c['request']['params'][0] for c in cases if c['request']['method']=='trace_block'}
         cases += [{'name':'_reference/block/'+n, 'request':{'jsonrpc':'2.0','id':1,'method':'trace_block','params':[n]},'role':'reference'} for n in sorted(needed-present,key=lambda n:int(n,16))]
+    # The replica consumes the manifest directly. Hive loads tests by filename
+    # and applies the same stable partition after loading them.
+    if any(c.get('run_last') for c in cases):
+        cases.sort(key=lambda c: bool(c.get('run_last')))
     out.mkdir(parents=True)
     manifest = {'format': 1, 'started_at': dt.datetime.now(dt.timezone.utc).isoformat(),
                 'corpus': args.corpus, 'selected_cases': cases, 'head': head,

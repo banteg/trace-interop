@@ -3773,6 +3773,19 @@
         {
           "expected": [
             {
+              "error": null,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "create"
+            }
+          ],
+          "kind": "frames",
+          "requirement": "The failed precheck creates no child and does not fail its parent after activation.",
+          "topic": "H29"
+        },
+        {
+          "expected": [
+            {
               "subtraces": 0,
               "traceAddress": [],
               "type": "create"
@@ -3803,6 +3816,26 @@
     {
       "name": "before/call-create-precheck",
       "probes": [
+        {
+          "expected": [
+            {
+              "error": null,
+              "subtraces": 1,
+              "traceAddress": [],
+              "type": "create"
+            },
+            {
+              "subtraces": 0,
+              "traceAddress": [
+                0
+              ],
+              "type": "create"
+            }
+          ],
+          "kind": "frames",
+          "requirement": "Before activation the failed attempt occupies the first child position.",
+          "topic": "H29"
+        },
         {
           "expected": [
             {
@@ -3847,6 +3880,20 @@
         {
           "expected": [
             {
+              "error": null,
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "create"
+            }
+          ],
+          "index": 0,
+          "kind": "frames",
+          "requirement": "The failed precheck creates no child and does not fail its parent after activation.",
+          "topic": "H29"
+        },
+        {
+          "expected": [
+            {
               "subtraces": 0,
               "traceAddress": [],
               "type": "create"
@@ -3882,6 +3929,27 @@
     {
       "name": "before/many-create-precheck",
       "probes": [
+        {
+          "expected": [
+            {
+              "error": null,
+              "subtraces": 1,
+              "traceAddress": [],
+              "type": "create"
+            },
+            {
+              "subtraces": 0,
+              "traceAddress": [
+                0
+              ],
+              "type": "create"
+            }
+          ],
+          "index": 0,
+          "kind": "frames",
+          "requirement": "Before activation the failed attempt occupies the first child position.",
+          "topic": "H29"
+        },
         {
           "expected": [
             {

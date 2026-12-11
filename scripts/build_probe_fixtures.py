@@ -1257,9 +1257,13 @@ def amsterdam():
     for prefix, method, params, fields in simulations({'gas': hex(budget), 'data': '0x'+code}):
         root = {'type': 'create', 'traceAddress': []}
         case(cases, f'fork/{prefix}-create-precheck', method, params(hex(head['number'])), state_gas=True, probes=[
+            probe('H29', 'frames', 'The failed precheck creates no child and does not fail its parent after activation.',
+                  expected=[dict(root, subtraces=0, error=None)], **fields),
             probe('H09', 'frames', 'From Amsterdam a CREATE that fails its balance precheck opens no frame: the trace is the root alone.',
                   expected=[dict(root, subtraces=0)], **fields)])
         case(cases, f'before/{prefix}-create-precheck', method, params(hex(before['number'])), probes=[
+            probe('H29', 'frames', 'Before activation the failed attempt occupies the first child position.',
+                  expected=[dict(root, subtraces=1, error=None), dict(type='create', traceAddress=[0], subtraces=0)], **fields),
             probe('H09', 'frames', 'Before Amsterdam a CREATE that fails its balance precheck emits a create frame with an error, no result and no children.',
                   expected=[dict(root, subtraces=1), {'type': 'create', 'traceAddress': [0], 'subtraces': 0, 'error': '*', 'result': None}], **fields)])
     # A mined call on each side of the fork: a signed transaction below the gas limit enters with an empty reservoir.

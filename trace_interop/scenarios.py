@@ -266,7 +266,8 @@ def prepare(hive, corpus, name, clients, head_hash):
     (sim/'interop_readiness.go').write_text(READINESS)
     p=sim/'main.go';text=p.read_text();needle='sendForkchoiceUpdated(t, c)'
     if text.count(needle)!=1:raise ValueError('pinned Hive readiness insertion point changed')
-    p.write_text(text.replace(needle,'waitInteropEngine(t, c)\n\t\t\t'+needle))
+    ready = 'waitInteropEngine(t, c)\n\t\t\t'+needle+'\n\t\t\twaitInteropHead(t, c, '+json.dumps(head_hash)+')'
+    p.write_text(text.replace(needle,ready))
     (sim/'interop_transport.go').write_text(TRANSPORT)
     text=p.read_text();needle='return io.ReadAll(resp.Body)'
     if text.count(needle)!=1:raise ValueError('pinned Hive response read changed')
@@ -279,13 +280,12 @@ def prepare(hive, corpus, name, clients, head_hash):
         (sim/'tests/reorg.json').write_text(json.dumps(corpus['plan'])+'\n')
         if 'initial_fcu' in corpus:
             (sim/'tests/headfcu.json').write_text(json.dumps(corpus['initial_fcu'])+'\n')
-        p=sim/'main.go';text=p.read_text();needle='sendForkchoiceUpdated(t, c)'
+        p=sim/'main.go';text=p.read_text();needle=ready
         if text.count(needle)!=1:raise ValueError('pinned Hive scenario insertion point changed')
         p.write_text(text.replace(needle,needle+'\n\t\t\tif runInteropScenario(t, c) { return }'))
         (sim/'interop_scenario.go').write_text(REORG)
     else:
-        p=sim/'main.go';text=p.read_text()
-        p.write_text(text.replace(needle, needle+'\n\t\t\twaitInteropHead(t, c, '+json.dumps(head_hash)+')'))
+        text=p.read_text()
         if corpus.get('scenario_phases'):
             ordered_cases(corpus)
             (sim/'tests/ordered.json').write_text(json.dumps(['_control']+corpus['scenario_phases'])+'\n')
@@ -293,6 +293,19 @@ def prepare(hive, corpus, name, clients, head_hash):
             text=p.read_text();needle='runAllTests(t, c, c.Type)'
             if text.count(needle)!=1:raise ValueError('pinned Hive ordered insertion point changed')
             p.write_text(text.replace(needle,'runInteropOrdered(t, c)'))
+        elif last := [c['name'] for c in corpus.get('cases', []) if c.get('run_last')]:
+            # Keep a transport interruption from hiding unrelated observations.
+            # The same order applies to every client. Never skip or retry a case.
+            needle = 'tests := loadTests(t, "tests", re)'
+            if text.count(needle) != 1:
+                raise ValueError('pinned Hive test loader changed')
+            late = ','.join(json.dumps('interop/'+name)+':true' for name in last)
+            order = ('\n\tlast := map[string]bool{'+late+'}\n'
+                     '\tvar early, late []rpcTest\n'
+                     '\tfor _, test := range tests {\n'
+                     '\t\tif last[test.name] { late = append(late, test) } else { early = append(early, test) }\n'
+                     '\t}\n\ttests = append(early, late...)')
+            p.write_text(text.replace(needle, needle+order))
     if name == 'rpc-limits':
         # These flags affect only the disposable clients in this corpus. They
         # are removed by restoring the pinned scripts at the next prepare().

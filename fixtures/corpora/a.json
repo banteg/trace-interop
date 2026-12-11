@@ -553,6 +553,7 @@
     },
     {
       "name": "filter-negative-count",
+      "run_last": true,
       "request": {
         "jsonrpc": "2.0",
         "id": 1,

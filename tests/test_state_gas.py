@@ -207,10 +207,10 @@ class ProbeTests(unittest.TestCase):
         attempt = {'type': 'create', 'traceAddress': [0], 'subtraces': 0, 'error': 'Out of gas', 'action': {}}
         alone = response(CASES['fork/call-create-precheck'], [dict(root, subtraces=0)], [])
         both = response(CASES['fork/call-create-precheck'], [dict(root, subtraces=1), attempt], [])
-        self.assertEqual(verdicts(CASES['fork/call-create-precheck'], alone), {'H09': 'matches'})
-        self.assertEqual(verdicts(CASES['fork/call-create-precheck'], both), {'H09': 'change_needed'})
-        self.assertEqual(verdicts(CASES['before/call-create-precheck'], both), {'H09': 'matches'})
-        self.assertEqual(verdicts(CASES['before/call-create-precheck'], alone), {'H09': 'change_needed'})
+        for phase, correct, wrong in [('fork', alone, both), ('before', both, alone)]:
+            probe = CASES[phase+'/call-create-precheck']
+            self.assertEqual(verdicts(probe, correct), {'H09': 'matches', 'H29': 'matches'})
+            self.assertEqual(verdicts(probe, wrong), {'H09': 'change_needed', 'H29': 'change_needed'})
 
 
 if __name__ == '__main__':

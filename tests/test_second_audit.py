@@ -155,7 +155,7 @@ class IsolationScenario(unittest.TestCase):
             hive=Path(tmp);sim=hive/'simulators/ethereum/rpc-compat';(sim/'tests').mkdir(parents=True)
             for path in ['clients/reth','clients/besu','clients/nethermind','clients/erigon','clients/go-ethereum','clients/nimbus-el']:(hive/path).mkdir(parents=True)
             def original(args,**kwargs):
-                if args[-1].endswith('/main.go'):return b'sendForkchoiceUpdated(t, c)\nrunAllTests(t, c, c.Type)\nreturn io.ReadAll(resp.Body)\nt.Log("<< ", resp)\n'
+                if args[-1].endswith('/main.go'):return b'sendForkchoiceUpdated(t, c)\nrunAllTests(t, c, c.Type)\nreturn io.ReadAll(resp.Body)\nt.Log("<< ", resp)\ntests := loadTests(t, "tests", re)\n'
                 if args[-1].endswith('/nimbus.sh'):return b'--rpc --rpc-api:eth,debug,admin\n--ws --ws-api:eth,debug,admin\n'
                 return b''
             with patch('trace_interop.scenarios.subprocess.check_output',side_effect=original):
@@ -164,12 +164,23 @@ class IsolationScenario(unittest.TestCase):
             self.assertEqual(read(sim/'tests/ordered.json'),['_control']+corpus['scenario_phases'])
             self.assertNotIn('runAllTests', (sim/'main.go').read_text())
             self.assertIn('runInteropOrdered(t, c)',(sim/'main.go').read_text())
+            self.assertIn('sendForkchoiceUpdated(t, c)\n\t\t\twaitInteropHead(t, c, "0xhead")', (sim/'main.go').read_text())
             self.assertIn('return readInteropBody(resp)',(sim/'main.go').read_text())
             self.assertIn('func readInteropBody',(sim/'interop_transport.go').read_text())
             self.assertIn('logInteropResponse(t, resp)',(sim/'main.go').read_text())
             self.assertIn('func logInteropResponse',(sim/'interop_transport.go').read_text())
             self.assertIn('for _,phase:=range phases',ORDERED)
             self.assertIn('t.Run(hivesim.TestSpec',ORDERED)
+            with patch('trace_interop.scenarios.subprocess.check_output',side_effect=original):
+                prepare(hive,read(ROOT/'fixtures/corpora/a.json'),'a',{},'0xhead')
+                ordinary = (sim/'main.go').read_text()
+                self.assertLess(ordinary.index('waitInteropHead(t, c, "0xhead")'),ordinary.index('runAllTests(t, c, c.Type)'))
+                self.assertIn('map[string]bool{"interop/filter-negative-count":true}',ordinary)
+                self.assertIn('tests = append(early, late...)',ordinary)
+                prepare(hive,{'plan':{}},'reinclude',{},'0xhead')
+                moving = (sim/'main.go').read_text()
+                self.assertLess(moving.index('waitInteropHead(t, c, "0xhead")'),moving.index('runInteropScenario(t, c)'))
+                self.assertNotIn('append(early, late...)',moving)
 
     def test_captured_requests_follow_the_declared_phase_order(self):
         import re

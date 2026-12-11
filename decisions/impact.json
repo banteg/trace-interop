@@ -97,12 +97,12 @@
         "change": "Return -32001 for an unknown trace_call or trace_callMany block."
       },
       "nethermind": {
-        "observed": "In 2.0.0 \u00b7 bec830cd missing transactions or paths can produce exceptions/RPC errors, and a filter bound beyond the head returns -32000. 2.2.0-preview \u00b7 287f54f0 includes #13937: trace_transaction and trace_get return null for a missing transaction, while trace_replayTransaction still returns -32000 (\u201creceipt could not be found\u201d) and a filter bound beyond the head still returns -32000. Master 159862be and 2.2.0 answer an unknown block with -32000, and the pinned draft requires -32001.",
-        "change": "Return -32001 for an unknown block, including an unknown trace_filter blockHash."
+        "observed": "A noncanonical hash with requireCanonical returns -32000. A replaced transaction returns [] from trace_transaction.",
+        "change": "Return -32001 for the canonicality failure and null for a transaction absent from the canonical chain."
       },
       "reth": {
-        "observed": "2.7.0 \u00b7 3d592ece and the nightly return null for a missing individual replay (#27364) and from trace_replayBlockTransactions for an unknown block, and -32001 for a filter bound beyond the head. See the linked pruning cases for unavailable-history classification. The pinned draft requires an error with -32001 for an unknown block, so the null from trace_replayBlockTransactions now differs. The nightly e8dbfd2f includes #27378 and #28160: pruned history inside block execution is reported as 4444 and an unknown replay block as -32001, so the checked cases agree.",
-        "change": "Return -32001 for an unknown block in trace_replayBlockTransactions."
+        "observed": "The release reports -32603 for pruned state inside block execution. The nightly contains #27378.",
+        "change": "Preserve the history-unavailable error through block execution. The recommended code is 4444."
       },
       "geth": {
         "observed": "The fork follows the draft on every checked H06 case, including -32602 for a filter bound beyond the head.",
@@ -175,8 +175,8 @@
     },
     "H15": {
       "besu": {
-        "observed": "26.9.0 \u00b7 ee9c64c8: paired eth_call executes explicit zero fees with BASEFEE 0, while trace_call returns an internal error; an omitted fee is priced and charged at the base fee in trace_call but free in eth_call, and invalid trace fee/funding requests produce generic internal errors. 26.10-develop \u00b7 711f8142 includes #11404: trace_call and every trace_callMany item run an unpriced call like eth_call (GASPRICE and BASEFEE 0, no fee effects) and validate and charge a priced one. Its trace_call names each rejection with Besu\u2019s own codes (-32009 below the base fee, -32004 insufficient funds, -32003 intrinsic gas) instead of the eth_simulateV1 codes, and reports a positive tip over a zero or omitted fee cap as below the base fee instead of as a priority fee above the cap. trace_callMany answers every rejected item, whatever the violation, with -32603 Internal error, so 152 rejection checks are unassessable. Both builds reject a supplied nonce below the state nonce, 26.9.0 with -32603 and the development build with -32001 (\u201cNonce too low\u201d). On blob calls an omitted or zero `maxFeePerBlobGas` runs at the head\u2019s BLOBBASEFEE (1) instead of 0; the development build accepts the explicit zero, which 26.9.0 rejects with an internal error. 26.10-develop \u00b7 d05d8e74 includes #11432 and no H15 difference remains: each rejected trace_callMany item reports its own reason, a tip above the cap is reported first, a supplied nonce is ignored and an omitted or zero `maxFeePerBlobGas` runs at BLOBBASEFEE 0. Two trace_callMany gas witnesses stay blocked. 26.11.2 \u00b7 09b9e94d ignores trace_call\u2019s fourth and fifth parameters, so positional state and block overrides run on unmodified state; 26.11-develop \u00b7 f58f40e2 rejects them (-32602), which the draft allows.",
-        "change": "Ship #11404 and #11432 in a release."
+        "observed": "The release ignores trailing override arguments and runs against unmodified state. The measured development build rejects unsupported overrides.",
+        "change": "Apply positional overrides or reject unsupported arguments explicitly."
       },
       "erigon": {
         "observed": "3.7.0 \u00b7 bdc78cc4: eth_call uses BASEFEE 0 for explicit zero fees and debits priced gas upfront. trace_call rejects legacy zero, reprices typed zero and omitted fees to B, changes GASLIMIT and skips the sender gas debit; its stateDiff still credits tips. Both methods reject positive legacy/typed caps below B. 3.8.0-dev \u00b7 a2a19253 includes #24330 and #24343: trace_call and trace_callMany price gas like eth_call, run zero and defaulted blob fees with BLOBBASEFEE 0, charge priced calls, keep the block GASLIMIT and report fee and funding rejections with the eth_simulateV1 codes (-38012 for a fee cap below the base fee). 3.7.0 runs omitted and zero blob caps at the head\u2019s BLOBBASEFEE. Refund-bound accounting remains unassessed. 3.8.2 \u00b7 8a3f3b2c and 3.9.0-dev \u00b7 e91aca7f decode a positional state override map into an empty configuration, so trace_call and trace_callMany run on unmodified state without an error; #26785 applies the map. They reject positional block overrides as extra arguments, which the draft allows. 3.8.3 \u00b7 0c8ba465, through the backport #26957, and 3.10.0-dev \u00b7 b7164237 apply the map.",
@@ -210,8 +210,8 @@
         "change": "Report an operation halted by an execution error with `ex: null` and no `store`, drop the synthetic STOP and omit undefined opcodes."
       },
       "nethermind": {
-        "observed": "2.0.0 \u00b7 bec830cd: CALL steps have no `mem`, a 7400 `cost` is rewritten to 9700 (the \"Parity stipend\" adjustment), halted operations are deleted, a CREATE that fails its precheck reports cost 32002 without the forwarded gas, every CREATE `cost` omits the forwarded gas, DUPn pushes n words and `store` is reported only when stateDiff is also selected. 2.2.0-preview \u00b7 287f54f0 includes #13779, #13781, #13782, #13940 and #13958 and agrees on the checked cases.",
-        "change": "Ship the vmTrace fixes of 2.2.0-preview \u00b7 287f54f0 in a release."
+        "observed": "On Amsterdam the storage charge is included in cost and stateGasCost is missing.",
+        "change": "Keep execution and state gas charges separate and report both post-step balances where required."
       },
       "geth": {
         "observed": "The fork follows the step rules on every checked case; a static-context SSTORE that halts reports cost 0, which the implementation-defined halted-operation cost allows.",
@@ -322,16 +322,16 @@
         "change": "Reject malformed input, unknown filter fields and unknown trace types (`-32602` recommended), separately from execution rejection. Ship the call-field fixes in a release."
       },
       "nethermind": {
-        "observed": "Malformed raw input, negative filter count and integer paths expose validation differences across the captured builds. An unpriced call with a null `blobVersionedHashes` or `authorizationList` takes that member\u2019s transaction type: 2.1.0-preview \u00b7 45912ba3 rejects it with -32000 (\u201cneed at least 1 blob\u201d, \u201cEIP-7702 transaction cannot be used to create contract\u201d) and 2.0.0 truncates the authorizationList response. 2.2.0-preview \u00b7 759efed7 treats a null member as omitted (#14049), rejects a negative filter count (#14050) and rejects disagreeing `data` and `input` with -32602 (#14089). The fee and type and fork probes, measured in the matrix since 2026-10-04, add two differences in every build: an explicit `type` picks the call's class and drops the fields it lacks (type 0 or 1 with dynamic fees runs at GASPRICE 0, type 2 with an authorization list ignores it), and a field before its fork fails with -32603 (access and authorization lists) or runs (dynamic fees at the tip, blob hashes before Cancun). 2.2.2 accepts an account override that sets both state and stateDiff and applies its code; master rejects it. 2.4.0-preview \u00b7 e2f069a6 runs a call whose `data` and `input` disagree, executing `input`, which #14089 had rejected. 2.3.0 \u00b7 8b187c8c and the nightly 7f868247 do the same; 2.3.0 rejects an override with both state and stateDiff.",
-        "change": "Ship #14049, #14050 and #14089 in a release: reject malformed input, such as a negative filter count or disagreeing `data` and `input` (`-32602` recommended), and treat a null member as omitted, so it selects no transaction type. Merge #14212: the fields decide a call's type, and a field the call's fork lacks is rejected."
+        "observed": "A trace_call with conflicting data and input executes input on both builds despite #14089.",
+        "change": "Reject conflicting data and input in either member order. Accept equal values and either field alone."
       },
       "besu": {
         "observed": "Wrong address-list types and negative count can return results rather than invalid params.",
         "change": "Validate filter types and bounds and reject invalid request shapes (-32602 recommended)."
       },
       "reth": {
-        "observed": "An integer trace_get path returns null instead of invalid params. trace_filter rejects a null `mode`, `fromAddress` or `toAddress`: Alloy's `TraceFilter` defaults them only when absent. The 2026-09-26 `filter-null-fromBlock` failure came from its `\"latest\"` toBlock (H32), not the null; the case now names the head by number.",
-        "change": "Reject integer path entries (-32602 recommended); callers must convert output path integers to hex quantities. Treat a null filter member as omitted."
+        "observed": "Both blob call cases with legacy gasPrice return -32602.",
+        "change": "Run a valid legacy-priced blob simulation using its gasPrice with the blob fee cap."
       },
       "anvil": {
         "observed": "1.8.5 \u00b7 51a52c59 rejects disagreeing `data` and `input` and gasPrice with dynamic fee fields, and prices a legacy blob call by its gasPrice (#17307). 1.8.5 still accepts integer trace_get indices; the nightly 32624734 includes #17307 and #17308 and rejects them, as 1.9.0 \u00b7 6056c584 does.",
@@ -364,8 +364,8 @@
     },
     "H25": {
       "nethermind": {
-        "observed": "2.0.0 \u00b7 bec830cd and 2.1.0 \u00b7 b3e7e84c can leave truncated JSON on the wire when a streamed trace is rejected, including a null authorizationList on an unpriced call, a defaulted blob fee, fee and funding rejections and invalid raw transactions; 2.1.0 does not include #13666. 2.2.0-preview \u00b7 3370d566 includes it and returns one complete error response.",
-        "change": "Ship #13666 in a release."
+        "observed": "Both 2.3.0 and the measured preview include #13666. Replaying a transaction removed by a reorg produces malformed JSON with an empty result token.",
+        "change": "Return a complete JSON-RPC response with result null when the transaction is no longer canonical."
       },
       "besu": {
         "observed": "26.9.0 \u00b7 ee9c64c8 nests a complete JSON-RPC error envelope inside a successful trace_callMany result when the bundle is rejected, including the initial zero-fee bundle. 26.10-develop \u00b7 711f8142 includes #11401 and returns a rejected bundle as one top-level JSON-RPC error; with #11404 the zero-fee bundles now execute. The remaining trace_callMany rejections use the generic -32603 Internal error, which H15 owns.",
@@ -461,8 +461,8 @@
         "change": "Accept latest, earliest, safe and finalized filter bounds (an Alloy `TraceFilter` change), with earliest as the lowest available block, and keep rejecting pending bounds. Pending block traces are allowed; how their records are localized is still open."
       },
       "erigon": {
-        "observed": "3.7.1 \u00b7 8c1e3893 rejects pending with -32000 (\u201ctracing on top of pending is not supported\u201d) and accepts a block hash as a trace_filter bound, as a string or an EIP-1898 object. 3.8.0-dev \u00b7 5cb6c867 includes #24345 and #24435: it rejects pending in every trace method and block-hash filter bounds with -32602.",
-        "change": "Ship #24345 and #24435 in a release."
+        "observed": "The stable release answers a noncanonical hash with -32603. The development build includes #26090.",
+        "change": "Carry the noncanonical selector handling of #26090 into a release."
       },
       "geth": {
         "observed": "`earliest` resolves to block 0 rather than the lowest available block. `trace_block` and `trace_replayBlockTransactions` at pending trace the miner\u2019s pending block: with a transaction pooled (`pending` corpus) they return block 49 holding it.",
@@ -494,15 +494,15 @@
     },
     "H16": {
       "besu": {
-        "observed": "26.9.0: `trace_callMany` does not start each call at a transaction boundary, so a later call\u2019s SSTORE uses the pre-bundle original value of a slot an earlier call wrote; `probes-prague/many-original-value` measures a 2,208-gas SSTORE where 5,008 is expected. 26.10-develop \u00b7 d05d8e74 includes #11365 and #11432: every call starts at a boundary and a rejected item returns its own funds rejection. Both builds still differ on the `mined-probes` block 2 replay\u2019s fee accounting and on the declared state-diff fixture of `initial/raw-valid-default-block`.",
-        "change": "Ship #11365 in a release. Pay the exact miner tip and burn the block base fee in the block 2 replay\u2019s balance deltas."
+        "observed": "Individual and block replay on the mined system-contract probes disagree with receipt-based fee accounting.",
+        "change": "Base replay balance deltas on the actual pre-transaction state and receipt gas. Pay the exact tip and account for burned base fees."
       }
     },
     "H33": {
       "append_checked_requirements": false,
       "besu": {
-        "observed": "26.9.0 parses `blockHash` but never reads it, so `{blockHash: H2}` traces the head (block 0x30) with or without address lists, a page, null bounds or the genesis hash, and returns `[]` where the head has no matching records. An unknown hash also answers with the head, and `[]` with `count: 0`; `{blockHash, fromBlock: 0x2}` answers block 2. A short hash and an EIP-1898 object are rejected with -32602. In the reorg scenario every A and B hash answers with the current head, including A\u2019s after the switch. The mode union case is blocked: Besu rejects mode union without the member too. 26.10-develop \u00b7 d05d8e74 includes #11407: it selects exactly the hashed block, rejects an unknown hash and a hash with bounds, and agrees in the reorg scenario; only the mode union case stays blocked.",
-        "change": "Ship #11407 in a release."
+        "observed": "Selection by blockHash works for known blocks. Both builds use -32000 for an unknown or noncanonical hash.",
+        "change": "Return -32001 for an unavailable blockHash even when count is zero."
       },
       "erigon": {
         "observed": "3.7.1 \u00b7 8c1e3893 accepts `blockHash` as an unknown member and ignores it, scanning from genesis to the head. 3.8.0-dev \u00b7 5cb6c867 includes #24435: it selects exactly the hashed block and rejects a hash with bounds. The reorg phases are blocked: both builds stop at the branch switch (\u201cInvalid forkchoice state\u201d), so the development build is only partially assessed.",

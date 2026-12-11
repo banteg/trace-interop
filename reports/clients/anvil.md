@@ -4,7 +4,7 @@ Foundry’s development node, captured by replaying each chain instead of throug
 
 [All clients](../README.md) · [Client fixes](../../docs/client-fixes.md) · [Source guide](../sources.md)
 
-**Progress on 1.10.2-nightly · ebcdcce9** (of 33 decisions): ✅ 18 agree · 🛠️ 1 fix submitted · ⚠️ 1 with no fix yet (1 on converged decisions) · ⚪ 13 not fully measured. Upstream fix PRs: 19 merged, 4 open ([client fixes](../../docs/client-fixes.md)).
+**Progress on 1.10.2-nightly · ebcdcce9** (of 33 decisions): ✅ 18 agree · 🛠️ 1 fix submitted · ⚠️ 1 without a complete fix (1 with partial fixes) · ⚪ 13 not fully measured. Upstream fix PRs: 19 merged, 4 open ([client fixes](../../docs/client-fixes.md)).
 
 ![Anvil decisions by outcome, with fix PRs](anvil-work.svg)
 

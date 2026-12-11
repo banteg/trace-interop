@@ -2,7 +2,8 @@
 import copy
 import unittest
 
-from trace_interop.cli import ROOT, read
+from trace_interop.cli import ROOT, read, load_observations
+from trace_interop.coverage import supplement
 from trace_interop.probes import assess
 from trace_interop.rules import evaluate
 from trace_interop.state_gas import TX_MAX_GAS_LIMIT, creation, intrinsic
@@ -39,6 +40,33 @@ def verdicts(case, observation):
 
 
 class ModelTests(unittest.TestCase):
+    def test_creation_code_and_memory_have_independent_anchors(self):
+        # Mutating both methods in the same way would pass a cross-method comparison.
+        captured = load_observations(ROOT/'evidence/2026-12-10/eval/amsterdam')
+        for name in ('fork/call-sstore-new', 'fork/many-sstore-new'):
+            case = dict(CASES[name], context={'_chain': 'amsterdam'})
+            for fault, topic in [('control', None), ('program', 'H19'), ('memory', 'H20'), ('truncated', 'H21'), ('zero', 'H21')]:
+                with self.subTest(name=name, fault=fault):
+                    obs = copy.deepcopy(captured[name]['go-ethereum_trace'])
+                    result = obs['response']['result']
+                    vm = (result[0] if isinstance(result, list) else result)['vmTrace']
+                    if fault == 'program':
+                        vm['code'] = '0x600960005500'
+                        vm['ops'][0]['ex']['push'] = ['0x9']
+                        vm['ops'][2]['ex']['store']['val'] = '0x9'
+                    elif fault == 'memory':
+                        vm['ops'][2]['ex']['mem'] = {'off': 0, 'data': '0xaabb'}
+                    elif fault == 'truncated':
+                        vm['ops'] = vm['ops'][:2]
+                    elif fault == 'zero':
+                        vm['ops'][2]['stateGasCost'] = 0
+                    checks = supplement(case, obs, {}, evaluate(case, obs, {}), ['H10', 'H20', 'H21'])
+                    failures = {c['topic'] for c in checks if c['status'] != 'matches'}
+                    if topic:
+                        self.assertIn(topic, failures)
+                    else:
+                        self.assertFalse(failures)
+
     def test_intrinsic_gas_follows_eip_2780(self):
         # Sender 12000; a creation adds the deployment access 12000 and 2 per initcode word, a call the
         # recipient touch 3000 and 6000 for a value transfer; calldata is 16 per nonzero byte and 4 per zero byte.

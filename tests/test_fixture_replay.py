@@ -19,6 +19,24 @@ EVERY = lambda fixtures, builds: {'clientVersions': {b: 'v' for b in builds}, 't
 
 
 class FixtureReplayTests(unittest.TestCase):
+    def test_duplicate_results_cannot_overwrite_a_failure_in_either_order(self):
+        for first in (True, False):
+            suite = EVERY(PINNED, BUILDS)
+            case = next(iter(suite['testCases'].values()))
+            case['summaryResult']['pass'] = first
+            suite['testCases']['retry'] = dict(case, summaryResult={'pass': not first})
+            with self.assertRaisesRegex(ValueError, 'duplicate trace fixture result'):
+                summarize(suite, PINNED, BUILDS)
+
+    def test_replay_pins_are_unique_and_pass_is_boolean(self):
+        for fixtures, builds in [(PINNED*2, BUILDS), (PINNED, BUILDS*2)]:
+            with self.assertRaisesRegex(ValueError, 'duplicate'):
+                summarize(RESULT, fixtures, builds)
+        suite = EVERY(PINNED, BUILDS)
+        next(iter(suite['testCases'].values()))['summaryResult']['pass'] = 'false'
+        with self.assertRaisesRegex(ValueError, 'invalid trace fixture result'):
+            summarize(suite, PINNED, BUILDS)
+
     def test_only_trace_fixtures_count_and_one_never_run_fails(self):
         self.assertEqual(summarize(RESULT, PINNED, BUILDS), {'fixtures': PINNED, 'builds': {
             'besu_development': {'version': 'b', 'passed': 1, 'failed': ['trace_call/two']},

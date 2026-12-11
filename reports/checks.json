@@ -2010,7 +2010,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -2592,7 +2592,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -5509,7 +5509,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -6091,7 +6091,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -9135,7 +9135,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -9753,7 +9753,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -12831,7 +12831,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -13449,7 +13449,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -16400,7 +16400,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -16982,7 +16982,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -19899,7 +19899,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -20481,7 +20481,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -23398,7 +23398,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -23980,7 +23980,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -26897,7 +26897,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -27479,7 +27479,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -30396,7 +30396,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -30978,7 +30978,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -33895,7 +33895,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -34477,7 +34477,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -37394,7 +37394,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -37976,7 +37976,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -40893,7 +40893,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -41475,7 +41475,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -50889,9 +50889,9 @@
         "topic": "H20"
       },
       {
-        "detail": "",
+        "detail": "operation 6 copy mem is not the destination range",
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
-        "status": "matches",
+        "status": "change_needed",
         "topic": "H20"
       },
       {
@@ -54466,9 +54466,9 @@
         "topic": "H20"
       },
       {
-        "detail": "",
+        "detail": "operation 6 copy mem is not the destination range",
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
-        "status": "matches",
+        "status": "change_needed",
         "topic": "H20"
       },
       {
@@ -83926,7 +83926,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -85573,7 +85573,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -86085,9 +86085,9 @@
         "topic": "H20"
       },
       {
-        "detail": "",
+        "detail": "operation 6 copy mem is not the destination range",
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
-        "status": "matches",
+        "status": "change_needed",
         "topic": "H20"
       },
       {
@@ -87263,7 +87263,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -87780,9 +87780,9 @@
         "topic": "H20"
       },
       {
-        "detail": "",
+        "detail": "operation 6 copy mem is not the destination range",
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
-        "status": "matches",
+        "status": "change_needed",
         "topic": "H20"
       },
       {
@@ -88958,7 +88958,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -90610,7 +90610,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -92257,7 +92257,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -93904,7 +93904,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -95551,7 +95551,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -97198,7 +97198,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -98845,7 +98845,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -100492,7 +100492,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -102139,7 +102139,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -187703,7 +187703,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -187792,7 +187792,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -187881,7 +187881,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -187970,7 +187970,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -188059,7 +188059,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -188148,7 +188148,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -188237,7 +188237,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -188332,7 +188332,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -188427,7 +188427,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -188528,7 +188528,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -188999,7 +188999,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -189088,7 +189088,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -189177,7 +189177,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -189266,7 +189266,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -189355,7 +189355,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -189444,7 +189444,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -189533,7 +189533,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -189628,7 +189628,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -189723,7 +189723,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -189824,7 +189824,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -190295,7 +190295,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -190389,7 +190389,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -190483,7 +190483,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -190570,14 +190570,14 @@
         "topic": "H20"
       },
       {
-        "detail": "",
+        "detail": "operation 6 copy mem is not the destination range",
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
-        "status": "matches",
+        "status": "change_needed",
         "topic": "H20"
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -190664,14 +190664,14 @@
         "topic": "H20"
       },
       {
-        "detail": "",
+        "detail": "operation 6 copy mem is not the destination range",
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
-        "status": "matches",
+        "status": "change_needed",
         "topic": "H20"
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -190765,7 +190765,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -190859,7 +190859,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -190959,7 +190959,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -191063,7 +191063,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -191169,7 +191169,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -191645,7 +191645,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -191739,7 +191739,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -191833,7 +191833,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -191920,14 +191920,14 @@
         "topic": "H20"
       },
       {
-        "detail": "",
+        "detail": "operation 6 copy mem is not the destination range",
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
-        "status": "matches",
+        "status": "change_needed",
         "topic": "H20"
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -192014,14 +192014,14 @@
         "topic": "H20"
       },
       {
-        "detail": "",
+        "detail": "operation 6 copy mem is not the destination range",
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
-        "status": "matches",
+        "status": "change_needed",
         "topic": "H20"
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -192115,7 +192115,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -192209,7 +192209,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -192309,7 +192309,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -192413,7 +192413,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -192519,7 +192519,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -192995,7 +192995,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -193084,7 +193084,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -193173,7 +193173,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -193262,7 +193262,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -193351,7 +193351,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -193440,7 +193440,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -193529,7 +193529,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -193624,7 +193624,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -193719,7 +193719,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -193820,7 +193820,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -194291,7 +194291,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -194380,7 +194380,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -194469,7 +194469,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -194558,7 +194558,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -194647,7 +194647,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -194736,7 +194736,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -194825,7 +194825,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -194920,7 +194920,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -195015,7 +195015,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -195116,7 +195116,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -195587,7 +195587,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -195676,7 +195676,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -195765,7 +195765,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -195854,7 +195854,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -195943,7 +195943,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -196032,7 +196032,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -196121,7 +196121,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -196216,7 +196216,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -196311,7 +196311,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -196412,7 +196412,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -196883,7 +196883,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -196972,7 +196972,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -197061,7 +197061,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -197150,7 +197150,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -197239,7 +197239,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -197328,7 +197328,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -197417,7 +197417,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -197512,7 +197512,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -197607,7 +197607,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -197708,7 +197708,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -198179,7 +198179,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -198268,7 +198268,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -198357,7 +198357,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -198446,7 +198446,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -198535,7 +198535,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -198624,7 +198624,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -198713,7 +198713,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -198808,7 +198808,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -198903,7 +198903,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -199004,7 +199004,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -199475,7 +199475,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -199564,7 +199564,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -199653,7 +199653,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -199742,7 +199742,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -199831,7 +199831,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -199920,7 +199920,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -200009,7 +200009,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -200104,7 +200104,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -200199,7 +200199,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -200300,7 +200300,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -200771,7 +200771,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -200860,7 +200860,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -200949,7 +200949,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -201038,7 +201038,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -201127,7 +201127,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -201216,7 +201216,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -201305,7 +201305,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -201400,7 +201400,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -201495,7 +201495,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -201596,7 +201596,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -202067,7 +202067,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -202156,7 +202156,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -202245,7 +202245,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -202334,7 +202334,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -202423,7 +202423,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -202512,7 +202512,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -202601,7 +202601,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -202696,7 +202696,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -202791,7 +202791,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -202892,7 +202892,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -845345,7 +845345,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -845422,7 +845422,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -845505,7 +845505,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -845582,7 +845582,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -845689,7 +845689,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -845790,7 +845790,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -846358,7 +846358,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -846441,7 +846441,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -846518,7 +846518,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -846601,7 +846601,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -846672,7 +846672,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -846749,7 +846749,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -851061,7 +851061,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -851138,7 +851138,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -851221,7 +851221,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -851298,7 +851298,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -851405,7 +851405,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -851506,7 +851506,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -852074,7 +852074,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -852157,7 +852157,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -852234,7 +852234,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -852317,7 +852317,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -852388,7 +852388,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -852465,7 +852465,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -856777,7 +856777,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -856859,7 +856859,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -856947,7 +856947,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -857029,7 +857029,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -857135,7 +857135,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -857235,7 +857235,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -857833,7 +857833,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -857925,7 +857925,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -858004,14 +858004,14 @@
         "topic": "H20"
       },
       {
-        "detail": "",
+        "detail": "operation 5 copy mem is not the destination range",
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
-        "status": "matches",
+        "status": "change_needed",
         "topic": "H20"
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -858096,14 +858096,14 @@
         "topic": "H20"
       },
       {
-        "detail": "",
+        "detail": "subtrace 6: operation 5 copy mem is not the destination range",
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
-        "status": "matches",
+        "status": "change_needed",
         "topic": "H20"
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -858183,7 +858183,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -858269,7 +858269,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -862558,7 +862558,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -862640,7 +862640,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -862728,7 +862728,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -862810,7 +862810,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -862916,7 +862916,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -863016,7 +863016,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -863614,7 +863614,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -863706,7 +863706,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -863785,14 +863785,14 @@
         "topic": "H20"
       },
       {
-        "detail": "",
+        "detail": "operation 5 copy mem is not the destination range",
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
-        "status": "matches",
+        "status": "change_needed",
         "topic": "H20"
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -863877,14 +863877,14 @@
         "topic": "H20"
       },
       {
-        "detail": "",
+        "detail": "subtrace 6: operation 5 copy mem is not the destination range",
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
-        "status": "matches",
+        "status": "change_needed",
         "topic": "H20"
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -863964,7 +863964,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -864050,7 +864050,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -868441,7 +868441,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -868518,7 +868518,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -868601,7 +868601,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -868678,7 +868678,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -868785,7 +868785,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -868886,7 +868886,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -869454,7 +869454,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -869537,7 +869537,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -869614,7 +869614,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -869697,7 +869697,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -869768,7 +869768,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -869845,7 +869845,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -874239,7 +874239,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -874316,7 +874316,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -874399,7 +874399,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -874476,7 +874476,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -874583,7 +874583,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -874684,7 +874684,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -875252,7 +875252,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -875335,7 +875335,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -875412,7 +875412,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -875495,7 +875495,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -875566,7 +875566,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -875643,7 +875643,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -880007,7 +880007,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -880084,7 +880084,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -880167,7 +880167,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -880244,7 +880244,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -880351,7 +880351,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -880452,7 +880452,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -881020,7 +881020,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -881103,7 +881103,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -881180,7 +881180,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -881263,7 +881263,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -881334,7 +881334,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -881411,7 +881411,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -885805,7 +885805,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -885882,7 +885882,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -885965,7 +885965,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -886042,7 +886042,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -886149,7 +886149,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -886250,7 +886250,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -886818,7 +886818,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -886901,7 +886901,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -886978,7 +886978,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -887061,7 +887061,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -887132,7 +887132,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -887209,7 +887209,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -891559,7 +891559,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -891636,7 +891636,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -891719,7 +891719,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -891796,7 +891796,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -891903,7 +891903,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -892004,7 +892004,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -892572,7 +892572,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -892655,7 +892655,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -892732,7 +892732,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -892815,7 +892815,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -892886,7 +892886,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -892963,7 +892963,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -897313,7 +897313,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -897390,7 +897390,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -897473,7 +897473,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -897550,7 +897550,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -897651,7 +897651,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -897740,7 +897740,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -898296,7 +898296,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -898379,7 +898379,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -898456,7 +898456,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -898539,7 +898539,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -898610,7 +898610,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -898687,7 +898687,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -903161,7 +903161,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -903238,7 +903238,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -903321,7 +903321,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -903398,7 +903398,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -903505,7 +903505,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -903606,7 +903606,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -904174,7 +904174,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -904257,7 +904257,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -904334,7 +904334,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -904417,7 +904417,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -904488,7 +904488,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -904565,7 +904565,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -908897,7 +908897,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -908974,7 +908974,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -909057,7 +909057,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -909134,7 +909134,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -909241,7 +909241,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -909342,7 +909342,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -909910,7 +909910,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -909993,7 +909993,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -910070,7 +910070,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       },
@@ -910153,7 +910153,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -910224,7 +910224,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -910301,7 +910301,7 @@
       },
       {
         "detail": "",
-        "requirement": "Root VM bytecode equals the independently frozen execution source.",
+        "requirement": "Root VM bytecode equals the creation input.",
         "status": "matches",
         "topic": "H19"
       }
@@ -1006995,6 +1006995,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "besu_development",
@@ -1007117,6 +1007123,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "besu_development",
@@ -1007239,6 +1007251,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "besu_development",
@@ -1007361,6 +1007379,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "besu_development",
@@ -1007501,6 +1007525,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "besu_development",
@@ -1007661,6 +1007691,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "besu_development",
@@ -1007809,6 +1007845,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "besu_development",
@@ -1007937,6 +1007979,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "besu_development",
@@ -1008065,6 +1008113,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "besu_development",
@@ -1008123,6 +1008177,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "besu_development",
@@ -1008522,6 +1008582,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "besu_release",
@@ -1008644,6 +1008710,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "besu_release",
@@ -1008766,6 +1008838,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "besu_release",
@@ -1008888,6 +1008966,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "besu_release",
@@ -1009028,6 +1009112,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "besu_release",
@@ -1009188,6 +1009278,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "besu_release",
@@ -1009336,6 +1009432,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "besu_release",
@@ -1009464,6 +1009566,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "besu_release",
@@ -1009592,6 +1009700,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "besu_release",
@@ -1009650,6 +1009764,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "besu_release",
@@ -1010049,6 +1010169,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "erigon_development",
@@ -1010161,6 +1010287,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "erigon_development",
@@ -1010273,6 +1010405,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "erigon_development",
@@ -1010385,6 +1010523,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "erigon_development",
@@ -1010515,6 +1010659,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "erigon_development",
@@ -1010657,6 +1010807,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "erigon_development",
@@ -1010787,6 +1010943,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "erigon_development",
@@ -1010905,6 +1011067,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "erigon_development",
@@ -1011023,6 +1011191,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "erigon_development",
@@ -1011076,6 +1011250,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "erigon_development",
@@ -1011471,6 +1011651,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "erigon_release",
@@ -1011583,6 +1011769,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "erigon_release",
@@ -1011695,6 +1011887,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "erigon_release",
@@ -1011807,6 +1012005,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "erigon_release",
@@ -1011937,6 +1012141,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "erigon_release",
@@ -1012079,6 +1012289,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "erigon_release",
@@ -1012209,6 +1012425,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "erigon_release",
@@ -1012327,6 +1012549,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "erigon_release",
@@ -1012445,6 +1012673,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "erigon_release",
@@ -1012498,6 +1012732,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "erigon_release",
@@ -1012893,6 +1013133,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "go-ethereum_trace",
@@ -1013005,6 +1013251,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "go-ethereum_trace",
@@ -1013117,6 +1013369,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "go-ethereum_trace",
@@ -1013229,6 +1013487,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "go-ethereum_trace",
@@ -1013359,6 +1013623,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "go-ethereum_trace",
@@ -1013501,6 +1013771,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "go-ethereum_trace",
@@ -1013631,6 +1013907,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "go-ethereum_trace",
@@ -1013749,6 +1014031,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "go-ethereum_trace",
@@ -1013867,6 +1014155,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "go-ethereum_trace",
@@ -1013920,6 +1014214,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "go-ethereum_trace",
@@ -1014315,6 +1014615,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nethermind_development",
@@ -1014427,6 +1014733,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nethermind_development",
@@ -1014539,6 +1014851,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nethermind_development",
@@ -1014651,6 +1014969,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nethermind_development",
@@ -1014781,6 +1015105,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nethermind_development",
@@ -1014923,6 +1015253,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nethermind_development",
@@ -1015053,6 +1015389,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nethermind_development",
@@ -1015171,6 +1015513,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nethermind_development",
@@ -1015289,6 +1015637,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nethermind_development",
@@ -1015342,6 +1015696,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nethermind_development",
@@ -1015737,6 +1016097,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nethermind_release",
@@ -1015849,6 +1016215,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nethermind_release",
@@ -1015961,6 +1016333,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nethermind_release",
@@ -1016073,6 +1016451,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nethermind_release",
@@ -1016203,6 +1016587,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nethermind_release",
@@ -1016345,6 +1016735,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nethermind_release",
@@ -1016475,6 +1016871,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nethermind_release",
@@ -1016593,6 +1016995,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nethermind_release",
@@ -1016711,6 +1017119,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nethermind_release",
@@ -1016764,6 +1017178,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nethermind_release",
@@ -1017149,7 +1017569,7 @@
         "topic": "H20"
       },
       {
-        "detail": "pc 4 SSTORE: stateGasCost is omitted; expected 97920",
+        "detail": "expected 4 steps to check state members, got 3",
         "requirement": "A step omits stateGasCost and ex.stateUsed when they are zero and reports them otherwise.",
         "status": "change_needed",
         "topic": "H21"
@@ -1017159,6 +1017579,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nimbus-el_development",
@@ -1017214,9 +1017640,9 @@
         "topic": "H10"
       },
       {
-        "detail": "",
+        "detail": "expected 4 steps to check state members, got 3",
         "requirement": "Before Amsterdam no step carries stateGasCost or ex.stateUsed.",
-        "status": "matches",
+        "status": "change_needed",
         "topic": "H21"
       }
     ],
@@ -1017261,7 +1017687,7 @@
         "topic": "H20"
       },
       {
-        "detail": "pc 4 SSTORE: stateGasCost is omitted; expected 97920",
+        "detail": "expected 4 steps to check state members, got 3",
         "requirement": "A step omits stateGasCost and ex.stateUsed when they are zero and reports them otherwise.",
         "status": "change_needed",
         "topic": "H21"
@@ -1017271,6 +1017697,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nimbus-el_development",
@@ -1017308,9 +1017740,9 @@
         "topic": "H10"
       },
       {
-        "detail": "",
+        "detail": "expected 4 steps to check state members, got 3",
         "requirement": "Before Amsterdam no step carries stateGasCost or ex.stateUsed.",
-        "status": "matches",
+        "status": "change_needed",
         "topic": "H21"
       }
     ],
@@ -1017373,7 +1017805,7 @@
         "topic": "H20"
       },
       {
-        "detail": "pc 4 SSTORE: stateGasCost is omitted; expected 97920",
+        "detail": "expected 7 steps to check state members, got 6",
         "requirement": "A step omits stateGasCost and ex.stateUsed when they are zero and reports them otherwise.",
         "status": "change_needed",
         "topic": "H21"
@@ -1017383,6 +1017815,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nimbus-el_development",
@@ -1017438,9 +1017876,9 @@
         "topic": "H10"
       },
       {
-        "detail": "",
+        "detail": "expected 7 steps to check state members, got 6",
         "requirement": "Before Amsterdam no step carries stateGasCost or ex.stateUsed.",
-        "status": "matches",
+        "status": "change_needed",
         "topic": "H21"
       }
     ],
@@ -1017485,7 +1017923,7 @@
         "topic": "H20"
       },
       {
-        "detail": "pc 4 SSTORE: stateGasCost is omitted; expected 97920",
+        "detail": "expected 7 steps to check state members, got 6",
         "requirement": "A step omits stateGasCost and ex.stateUsed when they are zero and reports them otherwise.",
         "status": "change_needed",
         "topic": "H21"
@@ -1017495,6 +1017933,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nimbus-el_development",
@@ -1017532,9 +1017976,9 @@
         "topic": "H10"
       },
       {
-        "detail": "",
+        "detail": "expected 7 steps to check state members, got 6",
         "requirement": "Before Amsterdam no step carries stateGasCost or ex.stateUsed.",
-        "status": "matches",
+        "status": "change_needed",
         "topic": "H21"
       }
     ],
@@ -1017615,7 +1018059,7 @@
         "topic": "H20"
       },
       {
-        "detail": "pc 20 CREATE: stateGasCost is omitted; expected 183600",
+        "detail": "expected 8 steps to check state members, got 7",
         "requirement": "A step omits stateGasCost and ex.stateUsed when they are zero and reports them otherwise.",
         "status": "change_needed",
         "topic": "H21"
@@ -1017625,6 +1018069,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nimbus-el_development",
@@ -1017698,9 +1018148,9 @@
         "topic": "H10"
       },
       {
-        "detail": "",
+        "detail": "expected 8 steps to check state members, got 7",
         "requirement": "Before Amsterdam no step carries stateGasCost or ex.stateUsed.",
-        "status": "matches",
+        "status": "change_needed",
         "topic": "H21"
       }
     ],
@@ -1017757,7 +1018207,7 @@
         "topic": "H20"
       },
       {
-        "detail": "pc 20 CREATE: stateGasCost is omitted; expected 183600",
+        "detail": "expected 8 steps to check state members, got 7",
         "requirement": "A step omits stateGasCost and ex.stateUsed when they are zero and reports them otherwise.",
         "status": "change_needed",
         "topic": "H21"
@@ -1017767,6 +1018217,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nimbus-el_development",
@@ -1017816,9 +1018272,9 @@
         "topic": "H10"
       },
       {
-        "detail": "",
+        "detail": "expected 8 steps to check state members, got 7",
         "requirement": "Before Amsterdam no step carries stateGasCost or ex.stateUsed.",
-        "status": "matches",
+        "status": "change_needed",
         "topic": "H21"
       }
     ],
@@ -1017887,7 +1018343,7 @@
         "topic": "H20"
       },
       {
-        "detail": "pc 15 CREATE: stateGasCost is omitted; expected 183600",
+        "detail": "expected 8 steps to check state members, got 7",
         "requirement": "A step omits stateGasCost and ex.stateUsed when they are zero and reports them otherwise.",
         "status": "change_needed",
         "topic": "H21"
@@ -1017897,6 +1018353,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nimbus-el_development",
@@ -1017958,9 +1018420,9 @@
         "topic": "H10"
       },
       {
-        "detail": "",
+        "detail": "expected 8 steps to check state members, got 7",
         "requirement": "Before Amsterdam no step carries stateGasCost or ex.stateUsed.",
-        "status": "matches",
+        "status": "change_needed",
         "topic": "H21"
       }
     ],
@@ -1018005,7 +1018467,7 @@
         "topic": "H20"
       },
       {
-        "detail": "pc 15 CREATE: stateGasCost is omitted; expected 183600",
+        "detail": "expected 8 steps to check state members, got 7",
         "requirement": "A step omits stateGasCost and ex.stateUsed when they are zero and reports them otherwise.",
         "status": "change_needed",
         "topic": "H21"
@@ -1018015,6 +1018477,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nimbus-el_development",
@@ -1018052,9 +1018520,9 @@
         "topic": "H10"
       },
       {
-        "detail": "",
+        "detail": "expected 8 steps to check state members, got 7",
         "requirement": "Before Amsterdam no step carries stateGasCost or ex.stateUsed.",
-        "status": "matches",
+        "status": "change_needed",
         "topic": "H21"
       }
     ],
@@ -1018123,7 +1018591,7 @@
         "topic": "H20"
       },
       {
-        "detail": "pc 15 CREATE: stateGasCost is omitted; expected 183600. The rest of the response follows this accounting: Lifted the execution gas limit, as eth_call may: no reservoir.",
+        "detail": "expected 8 steps to check state members, got 7. The rest of the response follows this accounting: Lifted the execution gas limit, as eth_call may: no reservoir.",
         "requirement": "A step omits stateGasCost and ex.stateUsed when they are zero and reports them otherwise.",
         "status": "change_needed",
         "topic": "H21"
@@ -1018133,6 +1018601,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nimbus-el_development",
@@ -1018176,7 +1018650,7 @@
         "topic": "H20"
       },
       {
-        "detail": "pc 15 CREATE: stateGasCost is omitted; expected 183600. The rest of the response follows this accounting: Lifted the execution gas limit, as eth_call may: no reservoir.",
+        "detail": "expected 8 steps to check state members, got 7. The rest of the response follows this accounting: Lifted the execution gas limit, as eth_call may: no reservoir.",
         "requirement": "A step omits stateGasCost and ex.stateUsed when they are zero and reports them otherwise.",
         "status": "change_needed",
         "topic": "H21"
@@ -1018186,6 +1018660,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "nimbus-el_development",
@@ -1018563,6 +1019043,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "reth_development",
@@ -1018675,6 +1019161,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "reth_development",
@@ -1018787,6 +1019279,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "reth_development",
@@ -1018899,6 +1019397,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "reth_development",
@@ -1019029,6 +1019533,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "reth_development",
@@ -1019171,6 +1019681,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "reth_development",
@@ -1019301,6 +1019817,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "reth_development",
@@ -1019419,6 +1019941,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "reth_development",
@@ -1019537,6 +1020065,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "reth_development",
@@ -1019590,6 +1020124,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "reth_development",
@@ -1019985,6 +1020525,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "reth_release",
@@ -1020097,6 +1020643,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "reth_release",
@@ -1020209,6 +1020761,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "reth_release",
@@ -1020321,6 +1020879,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "reth_release",
@@ -1020451,6 +1021015,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "reth_release",
@@ -1020593,6 +1021163,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "change_needed",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "reth_release",
@@ -1020723,6 +1021299,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "reth_release",
@@ -1020841,6 +1021423,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "reth_release",
@@ -1020959,6 +1021547,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "reth_release",
@@ -1021012,6 +1021606,12 @@
         "requirement": "At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.",
         "status": "matches",
         "topic": "H20"
+      },
+      {
+        "detail": "",
+        "requirement": "Root VM bytecode equals the creation input.",
+        "status": "matches",
+        "topic": "H19"
       }
     ],
     "client": "reth_release",

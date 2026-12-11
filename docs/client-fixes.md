@@ -2,7 +2,7 @@
 
 Upstream PRs for the measured differences, and how far each has travelled toward a verified build. Status checked **2026-12-11**. Generated from [fixes.json](../decisions/fixes.json); `uv run python scripts/refresh_fixes.py` refreshes its PR states and uptake facts.
 
-A library PR that reaches several clients is listed under each, with that client’s own stages. A library PR is **released** in the first tag containing it at each library hop, and **in client** from the commit where the client’s default-branch `Cargo.lock` first pins that release. Any PR is **in measured build** once a build the current reports assess contains it (its commit, a listed backport of it, a copy of either in a release history that was rewritten, or its lockfile), and **verified** once that build agrees on every decision the PR fully covers, or on its listed `verified_cases`. A PR that covers only part of its decisions needs `verified_cases` to be confirmed: **7** merged PRs list none yet and show **no cases**; a PR with no decision (tests, tooling, refactors) shows **n/a**. Until a non-partial PR is in a build, reports show 🛠️ Fix submitted instead of ⚠️, ⛔ or 🟡 for that build and decision; partial PRs are linked without replacing them. Diagrams show the remaining steps: PRs not yet in any measured build, with the prerequisites and release and bump steps they still wait on; dashed steps are pending, and a client with nothing left has none.
+A library PR that reaches several clients is listed under each, with that client’s own stages. A library PR is **released** in the first tag containing it at each library hop, and **in client** from the commit where the client’s default-branch `Cargo.lock` first pins that release. Any PR is **in measured build** once a build the current reports assess contains it (its commit, a listed backport of it, a copy of either in a release history that was rewritten, or its lockfile), and **verified** once that build agrees on every decision the PR fully covers, or on its listed `verified_cases`. A PR that covers only part of its decisions needs `verified_cases` to be confirmed: **7** merged PRs list none yet and show **no cases**; a PR with no decision (tests, tooling, refactors) shows **n/a**. A pending PR covering the whole decision earns 🛠️ Fix submitted. Partial fixes keep the measured verdict. A former dependency stays in the history and cannot count as a pending fix. Diagrams show the remaining steps: PRs not yet in any measured build, with the prerequisites and release and bump steps they still wait on; dashed steps are pending, and a client with nothing left has none.
 
 ## Anvil
 
@@ -214,46 +214,13 @@ flowchart LR
   evm2_876["evm2 #876"]:::open
   next_evm2_release(["next evm2 release"]):::pending
   Reth_takes_next_evm2_release[["Reth takes next evm2 release"]]:::pending
-  revm_3833["revm #3833"]:::open
-  next_revm_release(["next revm release"]):::pending
-  next_revm_inspectors_release(["next revm-inspectors release"]):::pending
-  Reth_takes_next_revm_inspectors_release[["Reth takes next revm-inspectors release"]]:::pending
-  revm_inspectors_504["revm-inspectors #504"]:::released
-  revm_inspectors_v0_44_0(["revm-inspectors v0.44.0"]):::done
-  Reth_takes_revm_inspectors_v0_44_0[["Reth takes revm-inspectors v0.44.0"]]:::pending
-  revm_inspectors_509["revm-inspectors #509"]:::released
-  revm_inspectors_510["revm-inspectors #510"]:::released
-  revm_inspectors_511["revm-inspectors #511"]:::released
-  revm_inspectors_526["revm-inspectors #526"]:::released
-  revm_inspectors_528["revm-inspectors #528"]:::released
-  revm_inspectors_530["revm-inspectors #530"]:::released
-  revm_inspectors_v0_44_1(["revm-inspectors v0.44.1"]):::done
-  Reth_takes_revm_inspectors_v0_44_1[["Reth takes revm-inspectors v0.44.1"]]:::pending
-  revm_inspectors_532["revm-inspectors #532"]:::released
-  revm_inspectors_533["revm-inspectors #533"]:::released
   Alloy_4442 -. conflicts .- Alloy_4588
   Alloy_4442 -.-> next_Alloy_release
   next_Alloy_release -.-> Reth_takes_next_Alloy_release
   Alloy_4588 -.-> next_Alloy_release
   evm2_876 -.-> next_evm2_release
   next_evm2_release -.-> Reth_takes_next_evm2_release
-  revm_3833 -.-> next_revm_release
-  next_revm_release -.-> next_revm_inspectors_release
-  next_revm_inspectors_release -.-> Reth_takes_next_revm_inspectors_release
-  revm_inspectors_504 --> revm_inspectors_v0_44_0
-  revm_inspectors_v0_44_0 -.-> Reth_takes_revm_inspectors_v0_44_0
-  revm_inspectors_509 --> revm_inspectors_v0_44_0
-  revm_inspectors_510 --> revm_inspectors_v0_44_0
-  revm_inspectors_511 --> revm_inspectors_v0_44_0
-  revm_inspectors_526 --> revm_inspectors_v0_44_0
-  revm_inspectors_528 --> revm_inspectors_v0_44_0
-  revm_inspectors_530 --> revm_inspectors_v0_44_1
-  revm_inspectors_v0_44_1 -.-> Reth_takes_revm_inspectors_v0_44_1
-  revm_inspectors_532 --> revm_inspectors_v0_44_1
-  revm_inspectors_533 --> revm_inspectors_v0_44_1
   classDef open fill:#f6f8fa,stroke:#8c959f,color:#1f2328
-  classDef released fill:#fbefff,stroke:#8250df,color:#1f2328
-  classDef done fill:#ffffff,stroke:#1a7f37,color:#1f2328
   classDef pending fill:#ffffff,stroke:#8c959f,stroke-dasharray:4 3,color:#57606a
 ```
 
@@ -286,16 +253,16 @@ flowchart LR
 | [Reth #28774](https://github.com/paradigmxyz/reth/pull/28774) | Accept overrides in trace_callMany; by mattsse, supersedes #28769 with the same change and test: trace_callMany takes a state override third and a block override fourth, both applied once before the first call, so the calls no longer run on unmodified state and block; covers the override arguments only: fee pricing and funding of priced calls are reth#27977 and reth#28773 | [H15](../reports/decisions/H15.md) (partial) | 2026-11-26 | — | — | dev, stable | dev, stable |
 | [Reth #28776](https://github.com/paradigmxyz/reth/pull/28776) | Accept block tags in trace_filter bounds; by mattsse: resolves earliest, latest, safe and finalized bounds in the server without the alloy#4442 type change | [H32](../reports/decisions/H32.md) (partial) | — | — | — | — | — |
 | [Reth #29128](https://github.com/paradigmxyz/reth/pull/29128) | Apply the rpc gas cap to trace_rawTransaction; Reth rejects a signed gas limit above a nonzero RPC gas cap before loading state. The matrix has no over-cap case, as for Nethermind #14060 | [H13](../reports/decisions/H13.md) (partial) | 2026-12-10 | — | — | — | no cases |
-| [revm #3833](https://github.com/bluealloy/revm/pull/3833) | Preserve selfdestruct trace payload; fixes revm #3834: a post-Cancun SELFDESTRUCT to self reaches the tracer with its executing account, beneficiary and balance; reaches Reth through revm-inspectors; Anvil waits on it too, through revm-inspectors in Foundry | [H23](../reports/decisions/H23.md) (partial), [H26](../reports/decisions/H26.md) (partial) | — | — | — | — | — |
-| [revm-inspectors #504](https://github.com/paradigmxyz/revm-inspectors/pull/504) | Record complete Parity VM execution deltas; its CALL clamp to the copied bytes is one of the two accepted CALL-family ranges; its MLOAD `mem` omission contradicts H20 and needs a follow-up | [H20](../reports/decisions/H20.md) (partial) | 2026-09-14 | [revm-inspectors v0.44.0](https://github.com/paradigmxyz/revm-inspectors/tree/v0.44.0) | — | — | — |
-| [revm-inspectors #509](https://github.com/paradigmxyz/revm-inspectors/pull/509) | Report EIP-7702 code changes in state diffs | [H18](../reports/decisions/H18.md) | 2026-09-15 | [revm-inspectors v0.44.0](https://github.com/paradigmxyz/revm-inspectors/tree/v0.44.0) | — | — | — |
-| [revm-inspectors #510](https://github.com/paradigmxyz/revm-inspectors/pull/510) | Report selfdestructed account deletions | [H26](../reports/decisions/H26.md) (partial) | 2026-09-15 | [revm-inspectors v0.44.0](https://github.com/paradigmxyz/revm-inspectors/tree/v0.44.0) | — | — | — |
-| [revm-inspectors #511](https://github.com/paradigmxyz/revm-inspectors/pull/511) | Record executed bytecode in VM traces | [H19](../reports/decisions/H19.md) | 2026-09-22 | [revm-inspectors v0.44.0](https://github.com/paradigmxyz/revm-inspectors/tree/v0.44.0) | — | — | — |
-| [revm-inspectors #526](https://github.com/paradigmxyz/revm-inspectors/pull/526) | Preserve account existence in state diffs | [H17](../reports/decisions/H17.md) | 2026-09-24 | [revm-inspectors v0.44.0](https://github.com/paradigmxyz/revm-inspectors/tree/v0.44.0) | — | — | — |
-| [revm-inspectors #528](https://github.com/paradigmxyz/revm-inspectors/pull/528) | Report vmTrace store from SSTORE operands | [H20](../reports/decisions/H20.md) (partial) | 2026-09-25 | [revm-inspectors v0.44.0](https://github.com/paradigmxyz/revm-inspectors/tree/v0.44.0) | — | — | — |
-| [revm-inspectors #530](https://github.com/paradigmxyz/revm-inspectors/pull/530) | Report no storage slots for a deleted account; storage: {} for deleted accounts; the post-Cancun self-destruct-to-self payload is revm #3833. probes-forks/many-rewrite-delete-storage deletes an account with a written slot since 2026-12-03 | [H26](../reports/decisions/H26.md) (partial) | 2026-09-29 | [revm-inspectors v0.44.1](https://github.com/paradigmxyz/revm-inspectors/tree/v0.44.1) | — | — | — |
-| [revm-inspectors #532](https://github.com/paradigmxyz/revm-inspectors/pull/532) | Match vmTrace ops and subs to execution | [H20](../reports/decisions/H20.md) | 2026-09-29 | [revm-inspectors v0.44.1](https://github.com/paradigmxyz/revm-inspectors/tree/v0.44.1) | — | — | — |
-| [revm-inspectors #533](https://github.com/paradigmxyz/revm-inspectors/pull/533) | Report reverted creations without an address | [H09](../reports/decisions/H09.md), [H23](../reports/decisions/H23.md) | 2026-09-29 | [revm-inspectors v0.44.1](https://github.com/paradigmxyz/revm-inspectors/tree/v0.44.1) | — | — | — |
+| [revm #3833](https://github.com/bluealloy/revm/pull/3833) (former dependency) | Preserve selfdestruct trace payload; fixes revm #3834: a post-Cancun SELFDESTRUCT to self reaches the tracer with its executing account, beneficiary and balance; reaches Reth through revm-inspectors; Anvil waits on it too, through revm-inspectors in Foundry | [H23](../reports/decisions/H23.md) (partial), [H26](../reports/decisions/H26.md) (partial) | — | — | — | — | — |
+| [revm-inspectors #504](https://github.com/paradigmxyz/revm-inspectors/pull/504) (former dependency) | Record complete Parity VM execution deltas; its CALL clamp to the copied bytes is one of the two accepted CALL-family ranges; its MLOAD `mem` omission contradicts H20 and needs a follow-up | [H20](../reports/decisions/H20.md) (partial) | 2026-09-14 | [revm-inspectors v0.44.0](https://github.com/paradigmxyz/revm-inspectors/tree/v0.44.0) | — | — | — |
+| [revm-inspectors #509](https://github.com/paradigmxyz/revm-inspectors/pull/509) (former dependency) | Report EIP-7702 code changes in state diffs | [H18](../reports/decisions/H18.md) | 2026-09-15 | [revm-inspectors v0.44.0](https://github.com/paradigmxyz/revm-inspectors/tree/v0.44.0) | — | — | — |
+| [revm-inspectors #510](https://github.com/paradigmxyz/revm-inspectors/pull/510) (former dependency) | Report selfdestructed account deletions | [H26](../reports/decisions/H26.md) (partial) | 2026-09-15 | [revm-inspectors v0.44.0](https://github.com/paradigmxyz/revm-inspectors/tree/v0.44.0) | — | — | — |
+| [revm-inspectors #511](https://github.com/paradigmxyz/revm-inspectors/pull/511) (former dependency) | Record executed bytecode in VM traces | [H19](../reports/decisions/H19.md) | 2026-09-22 | [revm-inspectors v0.44.0](https://github.com/paradigmxyz/revm-inspectors/tree/v0.44.0) | — | — | — |
+| [revm-inspectors #526](https://github.com/paradigmxyz/revm-inspectors/pull/526) (former dependency) | Preserve account existence in state diffs | [H17](../reports/decisions/H17.md) | 2026-09-24 | [revm-inspectors v0.44.0](https://github.com/paradigmxyz/revm-inspectors/tree/v0.44.0) | — | — | — |
+| [revm-inspectors #528](https://github.com/paradigmxyz/revm-inspectors/pull/528) (former dependency) | Report vmTrace store from SSTORE operands | [H20](../reports/decisions/H20.md) (partial) | 2026-09-25 | [revm-inspectors v0.44.0](https://github.com/paradigmxyz/revm-inspectors/tree/v0.44.0) | — | — | — |
+| [revm-inspectors #530](https://github.com/paradigmxyz/revm-inspectors/pull/530) (former dependency) | Report no storage slots for a deleted account; storage: {} for deleted accounts; the post-Cancun self-destruct-to-self payload is revm #3833. probes-forks/many-rewrite-delete-storage deletes an account with a written slot since 2026-12-03 | [H26](../reports/decisions/H26.md) (partial) | 2026-09-29 | [revm-inspectors v0.44.1](https://github.com/paradigmxyz/revm-inspectors/tree/v0.44.1) | — | — | — |
+| [revm-inspectors #532](https://github.com/paradigmxyz/revm-inspectors/pull/532) (former dependency) | Match vmTrace ops and subs to execution | [H20](../reports/decisions/H20.md) | 2026-09-29 | [revm-inspectors v0.44.1](https://github.com/paradigmxyz/revm-inspectors/tree/v0.44.1) | — | — | — |
+| [revm-inspectors #533](https://github.com/paradigmxyz/revm-inspectors/pull/533) (former dependency) | Report reverted creations without an address | [H09](../reports/decisions/H09.md), [H23](../reports/decisions/H23.md) | 2026-09-29 | [revm-inspectors v0.44.1](https://github.com/paradigmxyz/revm-inspectors/tree/v0.44.1) | — | — | — |
 
 ## Specifications, tests and other repositories
 

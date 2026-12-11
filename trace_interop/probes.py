@@ -115,9 +115,11 @@ def step_difference(ops, expected, path=''):
 
 def omission_difference(ops, expected, path=''):
     """The first step, in the frame or a child frame, that reports a zero state member or omits a nonzero one."""
+    if len(ops) != len(expected):
+        return f'{path}expected {len(expected)} steps to check state members, got {len(ops)}'
     for op, want in zip(ops, expected):
         for holder, member in [(mapping(op), 'stateGasCost'), (mapping(mapping(op).get('ex')), 'stateUsed')]:
-            if (member in holder) != (want[member] != 0):
+            if (member in holder) != (want[member] != 0) or member in holder and (type(holder[member]) is not int or holder[member] == 0):
                 return f'{path}pc {want["pc"]} {want["op"]}: {member} is {"reported as "+str(holder[member]) if member in holder else "omitted"}; expected {want[member]}'
         if 'sub' in want:
             inner = omission_difference(sequence(mapping(mapping(op).get('sub')).get('ops')), want['sub'], f'{path}pc {want["pc"]} {want["op"]} sub, ')

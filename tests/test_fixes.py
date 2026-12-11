@@ -98,6 +98,19 @@ class FixCatalogTests(unittest.TestCase):
 
 
 class FixStageTests(unittest.TestCase):
+    def test_retired_dependency_never_counts_as_a_pending_fix(self):
+        import copy
+        libraries = copy.deepcopy(LIBRARIES)
+        libraries['paradigmxyz/revm-inspectors']['retired_consumers'] = ['paradigmxyz/reth']
+        prs = [dict(title='historical', decisions=['H20'], draft=False, **library(INSPECTORS, **merged())),
+               dict(title='upstream', decisions=['H20'], draft=False, state='open', merged_at=None,
+                    **library('https://github.com/bluealloy/revm/pull/2'))]
+        fixes = check_fixes(dict(repositories=REPOSITORIES, libraries=libraries, prs=prs), DECISIONS, FAMILIES)
+        fix_progress(fixes, BUILDS, {})
+        self.assertEqual(pending_fixes(fixes, 'reth_development', 'H20'), [])
+        self.assertTrue(all(pr['retired'] for pr in prs))
+        self.assertEqual(prs[0]['stage'], 'merged')
+
     def stages(self, fixes):
         return [pr['stage'] for pr in fixes['prs']]
 

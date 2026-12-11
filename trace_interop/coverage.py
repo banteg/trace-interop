@@ -252,6 +252,21 @@ def properties(case, observation, peers, checks, expected):
             'At every VM depth, every pc lies inside the code, PUSH matches bytecode, each step deducts its cost and a call or creation also receives its child leftover or, entering no frame, includes the gas it forwarded, subtraces appear only on calls and creations, MLOAD mem is its loaded word, call mem is the output window or the copied return data, and RETURN/REVERT report no mem.',
             '; '.join(errors[:4]))
 
+    # A self-consistent trace of a different program must fail even when the two
+    # simulation methods agree. Creation input fixes the root code independently
+    # of the gas schedule, prior bundle calls and the client's reported frames.
+    if status == 'result' and declared & {'H19', 'H20'} and method in ('trace_call', 'trace_callMany') and params:
+        calls = [params] if method == 'trace_call' else seq(params[0])
+        for index, item in enumerate(calls):
+            if not isinstance(item, list) or len(item) < 2 or not isinstance(item[0], dict) or 'vmTrace' not in seq(item[1]):
+                continue
+            call = call_object(item[0])
+            if 'to' not in call:
+                source = call.get('data', call.get('input', '0x'))
+                actual = obj(obj(envelopes[index]).get('vmTrace')).get('code') if index < len(envelopes) else None
+                add('H19', actual == source, 'Root VM bytecode equals the creation input.',
+                    '' if actual == source else f'Creation {index} has missing or different VM bytecode.')
+
     # Execute independently supplied straight-line fixtures, including their exact
     # output, opcode gas, same-step writes and stack changes.
     if method == 'trace_call' and params and isinstance(params[0], dict):
@@ -272,8 +287,9 @@ def properties(case, observation, peers, checks, expected):
             if env['GASPRICE'] == 0:
                 env['BASEFEE'] = 0
             vm = obj(result).get('vmTrace')
-            add('H19', status == 'result' and obj(vm).get('code') == code,
-                'Root VM bytecode equals the independently frozen execution source.')
+            if 'to' in call:
+                add('H19', obj(vm).get('code') == code,
+                    'Root VM bytecode equals the independently frozen execution source.')
             try:
                 data = call.get('data', call.get('input','0x'))
                 gas = int(call['gas'],16)-intrinsic(data, 'to' not in call)

@@ -314,6 +314,8 @@ def differences(actual, expected):
 
 
 CALLS = [0xf1, 0xf2, 0xf4, 0xfa]
+COPIES = {0x37, 0x39, 0x3c, 0x3e, 0x5e}  # calldata, code, external code, return data, memory
+MEMORY_RANGES = {0x51, 0x52, 0x53, *COPIES, *CALLS}
 CREATES = [0xf0, 0xf5]
 TERMINAL = [0x00, 0xf3, 0xfd, 0xff]
 # Stack words each opcode consumes; its ex.push replaces them (DUPn: n in, n+1 out).
@@ -514,8 +516,19 @@ effects independently of recorded values.
                 if pushed is None or len(pushed) != 1 or pushed[0] != want:
                     errors.append(f'operation {i} PUSH value disagrees with bytecode')
             mem = ex.get('mem')
-            if opcode in [0xf3, 0xfd] and mem is not None:
-                errors.append(f'operation {i} reports memory for RETURN/REVERT')
+            if opcode not in MEMORY_RANGES and mem is not None:
+                errors.append(f'operation {i} reports memory for {NAMES.get(opcode, hex(opcode))}')
+            if opcode in (0x52, 0x53) and operands:
+                width = 32 if opcode == 0x52 else 1
+                value = operands[1] % (1 << (8*width))
+                if not same(mem, {'off': operands[0], 'data': '0x' + value.to_bytes(width, 'big').hex()}):
+                    errors.append(f'operation {i} {NAMES[opcode]} mem is not the stored bytes at the destination')
+            if opcode in COPIES and operands:
+                offset, _, size = operands[-3:]
+                data = mem.get('data') if isinstance(mem, dict) else None
+                if not (mem is None if size == 0 else isinstance(data, str) and DATA.fullmatch(data)
+                        and len(data) == 2 + 2*size and same(mem.get('off'), offset)):
+                    errors.append(f'operation {i} copy mem is not the destination range')
             if opcode == 0x51:
                 word = f'0x{pushed[0]:064x}' if pushed and len(pushed) == 1 else None
                 if not isinstance(mem, dict) or mem.get('data') != word or operands and not same(mem.get('off'), operands[0]):

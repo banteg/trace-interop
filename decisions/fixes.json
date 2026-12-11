@@ -59,6 +59,9 @@
       "crates": [
         "revm-inspectors"
       ],
+      "retired_consumers": [
+        "paradigmxyz/reth"
+      ],
       "consumers": [
         "paradigmxyz/reth"
       ]

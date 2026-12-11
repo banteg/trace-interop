@@ -4,7 +4,7 @@
 
 The target is a useful, precise contract. Historical implementations explain compatibility costs, but do not decide the recommendation. Intentional departures need a concrete benefit and an explicit migration cost; observed agreement alone does not establish correctness.
 
-Across the Besu, Erigon, Nethermind, Reth and Anvil development builds, **125 of 165** client decisions agree with the draft (+2 since the previous capture). 4 more have a submitted fix, and **23 differ with no fix yet**: 23 on converged decisions and 0 on decisions still under review. 8 agreements are in development builds but not yet in a stable release. [Progress by client](../reports/README.md#progress).
+Across the Besu, Erigon, Nethermind, Reth and Anvil development builds, **125 of 165** client decisions agree with the draft (+2 since the previous capture). Submitted fixes cover 3 more. Of the **24 differences without a complete fix**, 9 have partial fixes and 15 have no pending fix tracked. 8 agreements are in development builds but not yet in a stable release. [Progress by client](../reports/README.md#progress).
 
 | Decision | Status | Positions | Question | Stable | Dev |
 | --- | --- | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Across the Besu, Erigon, Nethermind, Reth and Anvil development builds, **125 of
 | [H17](../reports/decisions/H17.md) | 🤝 Converged | ··🔧🔧 | **New-account stateDiff encoding**<br>How does stateDiff mark an account that is created or deleted? | ✅✅✅✅——✅ | ✅✅✅✅✅✅✅ |
 | [H18](../reports/decisions/H18.md) | 🤝 Converged | ···🔧 | **EIP-7702 code changes in stateDiff**<br>How does stateDiff report EIP-7702 delegation code changes? | ✅✅✅✅——✅ | ✅✅✅✅✅✅✅ |
 | [H19](../reports/decisions/H19.md) | 🤝 Converged | ···🔧 | **vmTrace executing bytecode**<br>Which bytecode does a vmTrace frame's `code` hold? | ✅✅✅✅——✅ | ✅✅✅✅✅✅✅ |
-| [H20](../reports/decisions/H20.md) | 🤝 Converged | ·👍·🔧 | **vmTrace step timing and deltas**<br>What do a vmTrace step's `mem`, `cost` and `used` contain, and at which point are they measured? | ⚠️✅⚠️🛠️——🛠️ | ⚠️✅⚠️🛠️✅⚠️🛠️ |
+| [H20](../reports/decisions/H20.md) | 🤝 Converged | ·👍·🔧 | **vmTrace step timing and deltas**<br>What do a vmTrace step's `mem`, `cost` and `used` contain, and at which point are they measured? | ⚠️✅⚠️⚠️——🛠️ | ⚠️✅⚠️⚠️✅⚠️🛠️ |
 | [H21](../reports/decisions/H21.md) | 🤝 Converged | ·🔧🔧· | **vmTrace numeric and optional metadata encoding**<br>How are vmTrace numbers encoded, and which step fields are optional? | ⚠️✅⚠️⚠️——🟡 | ⚠️✅⚠️⚠️✅⚠️🟡 |
 | [H22](../reports/decisions/H22.md) | ✅ Harmonized · stable | 🔧··· | **Precompile return bytes**<br>What output does a successful precompile call frame report? | ✅✅✅✅——✅ | ✅✅✅✅✅✅✅ |
 | [H23](../reports/decisions/H23.md) | 🤝 Converged | ·👍🔧🔧 | **Special-action address matching**<br>Which addresses of a CREATE, SELFDESTRUCT or reward record do trace_filter address lists match? | ⚠️✅✅✅——🟡 | ⚠️✅✅✅✅🟡🟡 |

@@ -66,8 +66,8 @@
     "../evidence/2026-12-05/eval/preflight.json": "cba2bf31f876d138d1b7029691cc955ca5489e58d1bcfb46254893dce40a4176"
   },
   "sources": {
-    "decisions/fixes.json": "979eefb84c1906625fdc5c1b3d6400bbab1e90dcd1ea0e81804875a14634c495",
-    "decisions/impact.json": "12ce7b8c64ba7acfa25650615623d509622470914935db59477dbbf11e9a8a50",
+    "decisions/fixes.json": "d58131f79590329fdea7edaec5226f0f1f08238007957af5a662a557b2909557",
+    "decisions/impact.json": "34d3d4bcba99f2027047c2b470ac4fa7f9ac825d44c0d3530f21c070c88619aa",
     "decisions/laws.json": "c79e14e5b6df5261788461f231f8e8a66f803356a8b76026b8df52c89ee016ff",
     "decisions/ledger.json": "ef1a6e1229be3d1af205847e7d31de49cfc46042b4d1db80d1066b944767bf08",
     "decisions/sources.json": "c22103b5598741d31984dcbde79a32842c0c8873683ab242a75425972e7612f8",
@@ -79,7 +79,7 @@
     "scripts/run_matrix.py": "00139ae14dd4a55d3d681b96da38d9541e77d24ce19267b1186ac59ef5fb6c31",
     "spec.lock.json": "48b0d23f24ce925159aba5cda7c3fab09accc843d90bb28abd6b5f92c7f82370",
     "trace_interop/chain_model.py": "1a7e63616e5ab0d63269ecad668d1e279d2397485f84e0e85f22fc0a3d5cad08",
-    "trace_interop/coverage.py": "b80cf5ce1d42f4dcd8dee11240e8306df43e80fd32e8fecb126abdcf0e21f768",
+    "trace_interop/coverage.py": "c75aa1faac71421d8df65b36450c5e89d364072f58e610d4e80cbeb16e405354",
     "trace_interop/execution_models.py": "ffd8d2887379b32510083bae5c8fd0dde66d473afc27062e99b3ae74c99f7fe6",
     "trace_interop/fee_policy.py": "fa410c06400948bcbf33aec835345525680d1f00c6cb07099d2fb72c475ea835",
     "trace_interop/inventory.py": "a045c3e48223265fb78d85cc8dc30cc816aefa9984cfb140f791960b116b59a0",
@@ -87,8 +87,8 @@
     "trace_interop/laws.py": "1b9a6a9ed0c16dd7bc99e1283b3b02aec12b2a672c2c30764ec97054635cf8e7",
     "trace_interop/mined_probes.py": "db84258dba01db4b114703eaef8953e0bd6d0c46c60ca7d5c6ffa268c176568b",
     "trace_interop/oracles.py": "807436d605622ba7e480941d76d8840dc7803cdd8a4dc46f326130a12874523a",
-    "trace_interop/presentation.py": "a72c84e17d1f9e699fb74284248150967e441239b886eb84ac9499fc3f809026",
-    "trace_interop/probes.py": "76cddd2e79e5707221487ea3d2c37b21351b52ab05834bdf6884f2b443792f3b",
+    "trace_interop/presentation.py": "3709d51e3c6058750d1435aa927bae9f6dafc86edaba92026223532924cffcee",
+    "trace_interop/probes.py": "1060e3b3d511fd265f8b598124bfa16411854492c124f99cbc6304f7bbf1417c",
     "trace_interop/report.py": "5886d9b775da9512d3da5a0cf7742cb59928d593fbfd0576f3d24c682666a451",
     "trace_interop/rules.py": "4441b3e8228de08fa40612a136625f46fba44a877484b082d22affe82538a1dd",
     "trace_interop/scenarios.py": "8fb459884428c50d235ad47afdf85bbe91688a2be8408e4b6eb811d4afe908ec",
@@ -96,7 +96,7 @@
     "trace_interop/tables.py": "ccd2894188346c8a450004d79c34c91092c7b9add8080ced9fb6bea0a884748c",
     "trace_interop/validation.py": "be76c9d2115be457ac77ecb89d4b5947f55cb017688a8ffb6086e434232fc02a",
     "trace_interop/versions.py": "f365a942624e31c5590927608f810821bbc9b641fd09308bdf7eb2b7f994286f",
-    "trace_interop/vm_model.py": "6da6acfc1331e189323eee332be1898d98398a7c3d1e1f3466d23ac84327a6bc",
+    "trace_interop/vm_model.py": "38a3272bc59ed3821734d1ae1d1b00fcdc0cade5a4b5a033b988c52d5ecf71c9",
     "uv.lock": "5a37a577fcd2c3cf5bb7f113fe4bf8b1ebce6703d152b31af21d5944e0f5e3af"
   },
   "spec_commit": "ccd22e6df41bfe783f5a72a4159323c738f467c7"

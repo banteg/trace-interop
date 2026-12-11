@@ -178,7 +178,8 @@ def check_fixes(fixes, decisions, families):
     if len(fixes['prs']) != len({(pr['url'], pr['client']) for pr in fixes['prs']}):
         raise ValueError('duplicate fix PR')
     for repo, library in fixes.get('libraries', {}).items():
-        if not library['crates'] or repo in library['consumers'] or not {repo, *library['consumers']} <= set(fixes['repositories']):
+        if (not library['crates'] or repo in library['consumers'] or not {repo, *library['consumers']} <= set(fixes['repositories'])
+                or not set(library.get('retired_consumers', [])) <= set(library['consumers'])):
             raise ValueError(f'invalid library: {repo}')
     for pr in fixes['prs']:
         match = re.fullmatch(r'https://github\.com/([^/]+/[^/]+)/pull/(\d+)', pr['url'])
@@ -256,6 +257,9 @@ def fix_progress(fixes, builds, by_client):
         if len(targets) > 1:
             raise ValueError(f'measured {pr["client"]} builds come from several repositories: {sorted(targets)}')
         pr['chain'] = library_chain(libraries, pr['repository'], *targets) if pr['repository'] in libraries and targets else []
+        # Keep historical releases and uptake in the catalog. Once a client switches
+        # implementations, another release on that old path cannot fix its current build.
+        pr['retired'] = any(b in libraries[a].get('retired_consumers', []) for a, b in zip(pr['chain'], pr['chain'][1:]))
         facts = pr.get('uptake', {})
         known = facts.get('builds', {})
         if pr['state'] == 'merged' and (missing := sorted(c for c, ref in own.items() if ref['commit'] not in known)):
@@ -273,7 +277,7 @@ def fix_progress(fixes, builds, by_client):
 def pending_fixes(fixes, client, topic):
     """(pr, partial) for this build and decision: open, or merged but not yet in the build (see fix_progress)."""
     return [(pr, topic in pr.get('partial', [])) for pr in sorted(fixes['prs'], key=lambda pr: pr['order'])
-            if pr['client'] == family(client) and topic in pr['decisions']
+            if pr['client'] == family(client) and topic in pr['decisions'] and not pr.get('retired')
             and (pr['state'] == 'open' or pr['state'] == 'merged' and client not in pr['builds'])]
 
 
@@ -312,7 +316,7 @@ def fixes_graph(section, prs, names):
     prerequisites, conflicts, and library release and client bump steps it still waits on. PR nodes are
     styled by stage (a landed prerequisite appears as a single node), steps as done or pending."""
     nodes, edges = {}, {}
-    unfinished = lambda pr: pr['state'] == 'open' or pr['state'] == 'merged' and not pr['builds']
+    unfinished = lambda pr: not pr.get('retired') and (pr['state'] == 'open' or pr['state'] == 'merged' and not pr['builds'])
 
     def node(label, shape, style):
         key = re.sub(r'\W+', '_', label)
@@ -361,7 +365,7 @@ def fixes_page(fixes, root, parent, clients):
             'Any PR is **in measured build** once a build the current reports assess contains it (its commit, a listed backport of it, a copy of either in a release history that was rewritten, or its lockfile), and **verified** once that build agrees on every decision the PR fully covers, or on its listed `verified_cases`. '
             f'A PR that covers only part of its decisions needs `verified_cases` to be confirmed: **{sum(pr["state"] == "merged" and bool(pr["decisions"]) and not verifiable(pr) for pr in fixes["prs"])}** merged PRs list none yet and show **no cases**; '
             'a PR with no decision (tests, tooling, refactors) shows **n/a**. '
-            'Until a non-partial PR is in a build, reports show 🛠️ Fix submitted instead of ⚠️, ⛔ or 🟡 for that build and decision; partial PRs are linked without replacing them. '
+            'A pending PR covering the whole decision earns 🛠️ Fix submitted. Partial fixes keep the measured verdict. A former dependency stays in the history and cannot count as a pending fix. '
             'Diagrams show the remaining steps: PRs not yet in any measured build, with the prerequisites and release and bump steps they still wait on; '
             'dashed steps are pending, and a client with nothing left has none.\n\n')
     for f in sorted({pr['client'] for pr in fixes['prs'] if pr['client']}, key=lambda f: clients[f]['name']) + [None]:
@@ -371,7 +375,7 @@ def fixes_page(fixes, root, parent, clients):
         text += f'## {clients[f]["name"]}\n\n' if f else '## Specifications, tests and other repositories\n\nNo measured build consumes these repositories.\n\n'
         text += fixes_graph(section, prs | {pr['url']: pr for pr in section}, names)
         text += table(['PR', 'Change', 'Decisions', 'Merged', 'Released', 'In client', 'In measured build', 'Verified'], [
-            [f'[{pr["label"]}]({pr["url"]})' + (' (draft)' if pr['draft'] else ''), fix_change(pr, prs),
+            [f'[{pr["label"]}]({pr["url"]})' + (' (draft)' if pr['draft'] else '') + (' (former dependency)' if pr.get('retired') else ''), fix_change(pr, prs),
              ', '.join(f'[{t}]({relative(root/"reports/decisions"/(t + ".md"), parent)})' + (' (partial)' if t in pr.get('partial', []) else '')
                        for t in pr['decisions']) or '—', *stage_cells(pr, names)] for pr in section])
     closed = sorted((pr for pr in fixes['prs'] if pr['state'] == 'closed'), key=lambda pr: pr['order'])
@@ -746,19 +750,22 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
         buckets = {t: bucket(build_verdict(c, t).split(' ', 1)[0], t in converged) for t in decisions}
         progress[f] = dict(
             build=c, buckets=buckets, counts=Counter(buckets.values()),
+            partial=[t for t in decisions if buckets[t] in ('converged', 'review') and pending_fixes(fixes, c, t)],
             gained=len(agreed(by_client[c])) - len(agreed(previous['by_client'][c])) if previous and c in previous['by_client'] else None,
             dev_only=len(agreed(by_client[c]) - agreed(by_client[stable])) if stable in by_client else None,
             prs=pr_counts(fixes, f))
     native = [f for f in NATIVE_CLIENTS if f in progress]
     shown = native + [f for f in REPORTED_CLIENTS if f in progress]
     sums = sum((progress[f]['counts'] for f in shown), Counter())
+    partial = sum(len(progress[f]['partial']) for f in shown)
+    remaining = sums['converged'] + sums['review']
     signed = lambda n: f' ({n:+d} since the previous capture)' if n else ''
     gained = sum(progress[f]['gained'] or 0 for f in shown)
     headline = (f'Across the {", ".join(editorial["clients"][f]["name"] for f in shown[:-1])} and {editorial["clients"][shown[-1]]["name"]} '
                 f'development builds, **{sums["agree"]} of {len(shown) * len(decisions)}** client decisions agree with the draft'
-                f'{signed(gained) if previous else ""}. {sums["fix"]} more have a submitted fix, and '
-                f'**{sums["converged"] + sums["review"]} differ with no fix yet**: {sums["converged"]} on converged decisions '
-                f'and {sums["review"]} on decisions still under review. '
+                f'{signed(gained) if previous else ""}. Submitted fixes cover {sums["fix"]} more. '
+                f'Of the **{remaining} differences without a complete fix**, {partial} have partial fixes and '
+                f'{remaining - partial} have no pending fix tracked. '
                 f'{sum(progress[f]["dev_only"] or 0 for f in shown)} agreements are in development builds but not yet in a stable release.') if native else ''
 
     def scores(client):
@@ -775,7 +782,7 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
         pending = counts['converged'] + counts['review']
         parts = [f'✅ {counts["agree"]} agree{signed(p["gained"]) if p["gained"] is not None else ""}']
         parts += [f'🛠️ {counts["fix"]} fix submitted'] * bool(counts['fix'])
-        parts += [f'⚠️ {pending} with no fix yet' + (f' ({counts["converged"]} on converged decisions)' if counts['converged'] else '')] * bool(pending)
+        parts += [f'⚠️ {pending} without a complete fix ({len(p["partial"])} with partial fixes)'] * bool(pending)
         parts += [f'❔ {counts["policy"]} policy open'] * bool(counts['policy'])
         parts += [f'⚪ {counts["unmeasured"]} not fully measured'] * bool(counts['unmeasured'])
         text = f'**Progress on {label(p["build"])}** (of {len(decisions)} decisions): ' + ' · '.join(parts) + '.'
@@ -824,7 +831,7 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
         text = f'# {profile["name"]}: changes to review\n\n{profile["summary"]}\n\n[All clients](../README.md) · [Client fixes](../../docs/client-fixes.md) · [Source guide](../sources.md)\n\n'
         if f in progress and path.name == f + '.md':
             text += progress_line(f)
-            prs = [pr for pr in sorted(fixes['prs'], key=lambda pr: pr['order']) if pr['client'] == f and pr['state'] != 'closed']
+            prs = [pr for pr in sorted(fixes['prs'], key=lambda pr: pr['order']) if pr['client'] == f and pr['state'] != 'closed' and not pr.get('retired')]
             save(path.with_name(f + '-work.svg'), work_svg(profile['name'], [
                 (t, d['title'], progress[f]['buckets'][t],
                  [(pr['label'].removeprefix(profile['name'] + ' '), 'open' if pr['state'] == 'open' else 'built' if progress[f]['build'] in pr['builds'] else 'merged',
@@ -987,12 +994,17 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
         text += 'For verdicts that changed since the last capture, see [changes since the previous matrix](changes.md).\n\n'
     if native:
         save(output/'progress.svg', svg([(editorial['clients'][f]['name'], progress[f]['counts']) for f in shown], len(decisions)))
-        write(output/'progress.json', dict(decisions=len(decisions), clients=[dict(
-            client=f, name=editorial['clients'][f]['name'],
-            counts={key: progress[f]['counts'][key] for key, *_ in BUCKETS}, dev_only=progress[f]['dev_only'],
-            prs=dict(zip(('merged', 'open'), progress[f]['prs'])),
-            builds={channel: scores(c) for channel, c in (('development', progress[f]['build']), ('release', f + '_release')) if c in by_client})
-            for f in shown]))
+        def client_progress(f):
+            p = progress[f]
+            return dict(client=f, name=editorial['clients'][f]['name'],
+                        counts={key: p['counts'][key] for key, *_ in BUCKETS}, dev_only=p['dev_only'],
+                        partial=p['partial'], prs=dict(zip(('merged', 'open'), p['prs'])),
+                        builds={channel: scores(c) for channel, c in (('development', p['build']), ('release', f + '_release')) if c in by_client})
+
+        write(output/'progress.json', dict(decisions=len(decisions), clients=[client_progress(f) for f in shown],
+              separate=[client_progress(f) for f in SEPARATE_BUILDS if f in progress],
+              harmonized=dict(development=sum('Harmonized' in s for s in statuses.values()),
+                              release=sum(s.endswith('stable') for s in statuses.values()))))
         text += '## Progress\n\n' + headline + '\n\n![Decision outcomes per client development build](progress.svg)\n\n'
         text += table(['Client', 'Build', *[f'{symbol} {label}' for _, symbol, label in BUCKETS], 'In dev, not stable', 'Fix PRs merged / open'], [
             [f'[{editorial["clients"][f]["name"]}](clients/{f}.md)', label(progress[f]['build']),
@@ -1000,8 +1012,8 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
                for key, *_ in BUCKETS],
              '—' if progress[f]['dev_only'] is None else str(progress[f]['dev_only']), '{} / {}'.format(*progress[f]['prs'])]
             for f in shown])
-        text += ('Each client has one outcome per decision on its development build. A difference with no submitted fix is the rough measure of pending work; '
-                 'one decision can need several changes, and a PR can cover part of a decision or several. “Converged” and “under review” refer to the decision’s policy status. “In dev, not stable” counts agreements that the stable release does not share yet. '
+        text += ('Each client has one outcome per decision on its development build. “No fix” includes partial fixes. '
+                 '“Converged” and “under review” refer to the decision’s policy status. “In dev, not stable” counts agreements that the stable release does not share yet. '
                  'Fix PRs are upstream PRs attributed to the client, including its libraries; closed PRs are excluded. Geth and Nimbus are captured from master, where the namespace is merged and unreleased; both follow the draft and are not counted. Anvil, Foundry’s development node, is captured by replaying the fixture chains, so its fork-transition and reorg scenarios stay unmeasured. '
                  '[Status key](technical.md#test-status-key) · [Policy status](../decisions/README.md#status-key)\n\n')
     else:

@@ -47,10 +47,18 @@ def summarize(result, fixtures, builds):
     """{fixtures, builds: {build: {version, passed, failed}}} from one Hive suite result, over the draft's pinned
     `fixtures` and the `builds` the lock names. Whatever the suite never ran counts as failed, a fixture or
     a whole build; a trace fixture or a build outside the pins belongs to another draft or another matrix."""
+    if len(set(fixtures)) != len(fixtures) or len(set(builds)) != len(builds):
+        raise ValueError('duplicate fixture or build in replay pins')
     outcomes = {}
     for case in result['testCases'].values():
         if (match := CASE.fullmatch(case['name'])):
-            outcomes.setdefault(match[2], {})[match[1]] = case['summaryResult']['pass']
+            ran = outcomes.setdefault(match[2], {})
+            if match[1] in ran:
+                raise ValueError('duplicate trace fixture result: ' + case['name'])
+            passed = case['summaryResult']['pass']
+            if type(passed) is not bool:
+                raise ValueError('invalid trace fixture result: ' + case['name'])
+            ran[match[1]] = passed
     unpinned = sorted({name for ran in outcomes.values() for name in ran} - set(fixtures)) + sorted(outcomes.keys() - set(builds))
     if unpinned or not fixtures or not builds:
         raise ValueError('the replay does not match its pins: ' + (', '.join(unpinned) or 'no fixture or no build is pinned'))

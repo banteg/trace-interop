@@ -4,7 +4,7 @@ The development build agrees on tree lookup, default filter composition, MCOPY, 
 
 [All clients](../README.md) · [Client fixes](../../docs/client-fixes.md) · [Source guide](../sources.md)
 
-**Progress on 3.10.0-dev · 6eb5bc7c** (of 33 decisions): ✅ 33 agree (+8 since the previous capture). 4 of these agreements are not yet in 3.8.3 · 0c8ba465. Upstream fix PRs: 31 merged, 0 open ([client fixes](../../docs/client-fixes.md)).
+**Progress on 3.10.0-dev · 6eb5bc7c** (of 33 decisions): ✅ 33 agree (+1 since the previous capture). 4 of these agreements are not yet in 3.8.3 · 0c8ba465. Upstream fix PRs: 31 merged, 0 open ([client fixes](../../docs/client-fixes.md)).
 
 ![Erigon decisions by outcome, with fix PRs](erigon-work.svg)
 

@@ -4,7 +4,7 @@
 
 [All clients](../README.md) · [Client fixes](../../docs/client-fixes.md) · [Source guide](../sources.md)
 
-**Progress on 2.4.0-preview · 167b641f** (of 33 decisions): ✅ 27 agree (+3 since the previous capture) · ⚠️ 6 with no fix yet (6 on converged decisions). 1 of these agreements are not yet in 2.3.0 · 8b187c8c. Upstream fix PRs: 52 merged, 0 open ([client fixes](../../docs/client-fixes.md)).
+**Progress on 2.4.0-preview · 167b641f** (of 33 decisions): ✅ 27 agree (+1 since the previous capture) · ⚠️ 6 with no fix yet (6 on converged decisions). 1 of these agreements are not yet in 2.3.0 · 8b187c8c. Upstream fix PRs: 52 merged, 0 open ([client fixes](../../docs/client-fixes.md)).
 
 ![Nethermind decisions by outcome, with fix PRs](nethermind-work.svg)
 

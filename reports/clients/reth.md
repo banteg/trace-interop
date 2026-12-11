@@ -4,7 +4,7 @@ Reth 2.9.0 · c9a780f4 replaced revm and revm-inspectors with evm2 (#25002), who
 
 [All clients](../README.md) · [Client fixes](../../docs/client-fixes.md) · [Source guide](../sources.md)
 
-**Progress on 2.12.1 · 94cda3c9** (of 33 decisions): ✅ 27 agree (+3 since the previous capture) · 🛠️ 1 fix submitted · ⚠️ 5 with no fix yet (5 on converged decisions). 1 of these agreements are not yet in 2.12.1 · 749867fe. Upstream fix PRs: 28 merged, 8 open ([client fixes](../../docs/client-fixes.md)).
+**Progress on 2.12.1 · 94cda3c9** (of 33 decisions): ✅ 27 agree · 🛠️ 1 fix submitted · ⚠️ 5 with no fix yet (5 on converged decisions). 1 of these agreements are not yet in 2.12.1 · 749867fe. Upstream fix PRs: 28 merged, 8 open ([client fixes](../../docs/client-fixes.md)).
 
 ![Reth decisions by outcome, with fix PRs](reth-work.svg)
 

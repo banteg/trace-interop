@@ -66,7 +66,7 @@ def main():
     args = parser.parse_args()
     all_units = units()
     selection = json.loads((ROOT/'reports.lock.json').read_text())
-    referenced = {unit_of((ROOT/p).resolve(), all_units) for p in [*selection['runs'], selection.get('matrix'), selection.get('previous')] if p}
+    referenced = {unit_of((ROOT/p).resolve(), all_units) for p in [*selection['runs'], *selection.get('previous_runs', []), selection.get('matrix'), selection.get('previous')] if p}
     referenced |= text_references(all_units)
     if args.tests:
         referenced |= {unit_of(p, all_units) for p in opened_by_tests()}

@@ -49,14 +49,21 @@ def report_runs(root):
 
 
 def previous_runs(root):
-    """Every run of the previous matrix named by reports.lock.json, for the changes page."""
+    """The runs published before this matrix, as reports.lock.json names them, for the changes page.
+
+    They are the previous matrix with the focused captures that were reported beside it, so a
+    change is counted against the figures readers last saw.
+    """
     selection = json.loads((root/'reports.lock.json').read_text())
     previous = (root/selection['previous']).resolve()
     if (not previous.is_relative_to(root.resolve()/'evidence') or previous == (root/selection['matrix']).resolve()
             or not (previous/'matrix.json').is_file()):
         raise ValueError(f'invalid previous matrix: {previous}')
-    paths = [previous/r['corpus'] for r in json.loads((previous/'matrix.json').read_text())]
-    if not paths or any(not (path/'manifest.json').is_file() for path in paths):
+    paths = [(root/name).resolve() for name in selection['previous_runs']]
+    if any(not path.is_relative_to(root.resolve()/'evidence') or not (path/'manifest.json').is_file() for path in paths):
+        raise ValueError(f'invalid previous runs: {previous}')
+    corpora = {json.loads((path/'manifest.json').read_text())['corpus'] for path in paths}
+    if len(corpora) != len(paths) or not {r['corpus'] for r in json.loads((previous/'matrix.json').read_text())} <= corpora:
         raise ValueError(f'incomplete previous matrix: {previous}')
     return paths
 

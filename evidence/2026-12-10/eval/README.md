@@ -32,7 +32,7 @@ The late-failure bundle of `fee-policy` is complete: both Nethermind builds agai
 
 ## Measurement changes since the previous eval
 
-The previous eval was published as 132 of 165. Between the two evals the 2026-12-06 coverage batch added block-hash selectors, reorg lookups, pruned history on four clients and an Amsterdam chain, and a declared case that a build never ran now holds its decision back. With those cases the previous builds agreed on **123 of 165**, which is the figure this eval follows. The [changes page](../../../reports/changes.md) compares the two matrices only, so it lists the verdicts those cases settle as test coverage.
+The previous eval was published as 132 of 165. Between the two evals the 2026-12-06 coverage batch added block-hash selectors, reorg lookups, pruned history on four clients and an Amsterdam chain, and a declared case that a build never ran now holds its decision back. With those cases the previous builds agreed on **123 of 165**, which is the figure this eval follows. The [changes page](../../../reports/changes.md) compares against those published runs, the 2026-12-05 matrix with the 2026-12-06 captures.
 
 Two cases are new in this eval: `probes-prague/override-unknown-member` and its trace_callMany twin send an override object whose only member is a misspelled `stateOverride`. The draft's schema does not admit it, so the request is rejected (-32602 recommended) and never traced without the override. No verdict changes: Erigon 3.8.3, Besu 26.11.3 and Nimbus trace the call without it, and H14 already differed for all three.
 

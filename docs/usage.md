@@ -270,7 +270,7 @@ decompresses to the checksummed bytes.
 
 `reports.lock.json` selects one matrix: `matrix` and its `runs` feed the reports and
 `trace-interop verify`, and `previous` names the single earlier matrix that
-[changes since the previous matrix](../reports/changes.md) compares against. Retained evidence is
+[changes since the previous matrix](../reports/changes.md) compares against, with `previous_runs` listing the runs that were published for it. Retained evidence is
 never rewritten while it stays in the repository. A superseded matrix or one-off capture that
 nothing references any more may be moved out of the repository (for example into a release
 archive, with its `checksums.json`); keep everything that the lock selects, that a Markdown link
@@ -410,8 +410,8 @@ unavailable-history behavior is not yet verified by that scenario.
 and `trace-interop verify`. Besides the matrix's runs it may select a focused capture made with
 the matrix's own builds (`run_matrix.py --reproduce-lock`): one of a corpus the matrix lacks, or a
 recapture that replaces the matrix's run of a corpus, which must resend every request that run sent. Its `previous` field names the matrix that
-[changes since the previous matrix](../reports/changes.md) compares against: report generation
-assesses every run of that matrix with the same code, ledger and draft, and lists the captured
+[changes since the previous matrix](../reports/changes.md) compares against, and `previous_runs` the runs last published for it, focused captures included: report generation
+assesses those runs with the same code, ledger and draft, and lists the captured
 verdicts that changed per decision and build, plus new, updated and removed builds. Ledger references use `corpus/case` identities and must be
 nonempty and present in those runs. Original evidence is checksum verified and never
 rewritten. A captured case is assessed with the current corpus definition when its request

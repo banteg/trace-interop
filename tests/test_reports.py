@@ -200,10 +200,39 @@ class ChangesPageTests(unittest.TestCase):
             self.assertIn(row, text)
         self.assertIn('1 verdict changed for 1 client: 1 by client build.', text)
 
+    def test_previous_runs_are_the_published_selection(self):
+        import tempfile
+        from trace_interop.inventory import previous_runs
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for run, corpus in [('evidence/old/eval/initial', 'initial'), ('evidence/old/eval/pruned', 'pruned'), ('evidence/later/pruned', 'pruned')]:
+                (root/run).mkdir(parents=True)
+                (root/run/'manifest.json').write_text(json.dumps({'corpus': corpus}))
+            (root/'evidence/old/eval/matrix.json').write_text(json.dumps([{'corpus': 'initial'}, {'corpus': 'pruned'}]))
+            lock = lambda runs: (root/'reports.lock.json').write_text(json.dumps(
+                {'matrix': 'evidence/new/eval', 'previous': 'evidence/old/eval', 'previous_runs': runs}))
+            # A focused recapture published beside the previous matrix stands in for the matrix's own run.
+            lock(['evidence/old/eval/initial', 'evidence/later/pruned'])
+            self.assertEqual([p.relative_to(root.resolve()).as_posix() for p in previous_runs(root)], ['evidence/old/eval/initial', 'evidence/later/pruned'])
+            for runs in (['evidence/old/eval/initial'], ['evidence/old/eval/initial', 'evidence/old/eval/pruned', 'evidence/later/pruned']):
+                lock(runs)
+                with self.assertRaisesRegex(ValueError, 'incomplete previous matrix'):
+                    previous_runs(root)
+
+    def test_a_case_declared_after_the_runs_is_no_gap_in_them(self):
+        from collections import defaultdict
+        from trace_interop.report import mark_uncaptured
+        records = [dict(client='a', corpus='c', case='one'), dict(client='a', corpus='c', case='two'), dict(client='b', corpus='c', case='one')]
+        by_client = defaultdict(lambda: defaultdict(list))
+        mark_uncaptured(records, by_client, {'H01': {'cases': ['c/one', 'c/two', 'c/later']}})
+        # Build b never ran a case the runs sent; no build ran the case declared later.
+        self.assertEqual({client: [q['case'] for q in checks['H01']] for client, checks in by_client.items()}, {'b': ['two']})
+
     def test_published_changes_page_is_linked(self):
         root = Path(__file__).resolve().parents[1]
         selection = json.loads((root/'reports.lock.json').read_text())
         self.assertNotEqual(selection['previous'], selection['matrix'])
+        self.assertNotIn(selection['matrix'], ' '.join(selection['previous_runs']))
         self.assertIn(selection['previous'], (root/'reports/changes.md').read_text())
         self.assertIn('(changes.md)', (root/'reports/README.md').read_text())
         self.assertIn('(reports/changes.md)', (root/'README.md').read_text())

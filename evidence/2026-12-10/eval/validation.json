@@ -6,12 +6,12 @@
   "check": {
     "command": "bash scripts/check.sh",
     "exit_code": 0,
-    "tests": 501,
+    "tests": 503,
     "schemas": 9,
     "generated_reports_stable": true
   },
-  "report_assessment_sha256": "a4d0cc797eb058794be359936cf88f36104829e64740275a13c75b84294acfba",
+  "report_assessment_sha256": "a2b5aa462b5376a3d7b4c3f9e3527e823d11c09e2549048cc134e455a4cb3f8a",
   "files": {
-    "check.log.gz": "e0db3ebe3948dc3cbe805dd1e2061fd9c8f2ac98ee770fbe361d66d738020e63"
+    "check.log.gz": "98c41c69f8a3a80821a89c5f1469b658f3ece43609559475084cd7202c171a73"
   }
 }

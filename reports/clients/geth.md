@@ -4,7 +4,7 @@ Built from upstream master, which merged the namespace as #35791 on 2026-12-03 a
 
 [All clients](../README.md) · [Client fixes](../../docs/client-fixes.md) · [Source guide](../sources.md)
 
-**Progress on 1.17.12-unstable · a136837b** (of 33 decisions): ✅ 32 agree (+7 since the previous capture) · ⚪ 1 not fully measured. Upstream fix PRs: 3 merged, 0 open ([client fixes](../../docs/client-fixes.md)).
+**Progress on 1.17.12-unstable · a136837b** (of 33 decisions): ✅ 32 agree · ⚪ 1 not fully measured. Upstream fix PRs: 3 merged, 0 open ([client fixes](../../docs/client-fixes.md)).
 
 ![Geth decisions by outcome, with fix PRs](geth-work.svg)
 

@@ -122,10 +122,10 @@ def generate(root, runs, output):
     matrix = root/selection['matrix'] if selection.get('matrix') and {p.resolve() for p in runs} == selected else None
     previous = None
     if matrix and selection.get('previous'):
-        # The same code, ledger and draft assess the previous matrix, so its verdicts differ only by evidence.
+        # The same code, ledger and draft assess the previously published runs, so their verdicts differ only by evidence.
         before = previous_runs(root)
         prior, prior_checks = assess_runs(root, before, output, decisions, pinned)[:2]
-        previous = dict(matrix=before[0].parent, records=prior, by_client=prior_checks)
+        previous = dict(matrix=(root/selection['previous']).resolve(), records=prior, by_client=prior_checks)
     write(output/'assessment.json', {
         'matrix': {link(matrix/name,output):sha(matrix/name) for name in ['clients.lock.json','preflight.json','matrix.json']} if matrix else None,
         'previous': {link(previous['matrix']/name,output):sha(previous['matrix']/name) for name in ['clients.lock.json','preflight.json','matrix.json']} if previous else None,
@@ -158,13 +158,17 @@ def generate(root, runs, output):
 
 
 def mark_uncaptured(records, by_client, decisions):
-    """A declared case a build never ran is a gap in that build's evidence for the decision, not agreement."""
+    """A declared case a build never ran is a gap in that build's evidence for the decision, not agreement.
+
+    A case that none of these runs sent was declared after them: the previous runs are judged on the
+    cases they had, as they were when published."""
     captured = defaultdict(set)
     for record in records:
         captured[record['client']].add(record['corpus']+'/'+record['case'])
+    sent = set().union(*captured.values())
     for client, cases in captured.items():
         for topic, decision in decisions.items():
-            for corpus, name in (declared.split('/', 1) for declared in decision['cases'] if declared not in cases):
+            for corpus, name in (declared.split('/', 1) for declared in decision['cases'] if declared in sent and declared not in cases):
                 by_client[client][topic].append(dict(topic=topic, status='unassessed', requirement='Capture the declared case.',
                                                      detail='Declared case not captured for this build.', case=name, corpus=corpus))
 

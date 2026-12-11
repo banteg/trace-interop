@@ -7,7 +7,7 @@
           "build": [
             "26.12-develop \u00b7 af034515"
           ],
-          "gained": 2,
+          "gained": 0,
           "lost": 0
         },
         "release": {
@@ -15,7 +15,7 @@
           "build": [
             "26.11.3 \u00b7 88978bb4"
           ],
-          "gained": 1,
+          "gained": 0,
           "lost": 0
         }
       },
@@ -42,7 +42,7 @@
           "build": [
             "3.10.0-dev \u00b7 6eb5bc7c"
           ],
-          "gained": 8,
+          "gained": 1,
           "lost": 0
         },
         "release": {
@@ -50,7 +50,7 @@
           "build": [
             "3.8.3 \u00b7 0c8ba465"
           ],
-          "gained": 4,
+          "gained": 0,
           "lost": 0
         }
       },
@@ -77,7 +77,7 @@
           "build": [
             "2.4.0-preview \u00b7 167b641f"
           ],
-          "gained": 3,
+          "gained": 1,
           "lost": 0
         },
         "release": {
@@ -85,7 +85,7 @@
           "build": [
             "2.3.0 \u00b7 8b187c8c"
           ],
-          "gained": 2,
+          "gained": 0,
           "lost": 0
         }
       },
@@ -112,7 +112,7 @@
           "build": [
             "2.12.1 \u00b7 94cda3c9"
           ],
-          "gained": 3,
+          "gained": 0,
           "lost": 0
         },
         "release": {
@@ -120,7 +120,7 @@
           "build": [
             "2.12.1 \u00b7 749867fe"
           ],
-          "gained": 5,
+          "gained": 3,
           "lost": 0
         }
       },
@@ -147,7 +147,7 @@
           "build": [
             "1.10.2-nightly \u00b7 ebcdcce9"
           ],
-          "gained": 1,
+          "gained": 0,
           "lost": 0
         },
         "release": {
@@ -155,7 +155,7 @@
           "build": [
             "1.10.1 \u00b7 7c15a1dd"
           ],
-          "gained": 1,
+          "gained": 0,
           "lost": 0
         }
       },

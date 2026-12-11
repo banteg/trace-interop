@@ -102,7 +102,7 @@
       "name": "Nethermind",
       "prs": {
         "merged": 52,
-        "open": 0
+        "open": 1
       }
     },
     {
@@ -136,7 +136,7 @@
       "dev_only": 1,
       "name": "Reth",
       "prs": {
-        "merged": 28,
+        "merged": 29,
         "open": 8
       }
     },

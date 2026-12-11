@@ -46,7 +46,12 @@
 <rect class="b-converged" x="16" y="164" width="44" height="18" rx="4"/>
 <text class="n-converged" x="38" y="177" text-anchor="middle">H10</text>
 <text class="label" x="70" y="177">Creation result field names</text>
-<text class="muted" x="400" y="177">no fix PR</text>
+<rect class="pr edge partial" x="400" y="164" width="48" height="18" rx="4"/>
+<text class="label" x="424" y="177" text-anchor="middle">#5292</text>
+<rect class="pr edge partial" x="454" y="164" width="48" height="18" rx="4"/>
+<text class="label" x="478" y="177" text-anchor="middle">#5293</text>
+<rect class="pr edge partial" x="508" y="164" width="48" height="18" rx="4"/>
+<text class="label" x="532" y="177" text-anchor="middle">#5297</text>
 <rect class="b-converged" x="16" y="188" width="44" height="18" rx="4"/>
 <text class="n-converged" x="38" y="201" text-anchor="middle">H14</text>
 <text class="label" x="70" y="201">Invalid parameters and rejected calls</text>
@@ -62,11 +67,13 @@
 <rect class="b-converged" x="16" y="260" width="44" height="18" rx="4"/>
 <text class="n-converged" x="38" y="273" text-anchor="middle">H20</text>
 <text class="label" x="70" y="273">vmTrace step timing and deltas</text>
-<text class="muted" x="400" y="273">no fix PR</text>
+<rect class="pr edge partial" x="400" y="260" width="48" height="18" rx="4"/>
+<text class="label" x="424" y="273" text-anchor="middle">#5297</text>
 <rect class="b-converged" x="16" y="284" width="44" height="18" rx="4"/>
 <text class="n-converged" x="38" y="297" text-anchor="middle">H21</text>
 <text class="label" x="70" y="297">vmTrace numeric and optional metadata encoding</text>
-<text class="muted" x="400" y="297">no fix PR</text>
+<rect class="pr edge partial" x="400" y="284" width="48" height="18" rx="4"/>
+<text class="label" x="424" y="297" text-anchor="middle">#5297</text>
 <rect class="b-converged" x="16" y="308" width="44" height="18" rx="4"/>
 <text class="n-converged" x="38" y="321" text-anchor="middle">H28</text>
 <text class="label" x="70" y="321">Historical state at system-operation boundari…</text>

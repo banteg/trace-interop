@@ -38,7 +38,8 @@ Missing:
 - a frame that refills more than it charged, which reports a negative `stateGasUsed`.
 
 Client work is tracked as [Erigon #27346](https://github.com/erigontech/erigon/pull/27346),
-[Nethermind #16623](https://github.com/NethermindEth/nethermind/issues/16623) and
+[Nethermind #16757](https://github.com/NethermindEth/nethermind/pull/16757),
+[Nimbus #5297](https://github.com/status-im/nimbus-eth1/pull/5297) and
 [Reth #28966](https://github.com/paradigmxyz/reth/issues/28966).
 
 ## Pruned history
@@ -92,15 +93,17 @@ the gas the other clients' roots report.
 
 ## Fixes without a case
 
-Five merged fixes change behaviour that no captured case isolates, so no build can confirm them
-([client fixes](client-fixes.md) shows them without a verified stage):
+Seven merged fixes change behaviour that no captured case isolates. The [client fixes](client-fixes.md)
+report lists them without a verified stage.
 
-- Besu #11352: an immediate `INVALID` or stack-underflow halt in a child frame, and repeated failed
-  calls at one pc, in `vmTrace`;
-- Erigon #24352: a `trace_rawTransaction` whose code reads `GASLIMIT`;
-- Nethermind #13847: `vmTrace` of a failing precompile called at the root, which
-  `precompiles/root-failed` requests without an H20 check;
-- Nethermind #14060: a signed gas limit above a configured RPC gas cap, which needs a capture
-  with that cap set;
-- Erigon #24345: the code of a rejected `pending` tag, which the draft only recommends, so there
-  is nothing to require.
+- Besu #11352 preserves frame positions after an immediate `INVALID` or stack underflow in a child
+  and after repeated failed calls at one program counter.
+- Besu #12048 omits error bytes from output and revertReason when a root alt_bn128 or BLS
+  precompile halts.
+- Erigon #24352 needs a `trace_rawTransaction` whose code reads `GASLIMIT`.
+- Erigon #24345 changes the error code for a rejected `pending` tag. The draft only recommends
+  that code, so there is nothing to require.
+- Nethermind #13847 needs a `vmTrace` check for a failing precompile called at the root.
+  The `precompiles/root-failed` case requests it without an H20 check.
+- Nethermind #14060 and Reth #29128 reject a signed gas limit above a configured RPC gas cap.
+  A capture needs to set the cap below the signed limit.

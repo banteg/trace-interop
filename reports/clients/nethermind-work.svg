@@ -75,7 +75,8 @@
 <rect class="b-converged" x="16" y="164" width="44" height="18" rx="4"/>
 <text class="n-converged" x="38" y="177" text-anchor="middle">H10</text>
 <text class="label" x="70" y="177">Creation result field names</text>
-<text class="muted" x="400" y="177">no fix PR</text>
+<rect class="pr edge partial" x="400" y="164" width="55" height="18" rx="4"/>
+<text class="label" x="427.5" y="177" text-anchor="middle">#16757</text>
 <rect class="b-converged" x="16" y="188" width="44" height="18" rx="4"/>
 <text class="n-converged" x="38" y="201" text-anchor="middle">H14</text>
 <text class="label" x="70" y="201">Invalid parameters and rejected calls</text>
@@ -108,6 +109,8 @@
 <text class="n-agree" x="671.5" y="249" text-anchor="middle">#13940</text>
 <rect class="b-agree edge partial" x="400" y="260" width="55" height="18" rx="4"/>
 <text class="n-agree" x="427.5" y="273" text-anchor="middle">#13958</text>
+<rect class="pr edge partial" x="461" y="260" width="55" height="18" rx="4"/>
+<text class="label" x="488.5" y="273" text-anchor="middle">#16757</text>
 <rect class="b-converged" x="16" y="284" width="44" height="18" rx="4"/>
 <text class="n-converged" x="38" y="297" text-anchor="middle">H21</text>
 <text class="label" x="70" y="297">vmTrace numeric and optional metadata encoding</text>
@@ -117,6 +120,8 @@
 <text class="n-agree" x="488.5" y="297" text-anchor="middle">#13780</text>
 <rect class="b-agree" x="522" y="284" width="55" height="18" rx="4"/>
 <text class="n-agree" x="549.5" y="297" text-anchor="middle">#14888</text>
+<rect class="pr edge partial" x="583" y="284" width="55" height="18" rx="4"/>
+<text class="label" x="610.5" y="297" text-anchor="middle">#16757</text>
 <rect class="b-converged" x="16" y="308" width="44" height="18" rx="4"/>
 <text class="n-converged" x="38" y="321" text-anchor="middle">H25</text>
 <text class="label" x="70" y="321">Well-formed errors for rejected raw transacti…</text>

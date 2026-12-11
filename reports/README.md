@@ -16,8 +16,8 @@ Across the Besu, Erigon, Nethermind, Reth and Anvil development builds, **125 of
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Besu](clients/besu.md) | 26.12-develop · af034515 | 20 | 2 | 11 | 0 | 0 | 0 | 2 | 23 / 3 |
 | [Erigon](clients/erigon.md) | 3.10.0-dev · 6eb5bc7c | 33 (+1) | 0 | 0 | 0 | 0 | 0 | 4 | 31 / 0 |
-| [Nethermind](clients/nethermind.md) | 2.4.0-preview · 167b641f | 27 (+1) | 0 | 6 | 0 | 0 | 0 | 1 | 52 / 0 |
-| [Reth](clients/reth.md) | 2.12.1 · 94cda3c9 | 27 | 1 | 5 | 0 | 0 | 0 | 1 | 28 / 8 |
+| [Nethermind](clients/nethermind.md) | 2.4.0-preview · 167b641f | 27 (+1) | 0 | 6 | 0 | 0 | 0 | 1 | 52 / 1 |
+| [Reth](clients/reth.md) | 2.12.1 · 94cda3c9 | 27 | 1 | 5 | 0 | 0 | 0 | 1 | 29 / 8 |
 | [Anvil](clients/anvil.md) | 1.10.2-nightly · ebcdcce9 | 18 | 1 | 1 | 0 | 0 | 13 | 0 | 19 / 4 |
 
 Each client has one outcome per decision on its development build. A difference with no submitted fix is the rough measure of pending work; one decision can need several changes, and a PR can cover part of a decision or several. “Converged” and “under review” refer to the decision’s policy status. “In dev, not stable” counts agreements that the stable release does not share yet. Fix PRs are upstream PRs attributed to the client, including its libraries; closed PRs are excluded. Geth and Nimbus are captured from master, where the namespace is merged and unreleased; both follow the draft and are not counted. Anvil, Foundry’s development node, is captured by replaying the fixture chains, so its fork-transition and reorg scenarios stay unmeasured. [Status key](technical.md#test-status-key) · [Policy status](../decisions/README.md#status-key)

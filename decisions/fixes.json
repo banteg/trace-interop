@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-10",
+  "checked_at": "2026-12-11",
   "repositories": {
     "alloy-rs/alloy": "Alloy",
     "alloy-rs/evm": "Alloy EVM",
@@ -104,7 +104,14 @@
       ],
       "state": "open",
       "draft": false,
-      "merged_at": null
+      "merged_at": null,
+      "note": "Reports the MCOPY destination. Zero-length copies after a CALL must also leave its write on the CALL alone. The five copy opcodes have upstream tests for empty and one-byte copies",
+      "verified_cases": [
+        "a/call-mcopy",
+        "coverage/model-mcopy",
+        "coverage/model-mcopy-overlap",
+        "coverage/model-mcopy-zero"
+      ]
     },
     {
       "url": "https://github.com/besu-eth/besu/pull/11345",
@@ -178,7 +185,8 @@
       ],
       "state": "open",
       "draft": false,
-      "merged_at": null
+      "merged_at": null,
+      "note": "Derives each CALL-family write from its output window and the callee or precompile output. Upstream tests cover short and truncated RETURN and REVERT data with an immediate write by the caller"
     },
     {
       "url": "https://github.com/besu-eth/besu/pull/11352",
@@ -2615,7 +2623,7 @@
       "state": "open",
       "draft": false,
       "merged_at": null,
-      "note": "Locally built pending state returned slot 42 to storage_at but slot 7 to a pending call; Fedora regression and 131 affected RPC tests passed after fix; covers H32's real pending environment for calls (the local pending block's header and state), not the pending tag in the block methods",
+      "note": "Pairs the pending header and state for simulations, including a locally built block. The Reth regression checks that both eth_getStorageAt and eth_call read 42 in slot 0 instead of eth_call reading the latest value, 7. Pending tags in block methods are separate",
       "partial": [
         "H32"
       ]
@@ -2630,9 +2638,13 @@
       "state": "open",
       "draft": false,
       "merged_at": null,
-      "note": "follows mattsse's suggestion in reth#27476: prepare_call_env drops evm2's fee charge and balance check only for a zero gas price, so a priced eth_call/trace_call is funded and charged (at the effective gas price) while unpriced calls stay free; omitted-gas priced blob calls stay fundable since reth#28113 reserved the blob fee in the caller gas allowance, replacing alloy-evm#437; on OP, the operator fee of a priced call is charged like a transaction's",
+      "note": "Checks the sender can fund the fee cap and value, charges execution at the effective price and prices blobs independently. Even a free call must cover its value. Reth #28773 handles fee defaults and validation",
       "partial": [
         "H15"
+      ],
+      "verified_cases": [
+        "initial/call-transfer-stateDiff",
+        "initial/call-tree-stateDiff-priced"
       ]
     },
     {
@@ -3945,8 +3957,14 @@
       "draft": false,
       "merged_at": "2026-11-11T10:46:38Z",
       "note": "by lupin012, citing the #895 draft: a known non-canonical hash returned -32603 in trace_call, trace_callMany and trace_replayBlockTransactions; it now returns -32001 with requireCanonical and in trace_replayBlockTransactions, and 4444 otherwise, since Erigon keeps state only for the canonical chain",
+      "backports": [
+        "https://github.com/erigontech/erigon/pull/27759"
+      ],
       "uptake": {
         "merge_commit": "41ffd5d0faf29c56c5bd1defd4e1fe06c4a4a6fd",
+        "backports": {
+          "https://github.com/erigontech/erigon/pull/27759": "9fab65ea5245d88a340153337fea9fe529b7e2b9"
+        },
         "builds": {
           "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
           "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": false
@@ -4175,8 +4193,16 @@
       "draft": false,
       "merged_at": "2026-12-08T17:25:23Z",
       "note": "by naman1402, fixes erigon#27285: call actions report `stateGasReservoir` from Amsterdam, as create actions already do; measured by `amsterdam/fork/transaction-call` since 2026-12-06",
+      "backports": [
+        "https://github.com/erigontech/erigon/pull/27655",
+        "https://github.com/erigontech/erigon/pull/27656"
+      ],
       "uptake": {
         "merge_commit": "1f2af992b76e8286546eb742d32dddc147520523",
+        "backports": {
+          "https://github.com/erigontech/erigon/pull/27655": "4febfc1b85b387c9a876f2f95c7f2dab9bed085e",
+          "https://github.com/erigontech/erigon/pull/27656": "2a8a618a91dd0a7f5e16c10f6874908f3f0d3f0f"
+        },
         "builds": {
           "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
           "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": false
@@ -4227,8 +4253,14 @@
       "draft": false,
       "merged_at": "2026-12-06T14:36:56Z",
       "note": "by lupin012, follow-up of #27016: an override object without address keys was decoded as the wrapper with unknown members dropped, so a misspelled `stateOverride` traced the call without the override; the wrapper now rejects unknown members with -32602 in trace_call and trace_callMany. Unknown members inside an account override are still ignored",
+      "backports": [
+        "https://github.com/erigontech/erigon/pull/27760"
+      ],
       "uptake": {
         "merge_commit": "cea72bb08d2ddee38e56854f74e1a1dc8b8fc8bb",
+        "backports": {
+          "https://github.com/erigontech/erigon/pull/27760": "022f6faf2c5a0690b782403cc838cc41cbefbe5e"
+        },
         "builds": {
           "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
           "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": false
@@ -4250,6 +4282,144 @@
           "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44": true
         }
       }
+    },
+    {
+      "url": "https://github.com/paradigmxyz/reth/pull/29128",
+      "title": "fix(rpc): apply the rpc gas cap to trace_rawTransaction",
+      "client": "reth",
+      "decisions": [
+        "H13"
+      ],
+      "partial": [
+        "H13"
+      ],
+      "state": "merged",
+      "draft": false,
+      "merged_at": "2026-12-10T11:03:15Z",
+      "note": "Reth rejects a signed gas limit above a nonzero RPC gas cap before loading state. The matrix has no over-cap case, as for Nethermind #14060",
+      "uptake": {
+        "merge_commit": "8252e1fd7f22bd111d8af1391350c4b127b75e06",
+        "builds": {
+          "94cda3c9c353696cee0f924874681818088a494b": false,
+          "749867fecaafa39bdc1b176976df0cee2c8f8f37": false
+        }
+      }
+    },
+    {
+      "url": "https://github.com/NethermindEth/nethermind/pull/16757",
+      "title": "feat(tracing): report EIP-8037 state gas in Parity traces",
+      "client": "nethermind",
+      "decisions": [
+        "H10",
+        "H20",
+        "H21"
+      ],
+      "partial": [
+        "H10",
+        "H20",
+        "H21"
+      ],
+      "state": "open",
+      "draft": false,
+      "merged_at": null,
+      "note": "From Amsterdam, separates execution and state gas in call and create frames and reports nonzero state charges and remaining reservoirs in vmTrace. Builds on the debug tracer changes in Nethermind #16743",
+      "verified_cases": [
+        "amsterdam/fork/call-sstore-new",
+        "amsterdam/before/call-sstore-new",
+        "amsterdam/fork/many-sstore-new",
+        "amsterdam/before/many-sstore-new",
+        "amsterdam/fork/call-sstore-clear",
+        "amsterdam/before/call-sstore-clear",
+        "amsterdam/fork/many-sstore-clear",
+        "amsterdam/before/many-sstore-clear",
+        "amsterdam/fork/call-create-revert",
+        "amsterdam/before/call-create-revert",
+        "amsterdam/fork/many-create-revert",
+        "amsterdam/before/many-create-revert",
+        "amsterdam/fork/call-create-deposit",
+        "amsterdam/before/call-create-deposit",
+        "amsterdam/fork/many-create-deposit",
+        "amsterdam/before/many-create-deposit",
+        "amsterdam/fork/call-reservoir",
+        "amsterdam/fork/many-reservoir",
+        "amsterdam/fork/transaction-call",
+        "amsterdam/before/transaction-call"
+      ]
+    },
+    {
+      "url": "https://github.com/status-im/nimbus-eth1/pull/5292",
+      "title": "rpc: give eth_call and trace calls the whole gas limit after Amsterdam",
+      "client": "nimbus",
+      "decisions": [
+        "H10"
+      ],
+      "partial": [
+        "H10"
+      ],
+      "state": "open",
+      "draft": false,
+      "merged_at": null,
+      "note": "Lifts the Amsterdam execution gas cap for unsigned calls, one of the two budgets the draft permits"
+    },
+    {
+      "url": "https://github.com/status-im/nimbus-eth1/pull/5293",
+      "title": "tracer: report the EVM gas used of the top frame as go-ethereum does",
+      "client": "nimbus",
+      "decisions": [
+        "H10"
+      ],
+      "partial": [
+        "H10"
+      ],
+      "state": "open",
+      "draft": false,
+      "merged_at": null,
+      "note": "Measures gas used by the root frame before transaction refunds, accounting for the Amsterdam reservoir"
+    },
+    {
+      "url": "https://github.com/status-im/nimbus-eth1/pull/5297",
+      "title": "tracer: report Amsterdam state gas in parity traces",
+      "client": "nimbus",
+      "decisions": [
+        "H10",
+        "H20",
+        "H21"
+      ],
+      "partial": [
+        "H10",
+        "H20",
+        "H21"
+      ],
+      "state": "open",
+      "draft": false,
+      "merged_at": null,
+      "note": "From Amsterdam, separates execution and state gas in frames and reports nonzero stateGasCost and ex.stateUsed in vmTrace. Also records an explicit final STOP",
+      "depends_on": [
+        "https://github.com/status-im/nimbus-eth1/pull/5292",
+        "https://github.com/status-im/nimbus-eth1/pull/5293"
+      ],
+      "verified_cases": [
+        "amsterdam/fork/call-sstore-new",
+        "amsterdam/before/call-sstore-new",
+        "amsterdam/fork/many-sstore-new",
+        "amsterdam/before/many-sstore-new",
+        "amsterdam/fork/call-sstore-clear",
+        "amsterdam/before/call-sstore-clear",
+        "amsterdam/fork/many-sstore-clear",
+        "amsterdam/before/many-sstore-clear",
+        "amsterdam/fork/call-create-revert",
+        "amsterdam/before/call-create-revert",
+        "amsterdam/fork/many-create-revert",
+        "amsterdam/before/many-create-revert",
+        "amsterdam/fork/call-create-deposit",
+        "amsterdam/before/call-create-deposit",
+        "amsterdam/fork/many-create-deposit",
+        "amsterdam/before/many-create-deposit",
+        "amsterdam/fork/call-reservoir",
+        "amsterdam/fork/many-reservoir",
+        "amsterdam/fork/transaction-call",
+        "amsterdam/before/transaction-call"
+      ]
     }
   ]
 }

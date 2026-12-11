@@ -27,10 +27,10 @@ func TestTraceBoundaries(t *testing.T) {
 	}
 	for _, name := range []string{"history", "reinclude-a", "reinclude-b"} {
 		t.Run(name, func(t *testing.T) {
-			// A/B share blocks 1..4. Identical signed transactions return NUMBER
-			// on different heads. On history, a state change per block keeps
+			// A/B share blocks 1..5. Identical signed transactions return NUMBER
+			// and TIMESTAMP on competing heads. On history, a state change per block keeps
 			// the old state off the live path of the last 128 trie layers.
-			n := map[string]int{"history": 160, "reinclude-a": 6, "reinclude-b": 7}[name]
+			n := map[string]int{"history": 160, "reinclude-a": 6, "reinclude-b": 6}[name]
 			dir := filepath.Join(out, name)
 			if err := os.Mkdir(dir, 0755); err != nil {
 				t.Fatal(err)
@@ -42,17 +42,21 @@ func TestTraceBoundaries(t *testing.T) {
 			}
 			g := newGenerator(cfg)
 			marker := common.HexToAddress("0x1002")
-			g.genesis.Alloc[marker] = types.Account{Balance: new(big.Int), Code: common.FromHex("0x4360005260206000f3")}
+			program := "0x436000524260205260406000f3"
+			if name == "history" {
+				program = "0x4360005260206000f3"
+			}
+			g.genesis.Alloc[marker] = types.Account{Balance: new(big.Int), Code: common.FromHex(program)}
 			db := rawdb.NewMemoryDatabase()
 			engine := beacon.New(ethash.NewFaker())
 			genesis := g.genesis.MustCommit(db, triedb.NewDatabase(db, triedb.HashDefaults))
 			g.clRequests[0] = [][]byte{}
 			blocks, _ := core.GenerateChain(g.genesis.Config, genesis, engine, db, n, func(i int, b *core.BlockGen) {
+				if i == n-1 && name == "reinclude-b" {
+					b.OffsetTime(12)
+				}
 				g.setDifficulty(b)
 				g.setParentBeaconRoot(b)
-				if i >= 4 && name == "reinclude-b" {
-					b.SetExtra([]byte("branch-b"))
-				}
 				count := 0
 				if name == "history" {
 					count = 1
@@ -80,7 +84,7 @@ func TestTraceBoundaries(t *testing.T) {
 			}
 			if name == "reinclude-b" {
 				var tail []*rpcRequest
-				for _, block := range blocks[4:] {
+				for _, block := range blocks[5:] {
 					tail = append(tail, g.block2newpayload(block))
 				}
 				if err := g.writeJSON("tail.json", tail); err != nil {

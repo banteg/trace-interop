@@ -31,19 +31,19 @@ def history():
 def reinclude():
     a, b = (ROOT/'fixtures/chains'/('reinclude-'+branch) for branch in ('a', 'b'))
     left, right = (load_chain(path/'chain.rlp') for path in (a, b))
-    assert all(left[hex(i)] == right[hex(i)] for i in range(1, 5))
-    assert left['0x5']['hash'] != right['0x5']['hash']
-    heads = [left['0x6'], right['0x7']]
+    assert all(left[hex(i)] == right[hex(i)] for i in range(1, 6))
+    assert left['0x6']['hash'] != right['0x6']['hash'] and left['0x6']['timestamp'] != right['0x6']['timestamp']
+    heads = [left['0x6'], right['0x6']]
     assert heads[0]['transactions'] == heads[1]['transactions']
     hashes = [tx['hash'] for tx in heads[0]['transactions']]
     assert len(set(hashes)) == len(hashes) == 32
     def fcu(path):
         req = read(path/'headfcu.json')
-        req['params'][0]['safeBlockHash'] = left['0x4']['hash']
+        req['params'][0]['safeBlockHash'] = left['0x5']['hash']
         assert req['params'][0]['finalizedBlockHash'] == left['0x3']['hash']
         return req
     plan = {'payloads': read(b/'tail.json'), 'switch': fcu(b), 'restore': fcu(a), 'moving': True}
-    assert [p['params'][0]['blockHash'] for p in plan['payloads']] == [right[hex(n)]['hash'] for n in range(5, 8)]
+    assert [p['params'][0]['blockHash'] for p in plan['payloads']] == [right['0x6']['hash']]
     cases = []
     for phase, block in zip(('before', 'after', 'restored'), (heads[0], heads[1], heads[0])):
         case(cases, phase+'/head', 'eth_getBlockByNumber', ['latest', False])
@@ -51,17 +51,17 @@ def reinclude():
         receipt = {'blockNumber': hex(block['number']), 'blockHash': block['hash'], 'transactionHash': h, 'transactionIndex': '0x0'}
         case(cases, phase+'/receipt', 'eth_getTransactionReceipt', [h])
         localized = dict(receipt, blockNumber=block['number'], transactionPosition=0, traceAddress=[],
-                         result={'output': words(block['number'])}, type='call')
+                         result={'output': words(block['number'], block['timestamp'])}, type='call')
         del localized['transactionIndex']
         for label, method, params in [('transaction', 'trace_transaction', [h]), ('get', 'trace_get', [h, []]),
                                        ('replay', 'trace_replayTransaction', [h, ['trace']])]:
             case(cases, phase+'/'+label, method, params, probes=[probe('H06', 're-included',
-                 'A transaction included on both branches resolves to its current canonical inclusion and executes at that height.',
+                 'A transaction included on both branches resolves to its current canonical inclusion and returns its block number and timestamp.',
                  expected=localized)])
     for name in ('switch', 'restore'):
         case(cases, 'moving/'+name, 'trace_block', ['latest'], probes=[probe('H32', 'moving-head',
              'A latest lookup concurrent with forkchoice uses one complete branch for its header, transaction order and execution output.',
-             heads=[{'hash': block['hash'], 'number': block['number']} for block in heads], hashes=hashes)])
+             heads=[{'hash': block['hash'], 'number': block['number'], 'output': words(block['number'], block['timestamp'])} for block in heads], hashes=hashes)])
     return {'cases': cases, 'initial_fcu': deepcopy(plan['restore']), 'plan': plan,
             'heads_a': [{'hash': heads[0]['hash']}], 'heads_b': [{'hash': heads[1]['hash']}]}
 

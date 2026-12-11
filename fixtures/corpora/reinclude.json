@@ -28,10 +28,10 @@
       "probes": [
         {
           "expected": {
-            "blockHash": "0xca5c38738488ed91a740237b4b5b60bc5d56c9339e26411808b00c9e2386ab37",
+            "blockHash": "0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db",
             "blockNumber": 6,
             "result": {
-              "output": "0x0000000000000000000000000000000000000000000000000000000000000006"
+              "output": "0x0000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000003c"
             },
             "traceAddress": [],
             "transactionHash": "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
@@ -39,7 +39,7 @@
             "type": "call"
           },
           "kind": "re-included",
-          "requirement": "A transaction included on both branches resolves to its current canonical inclusion and executes at that height.",
+          "requirement": "A transaction included on both branches resolves to its current canonical inclusion and returns its block number and timestamp.",
           "topic": "H06"
         }
       ],
@@ -57,10 +57,10 @@
       "probes": [
         {
           "expected": {
-            "blockHash": "0xca5c38738488ed91a740237b4b5b60bc5d56c9339e26411808b00c9e2386ab37",
+            "blockHash": "0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db",
             "blockNumber": 6,
             "result": {
-              "output": "0x0000000000000000000000000000000000000000000000000000000000000006"
+              "output": "0x0000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000003c"
             },
             "traceAddress": [],
             "transactionHash": "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
@@ -68,7 +68,7 @@
             "type": "call"
           },
           "kind": "re-included",
-          "requirement": "A transaction included on both branches resolves to its current canonical inclusion and executes at that height.",
+          "requirement": "A transaction included on both branches resolves to its current canonical inclusion and returns its block number and timestamp.",
           "topic": "H06"
         }
       ],
@@ -87,10 +87,10 @@
       "probes": [
         {
           "expected": {
-            "blockHash": "0xca5c38738488ed91a740237b4b5b60bc5d56c9339e26411808b00c9e2386ab37",
+            "blockHash": "0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db",
             "blockNumber": 6,
             "result": {
-              "output": "0x0000000000000000000000000000000000000000000000000000000000000006"
+              "output": "0x0000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000003c"
             },
             "traceAddress": [],
             "transactionHash": "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
@@ -98,7 +98,7 @@
             "type": "call"
           },
           "kind": "re-included",
-          "requirement": "A transaction included on both branches resolves to its current canonical inclusion and executes at that height.",
+          "requirement": "A transaction included on both branches resolves to its current canonical inclusion and returns its block number and timestamp.",
           "topic": "H06"
         }
       ],
@@ -142,10 +142,10 @@
       "probes": [
         {
           "expected": {
-            "blockHash": "0x64bd0ec67bb78e2a78c95add9393f8d4eb33e58305a7c2c5701c8a06a3cd1cfc",
-            "blockNumber": 7,
+            "blockHash": "0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf",
+            "blockNumber": 6,
             "result": {
-              "output": "0x0000000000000000000000000000000000000000000000000000000000000007"
+              "output": "0x00000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000048"
             },
             "traceAddress": [],
             "transactionHash": "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
@@ -153,7 +153,7 @@
             "type": "call"
           },
           "kind": "re-included",
-          "requirement": "A transaction included on both branches resolves to its current canonical inclusion and executes at that height.",
+          "requirement": "A transaction included on both branches resolves to its current canonical inclusion and returns its block number and timestamp.",
           "topic": "H06"
         }
       ],
@@ -171,10 +171,10 @@
       "probes": [
         {
           "expected": {
-            "blockHash": "0x64bd0ec67bb78e2a78c95add9393f8d4eb33e58305a7c2c5701c8a06a3cd1cfc",
-            "blockNumber": 7,
+            "blockHash": "0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf",
+            "blockNumber": 6,
             "result": {
-              "output": "0x0000000000000000000000000000000000000000000000000000000000000007"
+              "output": "0x00000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000048"
             },
             "traceAddress": [],
             "transactionHash": "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
@@ -182,7 +182,7 @@
             "type": "call"
           },
           "kind": "re-included",
-          "requirement": "A transaction included on both branches resolves to its current canonical inclusion and executes at that height.",
+          "requirement": "A transaction included on both branches resolves to its current canonical inclusion and returns its block number and timestamp.",
           "topic": "H06"
         }
       ],
@@ -201,10 +201,10 @@
       "probes": [
         {
           "expected": {
-            "blockHash": "0x64bd0ec67bb78e2a78c95add9393f8d4eb33e58305a7c2c5701c8a06a3cd1cfc",
-            "blockNumber": 7,
+            "blockHash": "0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf",
+            "blockNumber": 6,
             "result": {
-              "output": "0x0000000000000000000000000000000000000000000000000000000000000007"
+              "output": "0x00000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000048"
             },
             "traceAddress": [],
             "transactionHash": "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
@@ -212,7 +212,7 @@
             "type": "call"
           },
           "kind": "re-included",
-          "requirement": "A transaction included on both branches resolves to its current canonical inclusion and executes at that height.",
+          "requirement": "A transaction included on both branches resolves to its current canonical inclusion and returns its block number and timestamp.",
           "topic": "H06"
         }
       ],
@@ -256,10 +256,10 @@
       "probes": [
         {
           "expected": {
-            "blockHash": "0xca5c38738488ed91a740237b4b5b60bc5d56c9339e26411808b00c9e2386ab37",
+            "blockHash": "0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db",
             "blockNumber": 6,
             "result": {
-              "output": "0x0000000000000000000000000000000000000000000000000000000000000006"
+              "output": "0x0000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000003c"
             },
             "traceAddress": [],
             "transactionHash": "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
@@ -267,7 +267,7 @@
             "type": "call"
           },
           "kind": "re-included",
-          "requirement": "A transaction included on both branches resolves to its current canonical inclusion and executes at that height.",
+          "requirement": "A transaction included on both branches resolves to its current canonical inclusion and returns its block number and timestamp.",
           "topic": "H06"
         }
       ],
@@ -285,10 +285,10 @@
       "probes": [
         {
           "expected": {
-            "blockHash": "0xca5c38738488ed91a740237b4b5b60bc5d56c9339e26411808b00c9e2386ab37",
+            "blockHash": "0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db",
             "blockNumber": 6,
             "result": {
-              "output": "0x0000000000000000000000000000000000000000000000000000000000000006"
+              "output": "0x0000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000003c"
             },
             "traceAddress": [],
             "transactionHash": "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
@@ -296,7 +296,7 @@
             "type": "call"
           },
           "kind": "re-included",
-          "requirement": "A transaction included on both branches resolves to its current canonical inclusion and executes at that height.",
+          "requirement": "A transaction included on both branches resolves to its current canonical inclusion and returns its block number and timestamp.",
           "topic": "H06"
         }
       ],
@@ -315,10 +315,10 @@
       "probes": [
         {
           "expected": {
-            "blockHash": "0xca5c38738488ed91a740237b4b5b60bc5d56c9339e26411808b00c9e2386ab37",
+            "blockHash": "0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db",
             "blockNumber": 6,
             "result": {
-              "output": "0x0000000000000000000000000000000000000000000000000000000000000006"
+              "output": "0x0000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000003c"
             },
             "traceAddress": [],
             "transactionHash": "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
@@ -326,7 +326,7 @@
             "type": "call"
           },
           "kind": "re-included",
-          "requirement": "A transaction included on both branches resolves to its current canonical inclusion and executes at that height.",
+          "requirement": "A transaction included on both branches resolves to its current canonical inclusion and returns its block number and timestamp.",
           "topic": "H06"
         }
       ],
@@ -382,12 +382,14 @@
           ],
           "heads": [
             {
-              "hash": "0xca5c38738488ed91a740237b4b5b60bc5d56c9339e26411808b00c9e2386ab37",
-              "number": 6
+              "hash": "0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db",
+              "number": 6,
+              "output": "0x0000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000003c"
             },
             {
-              "hash": "0x64bd0ec67bb78e2a78c95add9393f8d4eb33e58305a7c2c5701c8a06a3cd1cfc",
-              "number": 7
+              "hash": "0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf",
+              "number": 6,
+              "output": "0x00000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000048"
             }
           ],
           "kind": "moving-head",
@@ -444,12 +446,14 @@
           ],
           "heads": [
             {
-              "hash": "0xca5c38738488ed91a740237b4b5b60bc5d56c9339e26411808b00c9e2386ab37",
-              "number": 6
+              "hash": "0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db",
+              "number": 6,
+              "output": "0x0000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000003c"
             },
             {
-              "hash": "0x64bd0ec67bb78e2a78c95add9393f8d4eb33e58305a7c2c5701c8a06a3cd1cfc",
-              "number": 7
+              "hash": "0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf",
+              "number": 6,
+              "output": "0x00000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000048"
             }
           ],
           "kind": "moving-head",
@@ -469,12 +473,12 @@
   ],
   "heads_a": [
     {
-      "hash": "0xca5c38738488ed91a740237b4b5b60bc5d56c9339e26411808b00c9e2386ab37"
+      "hash": "0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db"
     }
   ],
   "heads_b": [
     {
-      "hash": "0x64bd0ec67bb78e2a78c95add9393f8d4eb33e58305a7c2c5701c8a06a3cd1cfc"
+      "hash": "0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf"
     }
   ],
   "initial_fcu": {
@@ -483,9 +487,9 @@
     "method": "engine_forkchoiceUpdatedV3",
     "params": [
       {
-        "finalizedBlockHash": "0xc08b011ae49709e1b935cfd755637e23dd9f65ae38b8fb30591d4d548d98b501",
-        "headBlockHash": "0xca5c38738488ed91a740237b4b5b60bc5d56c9339e26411808b00c9e2386ab37",
-        "safeBlockHash": "0x616387244f0114a8db180635bc1c90cf25dbcef72e4dd512c460f9d92d9e6cd0"
+        "finalizedBlockHash": "0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0",
+        "headBlockHash": "0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db",
+        "safeBlockHash": "0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e"
       },
       null
     ]
@@ -494,35 +498,6 @@
     "moving": true,
     "payloads": [
       {
-        "id": "np5",
-        "jsonrpc": "2.0",
-        "method": "engine_newPayloadV4",
-        "params": [
-          {
-            "baseFeePerGas": "0x1e925e88",
-            "blobGasUsed": "0x0",
-            "blockHash": "0x614e939af07b5a8fc22643d3ec8b06a35cdb9d0a3bb23943b3b2b0496452158c",
-            "blockNumber": "0x5",
-            "excessBlobGas": "0x0",
-            "extraData": "0x6272616e63682d62",
-            "feeRecipient": "0x0000000000000000000000000000000000000000",
-            "gasLimit": "0x5f5e100",
-            "gasUsed": "0x0",
-            "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-            "parentHash": "0x616387244f0114a8db180635bc1c90cf25dbcef72e4dd512c460f9d92d9e6cd0",
-            "prevRandao": "0x0000000000000000000000000000000000000000000000000000000000000000",
-            "receiptsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
-            "stateRoot": "0x9e9c0cabf5c18ac3d95dc5d4cfdea9e5b0c58ec536355e01e06eb2ca3d5187fa",
-            "timestamp": "0x32",
-            "transactions": [],
-            "withdrawals": []
-          },
-          [],
-          "0xd0122166752d729620d41114ff5a94d36e5d3e01b449c23844900c023d1650a5",
-          []
-        ]
-      },
-      {
         "id": "np6",
         "jsonrpc": "2.0",
         "method": "engine_newPayloadV4",
@@ -530,48 +505,19 @@
           {
             "baseFeePerGas": "0x1ac012b7",
             "blobGasUsed": "0x0",
-            "blockHash": "0x6ec273e8c7f0bcaf244068ba425fe7d6a472592844c2b44d3b9230a55d1fdef9",
+            "blockHash": "0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf",
             "blockNumber": "0x6",
             "excessBlobGas": "0x0",
-            "extraData": "0x6272616e63682d62",
+            "extraData": "0x",
             "feeRecipient": "0x0000000000000000000000000000000000000000",
             "gasLimit": "0x5f5e100",
-            "gasUsed": "0x0",
+            "gasUsed": "0xa4480",
             "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-            "parentHash": "0x614e939af07b5a8fc22643d3ec8b06a35cdb9d0a3bb23943b3b2b0496452158c",
+            "parentHash": "0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e",
             "prevRandao": "0x0000000000000000000000000000000000000000000000000000000000000000",
-            "receiptsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
-            "stateRoot": "0x1020ac67f9e7eeeb3165f6ef88eb210646d34d9dee7ad1b0144227daa0f27029",
-            "timestamp": "0x3c",
-            "transactions": [],
-            "withdrawals": []
-          },
-          [],
-          "0x60c606c4c44709ac87b367f42d2453744639fc5bee099a11f170de98408c8089",
-          []
-        ]
-      },
-      {
-        "id": "np7",
-        "jsonrpc": "2.0",
-        "method": "engine_newPayloadV4",
-        "params": [
-          {
-            "baseFeePerGas": "0x17681061",
-            "blobGasUsed": "0x0",
-            "blockHash": "0x64bd0ec67bb78e2a78c95add9393f8d4eb33e58305a7c2c5701c8a06a3cd1cfc",
-            "blockNumber": "0x7",
-            "excessBlobGas": "0x0",
-            "extraData": "0x6272616e63682d62",
-            "feeRecipient": "0x0000000000000000000000000000000000000000",
-            "gasLimit": "0x5f5e100",
-            "gasUsed": "0xa4320",
-            "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-            "parentHash": "0x6ec273e8c7f0bcaf244068ba425fe7d6a472592844c2b44d3b9230a55d1fdef9",
-            "prevRandao": "0x0000000000000000000000000000000000000000000000000000000000000000",
-            "receiptsRoot": "0x07c652898ef7889ad8bbd3ed2751b140c3c6e599682d8b8864c0f9d14cdcee83",
-            "stateRoot": "0xf41e82b247da356e3a9b189791ccc3c3ca025a68ca3c1885c43fdba79f0f1736",
-            "timestamp": "0x46",
+            "receiptsRoot": "0xa57a67896b0d9421ff956c2387c906f8f0bbe7233a0866032692ea120bf3f040",
+            "stateRoot": "0x020ee926d6d1d2b8c5fbf5ec05d696fd370880724635d3aaccba8aa60d2f8c8c",
+            "timestamp": "0x48",
             "transactions": [
               "0xf86a80847735940082ea6094000000000000000000000000000000000000100280808718e5bb3abd10a0a03a88d678ded81352337f00aae5239ba74949a1240a6461f222991edeec0e8e4da02faceca917baa4490dd2adcf27e42d862ec7f0c94559052629f8bbb4ee78e7aa",
               "0xf86901847735940082ea6094000000000000000000000000000000000000100280808718e5bb3abd109f9f843fd57fdef564650b2b2e6e31bd08f95edd7bb0705fb87e323c435754a54ca07a55d30b12aa70c93c7547d0b2861b771380186bc765d0c349253bf6f031c907",
@@ -609,7 +555,7 @@
             "withdrawals": []
           },
           [],
-          "0x6ee04e1c27edad89a8e5a2253e4d9cca06e4f57d063ed4fe7cc1c478bb57eeca",
+          "0x60c606c4c44709ac87b367f42d2453744639fc5bee099a11f170de98408c8089",
           []
         ]
       }
@@ -620,22 +566,22 @@
       "method": "engine_forkchoiceUpdatedV3",
       "params": [
         {
-          "finalizedBlockHash": "0xc08b011ae49709e1b935cfd755637e23dd9f65ae38b8fb30591d4d548d98b501",
-          "headBlockHash": "0xca5c38738488ed91a740237b4b5b60bc5d56c9339e26411808b00c9e2386ab37",
-          "safeBlockHash": "0x616387244f0114a8db180635bc1c90cf25dbcef72e4dd512c460f9d92d9e6cd0"
+          "finalizedBlockHash": "0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0",
+          "headBlockHash": "0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db",
+          "safeBlockHash": "0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e"
         },
         null
       ]
     },
     "switch": {
-      "id": "fcu7",
+      "id": "fcu6",
       "jsonrpc": "2.0",
       "method": "engine_forkchoiceUpdatedV3",
       "params": [
         {
-          "finalizedBlockHash": "0xc08b011ae49709e1b935cfd755637e23dd9f65ae38b8fb30591d4d548d98b501",
-          "headBlockHash": "0x64bd0ec67bb78e2a78c95add9393f8d4eb33e58305a7c2c5701c8a06a3cd1cfc",
-          "safeBlockHash": "0x616387244f0114a8db180635bc1c90cf25dbcef72e4dd512c460f9d92d9e6cd0"
+          "finalizedBlockHash": "0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0",
+          "headBlockHash": "0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf",
+          "safeBlockHash": "0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e"
         },
         null
       ]

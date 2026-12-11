@@ -4,9 +4,9 @@
   "method": "engine_forkchoiceUpdatedV3",
   "params": [
     {
-      "headBlockHash": "0xca5c38738488ed91a740237b4b5b60bc5d56c9339e26411808b00c9e2386ab37",
-      "safeBlockHash": "0xca5c38738488ed91a740237b4b5b60bc5d56c9339e26411808b00c9e2386ab37",
-      "finalizedBlockHash": "0xc08b011ae49709e1b935cfd755637e23dd9f65ae38b8fb30591d4d548d98b501"
+      "headBlockHash": "0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db",
+      "safeBlockHash": "0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db",
+      "finalizedBlockHash": "0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0"
     },
     null
   ]

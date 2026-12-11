@@ -1,12 +1,12 @@
 {
   "jsonrpc": "2.0",
-  "id": "fcu7",
+  "id": "fcu6",
   "method": "engine_forkchoiceUpdatedV3",
   "params": [
     {
-      "headBlockHash": "0x64bd0ec67bb78e2a78c95add9393f8d4eb33e58305a7c2c5701c8a06a3cd1cfc",
-      "safeBlockHash": "0x64bd0ec67bb78e2a78c95add9393f8d4eb33e58305a7c2c5701c8a06a3cd1cfc",
-      "finalizedBlockHash": "0xc08b011ae49709e1b935cfd755637e23dd9f65ae38b8fb30591d4d548d98b501"
+      "headBlockHash": "0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf",
+      "safeBlockHash": "0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf",
+      "finalizedBlockHash": "0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0"
     },
     null
   ]

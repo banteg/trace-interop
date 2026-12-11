@@ -67,6 +67,7 @@ func logInteropResponse(t *hivesim.T, resp string) {
 
 REORG = r'''package main
 import (
+ "context"
  "encoding/json"
  "fmt"
  "io"
@@ -98,10 +99,10 @@ func runInteropScenario(t *hivesim.T, c *hivesim.Client) bool {
   t.Logf("interop Engine %s: reply=%v error=%v",req.Method,reply,err)
   if err!=nil || reply["status"]=="INVALID" { t.Fatal("alternate payload rejected",err,reply) }
  }
- move:=func(req interopRequest) {
+ move:=func(ctx context.Context, req interopRequest) {
   for i:=0;i<150;i++ {
    var reply struct { PayloadStatus struct { Status string `json:"status"` } `json:"payloadStatus"` }
-   err:=c.EngineAPI().Call(&reply,req.Method,req.Params...)
+   err:=c.EngineAPI().CallContext(ctx,&reply,req.Method,req.Params...)
    if err!=nil { t.Fatal(err) }
    if reply.PayloadStatus.Status=="VALID" { t.Logf("interop forkchoice accepted: %v",req.Params); waitInteropHead(t,c,req.Params[0].(map[string]any)["headBlockHash"].(string)); return }
    if reply.PayloadStatus.Status=="INVALID" {t.Fatal("forkchoice invalid")}
@@ -112,7 +113,7 @@ func runInteropScenario(t *hivesim.T, c *hivesim.Client) bool {
  // Start forkchoice only once the HTTP request is on the wire. Record a
  // common monotonic clock so even a very fast reply cannot fake an overlap.
  cross:=func(name string, update interopRequest) {
-  if !plan.Moving { move(update);return }
+  if !plan.Moving { move(context.Background(),update);return }
   tests:=loadTests(t,"tests/interop/moving",regexp.MustCompile("^"+name+"$"))
   if len(tests)!=1 {t.Fatal("missing moving-head request",name)}
   raw:=tests[0].messages[0].data
@@ -136,10 +137,16 @@ func runInteropScenario(t *hivesim.T, c *hivesim.Client) bool {
    }()
    var written int64
    select {case written=<-sent: case <-time.After(10*time.Second):test.Fatal("request was not written")}
-   start:=now()
-   move(update)
+   // Record the first successful Engine write, not the time we scheduled it.
+   updates:=make(chan int64,1)
+   engineHook:=&httptrace.ClientTrace{WroteRequest:func(info httptrace.WroteRequestInfo){
+    if info.Err==nil {select {case updates<-now():default:}}
+   }}
+   move(httptrace.WithClientTrace(context.Background(),engineHook),update)
    visible:=now()
    answer:=<-reply
+   var start int64
+   select {case start=<-updates:default:}
    test.Logf("interop overlap ns: %d %d %d %d",written,start,answer.done,visible)
    if answer.err!=nil {test.Fatal(answer.err)}
    logInteropResponse(test,strings.TrimSpace(string(answer.body)))

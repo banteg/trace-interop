@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": "fcu5",
+  "method": "engine_forkchoiceUpdatedV3",
+  "params": [
+    {
+      "headBlockHash": "0x69908bd6f2034f34408e33d2f3da3258debf31458bb1b9448131e8f4c4e30754",
+      "safeBlockHash": "0x69908bd6f2034f34408e33d2f3da3258debf31458bb1b9448131e8f4c4e30754",
+      "finalizedBlockHash": "0x24a235f9a6ae3336ed9dbcfa4203469eca76a1150837c9b30a15585af3ace2f6"
+    },
+    null
+  ]
+}

@@ -84,7 +84,7 @@ type interopRequest struct { Method string `json:"method"`; Params []any `json:"
 func runInteropScenario(t *hivesim.T, c *hivesim.Client) bool {
  data,err:=os.ReadFile("tests/reorg.json")
  if os.IsNotExist(err) { return false }; if err!=nil { t.Fatal(err) }
- var plan struct { Payloads []interopRequest `json:"payloads"`; Switch interopRequest `json:"switch"`; Restore interopRequest `json:"restore"`; Moving bool }
+ var plan struct { Payloads, Original []interopRequest; Switch, Restore interopRequest; Moving bool }
  if err:=json.Unmarshal(data,&plan);err!=nil { t.Fatal(err) }
  phase:=func(name string) {
   for _,test:=range loadTests(t,"tests/interop/"+name,regexp.MustCompile(".*")) {
@@ -92,12 +92,13 @@ func runInteropScenario(t *hivesim.T, c *hivesim.Client) bool {
    t.Run(hivesim.TestSpec{Name:fmt.Sprintf("interop/%s/%s (%s)",name,test.name,c.Type),Run:func(t *hivesim.T){if err:=runTest(t,c,&test);err!=nil {t.Fatal(err)}}})
   }
  }
- phase("_control"); phase("before")
- for _,req:=range plan.Payloads {
-  var reply map[string]any
-  err:=c.EngineAPI().Call(&reply,req.Method,req.Params...)
-  t.Logf("interop Engine %s: reply=%v error=%v",req.Method,reply,err)
-  if err!=nil || reply["status"]=="INVALID" { t.Fatal("alternate payload rejected",err,reply) }
+ submit:=func(payloads []interopRequest) {
+  for _,req:=range payloads {
+   var reply map[string]any
+   err:=c.EngineAPI().Call(&reply,req.Method,req.Params...)
+   t.Logf("interop Engine %s: reply=%v error=%v",req.Method,reply,err)
+   if err!=nil || reply["status"]=="INVALID" { t.Fatal("alternate payload rejected",err,reply) }
+  }
  }
  move:=func(ctx context.Context, req interopRequest) {
   for i:=0;i<150;i++ {
@@ -152,7 +153,9 @@ func runInteropScenario(t *hivesim.T, c *hivesim.Client) bool {
    logInteropResponse(test,strings.TrimSpace(string(answer.body)))
   }})
  }
- cross("switch",plan.Switch); phase("after"); cross("restore",plan.Restore); phase("restored")
+ phase("_control"); phase("before")
+ submit(plan.Payloads); cross("switch",plan.Switch); phase("after")
+ submit(plan.Original); cross("restore",plan.Restore); phase("restored")
  return true
 }
 '''

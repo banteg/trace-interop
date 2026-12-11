@@ -43,13 +43,15 @@ def reinclude():
         assert req['params'][0]['finalizedBlockHash'] == left['0x3']['hash']
         return req
     plan = {'payloads': read(b/'tail.json'), 'switch': fcu(b), 'restore': fcu(a), 'moving': True}
+    plan['original'] = read(a/'tail.json')
+    assert [p['params'][0]['blockHash'] for p in plan['original']] == [left['0x6']['hash']]
     assert [p['params'][0]['blockHash'] for p in plan['payloads']] == [right['0x6']['hash']]
     cases = []
     for phase, block in zip(('before', 'after', 'restored'), (heads[0], heads[1], heads[0])):
         case(cases, phase+'/head', 'eth_getBlockByNumber', ['latest', False])
         h = hashes[0]
         receipt = {'blockNumber': hex(block['number']), 'blockHash': block['hash'], 'transactionHash': h, 'transactionIndex': '0x0'}
-        case(cases, phase+'/receipt', 'eth_getTransactionReceipt', [h])
+        case(cases, phase+'/receipt', 'eth_getTransactionReceipt', [h], expected_control_fields=receipt)
         localized = dict(receipt, blockNumber=block['number'], transactionPosition=0, traceAddress=[],
                          result={'output': words(block['number'], block['timestamp'])}, type='call')
         del localized['transactionIndex']
@@ -72,7 +74,7 @@ if __name__ == '__main__':
         path = ROOT/'fixtures/corpora'/f'{name}.json'
         write(path, corpus)
         checksums['corpora/'+path.name] = sha(path)
-    for name in ('history', 'reinclude-a', 'reinclude-b'):
+    for name in ('history', 'reinclude-a', 'reinclude-b', 'transition'):
         for path in (ROOT/'fixtures/chains'/name).iterdir():
             checksums['chains/'+name+'/'+path.name] = sha(path)
     write(ROOT/'fixtures/checksums.json', checksums)

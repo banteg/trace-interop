@@ -59,11 +59,52 @@ def corpus():
             'scenario_phases': ['send', 'pool', 'trace'], 'sender': sender, 'pending_transaction': txhash, 'cases': cases}
 
 
+def pending_state():
+    """The pooled transfer changes an empty recipient's balance before the simulation."""
+    base = corpus()
+    cases = base['cases'][:2]
+    head = int(read(CHAIN/'headblock.json')['number'], 16)
+    # NUMBER and BALANCE of the recipient, returned as two ABI words by the same execution.
+    code = '0x4360005273'+RECIPIENT[2:]+'3160205260406000f3'
+    call = {'from': '0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f', 'gas': hex(600000),
+            'gasPrice': hex(2*10**9), 'data': code}
+
+    def add(name, method, params, **extra):
+        cases.append({'name': name, 'request': {'jsonrpc':'2.0', 'id':1, 'method':method, 'params':params}, **extra})
+
+    add('pool/latest', 'eth_call', [call, 'latest'], expected_control=f'0x{head:064x}{0:064x}')
+    for phase in ('before', 'after'):
+        add(phase+'/canonical', 'eth_getBalance', [RECIPIENT, 'latest'], expected_control='0x0')
+        add(phase+'/header', 'eth_getBlockByNumber', ['pending', False])
+        add(phase+'/balance', 'eth_getBalance', [RECIPIENT, 'pending'])
+    add('simulate/eth', 'eth_call', [call, 'pending'])
+    add('simulate/call', 'trace_call', [call, ['trace'], 'pending'])
+    add('simulate/many', 'trace_callMany', [[[call, ['trace']]], 'pending'])
+    return dict(base, cases=cases, description='Read NUMBER and the pooled recipient balance together in each pending simulation.',
+                scenario_phases=['send','pool','before','simulate','after'], pending_recipient=RECIPIENT)
+
+
+def filter_tags():
+    """Compare each end of a one-block range with independent, canonical block inventories."""
+    cases = []
+    for tag in ('earliest', 'latest', 'safe', 'finalized'):
+        cases.append({'name': '_control/'+tag+'-header',
+                      'request': {'jsonrpc':'2.0', 'id':1, 'method':'eth_getBlockByNumber', 'params':[tag, False]}})
+        # Include the first two blocks for earliest, since an empty genesis alone proves nothing.
+        bounds = {'fromBlock': tag, 'toBlock': '0x2' if tag == 'earliest' else tag}
+        cases.append({'name': 'filter-'+tag,
+                      'request': {'jsonrpc':'2.0', 'id':1, 'method':'trace_filter', 'params':[bounds]},
+                      'probes': [{'topic':'H32', 'kind':'filter-tag', 'tag':tag,
+                                  'requirement':'Resolve '+tag+' consistently and return its ordered canonical transaction roots.'}]})
+    return {'cases': cases}
+
+
 def main():
-    path = ROOT/'fixtures/corpora/pending.json'
-    write(path, corpus())
     checksums = read(ROOT/'fixtures/checksums.json')
-    checksums['corpora/pending.json'] = sha(path)
+    for name, data in [('pending', corpus()), ('pending-state', pending_state()), ('filter-tags', filter_tags())]:
+        path = ROOT/'fixtures/corpora'/f'{name}.json'
+        write(path, data)
+        checksums['corpora/'+path.name] = sha(path)
     write(ROOT/'fixtures/checksums.json', dict(sorted(checksums.items())))
 
 

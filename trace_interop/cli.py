@@ -21,9 +21,10 @@ CHAINS = {'initial': 'initial', 'a': 'a', 'repeat': 'a', 'fixed': 'a',
           'probes-prague': 'raw-validation', 'probes-forks': 'forks',
           'mined-probes': 'mined-probes', 'pending': 'a', 'amsterdam': 'spec', 'amsterdam-signed': 'spec',
           'transition': 'transition', 'activation': 'forks', 'activation-osaka': 'spec',
-          'vm-edges': 'a', 'rpc-limits': 'a', 'pruned-long': 'history', 'reinclude': 'reinclude-a'}
+          'vm-edges': 'a', 'rpc-limits': 'a', 'pruned-long': 'history', 'reinclude': 'reinclude-a',
+          'pending-state': 'a', 'filter-tags': 'a'}
 # Corpora whose setup exists only as a Hive scenario adapter (Engine API reorgs, pruning).
-HIVE_SCENARIOS = {'reorg', 'reorg-safe', 'reinclude', 'pruned', 'pruned-long', 'pending'}
+HIVE_SCENARIOS = {'reorg', 'reorg-safe', 'reinclude', 'pruned', 'pruned-long', 'pending', 'pending-state'}
 from .versions import NAMES
 from .replica import REPLICA_CLIENTS
 

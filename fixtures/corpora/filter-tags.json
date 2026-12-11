@@ -1,0 +1,140 @@
+{
+  "cases": [
+    {
+      "name": "_control/earliest-header",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "earliest",
+          false
+        ]
+      }
+    },
+    {
+      "name": "filter-earliest",
+      "probes": [
+        {
+          "kind": "filter-tag",
+          "requirement": "Resolve earliest consistently and return its ordered canonical transaction roots.",
+          "tag": "earliest",
+          "topic": "H32"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_filter",
+        "params": [
+          {
+            "fromBlock": "earliest",
+            "toBlock": "0x2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "_control/latest-header",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "latest",
+          false
+        ]
+      }
+    },
+    {
+      "name": "filter-latest",
+      "probes": [
+        {
+          "kind": "filter-tag",
+          "requirement": "Resolve latest consistently and return its ordered canonical transaction roots.",
+          "tag": "latest",
+          "topic": "H32"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_filter",
+        "params": [
+          {
+            "fromBlock": "latest",
+            "toBlock": "latest"
+          }
+        ]
+      }
+    },
+    {
+      "name": "_control/safe-header",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "safe",
+          false
+        ]
+      }
+    },
+    {
+      "name": "filter-safe",
+      "probes": [
+        {
+          "kind": "filter-tag",
+          "requirement": "Resolve safe consistently and return its ordered canonical transaction roots.",
+          "tag": "safe",
+          "topic": "H32"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_filter",
+        "params": [
+          {
+            "fromBlock": "safe",
+            "toBlock": "safe"
+          }
+        ]
+      }
+    },
+    {
+      "name": "_control/finalized-header",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "finalized",
+          false
+        ]
+      }
+    },
+    {
+      "name": "filter-finalized",
+      "probes": [
+        {
+          "kind": "filter-tag",
+          "requirement": "Resolve finalized consistently and return its ordered canonical transaction roots.",
+          "tag": "finalized",
+          "topic": "H32"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_filter",
+        "params": [
+          {
+            "fromBlock": "finalized",
+            "toBlock": "finalized"
+          }
+        ]
+      }
+    }
+  ]
+}

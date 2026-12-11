@@ -10,7 +10,7 @@ from trace_interop.versions import matrix_lock, check_current
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--reproduce-lock',help='explicitly reproduce a historical combined lock instead of refreshing')
 p.add_argument('--output',required=True)
-p.add_argument('--corpora',default='initial,a,repeat,forks,fork-followup,precompiles,precompile-values,raw-validation,coverage,fee-policy,fee-compat,callmany-isolation,h30,pending,raw-selector,probes-prague,probes-forks,mined-probes,reorg-safe,pruned,amsterdam,vm-edges,rpc-limits,pruned-long,reinclude,amsterdam-signed,transition,activation,activation-osaka')
+p.add_argument('--corpora',default='initial,a,repeat,forks,fork-followup,precompiles,precompile-values,raw-validation,coverage,fee-policy,fee-compat,callmany-isolation,h30,pending,raw-selector,probes-prague,probes-forks,mined-probes,reorg-safe,pruned,amsterdam,vm-edges,rpc-limits,pruned-long,reinclude,amsterdam-signed,transition,activation,activation-osaka,pending-state,filter-tags')
 args=p.parse_args()
 out=Path(args.output).resolve()
 out.mkdir(parents=True,exist_ok=False)

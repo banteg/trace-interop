@@ -1,0 +1,196 @@
+{
+  "cases": [
+    {
+      "expected_control": "0xa5ecd8bea38daf73327710f814278a9dd16292def35e16dc5e1aa6165face4a4",
+      "name": "send/transaction",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_sendRawTransaction",
+        "params": [
+          "0x02f871870c72dd9d5e883e80843b9aca0084773594008252089400000000000000000000000000000000000009310180c080a008e61997840e9ef6a616fc2836ec933b86c89d254484fca31484d6daab5eb127a07767ff8ede4ef337d95ca8aa62ac59a2ac995e9b639377f85116b74d209ef444"
+        ]
+      }
+    },
+    {
+      "expected_control_fields": {
+        "blockHash": null,
+        "blockNumber": null,
+        "hash": "0xa5ecd8bea38daf73327710f814278a9dd16292def35e16dc5e1aa6165face4a4"
+      },
+      "name": "pool/transaction",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionByHash",
+        "params": [
+          "0xa5ecd8bea38daf73327710f814278a9dd16292def35e16dc5e1aa6165face4a4"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x00000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000000",
+      "name": "pool/latest",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "data": "0x436000527300000000000000000000000000000000000009313160205260406000f3",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x927c0",
+            "gasPrice": "0x77359400"
+          },
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x0",
+      "name": "before/canonical",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBalance",
+        "params": [
+          "0x0000000000000000000000000000000000000931",
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "before/header",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "pending",
+          false
+        ]
+      }
+    },
+    {
+      "name": "before/balance",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBalance",
+        "params": [
+          "0x0000000000000000000000000000000000000931",
+          "pending"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x0",
+      "name": "after/canonical",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBalance",
+        "params": [
+          "0x0000000000000000000000000000000000000931",
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "after/header",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "pending",
+          false
+        ]
+      }
+    },
+    {
+      "name": "after/balance",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBalance",
+        "params": [
+          "0x0000000000000000000000000000000000000931",
+          "pending"
+        ]
+      }
+    },
+    {
+      "name": "simulate/eth",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "data": "0x436000527300000000000000000000000000000000000009313160205260406000f3",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x927c0",
+            "gasPrice": "0x77359400"
+          },
+          "pending"
+        ]
+      }
+    },
+    {
+      "name": "simulate/call",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x436000527300000000000000000000000000000000000009313160205260406000f3",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x927c0",
+            "gasPrice": "0x77359400"
+          },
+          [
+            "trace"
+          ],
+          "pending"
+        ]
+      }
+    },
+    {
+      "name": "simulate/many",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x436000527300000000000000000000000000000000000009313160205260406000f3",
+                "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+                "gas": "0x927c0",
+                "gasPrice": "0x77359400"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          "pending"
+        ]
+      }
+    }
+  ],
+  "description": "Read NUMBER and the pooled recipient balance together in each pending simulation.",
+  "pending_recipient": "0x0000000000000000000000000000000000000931",
+  "pending_transaction": "0xa5ecd8bea38daf73327710f814278a9dd16292def35e16dc5e1aa6165face4a4",
+  "scenario_phases": [
+    "send",
+    "pool",
+    "before",
+    "simulate",
+    "after"
+  ],
+  "sender": "0x84e75c28348fb86acea1a93a39426d7d60f4cc46"
+}

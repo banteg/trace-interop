@@ -209,7 +209,7 @@ def observed_number(call, output, context):
     return next((label for label, value in outputs.items() if value == output), 'neither')
 
 
-def pending_check(method, params, status, response, result, context):
+def pending_check(method, params, status, response, result, context, peers=None):
     """H32: a block method or simulation accepts `pending` only with a real pending environment, the
     block after the head; a client without one rejects it (-32602 recommended) rather than substituting latest."""
     requirement = ('Accept pending only with a real pending environment, the block after the head; '
@@ -224,9 +224,30 @@ def pending_check(method, params, status, response, result, context):
     if status != 'result' or head is None:
         return verdict('blocked', f'No block witness: {status}.')
     if method in ['trace_call', 'trace_callMany']:
+        if method == 'trace_callMany' and len(sequence(result)) != len(sequence(params[0])):
+            return verdict('change_needed', 'A pending simulation needs exactly one reply per call.')
         first = sequence(params[0])[:1] if method == 'trace_callMany' else [[params[0]]]
         call = mapping(sequence(first[0])[0]) if first and sequence(first[0]) else {}
         execution = mapping(result) if method == 'trace_call' else mapping(sequence(result)[0]) if sequence(result) else {}
+        if context.get('pending_recipient'):
+            requirement = ('A pending simulation executes at head + 1 on the post-state of the pooled transfer, '
+                           'or rejects pending when it is unavailable.')
+            output = execution.get('output')
+            if output == f'0x{head+1:064x}{1:064x}':
+                return verdict('matches', f'NUMBER {head+1}, recipient balance 1 wei.') | {'rpc_result': True}
+            if output == f'0x{head+1:064x}{0:064x}':
+                # A transaction in the pool alone cannot establish that the
+                # client's pending block included it at simulation time.
+                def included(phase):
+                    peer = mapping(mapping(peers).get(phase+'/header'))
+                    header = mapping(mapping(peer.get('response')).get('result'))
+                    return (peer.get('status') == 'result' and header.get('number') == hex(head+1)
+                            and header.get('parentHash') == context['_head']['hash']
+                            and header.get('transactions') == [context['pending_transaction']])
+                if not all(included(phase) for phase in ('before','after')):
+                    return verdict('blocked', f'NUMBER {head+1}, balance zero. Pending headers do not establish inclusion on both sides.')
+                return verdict('change_needed', f'NUMBER {head+1} but balance zero. Both pending headers contain the transfer.')
+            return verdict('change_needed', f'Expected NUMBER {head+1} and balance 1 wei. Observed {str(output)[:140]}.')
         observed = observed_number(call, execution.get('output'), context)
         if observed is None:
             return verdict('unassessed', 'The bounded VM model cannot show which block number this program observes.')
@@ -242,18 +263,21 @@ def pending_check(method, params, status, response, result, context):
     missing = f' The pooled transaction {pooled} is missing.'
     if method == 'trace_block':
         numbers = sorted(distinct(mapping(f).get('blockNumber') for f in result), key=str)
-        absent = pooled is not None and pooled not in {mapping(f).get('transactionHash') for f in result}
+        absent = pooled is not None and pooled not in [str(mapping(f).get('transactionHash')).lower() for f in result]
         # Records carry the hash of the one block the client built, never a canonical hash such as its parent's.
         hashes = distinct(mapping(f).get('blockHash') for f in result)
         canonical = [h for h in hashes if str(h).lower() in {b.get('hash') for b in mapping(context.get('_blocks')).values()}]
-        return verdict('matches' if numbers == [head+1] and len(hashes) == 1 and not canonical and not absent else 'change_needed',
+        built = len(hashes) == 1 and isinstance(hashes[0], str) and re.fullmatch('0x[0-9a-fA-F]{64}', hashes[0])
+        return verdict('matches' if numbers == [head+1] and built and not canonical and not absent else 'change_needed',
                        f'Records from blocks {numbers} with hashes {hashes}; the head is {head}.'
                        + (f' {canonical[0]} is a canonical block hash.' if canonical else '')+(missing if absent else ''))
     hashes = [mapping(e).get('transactionHash') for e in result]
-    if not all(isinstance(h, str) for h in hashes):
+    if not all(isinstance(h, str) and re.fullmatch('0x[0-9a-fA-F]{64}', h) for h in hashes):
         return verdict('change_needed', f'Expected envelopes with transactionHash strings; got {json.dumps(result)[:80]}.')
     canonical = {t['hash'] for b in mapping(context.get('_blocks')).values() for t in b['transactions']}
-    replayed = set(hashes)
+    replayed = {h.lower() for h in hashes}
+    if len(hashes) != len(replayed):
+        return verdict('change_needed', 'Duplicate transaction hash in pending replay.')
     absent = pooled is not None and pooled not in replayed
     return verdict('change_needed' if canonical & replayed or absent else 'matches',
                    f'{len(result)} envelopes, {len(canonical & replayed)} of them canonical transactions.'+(missing if absent else ''))
@@ -367,7 +391,9 @@ def evaluate(case, observation, peers, invalid_params=None):
         return frames
 
     if selects_pending(method, params):
-        checks.append(pending_check(method, params, status, response, result, context))
+        checks.append(pending_check(method, params, status, response, result, context, peers))
+    if method == 'trace_filter' and params and isinstance(params[0], dict) and 'pending' in (params[0].get('fromBlock'), params[0].get('toBlock')):
+        rejected('H32', 'trace_filter range bounds exclude pending, as eth_getLogs does (-32602 recommended).', -32602, role='rejection')
     if invalid_params:
         # The schema-derived check yields to a decision that owns this rejection, such as pending_check
         # for the block methods, whose schema omits pending (coverage.isolate).
@@ -377,8 +403,6 @@ def evaluate(case, observation, peers, invalid_params=None):
               '; '.join(invalid_params) + (f'. Code {code}{note}.' if note else ''), role='schema')
         if method == 'trace_filter' and params and isinstance(params[0],dict) and 'mode' in params[0]:
             rejected('H03', 'Unknown mode values are rejected (-32602 recommended).', -32602, role='rejection')
-        if method == 'trace_filter' and params and isinstance(params[0],dict) and 'pending' in [params[0].get('fromBlock'), params[0].get('toBlock')]:
-            rejected('H32', 'trace_filter range bounds exclude pending, as eth_getLogs does (-32602 recommended).', -32602, role='rejection')
         return checks
 
     if context.get('_chain') == 'h30':
@@ -408,19 +432,6 @@ def evaluate(case, observation, peers, invalid_params=None):
             check('H32', status == 'result' and isinstance(result, list) and len(result) == 3
                   and all(isinstance(frame, dict) and frame.get('blockNumber') == 48 for frame in result),
                   'The safe tag resolves to the fixture safe head, block 48.', role='result')
-        if name == 'filter-pending':
-            if status == 'rpc_error':
-                detail = f'{name}: RPC error {mapping(response.get("error")).get("code")}.'
-            elif isinstance(result, list):
-                blocks = sorted(distinct(frame.get('blockNumber') for frame in result if isinstance(frame, dict)), key=str)
-                detail = f'{name}: {len(result)} records from blocks {blocks}.'
-            else:
-                detail = f'{name}: {status}.'
-            checks.append({'topic': 'H32', 'status': 'observation',
-                           'requirement': 'Record pending behavior without assuming a settled state or localization policy.',
-                           'detail': detail})
-            check('H32', status != 'rpc_error' or mapping(response.get('error')).get('code') != -32603,
-                  'A valid pending tag must not trigger an internal error; support remains a policy choice.')
 
     if method == 'trace_get' and len(params) > 1 and isinstance(params[1], list) and all(isinstance(x,str) and re.fullmatch(r'0x(?:0|[1-9a-f][0-9a-f]*)', x) for x in params[1]):
         path = [int(x, 16) for x in params[1]]
@@ -629,7 +640,7 @@ def evaluate(case, observation, peers, invalid_params=None):
     # a case whose probe requires a rejection has no envelopes to count. A state probe judges the
     # selector, so a rejected selector is its finding alone.
     rejects = any(p['kind'] == 'error' for p in case.get('probes', []))
-    optional = any('or_rejected' in p or p['kind'] == 'state' for p in case.get('probes', []))
+    optional = selects_pending(method, params) or any('or_rejected' in p or p['kind'] == 'state' for p in case.get('probes', []))
     if (method == 'trace_callMany' and context.get('_chain') != 'h30' and params and isinstance(params[0], list)
             and not rejects and (not (case.get('fee_policy') or optional) or status == 'result')):
         check('H16', status == 'result' and isinstance(result,list) and len(result) == len(params[0])

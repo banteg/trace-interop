@@ -2,7 +2,7 @@
 
 `trace_filter` · h30 · [All reports](../../README.md)
 
-**What this checks:** Malformed input returns an error (-32602 recommended). trace_filter range bounds exclude pending, as eth_getLogs does (-32602 recommended).
+**What this checks:** trace_filter range bounds exclude pending, as eth_getLogs does (-32602 recommended). Malformed input returns an error (-32602 recommended).
 
 | Build | Returned | Compared with draft | Evidence |
 | --- | --- | --- | --- |
@@ -74,8 +74,8 @@
 
 **Nimbus · 0.4.5 · e2f4acfe** (`Nimbus/v0.4.5-e2f4acfe/linux-amd64/Nim-2.2.14`)
 
-- [H14](../../decisions/H14.md): Malformed input returns an error (-32602 recommended). H32 owns this request’s rejection. 'pending' is not valid under any of the given schemas; 'pending' is not valid under any of the given schemas
 - [H32](../../decisions/H32.md): trace_filter range bounds exclude pending, as eth_getLogs does (-32602 recommended).
+- [H14](../../decisions/H14.md): Malformed input returns an error (-32602 recommended). H32 owns this request’s rejection. 'pending' is not valid under any of the given schemas; 'pending' is not valid under any of the given schemas
 
 **Reth · 2.12.1 · 94cda3c9** (`Reth Version: 2.12.1+94cda3c9`)
 

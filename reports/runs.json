@@ -580,5 +580,45 @@
       "reth_development": "Reth Version: 2.12.1+94cda3c9",
       "reth_release": "Reth Version: 2.12.1+749867fe"
     }
+  },
+  {
+    "complete": true,
+    "corpus": "pending-state",
+    "digest": "4d1fcd1455b5f1de96bccfb71fef2efefbe2c6c06ef869a1ad0cb8c6a65b41bf",
+    "manifest": "../evidence/2026-12-11/supplement/pending-state/manifest.json",
+    "name": "pending-state",
+    "versions": {
+      "besu_development": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25",
+      "besu_release": "besu/v26.11.3/linux-x86_64/openjdk-java-25",
+      "erigon_development": "3.10.0-dev-6eb5bc7c",
+      "erigon_release": "3.8.3-0c8ba465",
+      "go-ethereum_trace": "Geth/v1.17.12-unstable-a136837b-2026-12-10/linux-amd64/go1.26.1",
+      "nethermind_development": "2.4.0-preview+167b641f",
+      "nethermind_release": "2.3.0+8b187c8c",
+      "nimbus-el_development": "Nimbus/v0.4.5-e2f4acfe/linux-amd64/Nim-2.2.14",
+      "reth_development": "Reth Version: 2.12.1+94cda3c9",
+      "reth_release": "Reth Version: 2.12.1+749867fe"
+    }
+  },
+  {
+    "complete": true,
+    "corpus": "filter-tags",
+    "digest": "5d0d8aa77ea9e9a08b7a4175b2b0f03e7d89b737fafa1a305479aafcf75fa6f5",
+    "manifest": "../evidence/2026-12-11/supplement/filter-tags/manifest.json",
+    "name": "filter-tags",
+    "versions": {
+      "anvil_development": "anvil Version: 1.10.2-nightly+ebcdcce9",
+      "anvil_release": "anvil Version: 1.10.1+7c15a1dd",
+      "besu_development": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25",
+      "besu_release": "besu/v26.11.3/linux-x86_64/openjdk-java-25",
+      "erigon_development": "3.10.0-dev-6eb5bc7c",
+      "erigon_release": "3.8.3-0c8ba465",
+      "go-ethereum_trace": "Geth/v1.17.12-unstable-a136837b-2026-12-10/linux-amd64/go1.26.1",
+      "nethermind_development": "2.4.0-preview+167b641f",
+      "nethermind_release": "2.3.0+8b187c8c",
+      "nimbus-el_development": "Nimbus/v0.4.5-e2f4acfe/linux-amd64/Nim-2.2.14",
+      "reth_development": "Reth Version: 2.12.1+94cda3c9",
+      "reth_release": "Reth Version: 2.12.1+749867fe"
+    }
   }
 ]

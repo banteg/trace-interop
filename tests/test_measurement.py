@@ -271,7 +271,7 @@ class CoverageTests(unittest.TestCase):
             return {t: [c['status'] for c in checks if c['topic'] == t] for t in ['H14', 'H32']}
         result = lambda value: {'status': 'result', 'response': {'result': value}}
         error = lambda code: {'status': 'rpc_error', 'response': {'error': {'code': code, 'message': 'pending'}}}
-        record = lambda number: {'type': 'call', 'blockNumber': number, 'traceAddress': [], 'action': {}}
+        record = lambda number: {'type': 'call', 'blockNumber': number, 'blockHash': '0x'+'31'*32, 'traceAddress': [], 'action': {}}
         schema = ['pending is not one of the block forms']
         # trace_block: the schema omits pending, so H32 alone decides it. Any error rejects it (-32602 recommended).
         self.assertEqual(status('trace_block', ['pending'], error(-32602), schema), {'H14': ['not_applicable'], 'H32': ['matches']})
@@ -281,7 +281,7 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(status('trace_block', ['pending'], result([]), schema)['H32'], ['blocked'])
         replay = lambda tx: result([{'transactionHash': tx, 'trace': [], 'output': '0x'}])
         self.assertEqual(status('trace_replayBlockTransactions', ['pending', ['trace']], replay('0xhead'), schema)['H32'], ['change_needed'])
-        self.assertEqual(status('trace_replayBlockTransactions', ['pending', ['trace']], replay('0xnew'), schema)['H32'], ['matches'])
+        self.assertEqual(status('trace_replayBlockTransactions', ['pending', ['trace']], replay('0x'+'22'*32), schema)['H32'], ['matches'])
         # Simulations: the NUMBER program shows which block the call ran in.
         call = {'from': '0x'+'aa'*20, 'gas': '0x927c0', 'data': '0x4360005260206000f3'}
         number = lambda n: '0x'+f'{n:064x}'
@@ -321,7 +321,7 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(statuses('pending', 'trace/block', result([]), 'H32'), ['blocked'])
         pooled = run_context(ROOT, {'corpus': 'pending'})['pending_transaction']
         latest = run_context(ROOT, {'corpus': 'pending'})['_blocks']['0x30']['transactions'][0]['hash']
-        record = lambda n, h=pooled: {'type': 'call', 'blockNumber': n, 'transactionHash': h, 'traceAddress': [], 'action': {}}
+        record = lambda n, h=pooled: {'type': 'call', 'blockNumber': n, 'blockHash': '0x'+'31'*32, 'transactionHash': h, 'traceAddress': [], 'action': {}}
         self.assertEqual(statuses('pending', 'trace/block', result([record(48, latest)]), 'H32'), ['change_needed'])
         self.assertEqual(statuses('pending', 'trace/block', result([record(49)]), 'H32'), ['matches'])
         self.assertEqual(statuses('pending', 'trace/block', result([record(49, '0x'+'11'*32)]), 'H32'), ['change_needed'])

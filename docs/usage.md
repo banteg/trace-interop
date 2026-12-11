@@ -135,7 +135,7 @@ One runner owns a checkout's Hive build context at a time. Without `--clients`, 
 selects every compatible locked build. [Pruning adapters](scenarios.md#unavailable-historical-state)
 include Geth on `pruned-long`. Anvil captures only [replayable chains](#replica-captures).
 
-The [eight boundary corpora](../evidence/2026-12-11/supplement/README.md) are in the default
+The [ten boundary corpora](../evidence/2026-12-11/supplement/README.md) are in the default
 matrix. To reproduce the supplemental runs on the original builds, select each corpus with
 `run --lock evidence/2026-12-10/eval/clients.lock.json`. The separately recorded Reth nightly
 has its [own lock and command](../evidence/2026-12-11/reth-followup/README.md).
@@ -204,7 +204,7 @@ the container log are retained in `replica/`.
 
 Only single-fork chains with a supported hardfork can be replayed. Engine forkchoice and
 pruning scenarios need Hive. The boundary corpora supported by Anvil are `vm-edges`,
-`rpc-limits` and `transition`. For the last one, the replica applies the withdrawal after
+`rpc-limits`, `filter-tags` and `transition`. For the last one, the replica applies the withdrawal after
 block 2 and verifies both the balance and the subsequent receipts.
 
 `fee-policy` covers H15's legacy/typed fee boundaries, funding, environment and
@@ -343,6 +343,7 @@ for name in history reinclude-a reinclude-b transition; do
 done
 uv run --locked python scripts/build_scenario_fixtures.py
 uv run --locked python scripts/build_boundary_fixtures.py
+uv run --locked python scripts/build_pending_fixtures.py
 uv run --locked trace-interop verify
 ```
 

@@ -148,6 +148,12 @@ class FixStageTests(unittest.TestCase):
 
 
 class FixVerifiedTests(unittest.TestCase):
+    def test_selector_fix_cannot_be_verified_by_a_permitted_rejection(self):
+        pr = dict(decisions=['H32'], verified_cases=['pending-state/simulate/call'], verified_result=True)
+        check = dict(corpus='pending-state', case='simulate/call', status='matches', rpc_code=-32602)
+        self.assertFalse(fix_verified(pr, {'H32':[check]}))
+        self.assertTrue(fix_verified(pr, {'H32':[dict(check, rpc_code=None, rpc_result=True)]}))
+
     def test_code_only_patch_does_not_turn_recommendations_into_requirements(self):
         pr = dict(decisions=['H32'], verified_cases=['h30/filter-pending'], verified_error_code=-32602)
         check = dict(corpus='h30', case='filter-pending', status='matches', rpc_code=-32000)

@@ -1096,7 +1096,7 @@
       "state": "open",
       "draft": false,
       "merged_at": null,
-      "note": "fixes revm #3834: a post-Cancun SELFDESTRUCT to self reaches the tracer with its executing account, beneficiary and balance; reaches Reth through revm-inspectors; Anvil waits on it too, through revm-inspectors in Foundry"
+      "note": "Preserves the executing account, beneficiary and balance on a post-Cancun SELFDESTRUCT to self. Historical revm-inspectors path. Reth and Anvil have since moved to evm2"
     },
     {
       "url": "https://github.com/erigontech/silkworm/pull/2885",
@@ -2685,10 +2685,15 @@
       "state": "open",
       "draft": false,
       "merged_at": null,
-      "note": "Pairs the pending header and state for simulations, including a locally built block. The Reth regression checks that both eth_getStorageAt and eth_call read 42 in slot 0 instead of eth_call reading the latest value, 7. Pending tags in block methods are separate",
+      "note": "Pairs the pending header with its post-state. The pinned builds see the next block but return the old zero balance for its one-wei recipient. Both trace simulation methods must execute with the new balance to verify this change",
       "partial": [
         "H32"
-      ]
+      ],
+      "verified_cases": [
+        "pending-state/simulate/call",
+        "pending-state/simulate/many"
+      ],
+      "verified_result": true
     },
     {
       "url": "https://github.com/paradigmxyz/reth/pull/27977",
@@ -3855,7 +3860,14 @@
       "note": "TraceFilter fromBlock/toBlock become Option<BlockNumberOrTag>, so earliest, latest, safe and finalized deserialize; block_option() rejects pending. Reth and Anvil both reject tags today because they parse trace_filter params into this type; each then needs a handler that resolves the tags, Anvil included",
       "conflicts_with": [
         "https://github.com/alloy-rs/alloy/pull/4588"
-      ]
+      ],
+      "verified_cases": [
+        "filter-tags/filter-earliest",
+        "filter-tags/filter-latest",
+        "filter-tags/filter-safe",
+        "filter-tags/filter-finalized"
+      ],
+      "verified_result": true
     },
     {
       "url": "https://github.com/alloy-rs/alloy/pull/4442",
@@ -3873,7 +3885,14 @@
       "note": "Anvil rejects the tags while parsing into this type; its handler is foundry#18753",
       "conflicts_with": [
         "https://github.com/alloy-rs/alloy/pull/4588"
-      ]
+      ],
+      "verified_cases": [
+        "filter-tags/filter-earliest",
+        "filter-tags/filter-latest",
+        "filter-tags/filter-safe",
+        "filter-tags/filter-finalized"
+      ],
+      "verified_result": true
     },
     {
       "url": "https://github.com/paradigmxyz/reth/pull/28105",
@@ -4179,7 +4198,14 @@
       "note": "by mattsse: a non-breaking alternative to alloy#4442 that adds a request type with tagged bounds and leaves TraceFilter unchanged",
       "conflicts_with": [
         "https://github.com/alloy-rs/alloy/pull/4442"
-      ]
+      ],
+      "verified_cases": [
+        "filter-tags/filter-earliest",
+        "filter-tags/filter-latest",
+        "filter-tags/filter-safe",
+        "filter-tags/filter-finalized"
+      ],
+      "verified_result": true
     },
     {
       "url": "https://github.com/alloy-rs/alloy/pull/4588",
@@ -4197,7 +4223,14 @@
       "note": "by mattsse: the non-breaking request type foundry#18753 can build on instead of alloy#4442",
       "conflicts_with": [
         "https://github.com/alloy-rs/alloy/pull/4442"
-      ]
+      ],
+      "verified_cases": [
+        "filter-tags/filter-earliest",
+        "filter-tags/filter-latest",
+        "filter-tags/filter-safe",
+        "filter-tags/filter-finalized"
+      ],
+      "verified_result": true
     },
     {
       "url": "https://github.com/paradigmxyz/reth/pull/28776",
@@ -4212,7 +4245,14 @@
       "state": "open",
       "draft": false,
       "merged_at": null,
-      "note": "by mattsse: resolves earliest, latest, safe and finalized bounds in the server without the alloy#4442 type change"
+      "note": "by mattsse: resolves earliest, latest, safe and finalized bounds in the server without the alloy#4442 type change",
+      "verified_cases": [
+        "filter-tags/filter-earliest",
+        "filter-tags/filter-latest",
+        "filter-tags/filter-safe",
+        "filter-tags/filter-finalized"
+      ],
+      "verified_result": true
     },
     {
       "url": "https://github.com/foundry-rs/foundry/pull/18753",
@@ -4227,7 +4267,14 @@
       "state": "open",
       "draft": true,
       "merged_at": null,
-      "note": "by mattsse: does not compile until a tagged-bounds type ships in Alloy (alloy#4442 or alloy#4588)"
+      "note": "by mattsse: does not compile until a tagged-bounds type ships in Alloy (alloy#4442 or alloy#4588)",
+      "verified_cases": [
+        "filter-tags/filter-earliest",
+        "filter-tags/filter-latest",
+        "filter-tags/filter-safe",
+        "filter-tags/filter-finalized"
+      ],
+      "verified_result": true
     },
     {
       "url": "https://github.com/foundry-rs/foundry/pull/17360",

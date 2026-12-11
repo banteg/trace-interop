@@ -28,7 +28,7 @@ SOURCE_GROUPS = {
 }
 BAD = {'change_needed', 'unsupported'}
 PR_FIELDS = {'url', 'title', 'client', 'decisions', 'partial', 'state', 'draft', 'merged_at', 'note',
-             'depends_on', 'conflicts_with', 'verified_cases', 'verified_error_code', 'backports', 'uptake'}
+             'depends_on', 'conflicts_with', 'verified_cases', 'verified_error_code', 'verified_result', 'backports', 'uptake'}
 STAGES = ['open', 'merged', 'released', 'in client', 'in measured build', 'verified']
 CHANNELS = {'release': 'stable', 'development': 'dev', 'trace': 'fork'}
 STAGE_STYLES = {
@@ -192,6 +192,7 @@ def check_fixes(fixes, decisions, families):
                 or any(len(values) != len(set(values)) for values in lists.values())
                 or pr.get('verified_cases') == []
                 or ('verified_error_code' in pr and (type(pr['verified_error_code']) is not int or not lists['verified_cases']))
+                or ('verified_result' in pr and (pr['verified_result'] is not True or not lists['verified_cases'] or 'verified_error_code' in pr))
                 or not set(edges) <= set(urls) or pr['url'] in edges
                 or not all(re.fullmatch(r'[\w.-]+(/[\w.-]+)+', case) for case in lists['verified_cases'])
                 or any(not other.startswith(f'https://github.com/{match[1]}/pull/') for other in pr.get('backports', []))):
@@ -244,6 +245,7 @@ def fix_verified(pr, checks):
         # It distinguishes versions here without changing any policy verdict.
         return all(cases and all(c['status'] == 'matches' for c in cases)
                    and ('verified_error_code' not in pr or any(c.get('rpc_code') == pr['verified_error_code'] for c in cases))
+                   and (not pr.get('verified_result') or any(c.get('rpc_result') is True for c in cases))
                    for cases in found)
     complete = [t for t in pr['decisions'] if t not in pr.get('partial', [])]
     return bool(complete) and all(verdict(checks.get(t, [])) == 'Checked cases agree' for t in complete)
@@ -370,8 +372,9 @@ def fixes_page(fixes, root, parent, clients):
             'A library PR that reaches several clients is listed under each, with that client’s own stages. A library PR is **released** in the first tag containing it at each library hop, and **in client** from the commit where the client’s default-branch `Cargo.lock` first pins that release. '
             'Any PR is **in measured build** once a build the current reports assess contains it (its commit, a listed backport of it, a copy of either in a release history that was rewritten, or its lockfile), and **verified** once that build agrees on every decision the PR fully covers, or on its listed `verified_cases`. '
             'An optional `verified_error_code` checks the exact code promised by the patch. A recommended code remains optional in the draft score. '
+            'For selector fixes, `verified_result` requires an observed result even where rejecting an unavailable selector would meet the draft. '
             f'A PR that covers only part of its decisions needs `verified_cases` to be confirmed. **{sum(pr["state"] == "merged" and bool(pr["decisions"]) and not verifiable(pr) for pr in fixes["prs"])}** merged PRs still need cases. '
-            'a PR with no decision (tests, tooling, refactors) shows **n/a**. '
+            'A PR with no decision (tests, tooling, refactors) shows **n/a**. '
             'A pending PR covering the whole decision earns 🛠️ Fix submitted. Partial fixes keep the measured verdict. A former dependency stays in the history and cannot count as a pending fix. '
             'Diagrams show the remaining steps: PRs not yet in any measured build, with the prerequisites and release and bump steps they still wait on; '
             'dashed steps are pending, and a client with nothing left has none.\n\n')

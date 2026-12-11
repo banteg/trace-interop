@@ -133,19 +133,22 @@ class UnhashableValues(unittest.TestCase):
             with self.subTest(result=result):
                 check = pending_check('trace_block', ['pending'], 'result', {'result': result}, result, self.context)
                 self.assertEqual(check['status'], 'change_needed')
-        result = [{'blockNumber': 49}, {'blockNumber': 49}]
+        result = [{'blockNumber': 49, 'blockHash':'0x'+'31'*32}]*2
         self.assertEqual(pending_check('trace_block', ['pending'], 'result', {'result': result}, result, self.context)['status'], 'matches')
 
     def test_pending_records_carry_the_built_block_hash(self):
         built, parent = '0x' + '31'*32, '0x' + 'ab'*32
         for hashes, expected in [([built, built], 'matches'), ([parent, parent], 'change_needed'),
+                                 ([None, None], 'change_needed'), (['0x31', '0x31'], 'change_needed'),
+                                 ([{}, {}], 'change_needed'),
                                  (['0x' + 'AB'*32]*2, 'change_needed'), ([built, '0x' + '32'*32], 'change_needed')]:
             with self.subTest(hashes=hashes):
                 result = [{'blockNumber': 49, 'blockHash': h} for h in hashes]
                 self.assertEqual(pending_check('trace_block', ['pending'], 'result', {'result': result}, result, self.context)['status'], expected)
 
     def test_pending_replay_hashes(self):
-        for result in [[{'transactionHash': []}], [{'transactionHash': {}}], [None]]:
+        for result in [[{'transactionHash': []}], [{'transactionHash': {}}], [None],
+                       [{'transactionHash': '0xnew'}], [{'transactionHash': '0x'+'22'*32}]*2]:
             with self.subTest(result=result):
                 check = pending_check('trace_replayBlockTransactions', ['pending', ['trace']], 'result', {'result': result}, result, self.context)
                 self.assertEqual(check['status'], 'change_needed')
@@ -153,13 +156,13 @@ class UnhashableValues(unittest.TestCase):
         check = pending_check('trace_replayBlockTransactions', ['pending', ['trace']], 'result', {'result': result}, result, self.context)
         self.assertEqual(check['status'], 'matches')
 
-    def test_pending_filter_observation(self):
+    def test_pending_filter_is_rejected_even_without_schema_diagnostics(self):
         case = {'name': 'filter-pending', 'context': {'_chain': 'h30'},
                 'request': {'method': 'trace_filter', 'params': [{'fromBlock': 'pending', 'toBlock': 'pending', 'count': 3}]}}
         for result in [[{'blockNumber': 48}, {'blockNumber': None}, {'blockNumber': '0x30'}], [{'blockNumber': []}]]:
             with self.subTest(result=result):
                 checks = evaluate(case, {'status': 'result', 'response': {'result': result}}, {})
-                self.assertIn('observation', statuses(checks, 'H32'))
+                self.assertEqual(statuses(checks, 'H32'), ['change_needed'])
 
 
 class ChecksummedStateDiff(unittest.TestCase):

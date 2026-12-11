@@ -191,3 +191,20 @@ failed send or a mined transaction blocks the scenario as a setup failure.
 uv run trace-interop run --lock locks/clients-2026-09-21.json \
   --corpus pending --output runs/pending
 ```
+
+The separate `pending-state` scenario submits the same one-wei transfer. An independent
+`eth_call` on latest returns NUMBER 48 and zero for the recipient. Each pending simulation
+reads both words in one execution. The expected result is 49 and one wei. Header and
+balance reads bracket the simulations. If the number advances but the balance stays zero,
+both pending headers must show the transfer on the expected parent to establish a mismatch.
+Pooling alone is insufficient. A permitted rejection can meet H32 but cannot verify a patch
+that promises to execute pending simulations. See the [captured results](../evidence/2026-12-11/supplement/README.md).
+
+### Filter tags
+
+`filter-tags` asks for each tag’s header with `eth_getBlockByNumber` and checks it against
+the frozen chain. The filter must return each selected transaction root once, in canonical
+order. Every nested frame must also identify a selected transaction. For earliest, the range
+extends through block 2 so a missing response cannot pass as an empty genesis. Safe and
+finalized are taken from the client’s independent header controls. Anvil uses heights 16
+and 0, while the Hive clients use 48 and 28. The tag test leaves synthetic rewards to H05.

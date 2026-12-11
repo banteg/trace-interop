@@ -58,6 +58,19 @@ A complete error or an explicit abort after response bytes began is acceptable. 
 a refusal or a reset before headers leaves the result unjudged. A completed malformed
 response fails. See the [streaming examples](nethermind-streamed-errors.md).
 
+## Pending state and filter tags
+
+[Reth #27593 against its parent](../evidence/2026-12-11/reth-pending/README.md)
+now verifies the pending transfer in both trace simulations and `eth_call`.
+The matrix still measures the old balance on both Reth builds. Nimbus uses the
+latest head. The [paired probes](../reports/cases/pending-state/simulate/call.md)
+check the header and the state together.
+
+Both Anvil and Reth builds reject all four tested `trace_filter` range tags.
+[Finalized](../reports/cases/filter-tags/filter-finalized.md) resolves to genesis
+on the Anvil replicas and block 28 on the Hive clients. Future checks must use
+each build's own independent header for the requested tag.
+
 ## Simulation fees
 
 Eight cases on each Reth build remain inconclusive. The `funding-free-short` and

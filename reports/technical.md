@@ -41,7 +41,7 @@ Coverage below counts all selected trace observations, including missing respons
 
 | Coverage | Observations |
 | --- | --- |
-| 🔎 Assessed | 19829 |
+| 🔎 Assessed | 19933 |
 | 🟡 Partial | 31 |
 | ⚪ Unassessed | 0 |
 | 🚧 Blocked | 59 |
@@ -98,7 +98,7 @@ Each row names the reason; controls and inapplicable properties do not count as 
 | H23 | control | Ledger reference; executable requirements are assessed by the linked topic cases. | 12 |
 | H25 | not_applicable | Completed the bundle, so no failure occurred after output existed. | 34 |
 | H27 | control | Ledger reference; executable requirements are assessed by the linked topic cases. | 20 |
-| H27 | control | Per-block reference response for the filter comparison. | 138 |
+| H27 | control | Per-block reference response for the filter comparison. | 174 |
 | H30 | control | Explicit-range reference for the earliest/default-range comparison; not a standalone default-selection assertion. | 12 |
 | H32 | blocked | Scenario setup stopped: canonical RPC head did not become 0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db (last observed 0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf) | 2 |
 | H32 | blocked | Scenario setup stopped: canonical RPC head did not become 0xf0b1510b2a9c8d4c4bd1ff2c578ddbffc04741aa06b3cc8680a343741ef15e84 | 20 |
@@ -143,6 +143,7 @@ A decision declares the cases that are its evidence. A build that never ran one 
 | [H29](decisions/H29.md) | amsterdam | [before/call-create-precheck](cases/amsterdam/before/call-create-precheck.md), [before/many-create-precheck](cases/amsterdam/before/many-create-precheck.md), [fork/call-create-precheck](cases/amsterdam/fork/call-create-precheck.md), [fork/many-create-precheck](cases/amsterdam/fork/many-create-precheck.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
 | [H29](decisions/H29.md) | probes-forks | [depth-limit](cases/probes-forks/depth-limit.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
 | [H32](decisions/H32.md) | pending | [trace/block](cases/pending/trace/block.md), [trace/replay](cases/pending/trace/replay.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
+| [H32](decisions/H32.md) | pending-state | [simulate/call](cases/pending-state/simulate/call.md), [simulate/many](cases/pending-state/simulate/many.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
 | [H32](decisions/H32.md) | reinclude | [moving/restore](cases/reinclude/moving/restore.md), [moving/switch](cases/reinclude/moving/switch.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
 | [H32](decisions/H32.md) | reorg-safe | [after/call-hash-a](cases/reorg-safe/after/call-hash-a.md), [after/call-hash-a-object](cases/reorg-safe/after/call-hash-a-object.md), [after/call-hash-b](cases/reorg-safe/after/call-hash-b.md), [after/call-hash-b-canonical](cases/reorg-safe/after/call-hash-b-canonical.md), [after/many-hash-a](cases/reorg-safe/after/many-hash-a.md), [after/many-hash-a-object](cases/reorg-safe/after/many-hash-a-object.md), [after/many-hash-b](cases/reorg-safe/after/many-hash-b.md), [after/many-hash-b-canonical](cases/reorg-safe/after/many-hash-b-canonical.md), [before/call-hash-a](cases/reorg-safe/before/call-hash-a.md), [before/call-hash-a-canonical](cases/reorg-safe/before/call-hash-a-canonical.md), [before/many-hash-a](cases/reorg-safe/before/many-hash-a.md), [before/many-hash-a-canonical](cases/reorg-safe/before/many-hash-a-canonical.md), [restored/call-hash-a](cases/reorg-safe/restored/call-hash-a.md), [restored/call-hash-a-canonical](cases/reorg-safe/restored/call-hash-a-canonical.md), [restored/call-hash-b](cases/reorg-safe/restored/call-hash-b.md), [restored/call-hash-b-object](cases/reorg-safe/restored/call-hash-b-object.md), [restored/many-hash-a](cases/reorg-safe/restored/many-hash-a.md), [restored/many-hash-a-canonical](cases/reorg-safe/restored/many-hash-a-canonical.md), [restored/many-hash-b](cases/reorg-safe/restored/many-hash-b.md), [restored/many-hash-b-object](cases/reorg-safe/restored/many-hash-b-object.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
 | [H33](decisions/H33.md) | reorg-safe | [after/filter-hash-a](cases/reorg-safe/after/filter-hash-a.md), [after/filter-hash-b](cases/reorg-safe/after/filter-hash-b.md), [before/filter-hash-a](cases/reorg-safe/before/filter-hash-a.md), [before/filter-hash-b](cases/reorg-safe/before/filter-hash-b.md), [restored/filter-hash-a](cases/reorg-safe/restored/filter-hash-a.md), [restored/filter-hash-b](cases/reorg-safe/restored/filter-hash-b.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
@@ -565,6 +566,8 @@ These cases returned results that differ from the draft schema. The case pages r
 | [fee-policy/typed-zero/many/trace-stateDiff-vmTrace](cases/fee-policy/typed-zero/many/trace-stateDiff-vmTrace.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
 | [fee-policy/typed-zero/many/trace-vmTrace](cases/fee-policy/typed-zero/many/trace-vmTrace.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
 | [fee-policy/typed-zero/many/vmTrace](cases/fee-policy/typed-zero/many/vmTrace.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [filter-tags/_reference/block/0x2](cases/filter-tags/_reference/block/0x2.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [filter-tags/filter-earliest](cases/filter-tags/filter-earliest.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
 | [fork-followup/_reference/block/0x33](cases/fork-followup/_reference/block/0x33.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
 | [fork-followup/_reference/block/0x35](cases/fork-followup/_reference/block/0x35.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
 | [fork-followup/beacon-call-55](cases/fork-followup/beacon-call-55.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
@@ -774,3 +777,5 @@ Capture completeness records whether requests finished, not whether their result
 | [transition](../evidence/2026-12-11/supplement/transition/manifest.json) | transition | ✅ Yes |
 | [activation](../evidence/2026-12-11/supplement/activation/manifest.json) | activation | ✅ Yes |
 | [activation-osaka](../evidence/2026-12-11/supplement/activation-osaka/manifest.json) | activation-osaka | ✅ Yes |
+| [pending-state](../evidence/2026-12-11/supplement/pending-state/manifest.json) | pending-state | ✅ Yes |
+| [filter-tags](../evidence/2026-12-11/supplement/filter-tags/manifest.json) | filter-tags | ✅ Yes |

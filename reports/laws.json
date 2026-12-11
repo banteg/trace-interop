@@ -2,51 +2,51 @@
   "counts": {
     "L01": {
       "anvil_development": {
-        "held": 684,
+        "held": 695,
         "violated": 0
       },
       "anvil_release": {
-        "held": 684,
+        "held": 695,
         "violated": 0
       },
       "besu_development": {
-        "held": 879,
+        "held": 890,
         "violated": 6
       },
       "besu_release": {
-        "held": 885,
+        "held": 896,
         "violated": 6
       },
       "erigon_development": {
-        "held": 914,
-        "violated": 0
-      },
-      "erigon_release": {
-        "held": 914,
-        "violated": 0
-      },
-      "go-ethereum_trace": {
         "held": 925,
         "violated": 0
       },
+      "erigon_release": {
+        "held": 925,
+        "violated": 0
+      },
+      "go-ethereum_trace": {
+        "held": 938,
+        "violated": 0
+      },
       "nethermind_development": {
-        "held": 918,
+        "held": 929,
         "violated": 0
       },
       "nethermind_release": {
-        "held": 918,
+        "held": 929,
         "violated": 0
       },
       "nimbus-el_development": {
-        "held": 941,
+        "held": 954,
         "violated": 0
       },
       "reth_development": {
-        "held": 1063,
+        "held": 1076,
         "violated": 0
       },
       "reth_release": {
-        "held": 1065,
+        "held": 1078,
         "violated": 0
       }
     },
@@ -460,35 +460,35 @@
         "violated": 0
       },
       "besu_development": {
-        "held": 70,
+        "held": 71,
         "violated": 6
       },
       "besu_release": {
-        "held": 70,
+        "held": 71,
         "violated": 6
       },
       "erigon_development": {
-        "held": 76,
+        "held": 77,
         "violated": 0
       },
       "erigon_release": {
-        "held": 76,
+        "held": 77,
         "violated": 0
       },
       "go-ethereum_trace": {
-        "held": 76,
+        "held": 77,
         "violated": 0
       },
       "nethermind_development": {
-        "held": 76,
+        "held": 77,
         "violated": 0
       },
       "nethermind_release": {
-        "held": 76,
+        "held": 77,
         "violated": 0
       },
       "nimbus-el_development": {
-        "held": 79,
+        "held": 80,
         "violated": 0
       },
       "reth_development": {

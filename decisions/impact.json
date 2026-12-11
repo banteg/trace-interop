@@ -14,7 +14,7 @@
     },
     "reth": {
       "name": "Reth",
-      "summary": "The pinned builds run evm2. Both execute a signed transaction one gas above the configured cap. A separate December 11 nightly with #29128 rejects it. Other work includes CREATE gas, Amsterdam accounting, simulation fees and block tags."
+      "summary": "The pinned builds pair a pending header with the latest balance and reject all four permitted filter tags. Both execute one gas above the configured cap. A separate December 11 nightly with #29128 enforces it. Other work includes evm2 CREATE gas, Amsterdam accounting and simulation fees."
     },
     "geth": {
       "name": "Geth",
@@ -521,32 +521,24 @@
     "H32": {
       "append_checked_requirements": false,
       "besu": {
-        "observed": "trace_filter with safe or pending bounds returns -32603 Internal error; earliest succeeds. Pending call simulations run on the head block (NUMBER 48), and with a transaction pooled (`pending` corpus) `trace_block` and `trace_replayBlockTransactions` at pending trace head block 48 and its canonical transactions, indistinguishable from latest.",
-        "change": "Resolve safe/finalized tags when available. Reject pending filter bounds (`-32602` recommended). For `trace_block`, `trace_replayBlockTransactions`, `trace_call` and `trace_callMany`, evaluate pending in a real pending environment or reject it (`-32602` recommended), rather than an internal error or latest; accept a block hash for `trace_call` and `trace_callMany`."
+        "observed": "Both builds resolve the filter tags and reject pending simulations. The disagreement concerns block hash and EIP-1898 simulation selectors.",
+        "change": "Honor the selected block on both simulation methods, checking canonicality when requested."
       },
       "reth": {
-        "observed": "trace_filter rejects earliest, safe and pending with -32602, although numeric bounds work: Alloy\u2019s `TraceFilter` types the bounds as quantities, so even \"latest\" is rejected. Explicit pending call simulations return NUMBER 49, and with a transaction pooled (`pending` corpus) `trace_block` and `trace_replayBlockTransactions` at pending trace a locally built block 49 holding it, under its non-canonical hash.",
-        "change": "Accept latest, earliest, safe and finalized filter bounds (an Alloy `TraceFilter` change), with earliest as the lowest available block, and keep rejecting pending bounds. Pending block traces are allowed; how their records are localized is still open."
+        "observed": "Both pins reject all four permitted filter tags. With a transfer in the pending block, both simulations return NUMBER 49 with a zero recipient balance. The pending balance is one wei on either side of the simulations. The release also differs on noncanonical selection.",
+        "change": "Accept earliest, latest, safe and finalized in both filter bounds. Resolve each against the same view used for the trace. Use the pending block\u2019s post-state with its header (#27593)."
       },
       "erigon": {
         "observed": "The stable release answers a noncanonical hash with -32603. The development build includes #26090.",
         "change": "Carry the noncanonical selector handling of #26090 into a release."
       },
-      "geth": {
-        "observed": "`earliest` resolves to block 0 rather than the lowest available block. `trace_block` and `trace_replayBlockTransactions` at pending trace the miner\u2019s pending block: with a transaction pooled (`pending` corpus) they return block 49 holding it.",
-        "change": "Resolve `earliest` to the lowest available block, as eth_getLogs does, and keep an error (4444 recommended) for explicit numbers below retained history."
-      },
-      "nethermind": {
-        "observed": "2.0.0 \u00b7 bec830cd resolves a pending filter bound to the latest block, as Parity\u2019s fallback did, runs pending call simulations on the head block (NUMBER 48), and traces the head block for `trace_block` and `trace_replayBlockTransactions` at pending: Nethermind builds no pending block for RPC (`BlockTree.PendingHash` returns the head). 2.1.0-preview \u00b7 45912ba3 includes #13936 and rejects pending in every trace method with -32602, as 2.2.0 does, also with a transaction pooled. 2.0.0 accepts a block hash as a trace_filter bound, as a string or an EIP-1898 object; 2.2.0-preview \u00b7 759efed7 includes #14111 and rejects both with -32602.",
-        "change": "Ship #13936 and #14111 in a release: reject pending in every trace method and block-hash filter bounds, as a string or an EIP-1898 object (`-32602` recommended), and pin a single block with the H33 `blockHash` member instead."
-      },
       "anvil": {
-        "observed": "The filter tag cases differ even on a replayable chain. The Engine forkchoice scenarios are unavailable on this adapter.",
-        "change": "Resolve safe and finalized against the selected chain and support the permitted range tags. Reject pending as a range bound."
+        "observed": "Both builds expose headers for all four tags but reject those tags in filter bounds. On the replica safe is block 16 and finalized is genesis.",
+        "change": "Accept earliest, latest, safe and finalized in both filter bounds. Resolve each against the same view used for the trace."
       },
       "nimbus": {
-        "observed": "The filter accepts a pending range bound.",
-        "change": "Reject pending in range bounds."
+        "observed": "Both pending simulations return the latest block number (48) and zero balance. The filter also accepts pending and block hashes in range bounds.",
+        "change": "Simulate on the pending block and its post-state or reject pending. Reject pending and hash values in range bounds."
       }
     },
     "H17": {

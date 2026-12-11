@@ -8,7 +8,8 @@ from trace_interop.cli import ROOT, load_observations, log_bytes, read, verify_e
 from trace_interop.chain_model import decode_transaction
 from trace_interop.coverage import supplement
 from trace_interop.probes import assess
-from trace_interop.report import run_context
+from trace_interop.presentation import fix_verified
+from trace_interop.report import assess_runs, run_context
 from trace_interop.replica import exchanges
 from trace_interop.rules import evaluate
 from trace_interop.scenarios import verify_setup
@@ -45,6 +46,43 @@ def failed(case, obs, peers, topics=None):
 
 
 class BoundaryTests(unittest.TestCase):
+    def check_source_pair(self, folder, corpus, number, commit):
+        root = BASE.parent/folder
+        run = root/corpus
+        manifest = read(run/'manifest.json')
+        self.assertFalse(manifest['source_dirty'])
+        self.assertEqual(manifest['clients'], read(root/'clients.lock.json')['clients'])
+        self.assertNotIn(str(run.relative_to(ROOT)), read(ROOT/'reports.lock.json')['runs'])
+        baseline, patched = (manifest['clients']['reth_'+label]['source'] for label in ('baseline', 'patched'))
+        self.assertEqual(baseline['commit'], '3d9dbaec229181bfdab760b527f6ca59f7e2e19a')
+        self.assertEqual(patched['commit'], commit)
+        for k in ('base_image', 'cargo_lock_sha256'):
+            self.assertEqual(baseline[k], patched[k])
+        self.assertNotEqual(baseline['binary_sha256'], patched['binary_sha256'])
+        pr = next(p for p in read(ROOT/'decisions/fixes.json')['prs']
+                  if p['url'] == f'https://github.com/paradigmxyz/reth/pull/{number}')
+        decisions = {x['id']: x for x in read(ROOT/'decisions/ledger.json')['items']}
+        records, checks = assess_runs(ROOT, [run], ROOT/'reports', decisions, None)[:2]
+        self.assertTrue(records and all(r['eligible'] and r['status'] in ('rpc_error','result') for r in records))
+        self.assertFalse(fix_verified(pr, checks['reth_baseline']))
+        self.assertTrue(fix_verified(pr, checks['reth_patched']))
+        return load_observations(run), run_context(ROOT, manifest)
+
+    def test_reth_pending_patch_uses_the_included_transfer(self):
+        raw, context = self.check_source_pair('reth-pending', 'pending-state', 27593,
+                                              'a49db921d18184babb5ace8b2ef7a87894759d80')
+        for client, balance in [('reth_baseline', 0), ('reth_patched', 1)]:
+            for phase in ('before','after'):
+                block = result(raw[phase+'/header'][client])
+                self.assertEqual(block['parentHash'], context['_head']['hash'])
+                self.assertEqual(block['transactions'], [context['pending_transaction']])
+                self.assertEqual(block['number'], '0x31')
+                self.assertEqual(result(raw[phase+'/balance'][client]), '0x1')
+            output = f'0x{49:064x}{balance:064x}'
+            self.assertEqual(result(raw['simulate/eth'][client]), output)
+            self.assertEqual(result(raw['simulate/call'][client])['output'], output)
+            self.assertEqual(result(raw['simulate/many'][client])[0]['output'], output)
+
     def test_recapture_preserves_requests_answers_and_actual_order(self):
         original, replay = ROOT/'evidence/2026-12-10/eval/a', BASE.parent/'recapture/a'
         for folder in original, replay:
@@ -78,7 +116,7 @@ class BoundaryTests(unittest.TestCase):
     def test_one_frozen_lock_and_independent_setup(self):
         pins = read(ROOT/'evidence/2026-12-10/eval/clients.lock.json')['clients']
         for corpus in ('vm-edges', 'rpc-limits', 'pruned-long', 'reinclude', 'amsterdam-signed',
-                       'transition', 'activation', 'activation-osaka'):
+                       'transition', 'activation', 'activation-osaka', 'pending-state', 'filter-tags'):
             manifest, context, observations, summary = capture(corpus)
             self.assertFalse(manifest['source_dirty'])
             for client, build in manifest['clients'].items():
@@ -130,6 +168,44 @@ class BoundaryTests(unittest.TestCase):
         obs = deepcopy(raw)
         obs['after/receipt'][GETH] = raw['before/receipt'][GETH]
         self.assertFalse(verify_setup(manifest, context, obs, GETH, summary['launches'])[0])
+
+    def test_pending_simulation_needs_the_header_and_the_state_together(self):
+        for name in ('simulate/call', 'simulate/many'):
+            case, good, peers = sample('pending-state', name)
+            self.assertFalse(failed(case, good, peers, ['H32']))
+            for client in ('reth_development','reth_release','nimbus-el_development'):
+                case, bad, context = sample('pending-state', name, client)
+                self.assertIn('H32', failed(case, bad, context, ['H32']))
+            case, stale, peers = sample('pending-state', name, 'reth_development')
+            self.assertEqual(result(peers['before/balance']), '0x1')
+            self.assertEqual(result(peers['after/balance']), '0x1')
+            def verdict(witnesses):
+                return next(c for c in evaluate(case, stale, witnesses) if c['topic']=='H32')
+            for phase in ('before','after'):
+                weak = deepcopy(peers)
+                result(weak[phase+'/header'])['transactions'] = []
+                self.assertEqual(verdict(weak)['status'], 'blocked')
+            self.assertEqual(verdict(peers)['status'], 'change_needed')
+            case, rejection, peers = sample('pending-state', name, 'erigon_development')
+            self.assertFalse(failed(case, rejection, peers, ['H32']))
+            self.assertNotIn('rpc_result', next(c for c in evaluate(case, rejection, peers) if c['topic']=='H32'))
+
+    def test_filter_tag_roots_are_anchored_to_the_independent_header(self):
+        for tag in ('earliest','latest','safe','finalized'):
+            case, obs, peers = sample('filter-tags', 'filter-'+tag)
+            self.assertFalse(failed(case, obs, peers))
+            for key in ('transactionHash','blockHash','transactionPosition'):
+                bad = deepcopy(obs)
+                result(bad)[0][key] = None
+                self.assertIn('H32', failed(case, bad, peers))
+            absent = dict(peers, **{'_control/'+tag+'-header': {}})
+            self.assertEqual(assess(case, obs, absent)[0]['status'], 'blocked')
+            self.assertIn('H32', failed(case, dict(status='result', response={'result':[]}), peers))
+        case, obs, peers = sample('filter-tags', 'filter-finalized')
+        self.assertIn('H32', failed(case, peers['filter-latest'], peers))
+        case, obs, peers = sample('filter-tags', 'filter-finalized', 'anvil_release')
+        self.assertIn('H32', failed(case, obs, peers))
+        self.assertFalse(failed(case, dict(status='result', response={'result':[]}), peers))
 
     def test_chain_view_proves_overlap_and_rejects_mixed_replies(self):
         case, obs, peers = sample('reinclude', 'moving/switch')

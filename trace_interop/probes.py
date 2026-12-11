@@ -341,8 +341,58 @@ def limit_checks(case, probe, status, response):
                detail=f'Observed pcs {pcs[:8]}.')
 
 
+def filter_tag_check(context, probe, control, observation):
+    """Anchor the tag to an independent header, then check the selected chain from the frozen RLP."""
+    def verdict(status, detail):
+        return dict(topic='H32', status=status, requirement=probe['requirement'], detail=detail, role='result')
+
+    tag = probe['tag']
+    response = mapping(observation.get('response'))
+    header = mapping(control.get('response')).get('result')
+    if control.get('status') != 'result' or not isinstance(header, dict):
+        if tag in ('safe','finalized') and control.get('status') == 'result' and header is None:
+            rejected = rejection(observation.get('status'), response)
+            return verdict('matches' if rejected else 'change_needed', f'No {tag} header is available. The filter must reject the request.')
+        return verdict('blocked', f'No independent {tag} header.')
+    blocks = context['_blocks']
+    if tag == 'earliest':
+        if header.get('number') != '0x0' or header.get('hash') != blocks['0x1']['parent_hash']:
+            return verdict('blocked', 'The earliest control does not identify the fixture genesis.')
+        selected = [blocks['0x1'], blocks['0x2']]
+    elif tag in ('safe','finalized') and header.get('number') == '0x0' and header.get('hash') == blocks['0x1']['parent_hash']:
+        # The replica's finalized block can still be genesis.
+        selected = []
+    else:
+        # A replica has no forkchoice API and can expose different safe/finalized heights.
+        number = header.get('number')
+        block = blocks.get(number) if isinstance(number, str) else None
+        if (not block or header.get('hash') != block['hash']
+                or tag == 'latest' and number != context['_head']['number']):
+            return verdict('blocked', f'The {tag} control does not identify a frozen canonical block.')
+        selected = [block]
+    expected = [dict(blockHash=b['hash'], blockNumber=b['number'], transactionHash=t['hash'],
+                     transactionPosition=i, traceAddress=[])
+                for b in selected for i,t in enumerate(b['transactions'])]
+    result = response.get('result')
+    if observation.get('status') != 'result' or not isinstance(result, list):
+        return verdict('change_needed', f'{tag} is available at {header["number"]}. Got {observation.get("status")} {str(response.get("error",""))[:120]}.')
+    # The presence of a synthetic reward belongs to H05. Every other record
+    # (including children) must belong to a transaction in the selected range.
+    records = [mapping(f) for f in result if mapping(f).get('type') != 'reward']
+    roots = [f for f in records if f.get('traceAddress') == [] and f.get('type') in ('call','create')]
+    detail = first_difference(roots, expected)
+    if not selected and result:
+        detail = 'The fixture genesis has no trace records.'
+    if not detail:
+        locations = [{k: v for k,v in root.items() if k != 'traceAddress'} for root in expected]
+        if any(not any(same(f, location) for location in locations) for f in records):
+            detail = 'An inner record is outside the selected range.'
+    return verdict('change_needed' if detail else 'matches',
+                   f'{tag} at {header["number"]}, {len(expected)} expected roots. '+detail[:480]) | {'rpc_result': True}
+
+
 def inclusion_difference(method, result, expected):
-    """Localized records identify the inclusion. Replay proves the block context with NUMBER."""
+    """Localized records identify the inclusion. Replay proves the context with NUMBER and TIMESTAMP."""
     want = dict(expected, error=None, subtraces=0)
     if method == 'trace_replayTransaction':
         envelope = mapping(result)
@@ -431,6 +481,10 @@ def assess(case, observation, peers):
     for probe in probes:
         topic, kind = probe['topic'], probe['kind']
         requirement = probe['requirement']
+        if kind == 'filter-tag':
+            control = mapping(peers.get('_control/'+probe['tag']+'-header'))
+            checks.append(filter_tag_check(case['context'], probe, control, observation))
+            continue
         if kind in ('signed-cap', 'response-size'):
             checks.extend(limit_checks(case, probe, status, response))
             continue

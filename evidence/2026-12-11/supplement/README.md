@@ -1,6 +1,6 @@
 # December 11 boundary checks
 
-These eight runs reuse the [December 10 client lock](../../2026-12-10/eval/clients.lock.json)
+These ten runs reuse the [December 10 client lock](../../2026-12-10/eval/clients.lock.json)
 and Hive `43ea47be` on Linux amd64. Each directory contains its own manifest, raw replies,
 logs, checksums and summary. The [report lock](../../../reports.lock.json) combines them with
 the original matrix. The numbers below include setup and control requests.
@@ -15,9 +15,12 @@ the original matrix. The numbers below include setup and control requests.
 | [transition](transition/manifest.json) | 12 | 240 | Withdrawal-funded spend, delegation, static calls and precompile failure |
 | [activation](activation/manifest.json) | 10 | 70 | PUSH0 and Cancun precompile visibility across activation |
 | [activation-osaka](activation-osaka/manifest.json) | 10 | 50 | Osaka precompile visibility and sibling paths |
-| Total | | 1,365 | |
+| [pending-state](pending-state/manifest.json) | 10 | 150 | NUMBER and the pending transfer recipient’s balance in the same execution |
+| [filter-tags](filter-tags/manifest.json) | 12 | 168 | Four permitted range tags against independent headers and transaction locations |
+| Total | | 1,683 | |
 
-All 1,365 exchanges were captured. Nine builds completed the re-inclusion scenario. Nimbus
+All 1,683 exchanges were captured. The [chain A recapture](../recapture/README.md)
+is counted separately. Nine builds completed the re-inclusion scenario. Nimbus
 accepted restoration but still reported head B after 30 seconds. Its [run](reinclude/summary.json)
 is excluded from verdicts. On the other builds both moving requests overlapped a forkchoice
 write in all 18 trials. Six replies finished after the new head had also been observed.
@@ -34,6 +37,16 @@ The largest new discrepancies have small reproductions.
   The [separate follow-up](../reth-followup/README.md) checks the later nightly with #29128.
   Only Reth was configured with a 1 MiB response limit. Both Reth builds return a complete
   -32008 error. Nethermind also has the signed gas cap and rejects with -38026.
+- In [pending calls](../../../reports/cases/pending-state/simulate/call.md) and
+  [bundles](../../../reports/cases/pending-state/simulate/many.md) both Reth pins return
+  NUMBER 49 with the old balance, even though both surrounding pending headers include
+  the transfer. Geth returns 49 and 1 wei. Nimbus returns 48 and zero. Besu, Erigon
+  and Nethermind reject pending, which the draft allows when it is unavailable.
+  [Reth #27593 against its parent](../reth-pending/README.md) changes the balance
+  from zero to 1 wei in all three simulation methods.
+- Reth and Anvil reject all four permitted range tags. The other eight builds resolve
+  them to the expected transaction inventories. [Finalized](../../../reports/cases/filter-tags/filter-finalized.md)
+  is block 28 on the Hive clients and genesis on the Anvil replicas.
 
 Reproduce a corpus on the [prepared Hive host](../../../docs/usage.md#run-the-matrix) in a new directory.
 

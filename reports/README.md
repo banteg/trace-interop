@@ -42,7 +42,7 @@ The project has three finish lines, measured separately. The progress count abov
 | [Geth](clients/geth.md) | Upstream master agrees on all measured decisions, including the 160-block pruning scenario, and passes the upstream fixtures. This is development evidence. The earlier draft branch and release builds do not contribute to this result. |
 | [Nethermind](clients/nethermind.md) | Both builds enforce the signed gas cap. Check the failure label for the BLS precompile, the incomplete response when replaying an orphaned transaction, and the missing Amsterdam gas fields. The preview also corrects the pre-Cancun deletion case. |
 | [Nimbus](clients/nimbus.md) | Nimbus master exposes trace behind `--rpc-api:trace`. The chain A recapture recovered 35 replies. One request still lacks a response. Both reorg scenarios are excluded because the original head never reappeared. Check system state, selectors, VM termination and Amsterdam gas. |
-| [Reth](clients/reth.md) | The pinned builds run evm2. Both execute a signed transaction one gas above the configured cap. A separate December 11 nightly with #29128 rejects it. Other work includes CREATE gas, Amsterdam accounting, simulation fees and block tags. |
+| [Reth](clients/reth.md) | The pinned builds pair a pending header with the latest balance and reject all four permitted filter tags. Both execute one gas above the configured cap. A separate December 11 nightly with #29128 enforces it. Other work includes evm2 CREATE gas, Amsterdam accounting and simulation fees. |
 
 ## Decisions to review
 

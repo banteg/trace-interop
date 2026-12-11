@@ -13,7 +13,7 @@ from .coverage import supplement
 from .isolation import resolve_dependencies
 from . import laws as consistency, tables as decision_tables
 
-ASSESSMENT_SOURCES = ['pyproject.toml','uv.lock','fixtures/checksums.json','trace_interop/coverage.py','trace_interop/isolation.py','trace_interop/chain_model.py','trace_interop/execution_models.py','trace_interop/fee_policy.py','trace_interop/probes.py','trace_interop/mined_probes.py','trace_interop/vm_model.py','trace_interop/rules.py','trace_interop/oracles.py','trace_interop/laws.py','trace_interop/tables.py','trace_interop/report.py','trace_interop/presentation.py','trace_interop/status.py','trace_interop/scenarios.py','trace_interop/validation.py','trace_interop/inventory.py','trace_interop/versions.py','scripts/run_matrix.py','reports.lock.json','decisions/sources.json','locks/source-revisions.json','spec.lock.json','decisions/ledger.json','decisions/impact.json','decisions/status.json','decisions/laws.json','decisions/fixes.json']
+ASSESSMENT_SOURCES = ['pyproject.toml','uv.lock','fixtures/checksums.json','trace_interop/cli.py','trace_interop/coverage.py','trace_interop/fixtures.py','trace_interop/progress.py','trace_interop/state_gas.py','trace_interop/replica.py','trace_interop/isolation.py','trace_interop/chain_model.py','trace_interop/execution_models.py','trace_interop/fee_policy.py','trace_interop/probes.py','trace_interop/mined_probes.py','trace_interop/vm_model.py','trace_interop/rules.py','trace_interop/oracles.py','trace_interop/laws.py','trace_interop/tables.py','trace_interop/report.py','trace_interop/presentation.py','trace_interop/status.py','trace_interop/scenarios.py','trace_interop/validation.py','trace_interop/inventory.py','trace_interop/versions.py','scripts/run_matrix.py','reports.lock.json','decisions/sources.json','locks/source-revisions.json','spec.lock.json','decisions/ledger.json','decisions/impact.json','decisions/status.json','decisions/laws.json','decisions/fixes.json']
 
 
 def link(path, output):
@@ -240,6 +240,9 @@ def assess_runs(root, runs, output, decisions, pinned):
                     'blocked' if any(c['status']=='blocked' for c in record['checks']) else
                     'control' if record['checks'] and all(c['status'] in ['control','not_applicable'] for c in record['checks']) else 'unassessed')
                 for check in record['checks']:
+                    if check['topic'] == 'H32' and observation.get('status') == 'rpc_error':
+                        # Preserve the diagnostic for reproducing code-specific fix stages from checks.json.
+                        check['rpc_code'] = observation['response']['error']['code']
                     by_client[client][check['topic']].append(dict(check,case=name,run=folder.name,corpus=manifest['corpus'],lock=lock_link,evidence=evidence_link))
                 records.append(record)
                 case_pages[(manifest['corpus'],name)].append({'record':record,'request':case['request'],'observation':observation,'raw':observations_file(folder)})

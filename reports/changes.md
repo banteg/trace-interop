@@ -23,7 +23,20 @@ Captured check verdicts per decision and build: the current matrix (builds check
 
 ## Verdict changes
 
-5 verdicts changed for 3 clients: 5 by client build.
+12 verdicts changed for 5 clients: 5 by client build, 7 by test coverage.
+
+### [Anvil](clients/anvil.md)
+
+| Decision | Build | Previous | Current | Cause |
+| --- | --- | --- | --- | --- |
+| [H19 · vmTrace executing bytecode](decisions/H19.md) | Anvil stable | ✅ Checked cases agree | 🟡 Partially assessed | Test coverage |
+| [H19 · vmTrace executing bytecode](decisions/H19.md) | Anvil dev | ✅ Checked cases agree | 🟡 Partially assessed | Test coverage |
+
+### [Besu](clients/besu.md)
+
+| Decision | Build | Previous | Current | Cause |
+| --- | --- | --- | --- | --- |
+| [H19 · vmTrace executing bytecode](decisions/H19.md) | Besu stable | ✅ Checked cases agree | ⚠️ Differs | Test coverage |
 
 ### [Erigon](clients/erigon.md)
 
@@ -35,6 +48,8 @@ Captured check verdicts per decision and build: the current matrix (builds check
 
 | Decision | Build | Previous | Current | Cause |
 | --- | --- | --- | --- | --- |
+| [H09 · Failed frame results and error labels](decisions/H09.md) | Nethermind stable | ✅ Checked cases agree | ⚠️ Differs | Test coverage |
+| [H09 · Failed frame results and error labels](decisions/H09.md) | Nethermind dev | ✅ Checked cases agree | ⚠️ Differs | Test coverage |
 | [H26 · Account deletion across Cancun](decisions/H26.md) | Nethermind dev | ⚠️ Differs | ✅ Checked cases agree | Client build |
 
 ### [Reth](clients/reth.md)
@@ -42,5 +57,7 @@ Captured check verdicts per decision and build: the current matrix (builds check
 | Decision | Build | Previous | Current | Cause |
 | --- | --- | --- | --- | --- |
 | [H04 · Empty address lists](decisions/H04.md) | Reth stable | ⚠️ Differs | ✅ Checked cases agree | Client build |
+| [H13 · Signed transaction execution validity](decisions/H13.md) | Reth stable | ✅ Checked cases agree | ⚠️ Differs | Test coverage |
 | [H23 · Special-action address matching](decisions/H23.md) | Reth stable | 🟡 Partially assessed | ✅ Checked cases agree | Client build |
 | [H33 · Single-block hash selection in trace_filter](decisions/H33.md) | Reth stable | ⚠️ Differs | ✅ Checked cases agree | Client build |
+| [H13 · Signed transaction execution validity](decisions/H13.md) | Reth dev | ✅ Checked cases agree | ⚠️ Differs | Test coverage |

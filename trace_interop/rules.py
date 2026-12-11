@@ -772,7 +772,10 @@ def evaluate(case, observation, peers, invalid_params=None):
     failed = [f for f in frames if 'error' in f]
     def first(frames, ok):
         bad = next((f for f in frames if not ok(f)), None)
-        return '' if bad is None else f'First at traceAddress {bad.get("traceAddress")}: error {bad.get("error")!r}, result {json.dumps(bad.get("result"))[:200]}.'
+        if bad is None:
+            return ''
+        result_text = json.dumps(bad['result'])[:200] if 'result' in bad else 'omitted'
+        return f'First at traceAddress {bad.get("traceAddress")}: error {bad.get("error")!r}, result {result_text}.'
     if failed:
         # An unrecognized label could be a mislabeled revert, so only the specified halt labels pin result null.
         detail = first(failed, lambda f: isinstance(f['error'], str) and bool(f['error'])
@@ -792,7 +795,7 @@ def evaluate(case, observation, peers, invalid_params=None):
         rewards = [f for f in result if isinstance(f, dict) and f.get('type') == 'reward']
         detail = first(rewards, lambda f: all(k in f and f[k] is None for k in ('transactionHash', 'transactionPosition')))
         if rewards:
-            check('H05', not detail, 'Reward records carry null transactionHash and transactionPosition.', detail)
+            check('H05', not detail, 'Reward records carry null transactionHash and transactionPosition.', detail, metadata=True)
     # Identify known REVERT paths from the fixture, never from implementation-specific error text.
     revert_path = [] if name == 'transaction-revert' or name.startswith('replay-revert-') else [0] if name == 'call-siblings-revert-ok' else [1] if name == 'call-siblings-ok-revert' else None
     trace_selected = method in ['trace_transaction','trace_block','trace_filter','trace_get'] or (len(params)>1 and isinstance(params[1],list) and 'trace' in params[1])

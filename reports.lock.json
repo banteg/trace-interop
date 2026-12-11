@@ -27,7 +27,7 @@
   "fixtures": "evidence/2026-12-11/fixtures",
   "runs": [
     "evidence/2026-12-10/eval/initial",
-    "evidence/2026-12-10/eval/a",
+    "evidence/2026-12-11/recapture/a",
     "evidence/2026-12-10/eval/repeat",
     "evidence/2026-12-10/eval/forks",
     "evidence/2026-12-10/eval/fork-followup",
@@ -46,6 +46,14 @@
     "evidence/2026-12-10/eval/mined-probes",
     "evidence/2026-12-10/eval/reorg-safe",
     "evidence/2026-12-10/eval/pruned",
-    "evidence/2026-12-10/eval/amsterdam"
+    "evidence/2026-12-10/eval/amsterdam",
+    "evidence/2026-12-11/supplement/vm-edges",
+    "evidence/2026-12-11/supplement/rpc-limits",
+    "evidence/2026-12-11/supplement/pruned-long",
+    "evidence/2026-12-11/supplement/reinclude",
+    "evidence/2026-12-11/supplement/amsterdam-signed",
+    "evidence/2026-12-11/supplement/transition",
+    "evidence/2026-12-11/supplement/activation",
+    "evidence/2026-12-11/supplement/activation-osaka"
   ]
 }

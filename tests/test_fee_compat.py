@@ -94,6 +94,19 @@ class FeeCompatibilityTests(unittest.TestCase):
         trace['response']['result']['trace'] = []
         self.assertEqual(assess_compatibility(case, trace, peers)[0]['status'], 'blocked')
 
+    def test_rootless_output_can_disprove_but_cannot_confirm_a_funding_halt(self):
+        case = self.case('funding-free-short/trace/none')
+        halt = dict(status='rpc_error', response={'error': {'code': -32003, 'message': 'EVM error: OutOfFunds'}})
+        peers = {case['fee_reference']: halt}
+        empty = assess_compatibility(case, self.observation('0x'), peers)[0]
+        self.assertEqual(empty['status'], 'blocked')
+        self.assertIn('selection omits', empty['detail'])
+        self.assertEqual(assess_compatibility(case, self.observation('0x00'), peers)[0]['status'], 'change_needed')
+        trace = self.observation('0x')
+        trace['response']['result']['trace'] = [{'traceAddress': []}, {'traceAddress': []}]
+        peers[case['fee_reference']] = self.observation('0x', eth=True)
+        self.assertEqual(assess_compatibility(case, trace, peers)[0]['status'], 'blocked')
+
     def test_unknown_root_failure_cannot_masquerade_as_successful_output(self):
         case = self.case('legacy-zero/trace/trace')
         output = expected_steps(case)[0]['output']

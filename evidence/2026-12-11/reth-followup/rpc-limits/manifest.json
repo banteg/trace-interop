@@ -1,0 +1,257 @@
+{
+  "clients": {
+    "reth_development": {
+      "architecture": "amd64",
+      "channel": "development",
+      "client": "reth",
+      "created": "2026-12-11T01:24:01.25834599Z",
+      "digest": "ghcr.io/paradigmxyz/reth@sha256:884756f1697685122f3f803c62642b004c08c22d5815fc0b707aebb062eb56bc",
+      "image_id": "sha256:a319690994829610465b7a314812620c1c8d20bf0c4b77b7a47350f02dc6a661",
+      "labels": {
+        "org.opencontainers.image.version": "24.04"
+      },
+      "repository": "https://github.com/paradigmxyz/reth",
+      "requested": "ghcr.io/paradigmxyz/reth:nightly"
+    }
+  },
+  "corpus": "rpc-limits",
+  "finished_at": "2026-12-11T22:44:16.118458+00:00",
+  "fixture_manifest_sha256": "6db871743aab864b96f31da0fcf587542cc33cc6c55510493bd5b81c73f99d6a",
+  "format": 1,
+  "head": {
+    "baseFeePerGas": "0x199876",
+    "blobGasUsed": "0x0",
+    "blockAccessListHash": null,
+    "difficulty": "0x0",
+    "excessBlobGas": "0x0",
+    "extraData": "0x",
+    "gasLimit": "0x5f5e100",
+    "gasUsed": "0xf618",
+    "hash": "0xf0b1510b2a9c8d4c4bd1ff2c578ddbffc04741aa06b3cc8680a343741ef15e84",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "miner": "0x0000000000000000000000000000000000000000",
+    "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "nonce": "0x0000000000000000",
+    "number": "0x30",
+    "parentBeaconBlockRoot": "0x5b5b49487967b3b60bd859ba2fb13290c6eaf67e97e9f9f9dda935c08564b5f6",
+    "parentHash": "0xaede89efdac80ce5f55b93ee934eddc67b5c8a4282b18a86ca635d69234301f3",
+    "receiptsRoot": "0x4b7fefa97a453e0ee0cea1d51ca4ab3729f3a2a6a8388a5a3b13765eec3720b7",
+    "requestsHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+    "slotNumber": null,
+    "stateRoot": "0xbce840ac9806ecb3d791bf55bfcfa9460ff3275996aff265fc75e2a2f3efdb26",
+    "timestamp": "0x1e0",
+    "transactionsRoot": "0x3d96f46f0efae36059fcba93396d90ed19260e009e9dac0057a1d87e66dc17d0",
+    "withdrawalsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421"
+  },
+  "hive_binary_sha256": "fa5b27457fad13a85ea0e38182a2036aac5fa07c14959a02fd0dfdc9df091fda",
+  "hive_commit": "43ea47bef5761351e3da7b726050ea80ab362c52",
+  "rpc_limits": {
+    "nethermind": {
+      "gas": 2000000
+    },
+    "reth": {
+      "gas": 2000000,
+      "response_mib": 1
+    }
+  },
+  "runner_exit_code": 1,
+  "runner_sha256": "293e31a5cbbf23b2ce2362faf262a648e7b33240aaf020973480c6e1cebfe929",
+  "selected_cases": [
+    {
+      "name": "_control/head",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x30",
+          false
+        ]
+      }
+    },
+    {
+      "name": "_control/latest",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "latest",
+          false
+        ]
+      }
+    },
+    {
+      "name": "_control/version",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "web3_clientVersion",
+        "params": []
+      }
+    },
+    {
+      "name": "signed-below",
+      "probes": [
+        {
+          "expected": "0x00000000000000000000000000000000000000000000000000000000001db4fb",
+          "gas": 1999999,
+          "kind": "signed-cap",
+          "requirement": "A signed transaction within the limit executes with its original gas budget. Above the configured cap it is rejected without clamping (-38026 recommended).",
+          "topic": "H13"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_rawTransaction",
+        "params": [
+          "0xf860808477359400831e847f8080895a60005260206000f38718e5bb3abd109fa0a096d0dfe02f0ba1398b176dcd521589dfc87e853dbd9e7372930aedfa4c7dc7a06bd7ab16109128a8aac2818f36f0f3066dd8ca0c5d3f55e1014f577cfe64476b",
+          [
+            "trace"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "signed-at",
+      "probes": [
+        {
+          "expected": "0x00000000000000000000000000000000000000000000000000000000001db4fc",
+          "gas": 2000000,
+          "kind": "signed-cap",
+          "requirement": "A signed transaction within the limit executes with its original gas budget. Above the configured cap it is rejected without clamping (-38026 recommended).",
+          "topic": "H13"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_rawTransaction",
+        "params": [
+          "0xf860808477359400831e84808080895a60005260206000f38718e5bb3abd109fa0212d8e9797f30890762ce167d58a91f0b287215a363b2c73e8dde617fc468106a0103b79d848a06bad7efb96587f80deec386aab7f8efa01dc1d75f3062ca80b60",
+          [
+            "trace"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "signed-above",
+      "probes": [
+        {
+          "expected": "0x00000000000000000000000000000000000000000000000000000000001db4fd",
+          "gas": 2000001,
+          "kind": "signed-cap",
+          "requirement": "A signed transaction within the limit executes with its original gas budget. Above the configured cap it is rejected without clamping (-38026 recommended).",
+          "topic": "H13"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_rawTransaction",
+        "params": [
+          "0xf860808477359400831e84818080895a60005260206000f38718e5bb3abd109fa0f8b8e51ef1717d839f4c20db057b81185a55d9a7e7d14737b0fa03b460b40feea03d0d8379310b29530100ec694a8d15163a765830ff3e5f583f57c627c435147e",
+          [
+            "trace"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "response-small",
+      "probes": [
+        {
+          "code": "0x611000604060003900",
+          "kind": "response-size",
+          "requirement": "A complete CODECOPY trace contains the exact destination and a final STOP. An enforced response limit requires an explicit error or an abort after output begins.",
+          "size": 4096,
+          "topic": "H25"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x611000604060003900",
+            "gas": "0x1e8480"
+          },
+          [
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "late_failure": "The CODECOPY delta alone exceeds a one MiB response budget.",
+      "name": "response-large",
+      "probes": [
+        {
+          "code": "0x62081000604060003900",
+          "kind": "response-size",
+          "requirement": "A complete CODECOPY trace contains the exact destination and a final STOP. An enforced response limit requires an explicit error or an abort after output begins.",
+          "size": 528384,
+          "topic": "H25"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x62081000604060003900",
+            "gas": "0x1e8480"
+          },
+          [
+            "vmTrace"
+          ],
+          "latest"
+        ]
+      }
+    }
+  ],
+  "source_commit": "2f80a4069b783219d0a14837f4612f9361457b9a",
+  "source_dirty": false,
+  "spec": {
+    "branch": "feat/trace",
+    "commit": "ccd22e6df41bfe783f5a72a4159323c738f467c7",
+    "fixtures": [
+      "trace_block/trace-block-call-tree",
+      "trace_block/trace-block-rewards",
+      "trace_block/trace-block-unknown",
+      "trace_call/trace-call-amsterdam-create-state-gas",
+      "trace_call/trace-call-amsterdam-state-gas",
+      "trace_call/trace-call-call-tree",
+      "trace_call/trace-call-create",
+      "trace_call/trace-call-create-vm-trace",
+      "trace_call/trace-call-state-diff",
+      "trace_callMany/trace-call-many-selfdestruct-storage",
+      "trace_callMany/trace-call-many-sequence",
+      "trace_filter/trace-filter-block-hash",
+      "trace_filter/trace-filter-page",
+      "trace_filter/trace-filter-range",
+      "trace_filter/trace-filter-to-address",
+      "trace_get/trace-get-child",
+      "trace_get/trace-get-missing-path",
+      "trace_get/trace-get-root",
+      "trace_rawTransaction/trace-raw-transfer",
+      "trace_replayBlockTransactions/trace-replay-block",
+      "trace_replayTransaction/trace-replay-call-tree",
+      "trace_replayTransaction/trace-replay-unknown",
+      "trace_replayTransaction/trace-replay-vm-trace",
+      "trace_transaction/trace-transaction-call-tree",
+      "trace_transaction/trace-transaction-revert",
+      "trace_transaction/trace-transaction-unknown"
+    ],
+    "generated_sha256": "639e4114596ef8e29a70d3ac498b6519d8ecf9da8b8547e6688abbda3ec9e514",
+    "notes_sha256": "083709032391796b8eabf80009278440139ecb63bb85662f5cf8469826f0bcf7",
+    "repository": "https://github.com/banteg/execution-apis"
+  },
+  "started_at": "2026-12-11T22:43:51.752542+00:00"
+}

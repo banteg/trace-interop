@@ -323,6 +323,9 @@ def limit_checks(case, probe, status, response):
         reached = any(k in message for k in ('too large', 'size', 'too big', 'response limit'))
         yield check('late_failure' in case and rejection(status, response) and reached,
                     f'Observed {str(error)[:180]}', role='rejection')
+        if 'late_failure' in case and rejection(status, response) and reached:
+            yield dict(topic='H20', status='not_applicable', requirement='Inspect a completed VM trace.',
+                       detail='The client rejected the large response, so there are no VM operations to inspect.')
         return
     vm = mapping(result.get('vmTrace'))
     ops = sequence(vm.get('ops'))
@@ -505,9 +508,14 @@ def assess(case, observation, peers):
                 vm = mapping(children[0]) if len(children) == 1 else {}
             frames = sequence(e.get('trace'))
             ok = (vm.get('code') == probe['code'] and e.get('output') == probe['output'] and frames
-                  and bool(mapping(frames[0]).get('error')) == probe.get('failed', False)
-                  and isinstance(vm.get('ops'), list) and bool(vm['ops']) == (probe['code'] != '0x' and not probe.get('failed')))
+                  and bool(mapping(frames[0]).get('error')) == probe.get('failed', False))
             add(topic, ok, requirement, f'Expected {probe["code"]}, observed {str(vm.get("code"))[:100]}, output {str(e.get("output"))[:100]}.')
+            if probe.get('failed') or probe['code'] == '0x':
+                add('H20', vm.get('ops') == [], 'An empty target or an immediate invalid instruction executes no operations.',
+                    f'Observed {len(sequence(vm.get("ops")))} operations.')
+            else:
+                add('H20', exact([mapping(op).get('pc') for op in sequence(vm.get('ops'))], [0,2,4,5,7,9]),
+                    'The delegated return42 implementation executes its six instructions in order.')
         elif kind == 're-included':
             detail = inclusion_difference(method, result, probe['expected'])
             add(topic, not detail, requirement, detail)

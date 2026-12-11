@@ -1,0 +1,21 @@
+{
+  "clients": {
+    "reth_development": {
+      "architecture": "amd64",
+      "channel": "development",
+      "client": "reth",
+      "created": "2026-12-11T01:24:01.25834599Z",
+      "digest": "ghcr.io/paradigmxyz/reth@sha256:884756f1697685122f3f803c62642b004c08c22d5815fc0b707aebb062eb56bc",
+      "image_id": "sha256:a319690994829610465b7a314812620c1c8d20bf0c4b77b7a47350f02dc6a661",
+      "labels": {
+        "org.opencontainers.image.version": "24.04"
+      },
+      "repository": "https://github.com/paradigmxyz/reth",
+      "requested": "ghcr.io/paradigmxyz/reth:nightly"
+    }
+  },
+  "hive_commit": "43ea47bef5761351e3da7b726050ea80ab362c52",
+  "resolution": "latest-published",
+  "resolution_started_at": "2026-12-11T22:40:46.472521+00:00",
+  "resolved_at": "2026-12-11T22:41:50.187064+00:00"
+}

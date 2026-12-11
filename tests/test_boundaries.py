@@ -1,0 +1,250 @@
+"""Mutations of the retained boundary responses must fail the decision that owns the defect."""
+from copy import deepcopy
+from functools import lru_cache
+import re
+import unittest
+
+from trace_interop.cli import ROOT, load_observations, log_bytes, read, verify_evidence
+from trace_interop.chain_model import decode_transaction
+from trace_interop.coverage import supplement
+from trace_interop.probes import assess
+from trace_interop.report import run_context
+from trace_interop.replica import exchanges
+from trace_interop.rules import evaluate
+from trace_interop.scenarios import verify_setup
+from trace_interop import state_gas
+
+BASE = ROOT/'evidence/2026-12-11/supplement'
+GETH = 'go-ethereum_trace'
+
+
+@lru_cache(None)
+def capture(corpus):
+    d = BASE/corpus
+    verify_evidence(d)
+    manifest = read(d/'manifest.json')
+    return manifest, run_context(ROOT, manifest), load_observations(d), read(d/'summary.json')
+
+
+def sample(corpus, name, client=GETH):
+    manifest, context, obs, _ = capture(corpus)
+    limits = manifest.get('rpc_limits', {}).get(manifest['clients'][client]['client'], {})
+    case = next(c for c in context['cases'] if c['name'] == name)
+    peers = {n: builds.get(client, {}) for n, builds in obs.items()}
+    return dict(case, context=dict(context, _limits=limits)), deepcopy(peers[name]), peers
+
+
+def result(o):
+    return o['response']['result']
+
+
+def failed(case, obs, peers, topics=None):
+    checks = (supplement(case, obs, peers, evaluate(case, obs, peers, invalid_params=[]), topics)
+              if topics else assess(case, obs, peers))
+    return {c['topic'] for c in checks if c['status'] not in ('matches', 'not_applicable', 'control', 'observation')}
+
+
+class BoundaryTests(unittest.TestCase):
+    def test_recapture_preserves_requests_answers_and_actual_order(self):
+        original, replay = ROOT/'evidence/2026-12-10/eval/a', BASE.parent/'recapture/a'
+        for folder in original, replay:
+            verify_evidence(folder)
+        old, new = (read(folder/'manifest.json') for folder in (original, replay))
+        self.assertEqual(new['clients'], old['clients'])
+        self.assertFalse(new['source_dirty'])
+        requests = {c['name']: c['request'] for c in old['selected_cases']}
+        self.assertEqual(requests, {c['name']: c['request'] for c in new['selected_cases']})
+        last, = [c['name'] for c in new['selected_cases'] if c.get('run_last')]
+        log = log_bytes(replay/'runner.log').decode()
+        before, after = load_observations(original), load_observations(replay)
+        recovered = 0
+        for client in new['clients']:
+            if client in new['replica']:
+                order = [entry['case'] for entry in exchanges(replay, client)]
+            else:
+                order = re.findall(r'test started .*name="interop/(.*?) \('+re.escape(client)+r'\)"', log)
+            self.assertCountEqual(order, requests.keys())
+            self.assertEqual(order[-1], last)
+            for case in requests:
+                a, b = before[case][client], after[case][client]
+                if a['status'] == 'transport_error':
+                    recovered += b['status'] in ('result', 'rpc_error')
+                else:
+                    self.assertEqual(a['status'], b['status'], (client, case))
+                    self.assertEqual(a.get('response'), b.get('response'), (client, case))
+        self.assertEqual(recovered, 35)
+        self.assertEqual(read(replay/'summary.json')['transport_errors'], [[last, 'nimbus-el_development']])
+
+    def test_one_frozen_lock_and_independent_setup(self):
+        pins = read(ROOT/'evidence/2026-12-10/eval/clients.lock.json')['clients']
+        for corpus in ('vm-edges', 'rpc-limits', 'pruned-long', 'reinclude', 'amsterdam-signed',
+                       'transition', 'activation', 'activation-osaka'):
+            manifest, context, observations, summary = capture(corpus)
+            self.assertFalse(manifest['source_dirty'])
+            for client, build in manifest['clients'].items():
+                with self.subTest(corpus=corpus, client=client):
+                    self.assertEqual(pins[client], build)
+                    valid = verify_setup(manifest, context, observations, client, summary['launches'])[0]
+                    self.assertEqual(valid, (corpus, client) != ('reinclude', 'nimbus-el_development'))
+
+    def test_pruned_control_does_not_accept_an_archive_or_an_unrelated_error(self):
+        manifest, context, raw, summary = capture('pruned-long')
+        for name in ['old-header', 'old-receipt', 'latest-nonce', 'latest-call', 'old-nonce']:
+            obs = deepcopy(raw)
+            obs[name][GETH] = {'status':'rpc_error', 'response':{'error':{'code':-32603, 'message':'Internal error'}}}
+            self.assertFalse(verify_setup(manifest, context, obs, GETH, summary['launches'])[0], name)
+        for name in ['old-block', 'old-filter', 'old-transaction', 'old-replay']:
+            case, obs, peers = sample('pruned-long', name)
+            self.assertEqual(obs['response']['error']['code'], 4444)
+            self.assertNotIn('H06', failed(case, obs, peers, ['H06']))
+            self.assertIn('H06', failed(case, dict(status='result', response={'result':[]}), peers, ['H06']))
+
+    def test_reth_cap_followup_keeps_its_own_image(self):
+        root = BASE.parent/'reth-followup'
+        run = root/'rpc-limits'
+        client = 'reth_development'
+        verify_evidence(run)
+        manifest = read(run/'manifest.json')
+        self.assertEqual(manifest['clients'], read(root/'clients.lock.json')['clients'])
+        self.assertNotEqual(manifest['clients'][client]['digest'], capture('rpc-limits')[0]['clients'][client]['digest'])
+        self.assertNotIn(str(run.relative_to(ROOT)), read(ROOT/'reports.lock.json')['runs'])
+        raw = load_observations(run)
+        context = run_context(ROOT, manifest)
+        self.assertTrue(verify_setup(manifest, context, raw, client, read(run/'summary.json')['launches'])[0])
+        peers = {n: builds[client] for n, builds in raw.items()}
+        for case in context['cases']:
+            if not case.get('probes'):
+                continue
+            case = dict(case, context=dict(context, _limits=manifest['rpc_limits']['reth']))
+            self.assertFalse(failed(case, peers[case['name']], peers), case['name'])
+        self.assertEqual(peers['signed-above']['response']['error']['code'], -32000)
+        self.assertEqual(peers['response-large']['response']['error']['code'], -32008)
+
+    def test_inclusion_needs_current_execution_and_location(self):
+        for name in ['transaction', 'get', 'replay']:
+            case, obs, peers = sample('reinclude', 'after/'+name)
+            self.assertFalse(failed(case, obs, peers))
+            self.assertIn('H06', failed(case, peers['before/'+name], peers))
+            self.assertIn('H06', failed(case, peers['restored/'+name], peers))
+        manifest, context, raw, summary = capture('reinclude')
+        obs = deepcopy(raw)
+        obs['after/receipt'][GETH] = raw['before/receipt'][GETH]
+        self.assertFalse(verify_setup(manifest, context, obs, GETH, summary['launches'])[0])
+
+    def test_chain_view_proves_overlap_and_rejects_mixed_replies(self):
+        case, obs, peers = sample('reinclude', 'moving/switch')
+        self.assertFalse(failed(case, obs, peers))
+        for times in ([], [1,2,2,4], [3,2,4,5], [1,True,3,4], [1,2,4,2]):
+            self.assertEqual(assess(case, dict(obs, overlap_ns=times), peers)[0]['status'], 'blocked')
+        for field in ('blockHash', 'blockNumber', 'transactionHash', 'transactionPosition', 'result'):
+            broken = deepcopy(obs)
+            result(broken)[10][field] = result(broken)[11][field] if field.startswith('transaction') else None
+            self.assertIn('H32', failed(case, broken, peers))
+        result(obs).pop()
+        self.assertIn('H32', failed(case, obs, peers))
+
+    def test_withdrawal_amount_is_independent_of_matching_block_peers(self):
+        case, obs, peers = sample('transition', 'filter-credit')
+        self.assertFalse(failed(case, obs, peers))
+        peers = deepcopy({n:peers[n] for n in ['block-2','block-3']})
+        for frame in [result(obs)[1],result(peers['block-3'])[0]]:
+            frame['result']['output'] = '0x'+'00'*32
+        self.assertIn('H27', failed(case, obs, peers))
+
+    def test_synthetic_reward_metadata_does_not_prove_its_presence_is_valid(self):
+        case, obs, peers = sample('transition', 'block-3', 'besu_development')
+        self.assertIn('H05', failed(case, obs, peers, ['H05','H27']))
+        self.assertNotIn('H27', failed(case, obs, peers, ['H05','H27']))
+
+    def test_delegation_code_and_preexecution_omission_are_distinct(self):
+        case, obs, peers = sample('transition', 'delegate-one-hop')
+        self.assertFalse(failed(case, obs, peers, ['H19','H20']))
+        result(obs)['vmTrace']['ops'] = [{'pc':0, 'op':'NOP0XEF', 'cost':0}]
+        self.assertEqual(failed(case, obs, peers), {'H20'})
+        result(obs)['vmTrace']['code'] = '0x'
+        self.assertIn('H19', failed(case, obs, peers))
+        for name in ['nested-call', 'nested-delegatecall']:
+            case, obs, peers = sample('transition', name)
+            self.assertFalse(failed(case, obs, peers))
+            result(obs)['trace'][1]['action']['to'] = '0x'+'1100'.zfill(40)
+            self.assertEqual(failed(case, obs, peers), {'H10'})
+            next(op['sub'] for op in result(obs)['vmTrace']['ops'] if op.get('sub'))['code'] = '0x'
+            self.assertIn('H19', failed(case, obs, peers))
+
+    def test_precompile_activation_changes_only_the_visible_siblings(self):
+        for corpus, fork in [('activation','cancun'), ('activation-osaka','osaka')]:
+            for phase, twin in [('before','active'), ('active','before')]:
+                case, obs, peers = sample(corpus, phase+'-'+fork)
+                self.assertFalse(failed(case, obs, peers))
+                self.assertIn('H29', failed(case, peers[twin+'-'+fork], peers))
+
+    def test_memory_windows_are_local_and_failed_children_do_not_collapse(self):
+        for name in ['zero-mcopy','zero-codecopy','zero-extcodecopy','zero-calldatacopy','zero-returndatacopy',
+                     'call-window-4-mstore8','delegatecall-window-4-mstore8','empty-account','funded-eoa']:
+            case, obs, peers = sample('vm-edges', name)
+            self.assertFalse(failed(case, obs, peers), name)
+            pc = case['probes'][0]['pc']
+            ops = result(obs)['vmTrace']['ops']
+            i = next(i for i,op in enumerate(ops) if op['pc'] == pc)
+            ops[i]['ex']['mem'] = {'off':1,'data':'0x55'}
+            self.assertIn('H20', failed(case, obs, peers))
+        for name in ['repeat-invalid','repeat-underflow']:
+            case, obs, peers = sample('vm-edges', name)
+            self.assertFalse(failed(case, obs, peers))
+            calls = [op for op in result(obs)['vmTrace']['ops'] if op['pc'] == case['probes'][0]['pc']]
+            calls[1]['sub'] = None
+            self.assertIn('H20', failed(case, obs, peers))
+
+    def test_cap_never_silently_clamps(self):
+        case, obs, peers = sample('rpc-limits', 'signed-above', 'nethermind_development')
+        self.assertFalse(failed(case, obs, peers))
+        self.assertIn('H13', failed(case, peers['signed-at'], peers))
+        self.assertIn('H13', failed(case, dict(status='rpc_error',response={'error':{'code':-32603,'message':'gas limit'}}), peers))
+        case, obs, peers = sample('rpc-limits', 'signed-at')
+        self.assertIn('H13', failed(case, peers['signed-below'], peers))
+        manifest, context, raw, summary = capture('rpc-limits')
+        self.assertFalse(verify_setup(dict(manifest, rpc_limits={}), context, raw, GETH, summary['launches'])[0])
+
+    def test_response_integrity_separate_from_final_stop(self):
+        case, obs, peers = sample('rpc-limits', 'response-large')
+        self.assertFalse(failed(case, obs, peers))
+        ops = result(obs)['vmTrace']['ops']
+        ops.pop()
+        self.assertEqual(failed(case, obs, peers), {'H20'})
+        ops[-1]['ex']['mem']['data'] = '0x00'
+        self.assertIn('H25', failed(case, obs, peers))
+        case, obs, peers = sample('rpc-limits', 'response-large', 'reth_development')
+        self.assertFalse(failed(case, obs, peers))
+        self.assertIn('H25', failed(case, sample('rpc-limits','response-large')[1], peers))
+        small = sample('rpc-limits', 'response-small')[0]
+        self.assertIn('H25', failed(small, obs, peers))
+
+    def test_signed_state_gas_per_frame_and_step(self):
+        for name in ('signed-reservoir','nested-create','delegate-refill','delegate-spill','value-call','selfdestruct','authorization'):
+            case, obs, peers = sample('amsterdam-signed',name)
+            self.assertFalse(failed(case, obs, peers, ['H10','H19','H20','H21']), name)
+            result(obs)['vmTrace']['code'] = '0x60ff00'
+            self.assertIn('H19', failed(case, obs, peers, ['H10','H19','H20','H21']))
+        case, obs, peers = sample('amsterdam-signed','delegate-refill')
+        trace = result(obs)['trace']
+        self.assertEqual(trace[-1]['result']['stateGasUsed'], '-0x17e80')
+        trace[-1]['result']['stateGasUsed'] = '0x17e80'
+        self.assertIn('H10', failed(case, obs, peers))
+        child = [op['sub'] for op in result(obs)['vmTrace']['ops'] if op.get('sub')][-1]
+        child['code'] = '0x'
+        self.assertIn('H20', failed(case, obs, peers))
+
+    def test_negative_refill_spill_and_authorization_arithmetic(self):
+        for name in ('delegate-refill', 'delegate-spill'):
+            case = sample('amsterdam-signed',name)[0]
+            tx = decode_transaction(bytes.fromhex(case['request']['params'][0][2:]))
+            frame = state_gas.creation(tx['gas'], tx['data'][2:], True)
+            self.assertEqual(frame.state, 120*1530 + 6*1530)
+            self.assertEqual(frame.children[-1].state, -64*1530)
+            self.assertEqual(frame.children[-1].used, 106)
+            self.assertEqual(frame.reservoir, max(0, tx['gas'] - 2**24 - (240+6)*1530))
+            self.assertEqual(frame.used, 24379)
+        f = state_gas.authorization(30_000_000)
+        self.assertEqual(f.entry, 2**24-12000-3000-7816-9000)
+        self.assertEqual(f.baseline, 30_000_000-2**24-143*1530)
+        self.assertEqual((f.used,f.state), (0,0))

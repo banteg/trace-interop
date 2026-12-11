@@ -28,7 +28,7 @@ SOURCE_GROUPS = {
 }
 BAD = {'change_needed', 'unsupported'}
 PR_FIELDS = {'url', 'title', 'client', 'decisions', 'partial', 'state', 'draft', 'merged_at', 'note',
-             'depends_on', 'conflicts_with', 'verified_cases', 'backports', 'uptake'}
+             'depends_on', 'conflicts_with', 'verified_cases', 'verified_error_code', 'backports', 'uptake'}
 STAGES = ['open', 'merged', 'released', 'in client', 'in measured build', 'verified']
 CHANNELS = {'release': 'stable', 'development': 'dev', 'trace': 'fork'}
 STAGE_STYLES = {
@@ -191,6 +191,7 @@ def check_fixes(fixes, decisions, families):
                 or not set(pr) <= PR_FIELDS or ('uptake' in pr and pr['state'] != 'merged')
                 or any(len(values) != len(set(values)) for values in lists.values())
                 or pr.get('verified_cases') == []
+                or ('verified_error_code' in pr and (type(pr['verified_error_code']) is not int or not lists['verified_cases']))
                 or not set(edges) <= set(urls) or pr['url'] in edges
                 or not all(re.fullmatch(r'[\w.-]+(/[\w.-]+)+', case) for case in lists['verified_cases'])
                 or any(not other.startswith(f'https://github.com/{match[1]}/pull/') for other in pr.get('backports', []))):
@@ -237,8 +238,13 @@ def fix_verified(pr, checks):
     (on any topic when it lists none) and all of them match; without that list, every decision it fully covers agrees."""
     if 'verified_cases' in pr:
         topics = pr['decisions'] or list(checks)
-        found = [[c for t in topics for c in checks.get(t, []) if f'{c["corpus"]}/{c["case"]}' == case] for case in pr['verified_cases']]
-        return all(cases and all(c['status'] == 'matches' for c in cases) for cases in found)
+        found = [[c for t in topics for c in checks.get(t, []) if f'{c["corpus"]}/{c["case"]}' == case
+                  and c['status'] not in ('control', 'observation')] for case in pr['verified_cases']]
+        # An optional error code can be the entire scope of a particular PR.
+        # It distinguishes versions here without changing any policy verdict.
+        return all(cases and all(c['status'] == 'matches' for c in cases)
+                   and ('verified_error_code' not in pr or any(c.get('rpc_code') == pr['verified_error_code'] for c in cases))
+                   for cases in found)
     complete = [t for t in pr['decisions'] if t not in pr.get('partial', [])]
     return bool(complete) and all(verdict(checks.get(t, [])) == 'Checked cases agree' for t in complete)
 
@@ -363,7 +369,8 @@ def fixes_page(fixes, root, parent, clients):
             'Generated from [fixes.json](../decisions/fixes.json); `uv run python scripts/refresh_fixes.py` refreshes its PR states and uptake facts.\n\n'
             'A library PR that reaches several clients is listed under each, with that client’s own stages. A library PR is **released** in the first tag containing it at each library hop, and **in client** from the commit where the client’s default-branch `Cargo.lock` first pins that release. '
             'Any PR is **in measured build** once a build the current reports assess contains it (its commit, a listed backport of it, a copy of either in a release history that was rewritten, or its lockfile), and **verified** once that build agrees on every decision the PR fully covers, or on its listed `verified_cases`. '
-            f'A PR that covers only part of its decisions needs `verified_cases` to be confirmed: **{sum(pr["state"] == "merged" and bool(pr["decisions"]) and not verifiable(pr) for pr in fixes["prs"])}** merged PRs list none yet and show **no cases**; '
+            'An optional `verified_error_code` checks the exact code promised by the patch. A recommended code remains optional in the draft score. '
+            f'A PR that covers only part of its decisions needs `verified_cases` to be confirmed. **{sum(pr["state"] == "merged" and bool(pr["decisions"]) and not verifiable(pr) for pr in fixes["prs"])}** merged PRs still need cases. '
             'a PR with no decision (tests, tooling, refactors) shows **n/a**. '
             'A pending PR covering the whole decision earns 🛠️ Fix submitted. Partial fixes keep the measured verdict. A former dependency stays in the history and cannot count as a pending fix. '
             'Diagrams show the remaining steps: PRs not yet in any measured build, with the prerequisites and release and bump steps they still wait on; '
@@ -600,7 +607,7 @@ def finish_lines(statuses, converged, fixes, replay):
                  f'{len(converged)} of {total} decisions have a converged policy' + (f'; {drafts}.' if drafts else '.')],
                 ['**Implemented**', 'Every mandatory rule has an executable check, and the development builds of Besu, Erigon, Nethermind and Reth pass it.',
                  f'{len(harmonized)} of {total} decisions are [harmonized](../decisions/README.md#status-key) on the development builds. '
-                 'The [coverage backlog](../docs/coverage-backlog.md) lists the rules without a case.'],
+                 'The [coverage backlog](../docs/coverage-backlog.md) identifies remaining gaps and excluded runs.'],
                 ['**Shipped**', 'Stable releases pass the contract and the upstream Hive suite, with their remaining limits documented.',
                  f'{sum(status.endswith("stable") for status in harmonized)} of {total} decisions are harmonized on the stable releases.' + shipped]]))
 
@@ -1069,7 +1076,7 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
     text += freshness
     text += 'The human reports summarize selected assertions against a proposed specification. Agreement is not full conformance, and an RPC error can be the correct result for an invalid-input case. Setup failures are excluded from semantic assessment. Version and commit labels identify captured builds; channel identifiers in raw artifacts describe how updates are discovered.\n\n'
     text += ('Geth’s and Nimbus’s implementations were written against the draft, so their agreement is not an independent vote for the decisions. '
-             'No verified pruning scenario is included for either. Nimbus master reports the version of its latest release, so its commit identifies the build.\n\n')
+             'The [long history scenario](../docs/scenarios.md#unavailable-historical-state) includes Geth. Nimbus has no verified retention adapter. Its master reports the version of its latest release, so its commit identifies the build.\n\n')
     text += ('Anvil has no Engine API, so it is captured by [replaying each chain](../docs/usage.md#replica-captures) rather than through Hive. '
              'Every replayed block is compared with the fixture header; chains whose forks activate after genesis, reorgs and pruning are not captured for it.\n\n')
     text += ('## Test status key\n\n'

@@ -1,12 +1,12 @@
 # Geth: changes to review
 
-Built from upstream master, which merged the namespace as #35791 on 2026-12-03 and has not released it. Matrices before 2026-12-05 measured the draft branch banteg/go-ethereum feat/trace, whose trace code master carries unchanged. 91bc0a94 agrees on 32 decisions and passes all 25 of the draft’s fixtures in upstream Hive; H06 is partially assessed because the pruned-history scenario cannot be captured on Geth: it rebuilds state within 128 blocks, more than the scenario’s chain holds. It applies positional state and block overrides in trace_call and trace_callMany, runs pending simulations and pending block traces in a real pending environment that holds pooled transactions, and rejects the H12 raw-transaction block argument, an extension outside the baseline. The implementation was written against the draft, so its agreement is not an independent vote. Filtering remains a bounded scan. It matches every block-hash selector, reorg lookup and Amsterdam state gas case added on 2026-12-06. a136837b measures the same: 32 decisions and every fixture of the draft.
+Upstream master agrees on all measured decisions, including the 160-block pruning scenario, and passes the upstream fixtures. This is development evidence. The earlier draft branch and release builds do not contribute to this result.
 
 [All clients](../README.md) · [Client fixes](../../docs/client-fixes.md) · [Source guide](../sources.md)
 
 | Tested version | Commit | Commit date (UTC) | Tested (UTC) |
 | --- | --- | --- | --- |
-| `1.17.12-unstable` | [`a136837b`](https://github.com/ethereum/go-ethereum/commit/a136837b399c6a120d2c36a6d486a33603493ead) | 2026-12-10 | [2026-12-10](../../evidence/2026-12-10/eval/initial/manifest.json) |
+| `1.17.12-unstable` | [`a136837b`](https://github.com/ethereum/go-ethereum/commit/a136837b399c6a120d2c36a6d486a33603493ead) | 2026-12-10 | [2026-12-10](../../evidence/2026-12-10/eval/initial/manifest.json)<br>[2026-12-11](../../evidence/2026-12-11/recapture/a/manifest.json) |
 
 Code links use the tested development sources (master for Geth and Nimbus). These are proposed changes for the tested builds. “Checked cases agree” refers to the linked examples, not every behavior of a method. [Test status key](../technical.md#test-status-key).
 
@@ -22,12 +22,6 @@ These results record behavior whose policy is unresolved. Passing a checked part
 | --- | --- | --- | --- |
 | 1.17.12-unstable · a136837b | [Raw-transaction block argument](../decisions/H12.md) | 6 extension cases. Selector block 0x0 by number: rejected as invalid params (-32602: too many arguments, want at most 2). Selector latest: rejected as invalid params (-32602: too many arguments, want at most 2). Selector block 0x19 by number: rejected as invalid params (-32602: too many arguments, want at most 2). Selector block 0x19 by hash: rejected as invalid params (-32602: too many arguments, want at most 2). Selector block 0x19 as an EIP-1898 object: rejected as invalid params (-32602: too many arguments, want at most 2). Selector pending: rejected as invalid params (-32602: too many arguments, want at most 2). | [Raw valid](../cases/initial/raw-valid.md) · [Raw state hash](../cases/raw-selector/raw-state-hash.md) |
 
-## Assessment gaps
-
-| Decision | Build | Reason | Example |
-| --- | --- | --- | --- |
-| [Missing transactions and paths](../decisions/H06.md) | 1.17.12-unstable · a136837b | 4 unassessed cases: Declared case not captured for this build. | [Old block](../cases/pruned/old-block.md) · [Old filter](../cases/pruned/old-filter.md) |
-
 <details><summary>✅ Behaviors with no difference in the checked cases</summary>
 
 | Behavior | Examples |
@@ -36,10 +30,11 @@ These results record behavior whose policy is unresolved. Passing a checked part
 | [Filter composition and mode](../decisions/H03.md) | [Filter all](../cases/a/filter-all.md) · [Filter both unknown mode](../cases/a/filter-both-unknown-mode.md) |
 | [Empty address lists](../decisions/H04.md) | [Filter both null](../cases/a/filter-both-null.md) · [Filter from empty to set](../cases/a/filter-from-empty-to-set.md) |
 | [Post-merge reward records](../decisions/H05.md) | [_reference/block/0x30](../cases/a/_reference/block/0x30.md) · [Block 2](../cases/a/block-2.md) |
+| [Missing transactions and paths](../decisions/H06.md) | [Missing block block](../cases/a/missing-block-block.md) · [Missing block call](../cases/a/missing-block-call.md) |
 | [Replay transactionHash field](../decisions/H07.md) | [Replay 35](../cases/forks/replay-35.md) · [Replay 36](../cases/forks/replay-36.md) |
 | [Empty output and unrequested components](../decisions/H08.md) | [Auth clear](../cases/a/auth-clear.md) · [Auth replace](../cases/a/auth-replace.md) |
 | [Failed frame results and error labels](../decisions/H09.md) | [Auth replace](../cases/a/auth-replace.md) · [Auth set revert](../cases/a/auth-set-revert.md) |
-| [Creation result field names](../decisions/H10.md) | [Call mixed create](../cases/a/call-mixed-create.md) · [Before/call create deposit](../cases/amsterdam/before/call-create-deposit.md) |
+| [Creation result field names](../decisions/H10.md) | [Call mixed create](../cases/a/call-mixed-create.md) · [Active cancun](../cases/activation/active-cancun.md) |
 | [Empty trace-type selection](../decisions/H11.md) | [Empty types](../cases/a/empty-types.md) · [Call empty types](../cases/initial/call-empty-types.md) |
 | [Raw-transaction block argument](../decisions/H12.md) | [Raw valid current nonce](../cases/initial/raw-valid-current-nonce.md) · [Raw state default](../cases/raw-selector/raw-state-default.md) |
 | [Signed transaction execution validity](../decisions/H13.md) | [Raw below basefee](../cases/a/raw-below-basefee.md) · [Raw insufficient funds](../cases/a/raw-insufficient-funds.md) |

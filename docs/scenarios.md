@@ -34,13 +34,31 @@ Each phase runs the same requests against both branches:
 - `trace_transaction`, `trace_get` and `trace_replayTransaction` for a transaction of branch A's
   replaced tail: its traces while A is canonical, null while B is.
 
+### Re-inclusion and a moving head
+
+`reinclude` forks after block 5. Each candidate block 6 contains the same 32 signed
+transactions in the same order. Their code returns NUMBER and TIMESTAMP. The block
+hashes and timestamps differ. Each phase checks the public head and receipt for the
+first transaction before using its location and independent output to assess
+`trace_transaction`, `trace_get` and `trace_replayTransaction`. Both payloads are supplied
+to the Engine before selecting their respective heads, including restoration.
+
+During each switch the simulator also issues `trace_block("latest")`. It records both
+HTTP writes and the end of the trace response on one monotonic clock. A reply is
+assessable when the trace write precedes the forkchoice write and the latter precedes
+the completed response. Either branch is possible. The full ordered inventory, hash,
+positions, block number and returned timestamp must describe the same branch.
+The simulator separately records whether it saw the new public head before the reply.
+The [December 11 results](../evidence/2026-12-11/supplement/README.md) give both counts.
+
 ## Unavailable historical state
 
 ```sh
 uv run trace-interop run --lock runs/current-matrix/clients.lock.json --corpus pruned --output runs/pruned
+uv run trace-interop run --lock runs/current-matrix/clients.lock.json --corpus pruned-long --output runs/pruned-long
 ```
 
-Each adapter imports the 48-block chain and leaves the node without state before block 44. Old
+The short scenario imports the 48-block chain and leaves the node without state before block 44. Old
 headers and receipts must remain readable and a latest-state call must succeed. A separate state
 read at block 2 must establish that the old state is unavailable: the sender's nonce is refused
 with a recognized unavailable-state code or the client's pruning diagnostic. Historical trace responses do not control eligibility: null, empty results and
@@ -62,9 +80,23 @@ of a pruned node, while the data is still on disk and a restart with a wider win
 
 Besu answers the old nonce with zero instead of an error, so its eligibility rests on the refused
 account proof at the same block, which an unpruned Besu serves. No other client is judged by the
-proof: Reth refuses one for any block outside its proof window. Geth has no adapter, and selecting it with `pruned` fails before client execution.
+proof. Reth refuses one for any block outside its proof window.
+
+The long scenario imports 160 blocks with one state change per block. It reuses the
+four adapters above and sets `--gcmode=full --history.state=2` **before import** on Geth.
+Block 2 is now more than 128 layers behind the head. The nonce read there must fail.
+The old transaction hash and receipt must match the retained header, the latest sender
+nonce must be 160 and the latest call must return 160. Only then can the four old
+traces be judged. Geth remains excluded from the short scenario, where its recent
+states can still serve the request. Both runs contribute evidence on clients that
+support them. Only the long run is required for H06.
 
 ## Tested matrix
+
+See the [current assessments](../reports/technical.md) for per-build eligibility.
+The observations below refer to the September captures.
+
+### September reorg and pruning results
 
 Both release and development builds of Besu and Nethermind, plus the release build of
 Erigon, complete the canonical switch and restoration. Scenario runs whose setup fails

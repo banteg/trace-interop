@@ -32,13 +32,13 @@
 
 **Besu · 26.12-develop · af034515** (`besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25`)
 
-- [H09](../../../decisions/H09.md): Failed frames have an error string; an exceptional halt carries result null. First at traceAddress []: error 'Out of gas', result null.
+- [H09](../../../decisions/H09.md): Failed frames have an error string; an exceptional halt carries result null. First at traceAddress []: error 'Out of gas', result omitted.
 - [H10](../../../decisions/H10.md): A mined call’s root frame enters with the transaction gas less the intrinsic gas of EIP-2780 and an empty state reservoir. Expected {'action': {'gas': '0x133d8', 'stateGasReservoir': '0x0'}}; got {'action': {'callType': 'call', 'from': '0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f', 'gas': '0x133d8', 'input': '0x9736938dfb9724ff656d6974', 'to': '0x7dcd17433742f4c0ca53122ab541d0ba67fc27df', 'value': '0x2'}, 'blockHash': '0x02c0947b32708a79fc87079eeaf420742175d4097d234e39b8380bccc24d53be', 'blockNumber': 58, 'error': 'Out of gas', 'subtraces': 0, 'traceAddress': [], 'transactionHash': '0x9117624aeba24b35fec724154870d2ebf04b6a06ce0cf1f8905875039a2b69d8', 'transactionPosition': 0, 'type': 'call'}
 - Result shape at `/`: [{'action': {'callType': 'call', 'from': '0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f', 'gas': '0x133d8', 'input': '0x9736938dfb9724ff656d6974', 'to': '0x7dcd17433742f4c0ca53122ab541d0ba67fc27df', 'value': '0x2'}, 'blockHash': '0x02c0947b32708a79fc87079eeaf420742175d4097d234e39b8380bccc24d53be', 'blo
 
 **Besu · 26.11.3 · 88978bb4** (`besu/v26.11.3/linux-x86_64/openjdk-java-25`)
 
-- [H09](../../../decisions/H09.md): Failed frames have an error string; an exceptional halt carries result null. First at traceAddress []: error 'Out of gas', result null.
+- [H09](../../../decisions/H09.md): Failed frames have an error string; an exceptional halt carries result null. First at traceAddress []: error 'Out of gas', result omitted.
 - [H10](../../../decisions/H10.md): A mined call’s root frame enters with the transaction gas less the intrinsic gas of EIP-2780 and an empty state reservoir. Expected {'action': {'gas': '0x133d8', 'stateGasReservoir': '0x0'}}; got {'action': {'callType': 'call', 'from': '0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f', 'gas': '0x133d8', 'input': '0x9736938dfb9724ff656d6974', 'to': '0x7dcd17433742f4c0ca53122ab541d0ba67fc27df', 'value': '0x2'}, 'blockHash': '0x02c0947b32708a79fc87079eeaf420742175d4097d234e39b8380bccc24d53be', 'blockNumber': 58, 'error': 'Out of gas', 'subtraces': 0, 'traceAddress': [], 'transactionHash': '0x9117624aeba24b35fec724154870d2ebf04b6a06ce0cf1f8905875039a2b69d8', 'transactionPosition': 0, 'type': 'call'}
 - Result shape at `/`: [{'action': {'callType': 'call', 'from': '0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f', 'gas': '0x133d8', 'input': '0x9736938dfb9724ff656d6974', 'to': '0x7dcd17433742f4c0ca53122ab541d0ba67fc27df', 'value': '0x2'}, 'blockHash': '0x02c0947b32708a79fc87079eeaf420742175d4097d234e39b8380bccc24d53be', 'blo
 

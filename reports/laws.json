@@ -2,51 +2,51 @@
   "counts": {
     "L01": {
       "anvil_development": {
-        "held": 668,
+        "held": 684,
         "violated": 0
       },
       "anvil_release": {
-        "held": 668,
+        "held": 684,
         "violated": 0
       },
       "besu_development": {
-        "held": 779,
+        "held": 879,
         "violated": 6
       },
       "besu_release": {
-        "held": 785,
+        "held": 885,
         "violated": 6
       },
       "erigon_development": {
-        "held": 814,
+        "held": 914,
         "violated": 0
       },
       "erigon_release": {
-        "held": 814,
+        "held": 914,
         "violated": 0
       },
       "go-ethereum_trace": {
-        "held": 825,
+        "held": 925,
         "violated": 0
       },
       "nethermind_development": {
-        "held": 819,
+        "held": 918,
         "violated": 0
       },
       "nethermind_release": {
-        "held": 819,
+        "held": 918,
         "violated": 0
       },
       "nimbus-el_development": {
-        "held": 904,
+        "held": 941,
         "violated": 0
       },
       "reth_development": {
-        "held": 963,
+        "held": 1063,
         "violated": 0
       },
       "reth_release": {
-        "held": 965,
+        "held": 1065,
         "violated": 0
       }
     },
@@ -88,7 +88,7 @@
         "violated": 0
       },
       "nimbus-el_development": {
-        "held": 1602,
+        "held": 1629,
         "violated": 0
       },
       "reth_development": {
@@ -102,51 +102,51 @@
     },
     "L03": {
       "anvil_development": {
-        "held": 106,
+        "held": 108,
         "violated": 0
       },
       "anvil_release": {
-        "held": 106,
+        "held": 108,
         "violated": 0
       },
       "besu_development": {
-        "held": 150,
-        "violated": 0
-      },
-      "besu_release": {
-        "held": 155,
-        "violated": 1
-      },
-      "erigon_development": {
-        "held": 155,
-        "violated": 0
-      },
-      "erigon_release": {
         "held": 157,
         "violated": 0
       },
-      "go-ethereum_trace": {
-        "held": 155,
+      "besu_release": {
+        "held": 162,
+        "violated": 4
+      },
+      "erigon_development": {
+        "held": 162,
         "violated": 0
       },
-      "nethermind_development": {
-        "held": 153,
-        "violated": 0
-      },
-      "nethermind_release": {
-        "held": 153,
-        "violated": 0
-      },
-      "nimbus-el_development": {
+      "erigon_release": {
         "held": 164,
         "violated": 0
       },
+      "go-ethereum_trace": {
+        "held": 162,
+        "violated": 0
+      },
+      "nethermind_development": {
+        "held": 160,
+        "violated": 0
+      },
+      "nethermind_release": {
+        "held": 160,
+        "violated": 0
+      },
+      "nimbus-el_development": {
+        "held": 173,
+        "violated": 0
+      },
       "reth_development": {
-        "held": 166,
+        "held": 173,
         "violated": 0
       },
       "reth_release": {
-        "held": 166,
+        "held": 173,
         "violated": 0
       }
     },
@@ -188,7 +188,7 @@
         "violated": 0
       },
       "nimbus-el_development": {
-        "held": 3280,
+        "held": 3289,
         "violated": 0
       },
       "reth_development": {
@@ -238,7 +238,7 @@
         "violated": 0
       },
       "nimbus-el_development": {
-        "held": 6,
+        "held": 8,
         "violated": 0
       },
       "reth_development": {
@@ -264,7 +264,7 @@
         "violated": 0
       },
       "besu_release": {
-        "held": 15,
+        "held": 16,
         "violated": 0
       },
       "erigon_development": {
@@ -288,7 +288,7 @@
         "violated": 0
       },
       "nimbus-el_development": {
-        "held": 13,
+        "held": 14,
         "violated": 0
       },
       "reth_development": {
@@ -452,51 +452,51 @@
     },
     "L10": {
       "anvil_development": {
-        "held": 48,
+        "held": 49,
         "violated": 0
       },
       "anvil_release": {
-        "held": 48,
+        "held": 49,
         "violated": 0
       },
       "besu_development": {
         "held": 70,
-        "violated": 5
+        "violated": 6
       },
       "besu_release": {
         "held": 70,
-        "violated": 5
+        "violated": 6
       },
       "erigon_development": {
-        "held": 75,
+        "held": 76,
         "violated": 0
       },
       "erigon_release": {
-        "held": 75,
+        "held": 76,
         "violated": 0
       },
       "go-ethereum_trace": {
-        "held": 75,
+        "held": 76,
         "violated": 0
       },
       "nethermind_development": {
-        "held": 75,
+        "held": 76,
         "violated": 0
       },
       "nethermind_release": {
-        "held": 75,
+        "held": 76,
         "violated": 0
       },
       "nimbus-el_development": {
-        "held": 65,
+        "held": 79,
         "violated": 0
       },
       "reth_development": {
-        "held": 75,
+        "held": 76,
         "violated": 0
       },
       "reth_release": {
-        "held": 75,
+        "held": 76,
         "violated": 0
       }
     },
@@ -538,7 +538,7 @@
         "violated": 0
       },
       "nimbus-el_development": {
-        "held": 2,
+        "held": 10,
         "violated": 0
       },
       "reth_development": {
@@ -588,7 +588,7 @@
         "violated": 0
       },
       "nimbus-el_development": {
-        "held": 3,
+        "held": 4,
         "violated": 0
       },
       "reth_development": {
@@ -809,6 +809,39 @@
     },
     {
       "cases": [
+        "builtin-halt"
+      ],
+      "client": "besu_release",
+      "corpus": "transition",
+      "detail": "root output 0x vs envelope \"0x696e76616c696420696e70757420706172616d65746572732c20696e76616c696420696e70757",
+      "law": "L03",
+      "run": "transition",
+      "version": "besu/v26.11.3/linux-x86_64/openjdk-java-25"
+    },
+    {
+      "cases": [
+        "root-bls"
+      ],
+      "client": "besu_release",
+      "corpus": "vm-edges",
+      "detail": "root output 0x vs envelope \"0x696e76616c696420696e70757420706172616d65746572732c20696e76616c696420696e70757",
+      "law": "L03",
+      "run": "vm-edges",
+      "version": "besu/v26.11.3/linux-x86_64/openjdk-java-25"
+    },
+    {
+      "cases": [
+        "root-bn254"
+      ],
+      "client": "besu_release",
+      "corpus": "vm-edges",
+      "detail": "root output 0x vs envelope \"0x6572726f72\"",
+      "law": "L03",
+      "run": "vm-edges",
+      "version": "besu/v26.11.3/linux-x86_64/openjdk-java-25"
+    },
+    {
+      "cases": [
         "filter-across-36",
         "block-35",
         "block-36"
@@ -878,6 +911,19 @@
     },
     {
       "cases": [
+        "filter-credit",
+        "block-2",
+        "block-3"
+      ],
+      "client": "besu_development",
+      "corpus": "transition",
+      "detail": "[2].result.output: differs at character 51: \u202600000000000000000000000 vs \u202600000000de0b6b3a7640000",
+      "law": "L10",
+      "run": "transition",
+      "version": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25"
+    },
+    {
+      "cases": [
         "filter-across-36",
         "block-35",
         "block-36"
@@ -943,6 +989,19 @@
       "detail": "record 2, call at 0xc70e083ed6a62ac7edb4cfb179bddcdbe6110531183e00b5b1935a5ac7d2bea7 [], is not the next block record",
       "law": "L10",
       "run": "probes-forks",
+      "version": "besu/v26.11.3/linux-x86_64/openjdk-java-25"
+    },
+    {
+      "cases": [
+        "filter-credit",
+        "block-2",
+        "block-3"
+      ],
+      "client": "besu_release",
+      "corpus": "transition",
+      "detail": "[2].result.output: differs at character 51: \u202600000000000000000000000 vs \u202600000000de0b6b3a7640000",
+      "law": "L10",
+      "run": "transition",
       "version": "besu/v26.11.3/linux-x86_64/openjdk-java-25"
     }
   ]

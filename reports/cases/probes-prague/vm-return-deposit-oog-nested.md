@@ -45,14 +45,14 @@
 **Besu · 26.12-develop · af034515** (`besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25`)
 
 - [H21](../../decisions/H21.md): Every operation names its op and has only the specified members; stack words and storage operands use minimal hex quantities at every depth. First at root pc 0: members ['cost', 'ex', 'pc', 'sub'] (15 in total).
-- [H09](../../decisions/H09.md): Failed frames have an error string; an exceptional halt carries result null. First at traceAddress [0]: error 'Out of gas', result null.
+- [H09](../../decisions/H09.md): Failed frames have an error string; an exceptional halt carries result null. First at traceAddress [0]: error 'Out of gas', result omitted.
 - Result shape at `trace/1`: {'action': {'creationMethod': 'create', 'from': '0x00de48310d77a4d56aa400248b0b1613508f5b73', 'gas': '0x130ba5', 'init': '0x615dc06000f3', 'value': '0x0'}, 'error': 'Out of gas', 'subtraces': 0, 'traceAddress': [0], 'type': 'create'} is not valid under any of the given schemas
 - Result shape at `vmTrace`: {'code': '0x65615dc06000f36000526006601a6000f060005260206000f3', 'ops': [{'cost': 3, 'ex': {'mem': None, 'push': ['0x615dc06000f3'], 'store': None, 'used': 1299997}, 'pc': 0, 'sub': None}, {'cost': 3, 'ex': {'mem': None, 'push': ['0x0'], 'store': None, 'used': 1299994}, 'pc': 7, 'sub': None}, {'cost
 
 **Besu · 26.11.3 · 88978bb4** (`besu/v26.11.3/linux-x86_64/openjdk-java-25`)
 
 - [H21](../../decisions/H21.md): Every operation names its op and has only the specified members; stack words and storage operands use minimal hex quantities at every depth. First at root pc 0: members ['cost', 'ex', 'pc', 'sub'] (15 in total).
-- [H09](../../decisions/H09.md): Failed frames have an error string; an exceptional halt carries result null. First at traceAddress [0]: error 'Out of gas', result null.
+- [H09](../../decisions/H09.md): Failed frames have an error string; an exceptional halt carries result null. First at traceAddress [0]: error 'Out of gas', result omitted.
 - [H20](../../decisions/H20.md): The operations of a creation whose code deposit fails completed, so they have ex, the RETURN and the operation before it included; only the creation fails. The CREATE that entered it has ex. Operations missing at pc path []; wrong ex at pc path [[16, 5]].
 - Result shape at `trace/1`: {'action': {'creationMethod': 'create', 'from': '0x00de48310d77a4d56aa400248b0b1613508f5b73', 'gas': '0x130ba5', 'init': '0x615dc06000f3', 'value': '0x0'}, 'error': 'Out of gas', 'subtraces': 0, 'traceAddress': [0], 'type': 'create'} is not valid under any of the given schemas
 - Result shape at `vmTrace`: {'code': '0x65615dc06000f36000526006601a6000f060005260206000f3', 'ops': [{'cost': 3, 'ex': {'mem': None, 'push': ['0x615dc06000f3'], 'store': None, 'used': 1299997}, 'pc': 0, 'sub': None}, {'cost': 3, 'ex': {'mem': None, 'push': ['0x0'], 'store': None, 'used': 1299994}, 'pc': 7, 'sub': None}, {'cost

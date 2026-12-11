@@ -53,11 +53,16 @@ reposts the current matrix. It needs a bot in the group and the repository secre
 The [live tech tree](https://trace.banteg.xyz/) draws the merge order toward a merged specification and Hive as a game tech tree,
 in the style of Civilization II. [`site/tech-tree/tree.toml`](../site/tech-tree/tree.toml)
 holds its layout and wording only. [`scripts/build_tech_tree.py`](../scripts/build_tech_tree.py)
-adds every state and number from the tracker: client builds from `reports/progress.json`, PR states
-from `decisions/fixes.json` and policy from `decisions/status.json`. A client build is done once it
-agrees on every settled decision, a library once none of its PRs is open, a PR node once merged;
-`locked_until` keeps a node locked until its gates are done. The script uses the standard library
-only and writes `site/dist/index.html`:
+reads builds and harmonization from `reports/progress.json`, PRs and named reviews from
+`decisions/fixes.json`, and policy from `decisions/status.json`. Geth and Nimbus appear separately
+from the five-client total. The pins date comes from the matrix preflight and the date of any
+additional runs comes from their manifests. A named review records the commit reviewed.
+Consensus needs a linked conclusion for the current PR head.
+
+The fixture milestone checks the draft commit, fixture inventory and client lock against the
+selected upstream replay. Missing stable builds stay in the denominator. A client reaches its
+milestone once every decision is measured and agrees. `locked_until` records dependencies.
+The script uses the standard library and writes `site/dist/index.html`.
 
 ```sh
 python3 scripts/build_tech_tree.py
@@ -127,8 +132,19 @@ also a frozen-build reproduction tool; use the matrix command for current compar
 across root/nested execution, call modes, value and failure. See [scenario setup](scenarios.md) for reorgs
 and pruning. A zero-match case selector is an error. A run directory cannot be overwritten.
 One runner owns a checkout's Hive build context at a time. Without `--clients`, a run
-selects every locked build that can capture the corpus: `pruned` needs a [pruning adapter](scenarios.md#unavailable-historical-state), which Geth lacks,
-and Anvil captures only [replayable chains](#replica-captures).
+selects every compatible locked build. [Pruning adapters](scenarios.md#unavailable-historical-state)
+include Geth on `pruned-long`. Anvil captures only [replayable chains](#replica-captures).
+
+The [eight boundary corpora](../evidence/2026-12-11/supplement/README.md) are in the default
+matrix. To reproduce the supplemental runs on the original builds, select each corpus with
+`run --lock evidence/2026-12-10/eval/clients.lock.json`. The separately recorded Reth nightly
+has its [own lock and command](../evidence/2026-12-11/reth-followup/README.md).
+
+After the initial forkchoice the Hive simulator waits for the imported head to be visible
+through ordinary RPC. In the independent chain A corpus, `run_last` moves a request to
+the end for all clients. The [recapture](../evidence/2026-12-11/recapture/README.md)
+retains every request and the remaining transport failure. Stateful scenarios have an
+explicit phase order and do not use this scheduling rule.
 
 ## Replay the upstream fixtures
 
@@ -186,9 +202,10 @@ the fixture's, with or without a `0x` prefix. `raw_response` keeps the wire byte
 records the command, version, per-block comparison and hash map under `replica`. Exchanges and
 the container log are retained in `replica/`.
 
-Only chains that activate every fork at genesis can be replayed, and the Engine API reorg and
-Reth pruning scenarios need Hive. Anvil is therefore not captured for `forks`, `fork-followup`,
-`probes-forks`, `reorg-safe` or `pruned`.
+Only single-fork chains with a supported hardfork can be replayed. Engine forkchoice and
+pruning scenarios need Hive. The boundary corpora supported by Anvil are `vm-edges`,
+`rpc-limits` and `transition`. For the last one, the replica applies the withdrawal after
+block 2 and verifies both the balance and the subsequent receipts.
 
 `fee-policy` covers H15's legacy/typed fee boundaries, funding, environment and
 accounting across every trace selection. `fee-compat` pairs identical `eth_call`
@@ -307,7 +324,30 @@ pin changes that chain, import it again and regenerate the corpus that runs on i
 ```sh
 uv run python scripts/import_spec_chain.py ../execution-apis
 uv run python scripts/build_probe_fixtures.py
+uv run python scripts/build_boundary_fixtures.py
+uv run python scripts/build_scenario_fixtures.py
 ```
+
+## Rebuild the boundary chains
+
+Use a clean checkout of Hive at the `hive_commit` in the
+[client lock](../evidence/2026-12-10/eval/clients.lock.json). Set `HIVE` to its absolute
+path. The generator needs a new output directory and uses only Hive fixture accounts.
+
+```sh
+cp fixtures/generators/boundaries_test.go "$HIVE/cmd/hivechain/"
+out=$(mktemp -d)/chains
+(cd "$HIVE" && TRACE_BOUNDARY_OUTPUT="$out" go test ./cmd/hivechain -run '^TestTraceBoundaries$' -count=1)
+for name in history reinclude-a reinclude-b transition; do
+  diff -r "fixtures/chains/$name" "$out/$name"
+done
+uv run --locked python scripts/build_scenario_fixtures.py
+uv run --locked python scripts/build_boundary_fixtures.py
+uv run --locked trace-interop verify
+```
+
+The comparison includes the Engine payloads for both replacement heads. Keep this
+generator checkout separate from the clean upstream replay checkout.
 
 ## Track client fixes
 
@@ -400,9 +440,8 @@ response where available. Precompile inclusion can shift sibling indexes, so a
 path called “positive” in a frozen corpus is not assumed to exist in every client.
 The reference must first contain the frozen transaction roots and the call-tree fixture’s required ordinary calls, creation and self-destruct. A missing or unanchored reference is unassessed. These minimum anchors prevent joint omission from passing; they are not a general proof of full trace correctness.
 
-The fork scans blocks for `trace_filter`; no address index or performance claim is
-implied. The pruning scenario has no Geth adapter, so Geth's
-unavailable-history behavior is not yet verified by that scenario.
+The [long history scenario](scenarios.md#unavailable-historical-state) verifies
+unavailable-history behavior on Geth. Filter results measure correctness only.
 
 ## Report inventory and assertion coverage
 

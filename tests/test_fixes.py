@@ -9,7 +9,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from trace_interop.presentation import (check_fixes, display_verdict, fix_progress, fixes_page, measured_builds,
+from trace_interop.presentation import (check_fixes, display_verdict, fix_progress, fix_verified, fixes_page, measured_builds,
                                         pending_fixes, save)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -148,6 +148,16 @@ class FixStageTests(unittest.TestCase):
 
 
 class FixVerifiedTests(unittest.TestCase):
+    def test_code_only_patch_does_not_turn_recommendations_into_requirements(self):
+        pr = dict(decisions=['H32'], verified_cases=['h30/filter-pending'], verified_error_code=-32602)
+        check = dict(corpus='h30', case='filter-pending', status='matches', rpc_code=-32000)
+        self.assertFalse(fix_verified(pr, {'H32':[check]}))
+        self.assertEqual(check['status'], 'matches')
+        observed = dict(check, status='observation', rpc_code=-32602)
+        self.assertFalse(fix_verified(pr, {'H32':[observed]}))
+        self.assertTrue(fix_verified(pr, {'H32':[observed, dict(check, rpc_code=-32602)]}))
+        self.assertFalse(fix_verified(pr, {'H32':[observed, dict(check, status='blocked', rpc_code=-32602)]}))
+
     def verified(self, *changes):
         by_client = {'besu_development': {'H10': AGREES, 'H09': DIFFERS}, 'besu_release': {'H10': DIFFERS, 'H09': DIFFERS}}
         return [(pr['stage'], pr['verified']) for pr in catalog(*changes, by_client=by_client)['prs']]

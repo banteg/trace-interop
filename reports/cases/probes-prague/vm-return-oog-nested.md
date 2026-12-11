@@ -45,14 +45,14 @@
 **Besu · 26.12-develop · af034515** (`besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25`)
 
 - [H21](../../decisions/H21.md): Every operation names its op and has only the specified members; stack words and storage operands use minimal hex quantities at every depth. First at root pc 0: members ['cost', 'ex', 'pc', 'sub'] (15 in total).
-- [H09](../../decisions/H09.md): Failed frames have an error string; an exceptional halt carries result null. First at traceAddress [0]: error 'Out of gas', result null.
+- [H09](../../decisions/H09.md): Failed frames have an error string; an exceptional halt carries result null. First at traceAddress [0]: error 'Out of gas', result omitted.
 - Result shape at `trace/1`: {'action': {'creationMethod': 'create', 'from': '0x00de48310d77a4d56aa400248b0b1613508f5b73', 'gas': '0x130ba5', 'init': '0x63ffffffff6000f3', 'value': '0x0'}, 'error': 'Out of gas', 'subtraces': 0, 'traceAddress': [0], 'type': 'create'} is not valid under any of the given schemas
 - Result shape at `vmTrace`: {'code': '0x6763ffffffff6000f3600052600860186000f060005260206000f3', 'ops': [{'cost': 3, 'ex': {'mem': None, 'push': ['0x63ffffffff6000f3'], 'store': None, 'used': 1299997}, 'pc': 0, 'sub': None}, {'cost': 3, 'ex': {'mem': None, 'push': ['0x0'], 'store': None, 'used': 1299994}, 'pc': 9, 'sub': None}
 
 **Besu · 26.11.3 · 88978bb4** (`besu/v26.11.3/linux-x86_64/openjdk-java-25`)
 
 - [H21](../../decisions/H21.md): Every operation names its op and has only the specified members; stack words and storage operands use minimal hex quantities at every depth. First at root pc 0: members ['cost', 'ex', 'pc', 'sub'] (15 in total).
-- [H09](../../decisions/H09.md): Failed frames have an error string; an exceptional halt carries result null. First at traceAddress [0]: error 'Out of gas', result null.
+- [H09](../../decisions/H09.md): Failed frames have an error string; an exceptional halt carries result null. First at traceAddress [0]: error 'Out of gas', result omitted.
 - Result shape at `trace/1`: {'action': {'creationMethod': 'create', 'from': '0x00de48310d77a4d56aa400248b0b1613508f5b73', 'gas': '0x130ba5', 'init': '0x63ffffffff6000f3', 'value': '0x0'}, 'error': 'Out of gas', 'subtraces': 0, 'traceAddress': [0], 'type': 'create'} is not valid under any of the given schemas
 - Result shape at `vmTrace`: {'code': '0x6763ffffffff6000f3600052600860186000f060005260206000f3', 'ops': [{'cost': 3, 'ex': {'mem': None, 'push': ['0x63ffffffff6000f3'], 'store': None, 'used': 1299997}, 'pc': 0, 'sub': None}, {'cost': 3, 'ex': {'mem': None, 'push': ['0x0'], 'store': None, 'used': 1299994}, 'pc': 9, 'sub': None}
 

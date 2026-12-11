@@ -242,6 +242,14 @@ def current_builds(root):
     return measured_builds(pairs, json.loads((root/'locks/source-revisions.json').read_text()))
 
 
+def spec_reviews(gh, url):
+    """External reviews with their actual state. Only a cited editor conclusion establishes consensus."""
+    data = json.loads(gh.gh('pr', 'view', url, '--json', 'author,reviews,headRefOid'))
+    return {'head': data['headRefOid'], 'reviews': [
+        {'author': r['author']['login'], 'state': r['state'], 'date': r['submittedAt'][:10], 'commit': r['commit']['oid']}
+        for r in data['reviews'] if r.get('submittedAt') and r['author']['login'] != data['author']['login']]}
+
+
 def refresh(path, gh, builds):
     fixes = json.loads(path.read_text())
     infos = {pr['url']: gh.pr(pr['url']) for pr in fixes['prs']}
@@ -263,6 +271,9 @@ def refresh(path, gh, builds):
                             | uptake(gh, pr, commit, fixes.get('libraries', {}), builds, before))
             if pr['uptake'] != before:
                 print(pr['url'], 'uptake:', json.dumps(pr['uptake']))
+    if 'spec_review' in fixes:
+        review = fixes['spec_review']
+        review.update(spec_reviews(gh, review['url']))
     fixes['checked_at'] = datetime.now(timezone.utc).date().isoformat()
     path.write_text(json.dumps(fixes, indent=2) + '\n')
     return fixes

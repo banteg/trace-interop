@@ -47,12 +47,12 @@
 
 **Reth · 2.12.1 · 94cda3c9** (`Reth Version: 2.12.1+94cda3c9`)
 
-- [H15](../../../../decisions/H15.md): The identical eth_call and trace_call request has the same observable execution output, identifiable execution halt or fee/funding rejection class. eth_call: funds execution halt; trace_call: No root trace was returned to distinguish an execution halt from empty output.
+- [H15](../../../../decisions/H15.md): The identical eth_call and trace_call request has the same observable execution output, identifiable execution halt or fee/funding rejection class. eth_call: funds execution halt; trace_call: This selection omits the root. Empty bytes alone cannot distinguish a halt from an empty return.
 - [H15](../../../../decisions/H15.md): Reject this independently invalid fee/funding request before execution. Value plus the applicable maximum upfront gas commitment exceeds sender balance.
 
 **Reth · 2.12.1 · 749867fe** (`Reth Version: 2.12.1+749867fe`)
 
-- [H15](../../../../decisions/H15.md): The identical eth_call and trace_call request has the same observable execution output, identifiable execution halt or fee/funding rejection class. eth_call: funds execution halt; trace_call: No root trace was returned to distinguish an execution halt from empty output.
+- [H15](../../../../decisions/H15.md): The identical eth_call and trace_call request has the same observable execution output, identifiable execution halt or fee/funding rejection class. eth_call: funds execution halt; trace_call: This selection omits the root. Empty bytes alone cannot distinguish a halt from an empty return.
 - [H15](../../../../decisions/H15.md): Reject this independently invalid fee/funding request before execution. Value plus the applicable maximum upfront gas commitment exceeds sender balance.
 
 </details>

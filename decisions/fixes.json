@@ -1,4 +1,23 @@
 {
+  "spec_review": {
+    "url": "https://github.com/ethereum/execution-apis/pull/895",
+    "consensus": null,
+    "head": "ccd22e6df41bfe783f5a72a4159323c738f467c7",
+    "reviews": [
+      {
+        "author": "lightclient",
+        "state": "COMMENTED",
+        "date": "2026-10-23",
+        "commit": "28a5824023fbd76ef4e1dec9564b94be5883fbc1"
+      },
+      {
+        "author": "MysticRyuujin",
+        "state": "COMMENTED",
+        "date": "2026-12-03",
+        "commit": "debd78952dd04495a621ce64f1ecb91dfd546afa"
+      }
+    ]
+  },
   "checked_at": "2026-12-11",
   "repositories": {
     "alloy-rs/alloy": "Alloy",
@@ -113,7 +132,12 @@
         "a/call-mcopy",
         "coverage/model-mcopy",
         "coverage/model-mcopy-overlap",
-        "coverage/model-mcopy-zero"
+        "coverage/model-mcopy-zero",
+        "vm-edges/zero-mcopy",
+        "vm-edges/zero-calldatacopy",
+        "vm-edges/zero-codecopy",
+        "vm-edges/zero-extcodecopy",
+        "vm-edges/zero-returndatacopy"
       ]
     },
     {
@@ -189,7 +213,23 @@
       "state": "open",
       "draft": false,
       "merged_at": null,
-      "note": "Derives each CALL-family write from its output window and the callee or precompile output. Upstream tests cover short and truncated RETURN and REVERT data with an immediate write by the caller"
+      "note": "Derives each CALL-family write from its output window and the callee or precompile output. Upstream tests cover short and truncated RETURN and REVERT data with an immediate write by the caller",
+      "verified_cases": [
+        "vm-edges/call-window-0",
+        "vm-edges/call-window-0-mstore8",
+        "vm-edges/call-window-1",
+        "vm-edges/call-window-1-mstore8",
+        "vm-edges/call-window-4",
+        "vm-edges/call-window-4-mstore8",
+        "vm-edges/delegatecall-window-0",
+        "vm-edges/delegatecall-window-0-mstore8",
+        "vm-edges/delegatecall-window-1",
+        "vm-edges/delegatecall-window-1-mstore8",
+        "vm-edges/delegatecall-window-4",
+        "vm-edges/delegatecall-window-4-mstore8",
+        "vm-edges/empty-account",
+        "vm-edges/funded-eoa"
+      ]
     },
     {
       "url": "https://github.com/besu-eth/besu/pull/11352",
@@ -204,14 +244,18 @@
       "state": "merged",
       "draft": false,
       "merged_at": "2026-11-27T01:50:10Z",
-      "note": "no captured case isolates it: an immediate INVALID or stack-underflow halt in a child and repeated failed calls at one pc are covered by its own HTTP regressions only",
+      "note": "Both loops enter the same CALL twice. The second failed child must retain its code, empty operation list, gas charge and parent continuation",
       "uptake": {
         "merge_commit": "76abde9b7e47446512c5081fdf5ee6af27d56b36",
         "builds": {
           "af034515666c69744ad34bdfff7d0adf643ee8b5": true,
           "88978bb4849f97fc0413636d243bbbe0b90c47f1": false
         }
-      }
+      },
+      "verified_cases": [
+        "vm-edges/repeat-underflow",
+        "vm-edges/repeat-invalid"
+      ]
     },
     {
       "url": "https://github.com/besu-eth/besu/pull/11353",
@@ -1411,14 +1455,22 @@
       "partial": [
         "H32"
       ],
-      "note": "answers the pending tag with -32602 in place of -32000; the rejection itself predates it; the draft only recommends the code, so no check tells the fix from the earlier rejection",
+      "note": "The five pending requests check this patch\u2019s exact -32602 diagnostic. Other valid rejection codes still meet the draft",
       "uptake": {
         "merge_commit": "c881f89ebabaa34debd37b6ebeaaf2537927b62d",
         "builds": {
           "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
           "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": true
         }
-      }
+      },
+      "verified_cases": [
+        "h30/filter-pending",
+        "h30/call-number-pending",
+        "h30/many-number-pending",
+        "pending/trace/block",
+        "pending/trace/replay"
+      ],
+      "verified_error_code": -32602
     },
     {
       "url": "https://github.com/erigontech/erigon/pull/24351",
@@ -1457,14 +1509,17 @@
       "state": "merged",
       "draft": false,
       "merged_at": "2026-09-27T17:08:26Z",
-      "note": "no captured raw transaction reads GASLIMIT, so no case confirms it",
+      "note": "The signed creation returns the selected block gas limit independently of its own budget",
       "uptake": {
         "merge_commit": "3904de4338492a6d1b3593138fac44b0bd427e6d",
         "builds": {
           "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
           "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": true
         }
-      }
+      },
+      "verified_cases": [
+        "vm-edges/signed-gaslimit"
+      ]
     },
     {
       "url": "https://github.com/NethermindEth/nethermind/pull/13897",
@@ -2104,14 +2159,18 @@
       "state": "merged",
       "draft": false,
       "merged_at": "2026-09-25T18:32:20Z",
-      "note": "Fixes buffered vmTrace null dereference on failed top-level precompiles; guards both gas callbacks, including the no-instruction path in #13551; precompiles/root-failed asks for vmTrace and returns a trace, but carries no H20 check, so no case confirms it",
+      "note": "A failed root precompile returns an empty VM object with no instructions. Both buffered error paths are exercised",
       "uptake": {
         "merge_commit": "f9412dd335f0975e1c459b579740742391a7674d",
         "builds": {
           "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
-      }
+      },
+      "verified_cases": [
+        "vm-edges/root-bn254",
+        "vm-edges/root-bls"
+      ]
     },
     {
       "url": "https://github.com/NethermindEth/nethermind/pull/13956",
@@ -2663,14 +2722,19 @@
       "state": "merged",
       "draft": false,
       "merged_at": "2026-09-30T00:02:08Z",
-      "note": "Preserves signed gas when the RPC cap is disabled or sufficient; rejects over-cap raw transactions rather than silently clamping. Reproduced on latest master; 278 TraceRpcModule tests passed. Commit author corrected to the requested GitHub noreply identity; no capture configures an RPC gas cap below a signed gas limit, so no case confirms it",
+      "note": "Below and at the 2,000,000 RPC gas cap, the signed transaction executes with its full budget. One unit above it is rejected",
       "uptake": {
         "merge_commit": "ec3d1c6b1f51ef257a8db79e9a7e05c968ad1d2c",
         "builds": {
           "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
-      }
+      },
+      "verified_cases": [
+        "rpc-limits/signed-below",
+        "rpc-limits/signed-at",
+        "rpc-limits/signed-above"
+      ]
     },
     {
       "url": "https://github.com/besu-eth/besu/pull/11395",
@@ -4076,7 +4140,11 @@
           "af034515666c69744ad34bdfff7d0adf643ee8b5": true,
           "88978bb4849f97fc0413636d243bbbe0b90c47f1": false
         }
-      }
+      },
+      "verified_cases": [
+        "vm-edges/root-bn254",
+        "vm-edges/root-bls"
+      ]
     },
     {
       "url": "https://github.com/besu-eth/besu/pull/12082",
@@ -4210,7 +4278,14 @@
           "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
           "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": false
         }
-      }
+      },
+      "verified_cases": [
+        "amsterdam/fork/transaction-call",
+        "amsterdam-signed/delegate-refill",
+        "amsterdam-signed/delegate-spill",
+        "amsterdam-signed/value-call",
+        "amsterdam-signed/authorization"
+      ]
     },
     {
       "url": "https://github.com/erigontech/erigon/pull/27016",
@@ -4299,14 +4374,19 @@
       "state": "merged",
       "draft": false,
       "merged_at": "2026-12-10T11:03:15Z",
-      "note": "Reth rejects a signed gas limit above a nonzero RPC gas cap before loading state. The matrix has no over-cap case, as for Nethermind #14060",
+      "note": "Both pins predate the change and execute the signed transaction above the cap. The [separate December 11 replay](../evidence/2026-12-11/reth-followup/README.md) at 5c8bdf2a rejects it",
       "uptake": {
         "merge_commit": "8252e1fd7f22bd111d8af1391350c4b127b75e06",
         "builds": {
           "94cda3c9c353696cee0f924874681818088a494b": false,
           "749867fecaafa39bdc1b176976df0cee2c8f8f37": false
         }
-      }
+      },
+      "verified_cases": [
+        "rpc-limits/signed-below",
+        "rpc-limits/signed-at",
+        "rpc-limits/signed-above"
+      ]
     },
     {
       "url": "https://github.com/NethermindEth/nethermind/pull/16757",
@@ -4346,7 +4426,14 @@
         "amsterdam/fork/call-reservoir",
         "amsterdam/fork/many-reservoir",
         "amsterdam/fork/transaction-call",
-        "amsterdam/before/transaction-call"
+        "amsterdam/before/transaction-call",
+        "amsterdam-signed/signed-reservoir",
+        "amsterdam-signed/nested-create",
+        "amsterdam-signed/delegate-refill",
+        "amsterdam-signed/delegate-spill",
+        "amsterdam-signed/value-call",
+        "amsterdam-signed/selfdestruct",
+        "amsterdam-signed/authorization"
       ]
     },
     {
@@ -4421,7 +4508,14 @@
         "amsterdam/fork/call-reservoir",
         "amsterdam/fork/many-reservoir",
         "amsterdam/fork/transaction-call",
-        "amsterdam/before/transaction-call"
+        "amsterdam/before/transaction-call",
+        "amsterdam-signed/signed-reservoir",
+        "amsterdam-signed/nested-create",
+        "amsterdam-signed/delegate-refill",
+        "amsterdam-signed/delegate-spill",
+        "amsterdam-signed/value-call",
+        "amsterdam-signed/selfdestruct",
+        "amsterdam-signed/authorization"
       ]
     }
   ]

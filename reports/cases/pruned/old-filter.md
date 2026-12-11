@@ -2,7 +2,7 @@
 
 `trace_filter` · pruned · [All reports](../../README.md)
 
-**What this checks:** Unavailable historical state returns an error (4444, pruned history, recommended), never a result or null.
+**What this checks:** Unavailable historical state returns an error (4444, pruned history, recommended), never a result or null. Retain supporting reference evidence.
 
 | Build | Returned | Compared with draft | Evidence |
 | --- | --- | --- | --- |
@@ -34,9 +34,35 @@
 **Besu · 26.12-develop · af034515** (`besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25`)
 
 - [H06](../../decisions/H06.md): Unavailable historical state returns an error (4444, pruned history, recommended), never a result or null.
+- [H06](../../decisions/H06.md): Retain supporting reference evidence. Ledger reference; executable requirements are assessed by the linked topic cases.
 
 **Besu · 26.11.3 · 88978bb4** (`besu/v26.11.3/linux-x86_64/openjdk-java-25`)
 
 - [H06](../../decisions/H06.md): Unavailable historical state returns an error (4444, pruned history, recommended), never a result or null.
+- [H06](../../decisions/H06.md): Retain supporting reference evidence. Ledger reference; executable requirements are assessed by the linked topic cases.
+
+**Erigon · 3.10.0-dev · 6eb5bc7c** (`3.10.0-dev-6eb5bc7c`)
+
+- [H06](../../decisions/H06.md): Retain supporting reference evidence. Ledger reference; executable requirements are assessed by the linked topic cases.
+
+**Erigon · 3.8.3 · 0c8ba465** (`3.8.3-0c8ba465`)
+
+- [H06](../../decisions/H06.md): Retain supporting reference evidence. Ledger reference; executable requirements are assessed by the linked topic cases.
+
+**Nethermind · 2.4.0-preview · 167b641f** (`2.4.0-preview+167b641f`)
+
+- [H06](../../decisions/H06.md): Retain supporting reference evidence. Ledger reference; executable requirements are assessed by the linked topic cases.
+
+**Nethermind · 2.3.0 · 8b187c8c** (`2.3.0+8b187c8c`)
+
+- [H06](../../decisions/H06.md): Retain supporting reference evidence. Ledger reference; executable requirements are assessed by the linked topic cases.
+
+**Reth · 2.12.1 · 94cda3c9** (`Reth Version: 2.12.1+94cda3c9`)
+
+- [H06](../../decisions/H06.md): Retain supporting reference evidence. Ledger reference; executable requirements are assessed by the linked topic cases.
+
+**Reth · 2.12.1 · 749867fe** (`Reth Version: 2.12.1+749867fe`)
+
+- [H06](../../decisions/H06.md): Retain supporting reference evidence. Ledger reference; executable requirements are assessed by the linked topic cases.
 
 </details>

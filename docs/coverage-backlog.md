@@ -1,109 +1,88 @@
 # Coverage backlog
 
-Rules the [pinned draft](../spec/trace-notes.md) states and this harness does not measure yet. A
-decision that is green in the [matrix](../decisions/README.md) is green on its declared cases; the
-rules below have no case, so no build is measured on them. Each entry says what exists, what a case
-needs, and what it blocks. The [technical appendix](../reports/technical.md) lists the checks that
-were evaluated and could not conclude, and the declared cases a build never ran.
-
-| Area | Draft rule | Measured today | Still missing |
-| --- | --- | --- | --- |
-| Amsterdam gas | Two-dimensional gas from Amsterdam (EIP-8037) | Unsigned calls and one mined call on the draft's own chain, on both sides of the fork | A signed transaction with a reservoir, nested calls, negative consumption |
-| Pruned history | Unavailable history is an error, 4444 recommended | Besu, Erigon, Nethermind and Reth | Geth, which needs a longer chain |
-| Reorgs | Noncanonical selection, `requireCanonical`, one chain view | Simulation selectors and transaction lookups on both branches in every phase | Re-inclusion on the new branch, a moving head |
-| Response integrity | One complete error, or an explicit abort | A bundle that fails after its first call has output | A result that crosses a resource limit |
-| Simulation fees | Fee charge and gas of priced calls | Every priced call that returns a root frame | Part of H15 for Reth |
+The [December 11 checks](../evidence/2026-12-11/supplement/README.md) exercise all five areas
+from the previous backlog. The [technical appendix](../reports/technical.md) lists missing
+cases and inconclusive checks per build. An agreement covers the measured cases only.
 
 ## Amsterdam gas
 
-The draft gives `action.gas` and `action.stateGasReservoir` at entry, `result.stateGasUsed`, and in
-`vmTrace` the step's `stateGasCost` and `ex.stateUsed`, omitted when zero and absent before the
-fork. It also moves the creation prechecks into the creating opcode, so a failed precheck no longer
-has a frame of its own.
+[Signed transactions](../reports/cases/amsterdam-signed/delegate-refill.md) now exercise
+the execution cap, a nonzero state gas reservoir, nested creation, signed negative refills,
+the value stipend, a fresh SELFDESTRUCT beneficiary and an EIP-7702 authorization. The
+[model](assertion-models.md#signed-amsterdam-execution) checks each frame and VM step.
+The original unsigned probes still check both sides of activation. The signed probes
+use `trace_rawTransaction` at the Amsterdam head. A mined transaction above the cap
+would also let us compare block, transaction and replay paths for exactly that execution.
 
-The `amsterdam` corpus runs on the [`spec`](../fixtures/chains/spec) chain, the draft's own fixture
-chain, whose last four blocks run Amsterdam. Each program runs at the head and at the last block
-before the fork, through `trace_call` and `trace_callMany`, and
-[`state_gas.py`](../trace_interop/state_gas.py) derives every expected frame and step from the EIPs
-([assertion models](assertion-models.md#executable-models)). It covers a new and a cleared storage
-slot, a reverted creation, a code deposit, gas above the transaction limit, the creation precheck
-and a mined call. The H21 member check admits `stateGasCost` on these cases alone.
-
-Missing:
-
-- a signed transaction with gas above 2^24, whose reservoir is not zero: the chain's transactions
-  stay below it, so this needs a chain from an Amsterdam-capable generator;
-- state charges of the CALL family, SELFDESTRUCT and EIP-7702, and frames nested deeper than one
-  creation;
-- a frame that refills more than it charged, which reports a negative `stateGasUsed`.
-
-Client work is tracked as [Erigon #27346](https://github.com/erigontech/erigon/pull/27346),
-[Nethermind #16757](https://github.com/NethermindEth/nethermind/pull/16757),
+Erigon development and Geth pass all seven signed cases. Check the next Erigon release
+for [#27346](https://github.com/erigontech/erigon/pull/27346). The other implementation
+threads include [Nethermind #16757](https://github.com/NethermindEth/nethermind/pull/16757),
 [Nimbus #5297](https://github.com/status-im/nimbus-eth1/pull/5297) and
 [Reth #28966](https://github.com/paradigmxyz/reth/issues/28966).
 
 ## Pruned history
 
-The `pruned` scenario makes state before block 44 unavailable and asks for old traces. Besu,
-Erigon, Nethermind and Reth each have a
-[verified retention adapter](scenarios.md#unavailable-historical-state).
-
-Geth has none, so H06 stays partially assessed for it. The 48-block chain cannot put a trace out of
-Geth's reach: in the path scheme it holds the newest 128 states, and in the hash scheme it refuses
-an old nonce ("state not available") but still traces the old block, by executing forward from the
-nearest state it holds, here genesis. That is a correct result, not unavailable history. A Geth
-case needs a chain that leaves the pruned state more than 128 blocks behind the head.
+[Long history](scenarios.md#unavailable-historical-state) now exercises block 2 at head 160
+on Besu, Erigon, Geth, Nethermind and Reth. All four old trace methods on Geth return 4444.
+H06 requires the long cases. The 48-block results remain evidence wherever captured and can
+still reveal disagreements. A short history cannot establish that Geth has lost the state.
+Nimbus still needs an independently verified retention setting. Anvil replays the chain and
+has no pruning adapter.
 
 ## Reorgs
 
-`reorg-safe` switches the canonical branch and restores it. In each phase it asks for `trace_block`
-by number, `trace_filter` by range and by the `blockHash` of both branches' blocks, `trace_call` and
-`trace_callMany` on both branches' hashes with and without `requireCanonical`, and the transaction
-lookups for a transaction of the replaced tail
-([scenario](scenarios.md#canonical-reorg-and-restoration)). Missing:
+[Re-inclusion](scenarios.md#re-inclusion-and-a-moving-head) checks the same transaction on
+both branches, including its location and execution. A concurrent trace must describe one
+complete branch. The HTTP timings show overlap at the simulator. To force a switch at a
+specific point inside a lookup would require client instrumentation.
 
-- a replaced transaction that the new branch includes again, which the lookups must then report
-  from the new block;
-- a selector resolved while the head moves: the hash and the traced block come from one chain view.
+- Nimbus needs a successful canonical restoration before either reorg scenario can count.
+  In [reinclude](../evidence/2026-12-11/supplement/reinclude/summary.json), the public head
+  stayed on B after the Engine accepted A again. The [chain A recapture](../evidence/2026-12-11/recapture/README.md)
+  recovered 35 of 36 unanswered requests. One transport failure still prevents a verdict
+  on that request.
+- Both Nethermind builds still return incomplete JSON for [replay of a removed transaction](../reports/cases/reorg-safe/after/replay-tail.md).
+  H25 records the malformed response. H06 cannot judge the missing value.
+- Anvil has no Engine API. Its missing fork transitions and stateful scenarios count as
+  missing coverage.
 
 ## Response integrity
 
-The draft requires one complete JSON-RPC error before result bytes are committed, and an explicit
-transport abort after. `fee-policy/sequential-funding-large` provokes the late failure: its first
-call runs a long loop, so its trace exists when the second call fails validation. One complete
-error agrees, and so does an aborted transport once the capture shows that the response had begun:
-the simulator records the status and the body bytes that arrived before the connection closed. A
-refused connection, a reset before any status line and a timeout show no abort, so they stay
-unjudged and leave the capture incomplete. A response that completed malformed, or more than one
-reply, differs, as the [Nethermind truncated responses](nethermind-streamed-errors.md) did. A
-client that accepts the bundle has no failure to report, and the acceptance is H15's. Missing:
+The [large CODECOPY](../reports/cases/rpc-limits/response-large.md) crosses a configured
+1 MiB limit on Reth. Both pins return a complete -32008 error. Peers without this setting
+exercise the full response path. The smaller control must succeed. Extend the limit test
+to another server when it has a reproducible response-size setting.
 
-- a result large enough to cross a client's response or time limit, which must be an error and not a
-  clamped or truncated result.
+The existing large sequential bundle covers a failure after useful output was computed.
+A complete error or an explicit abort after response bytes began is acceptable. A timeout,
+a refusal or a reset before headers leaves the result unjudged. A completed malformed
+response fails. See the [streaming examples](nethermind-streamed-errors.md).
 
 ## Simulation fees
 
-For Reth, eight cases per build return no root frame, so an execution halt cannot be told from
-empty output. They count as unassessed, not as agreement, and conclude once the build returns the
-root frame.
+Eight cases on each Reth build remain inconclusive. The `funding-free-short` and
+`funding-typed-free-short` probes each request four selections without `trace` (none,
+`stateDiff`, `vmTrace`, or both). An empty output alone cannot distinguish a halt from an
+empty return. The variants requesting a trace provide context, but substituting their root
+would assume the very selection independence being checked. A marker visible in the
+requested result is needed. These requests do not require a root frame.
 
-Besu reports a reverted root with a null result (H09), which leaves the fee accounting of that call
-without the root's gas. The accounting then takes the gas from the bounded VM model, which gives
-the gas the other clients' roots report.
+Several Besu and Nimbus failure checks are blocked by absent frames. The failed shape or
+missing frame is scored independently wherever it is observable. For a Besu reverted root
+without gas, the bounded VM model can still determine fee accounting in the supported cases.
 
-## Fixes without a case
+## Verification of merged fixes
 
-Seven merged fixes change behaviour that no captured case isolates. The [client fixes](client-fixes.md)
-report lists them without a verified stage.
+Every merged behavior change in the [fix tracker](client-fixes.md) now has a way to check it.
 
-- Besu #11352 preserves frame positions after an immediate `INVALID` or stack underflow in a child
-  and after repeated failed calls at one program counter.
-- Besu #12048 omits error bytes from output and revertReason when a root alt_bn128 or BLS
-  precompile halts.
-- Erigon #24352 needs a `trace_rawTransaction` whose code reads `GASLIMIT`.
-- Erigon #24345 changes the error code for a rejected `pending` tag. The draft only recommends
-  that code, so there is nothing to require.
-- Nethermind #13847 needs a `vmTrace` check for a failing precompile called at the root.
-  The `precompiles/root-failed` case requests it without an H20 check.
-- Nethermind #14060 and Reth #29128 reject a signed gas limit above a configured RPC gas cap.
-  A capture needs to set the cap below the signed limit.
+| Change | Evidence |
+| --- | --- |
+| Besu #11352 | Repeated calls at one PC with INVALID and stack underflow |
+| Besu #12048 and Nethermind #13847 | Root BN254 and BLS failures, including output and VM shape |
+| Erigon #24352 | Signed transaction returning GASLIMIT |
+| Erigon #24345 | Five pending selectors. Check -32602 for this patch only. The draft recommends it. |
+| Nethermind #14060 and Reth #29128 | Signed budgets one gas below, exactly at and one above 2,000,000 |
+
+The [Reth follow-up](../evidence/2026-12-11/reth-followup/README.md) verifies #29128
+on a later nightly. Its image differs from both matrix builds. The automatic verification
+stage waits for a matching build in the next matrix.

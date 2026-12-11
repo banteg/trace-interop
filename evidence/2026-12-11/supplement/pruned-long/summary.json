@@ -1,0 +1,114 @@
+{
+  "complete": true,
+  "eligible": {
+    "besu_development": true,
+    "besu_release": true,
+    "erigon_development": true,
+    "erigon_release": true,
+    "go-ethereum_trace": true,
+    "nethermind_development": true,
+    "nethermind_release": true,
+    "reth_development": true,
+    "reth_release": true
+  },
+  "exchange_count": 135,
+  "launches": [
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0xc835977f8f80e3ef632e5b09f14abc7c18ba71b3600614e3c3110c6cb9201f79 headBlockHash:0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62 safeBlockHash:0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62 status:VALID validationError:<nil>]]\n",
+      "name": "client launch (besu_development)",
+      "pass": true
+    },
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0xc835977f8f80e3ef632e5b09f14abc7c18ba71b3600614e3c3110c6cb9201f79 headBlockHash:0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62 safeBlockHash:0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62 status:VALID validationError:<nil>]]\n",
+      "name": "client launch (reth_development)",
+      "pass": true
+    },
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0xc835977f8f80e3ef632e5b09f14abc7c18ba71b3600614e3c3110c6cb9201f79 headBlockHash:0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62 safeBlockHash:0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62 status:VALID validationError:<nil>]]\n",
+      "name": "client launch (reth_release)",
+      "pass": true
+    },
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0xc835977f8f80e3ef632e5b09f14abc7c18ba71b3600614e3c3110c6cb9201f79 headBlockHash:0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62 safeBlockHash:0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62 status:VALID validationError:<nil>]]\n",
+      "name": "client launch (besu_release)",
+      "pass": true
+    },
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0xc835977f8f80e3ef632e5b09f14abc7c18ba71b3600614e3c3110c6cb9201f79 headBlockHash:0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62 safeBlockHash:0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62 status:VALID validationError:<nil>]]\n",
+      "name": "client launch (erigon_development)",
+      "pass": true
+    },
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0xc835977f8f80e3ef632e5b09f14abc7c18ba71b3600614e3c3110c6cb9201f79 headBlockHash:0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62 safeBlockHash:0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62 status:VALID validationError:<nil>]]\n",
+      "name": "client launch (erigon_release)",
+      "pass": true
+    },
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0xc835977f8f80e3ef632e5b09f14abc7c18ba71b3600614e3c3110c6cb9201f79 headBlockHash:0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62 safeBlockHash:0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62 status:VALID validationError:<nil>]]\n",
+      "name": "client launch (go-ethereum_trace)",
+      "pass": true
+    },
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0xc835977f8f80e3ef632e5b09f14abc7c18ba71b3600614e3c3110c6cb9201f79 headBlockHash:0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62 safeBlockHash:0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62 status:VALID validationError:<nil>]]\n",
+      "name": "client launch (nethermind_development)",
+      "pass": true
+    },
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0xc835977f8f80e3ef632e5b09f14abc7c18ba71b3600614e3c3110c6cb9201f79 headBlockHash:0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62 safeBlockHash:0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62 status:VALID validationError:<nil>]]\n",
+      "name": "client launch (nethermind_release)",
+      "pass": true
+    }
+  ],
+  "missing": [],
+  "note": "Hive placeholder failure counts are not conformance scores.",
+  "scenario": {
+    "besu_development": {
+      "detail": "requires retained old header/receipt, successful latest call, and independently unavailable old state",
+      "verified": true
+    },
+    "besu_release": {
+      "detail": "requires retained old header/receipt, successful latest call, and independently unavailable old state",
+      "verified": true
+    },
+    "erigon_development": {
+      "detail": "requires retained old header/receipt, successful latest call, and independently unavailable old state",
+      "verified": true
+    },
+    "erigon_release": {
+      "detail": "requires retained old header/receipt, successful latest call, and independently unavailable old state",
+      "verified": true
+    },
+    "go-ethereum_trace": {
+      "detail": "requires retained old header/receipt, successful latest call, and independently unavailable old state",
+      "verified": true
+    },
+    "nethermind_development": {
+      "detail": "requires retained old header/receipt, successful latest call, and independently unavailable old state",
+      "verified": true
+    },
+    "nethermind_release": {
+      "detail": "requires retained old header/receipt, successful latest call, and independently unavailable old state",
+      "verified": true
+    },
+    "reth_development": {
+      "detail": "requires retained old header/receipt, successful latest call, and independently unavailable old state",
+      "verified": true
+    },
+    "reth_release": {
+      "detail": "requires retained old header/receipt, successful latest call, and independently unavailable old state",
+      "verified": true
+    }
+  },
+  "transport_errors": [],
+  "versions": {
+    "besu_development": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25",
+    "besu_release": "besu/v26.11.3/linux-x86_64/openjdk-java-25",
+    "erigon_development": "3.10.0-dev-6eb5bc7c",
+    "erigon_release": "3.8.3-0c8ba465",
+    "go-ethereum_trace": "Geth/v1.17.12-unstable-a136837b-2026-12-10/linux-amd64/go1.26.1",
+    "nethermind_development": "2.4.0-preview+167b641f",
+    "nethermind_release": "2.3.0+8b187c8c",
+    "reth_development": "Reth Version: 2.12.1+94cda3c9",
+    "reth_release": "Reth Version: 2.12.1+749867fe"
+  }
+}

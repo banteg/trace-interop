@@ -2,7 +2,7 @@
 
 `trace_call` · amsterdam · [All reports](../../../README.md)
 
-**What this checks:** Unrequested vmTrace is null. Unrequested stateDiff is null. Output remains a byte string under every trace selection. Every creation names its creationMethod; a successful one uses address, code and gasUsed. Before Amsterdam a CREATE that fails its balance precheck emits a create frame with an error, no result and no children. Failed frames have an error string; an exceptional halt carries result null.
+**What this checks:** Unrequested vmTrace is null. Unrequested stateDiff is null. Output remains a byte string under every trace selection. Every creation names its creationMethod; a successful one uses address, code and gasUsed. Before activation the failed attempt occupies the first child position. Before Amsterdam a CREATE that fails its balance precheck emits a create frame with an error, no result and no children. Failed frames have an error string; an exceptional halt carries result null.
 
 | Build | Returned | Compared with draft | Evidence |
 | --- | --- | --- | --- |
@@ -47,6 +47,7 @@
 
 **Nimbus · 0.4.5 · e2f4acfe** (`Nimbus/v0.4.5-e2f4acfe/linux-amd64/Nim-2.2.14`)
 
+- [H29](../../../decisions/H29.md): Before activation the failed attempt occupies the first child position. record 0: expected {'error': None, 'subtraces': 1, 'traceAddress': [], 'type': 'create'}, got {'action': {'creationMethod': 'create', 'from': '0x0000000000000000000000000000000000000000', 'gas': '0xe72da', 'init': '0x600060006001f000', 'value': '0x0'}, 'result': {'address': '0xbd770416a3345f91e4b34576cb804a576fa48eb1', 'code': '0x', 'gasUsed': '0x7d09'}, 'subtraces': 0, 'traceAddress': [], 'type': 'create'}
 - [H09](../../../decisions/H09.md): Before Amsterdam a CREATE that fails its balance precheck emits a create frame with an error, no result and no children. record 0: expected {'subtraces': 1, 'traceAddress': [], 'type': 'create'}, got {'action': {'creationMethod': 'create', 'from': '0x0000000000000000000000000000000000000000', 'gas': '0xe72da', 'init': '0x600060006001f000', 'value': '0x0'}, 'result': {'address': '0xbd770416a3345f91e4b34576cb804a576fa48eb1', 'code': '0x', 'gasUsed': '0x7d09'}, 'subtraces': 0, 'traceAddress': [], 'type': 'create'}
 
 </details>

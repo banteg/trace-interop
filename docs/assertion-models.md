@@ -73,6 +73,31 @@ The VM comparator treats pushed words numerically. H21 separately checks minimal
 wire quantities. Optional mnemonic labels must agree with bytecode when present;
 the models do not invent a convention for optional `idx` numbering.
 
+### Signed Amsterdam execution
+
+`amsterdam-signed` uses the frozen `spec` head and signs each transaction independently.
+The setup controls check the signer, created addresses, recipient and authority before
+execution. The [programs](../scripts/build_boundary_fixtures.py) and
+[accounting model](../trace_interop/state_gas.py) derive expected frames and steps
+without reading a client trace.
+
+- For a 30,000,000 gas creation, the execution budget starts at 2²⁴ before intrinsic
+  costs. The entry reservoir after account creation is `30,000,000 − 2²⁴ − 120 × 1,530`.
+  A fresh slot costs `64 × 1,530` in state gas. The nested CREATE case follows that
+  reservoir down to the grandchild. See [EIP-8037](https://eips.ethereum.org/EIPS/eip-8037).
+- A DELEGATECALL clears a slot written by its parent. The child reports
+  `stateGasUsed = -0x17e80`. The 1,000,000 gas variant starts without a reservoir.
+  The refill repays execution gas spent on state before increasing the reservoir.
+- A one-wei CALL to an empty recipient forwards 50,000 plus the 2,300 stipend.
+  A separate SELFDESTRUCT transfers the balance to an empty beneficiary. Both charge for
+  the new account. The model separates access and write costs from state charges
+  under [EIP-8038](https://eips.ethereum.org/EIPS/eip-8038).
+- A single [EIP-7702 authorization](https://eips.ethereum.org/EIPS/eip-7702) initializes
+  an empty authority before a zero-value call to a distinct account. The model charges
+  `(120 + 23) × 1,530` state gas and `12,000 + 3,000 + 7,816 + 9,000` execution gas before
+  the first frame. See [EIP-2780](https://eips.ethereum.org/EIPS/eip-2780) and
+  [EIP-8037](https://eips.ethereum.org/EIPS/eip-8037).
+
 ### Isolating the property under test
 
 Each probe names one property, so a response must not fail it for another topic's

@@ -6,7 +6,7 @@ Published builds checked at **2026-12-10T14:35:02.208047+00:00**. [Freshness pre
 
 The human reports summarize selected assertions against a proposed specification. Agreement is not full conformance, and an RPC error can be the correct result for an invalid-input case. Setup failures are excluded from semantic assessment. Version and commit labels identify captured builds; channel identifiers in raw artifacts describe how updates are discovered.
 
-Geth’s and Nimbus’s implementations were written against the draft, so their agreement is not an independent vote for the decisions. No verified pruning scenario is included for either. Nimbus master reports the version of its latest release, so its commit identifies the build.
+Geth’s and Nimbus’s implementations were written against the draft, so their agreement is not an independent vote for the decisions. The [long history scenario](../docs/scenarios.md#unavailable-historical-state) includes Geth. Nimbus has no verified retention adapter. Its master reports the version of its latest release, so its commit identifies the build.
 
 Anvil has no Engine API, so it is captured by [replaying each chain](../docs/usage.md#replica-captures) rather than through Hive. Every replayed block is compared with the fixture header; chains whose forks activate after genesis, reorgs and pruning are not captured for it.
 
@@ -41,11 +41,11 @@ Coverage below counts all selected trace observations, including missing respons
 
 | Coverage | Observations |
 | --- | --- |
-| 🔎 Assessed | 19052 |
+| 🔎 Assessed | 19829 |
 | 🟡 Partial | 31 |
-| ⚪ Unassessed | 14 |
-| 🚧 Blocked | 68 |
-| 🔎 Control | 33 |
+| ⚪ Unassessed | 0 |
+| 🚧 Blocked | 59 |
+| 🔎 Control | 32 |
 
 
 Of the partial observations, 31 already have a differing assertion; 0 have only support or evidence gaps alongside their checked assertions. Result-schema validation is reported separately.
@@ -57,15 +57,13 @@ Each row names the reason; controls and inapplicable properties do not count as 
 
 | Topic | Disposition | Reason | Observations |
 | --- | --- | --- | --- |
-| H02 | blocked | Cannot inspect this property: transport_error. | 2 |
 | H02 | not_applicable | The transaction is not in the chain: a missing transaction lookup is H06’s rule, not path selection. | 12 |
-| H03 | blocked | Cannot inspect this property: transport_error. | 2 |
-| H04 | blocked | Cannot inspect this property: transport_error. | 2 |
 | H05 | blocked | No frames for 5 of the 5 selected transactions, first 0x827f578f78815feb24e5d992addb5d6d184958aad72d02c213271f4b4ac780ae; the result cannot show that rewards are omitted. | 1 |
+| H05 | blocked | Scenario setup stopped: canonical RPC head did not become 0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db (last observed 0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf) | 2 |
 | H06 | blocked | Cannot inspect this property: malformed_json. | 2 |
-| H06 | blocked | Cannot inspect this property: transport_error. | 5 |
+| H06 | blocked | Scenario setup stopped: canonical RPC head did not become 0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db (last observed 0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf) | 9 |
 | H06 | blocked | Scenario setup stopped: canonical RPC head did not become 0xf0b1510b2a9c8d4c4bd1ff2c578ddbffc04741aa06b3cc8680a343741ef15e84 | 15 |
-| H06 | control | Ledger reference; executable requirements are assessed by the linked topic cases. | 8 |
+| H06 | control | Ledger reference; executable requirements are assessed by the linked topic cases. | 49 |
 | H06 | not_applicable | The transaction exists: which frame a path selects, including null for a missing path, is H02’s rule. | 24 |
 | H07 | control | Ledger reference; executable requirements are assessed by the linked topic cases. | 12 |
 | H09 | blocked | Address selection differs from its reference; failure-bearing frame selection is not established. | 2 |
@@ -74,8 +72,7 @@ Each row names the reason; controls and inapplicable properties do not count as 
 | H09 | blocked | No frame matches {'action': {'value': '0x1'}, 'traceAddress': [0], 'type': 'call'}. | 3 |
 | H09 | blocked | No frame matches {'action': {'value': '0x1'}, 'traceAddress': [0], 'type': 'create'}. | 3 |
 | H09 | blocked | No frame matches {'traceAddress': [1], 'type': 'create'}. | 1 |
-| H13 | blocked | Cannot inspect this property: transport_error. | 1 |
-| H14 | blocked | Cannot inspect this property: transport_error. | 5 |
+| H14 | blocked | Cannot inspect this property: transport_error. | 1 |
 | H14 | control | Ledger reference; executable requirements are assessed by the linked topic cases. | 44 |
 | H14 | not_applicable | H03 owns this request’s rejection. 'garbage' is not valid under any of the given schemas | 12 |
 | H14 | not_applicable | H32 owns this request’s rejection. '0xf5de2a84c954882baa45ac90c79baa2a966ddf7d8ea14d8a87e1e17c449d123e' is not valid under any of the given schemas; '0xf5de2a84c954882baa45ac90c79baa2a966ddf7d8ea14d8a87e1e17c449d123e' is not valid under any of the given schemas | 12 |
@@ -84,12 +81,11 @@ Each row names the reason; controls and inapplicable properties do not count as 
 | H14 | not_applicable | H33 owns this request’s rejection. '0x2' is not of type 'null' | 12 |
 | H14 | not_applicable | H33 owns this request’s rejection. '0xf5de2a84' is not valid under any of the given schemas | 12 |
 | H14 | not_applicable | H33 owns this request’s rejection. {'blockHash': '0xf5de2a84c954882baa45ac90c79baa2a966ddf7d8ea14d8a87e1e17c449d123e'} is not valid under any of the given schemas | 12 |
-| H15 | blocked | eth_call: funds execution halt; trace_call: No root trace was returned to distinguish an execution halt from empty output. | 16 |
+| H15 | blocked | eth_call: funds execution halt; trace_call: This selection omits the root. Empty bytes alone cannot distinguish a halt from an empty return. | 16 |
 | H15 | not_applicable | Rejected for funds, so there is no executed result to judge: rpc_error -32004 Upfront gas cost exceeds account balance (transaction up-front gas cost 0x1b1ae4d6e2ef500000 exceeds transaction sender. | 4 |
 | H15 | not_applicable | Rejected for funds, so there is no executed result to judge: rpc_error -38014 call 0: insufficient funds for gas * price + value: address 0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf have 100000000000. | 1 |
 | H15 | not_applicable | Rejected for funds, so there is no executed result to judge: rpc_error -38014 first run for txIndex 0 error: insufficient funds for gas * price + value: address 0x7E5F4552091A69125d5DfCb7b8C26590293. | 2 |
 | H15 | not_applicable | Rejected for funds, so there is no executed result to judge: rpc_error -38014 insufficient funds for gas * price + value: address 0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf have 1000000000000000000. | 7 |
-| H16 | blocked | Cannot inspect this property: transport_error. | 2 |
 | H16 | not_applicable | For unsigned calls H16 defers to H15’s policy; this call’s fee accounting is judged under H15. | 36 |
 | H16 | not_applicable | H15 owns this error, a funds validation rejection: Upfront gas cost exceeds account balance (transaction up-front gas cost 0x1b1ae4d6e2ef500000 exceeds transaction sender . There is no executed result to inspect. | 2 |
 | H16 | not_applicable | H15 owns this error, a funds validation rejection: call 0: insufficient funds for gas * price + value: address 0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf have 100000000000. There is no executed result to inspect. | 1 |
@@ -98,12 +94,13 @@ Each row names the reason; controls and inapplicable properties do not count as 
 | H16 | not_applicable | The signed transaction was correctly rejected before execution; execution-result properties do not apply. | 12 |
 | H17 | not_applicable | The explicit block-selector extension is outside the two-argument baseline; H12 records which state it selects. | 12 |
 | H17 | not_applicable | The signed transaction was correctly rejected before execution; execution-result properties do not apply. | 12 |
-| H23 | blocked | Cannot inspect this property: transport_error. | 2 |
+| H20 | not_applicable | The client rejected the large response, so there are no VM operations to inspect. | 2 |
 | H23 | control | Ledger reference; executable requirements are assessed by the linked topic cases. | 12 |
-| H25 | not_applicable | Completed the bundle, so no failure occurred after output existed. | 24 |
+| H25 | not_applicable | Completed the bundle, so no failure occurred after output existed. | 34 |
 | H27 | control | Ledger reference; executable requirements are assessed by the linked topic cases. | 20 |
 | H27 | control | Per-block reference response for the filter comparison. | 138 |
 | H30 | control | Explicit-range reference for the earliest/default-range comparison; not a standalone default-selection assertion. | 12 |
+| H32 | blocked | Scenario setup stopped: canonical RPC head did not become 0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db (last observed 0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf) | 2 |
 | H32 | blocked | Scenario setup stopped: canonical RPC head did not become 0xf0b1510b2a9c8d4c4bd1ff2c578ddbffc04741aa06b3cc8680a343741ef15e84 | 20 |
 | H32 | control | Explicit-range reference for the earliest/default-range comparison; not a standalone default-selection assertion. | 12 |
 | H33 | blocked | Scenario setup stopped: canonical RPC head did not become 0xf0b1510b2a9c8d4c4bd1ff2c578ddbffc04741aa06b3cc8680a343741ef15e84 | 9 |
@@ -120,22 +117,33 @@ A decision declares the cases that are its evidence. A build that never ran one 
 | [H03](decisions/H03.md) | probes-forks | [rewards-window](cases/probes-forks/rewards-window.md), [sender-skip](cases/probes-forks/sender-skip.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
 | [H05](decisions/H05.md) | fork-followup | [withdrawal-filter-52](cases/fork-followup/withdrawal-filter-52.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
 | [H05](decisions/H05.md) | probes-forks | [genesis-block](cases/probes-forks/genesis-block.md), [genesis-filter](cases/probes-forks/genesis-filter.md), [genesis-range-rewards](cases/probes-forks/genesis-range-rewards.md), [genesis-replay](cases/probes-forks/genesis-replay.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
+| [H05](decisions/H05.md) | reinclude | [moving/restore](cases/reinclude/moving/restore.md), [moving/switch](cases/reinclude/moving/switch.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
 | [H06](decisions/H06.md) | probes-forks | [range-reversed](cases/probes-forks/range-reversed.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
-| [H06](decisions/H06.md) | pruned | [old-block](cases/pruned/old-block.md), [old-filter](cases/pruned/old-filter.md), [old-replay](cases/pruned/old-replay.md), [old-transaction](cases/pruned/old-transaction.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd, Geth 1.17.12-unstable · a136837b, Nimbus 0.4.5 · e2f4acfe |
+| [H06](decisions/H06.md) | pruned-long | [old-block](cases/pruned-long/old-block.md), [old-filter](cases/pruned-long/old-filter.md), [old-replay](cases/pruned-long/old-replay.md), [old-transaction](cases/pruned-long/old-transaction.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd, Nimbus 0.4.5 · e2f4acfe |
+| [H06](decisions/H06.md) | reinclude | [after/get](cases/reinclude/after/get.md), [after/replay](cases/reinclude/after/replay.md), [after/transaction](cases/reinclude/after/transaction.md), [before/get](cases/reinclude/before/get.md), [before/replay](cases/reinclude/before/replay.md), [before/transaction](cases/reinclude/before/transaction.md), [restored/get](cases/reinclude/restored/get.md), [restored/replay](cases/reinclude/restored/replay.md), [restored/transaction](cases/reinclude/restored/transaction.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
 | [H06](decisions/H06.md) | reorg-safe | [after/call-hash-a-canonical](cases/reorg-safe/after/call-hash-a-canonical.md), [after/get-tail](cases/reorg-safe/after/get-tail.md), [after/many-hash-a-canonical](cases/reorg-safe/after/many-hash-a-canonical.md), [after/replay-tail](cases/reorg-safe/after/replay-tail.md), [after/transaction-tail](cases/reorg-safe/after/transaction-tail.md), [before/call-hash-b](cases/reorg-safe/before/call-hash-b.md), [before/get-tail](cases/reorg-safe/before/get-tail.md), [before/many-hash-b](cases/reorg-safe/before/many-hash-b.md), [before/replay-tail](cases/reorg-safe/before/replay-tail.md), [before/transaction-tail](cases/reorg-safe/before/transaction-tail.md), [restored/call-hash-b-canonical](cases/reorg-safe/restored/call-hash-b-canonical.md), [restored/get-tail](cases/reorg-safe/restored/get-tail.md), [restored/many-hash-b-canonical](cases/reorg-safe/restored/many-hash-b-canonical.md), [restored/replay-tail](cases/reorg-safe/restored/replay-tail.md), [restored/transaction-tail](cases/reorg-safe/restored/transaction-tail.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
+| [H09](decisions/H09.md) | activation | [active-push0](cases/activation/active-push0.md), [before-push0](cases/activation/before-push0.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
 | [H09](decisions/H09.md) | amsterdam | [before/call-create-precheck](cases/amsterdam/before/call-create-precheck.md), [before/many-create-precheck](cases/amsterdam/before/many-create-precheck.md), [fork/call-create-precheck](cases/amsterdam/fork/call-create-precheck.md), [fork/many-create-precheck](cases/amsterdam/fork/many-create-precheck.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
 | [H09](decisions/H09.md) | probes-forks | [depth-limit](cases/probes-forks/depth-limit.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
 | [H10](decisions/H10.md) | amsterdam | [before/call-create-deposit](cases/amsterdam/before/call-create-deposit.md), [before/call-create-revert](cases/amsterdam/before/call-create-revert.md), [before/call-sstore-clear](cases/amsterdam/before/call-sstore-clear.md), [before/call-sstore-new](cases/amsterdam/before/call-sstore-new.md), [before/many-create-deposit](cases/amsterdam/before/many-create-deposit.md), [before/many-create-revert](cases/amsterdam/before/many-create-revert.md), [before/many-sstore-clear](cases/amsterdam/before/many-sstore-clear.md), [before/many-sstore-new](cases/amsterdam/before/many-sstore-new.md), [before/transaction-call](cases/amsterdam/before/transaction-call.md), [fork/call-create-deposit](cases/amsterdam/fork/call-create-deposit.md), [fork/call-create-revert](cases/amsterdam/fork/call-create-revert.md), [fork/call-reservoir](cases/amsterdam/fork/call-reservoir.md), [fork/call-sstore-clear](cases/amsterdam/fork/call-sstore-clear.md), [fork/call-sstore-new](cases/amsterdam/fork/call-sstore-new.md), [fork/many-create-deposit](cases/amsterdam/fork/many-create-deposit.md), [fork/many-create-revert](cases/amsterdam/fork/many-create-revert.md), [fork/many-reservoir](cases/amsterdam/fork/many-reservoir.md), [fork/many-sstore-clear](cases/amsterdam/fork/many-sstore-clear.md), [fork/many-sstore-new](cases/amsterdam/fork/many-sstore-new.md), [fork/transaction-call](cases/amsterdam/fork/transaction-call.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
+| [H10](decisions/H10.md) | amsterdam-signed | [authorization](cases/amsterdam-signed/authorization.md), [delegate-refill](cases/amsterdam-signed/delegate-refill.md), [delegate-spill](cases/amsterdam-signed/delegate-spill.md), [nested-create](cases/amsterdam-signed/nested-create.md), [selfdestruct](cases/amsterdam-signed/selfdestruct.md), [signed-reservoir](cases/amsterdam-signed/signed-reservoir.md), [value-call](cases/amsterdam-signed/value-call.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
 | [H14](decisions/H14.md) | probes-forks | [filter-case-variant-member](cases/probes-forks/filter-case-variant-member.md), [filter-null-fromBlock](cases/probes-forks/filter-null-fromBlock.md), [filter-null-members](cases/probes-forks/filter-null-members.md), [filter-null-toBlock](cases/probes-forks/filter-null-toBlock.md), [fork-access-list-at](cases/probes-forks/fork-access-list-at.md), [fork-access-list-before](cases/probes-forks/fork-access-list-before.md), [fork-authorization-at](cases/probes-forks/fork-authorization-at.md), [fork-authorization-before](cases/probes-forks/fork-authorization-before.md), [fork-blob-at](cases/probes-forks/fork-blob-at.md), [fork-blob-before](cases/probes-forks/fork-blob-before.md), [fork-blob-empty-at](cases/probes-forks/fork-blob-empty-at.md), [fork-blob-empty-before](cases/probes-forks/fork-blob-empty-before.md), [fork-blob-fee-only-at](cases/probes-forks/fork-blob-fee-only-at.md), [fork-blob-fee-only-before](cases/probes-forks/fork-blob-fee-only-before.md), [fork-dynamic-fees-at](cases/probes-forks/fork-dynamic-fees-at.md), [fork-dynamic-fees-before](cases/probes-forks/fork-dynamic-fees-before.md), [fork-dynamic-fees-priced-at](cases/probes-forks/fork-dynamic-fees-priced-at.md), [fork-dynamic-fees-priced-before](cases/probes-forks/fork-dynamic-fees-priced-before.md), [fork-type1-before](cases/probes-forks/fork-type1-before.md), [fork-type2-before](cases/probes-forks/fork-type2-before.md), [fork-type3-before](cases/probes-forks/fork-type3-before.md), [fork-type4-before](cases/probes-forks/fork-type4-before.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
+| [H19](decisions/H19.md) | amsterdam-signed | [authorization](cases/amsterdam-signed/authorization.md), [delegate-refill](cases/amsterdam-signed/delegate-refill.md), [delegate-spill](cases/amsterdam-signed/delegate-spill.md), [nested-create](cases/amsterdam-signed/nested-create.md), [selfdestruct](cases/amsterdam-signed/selfdestruct.md), [signed-reservoir](cases/amsterdam-signed/signed-reservoir.md), [value-call](cases/amsterdam-signed/value-call.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
 | [H20](decisions/H20.md) | amsterdam | [fork/call-create-deposit](cases/amsterdam/fork/call-create-deposit.md), [fork/call-create-revert](cases/amsterdam/fork/call-create-revert.md), [fork/call-reservoir](cases/amsterdam/fork/call-reservoir.md), [fork/call-sstore-clear](cases/amsterdam/fork/call-sstore-clear.md), [fork/call-sstore-new](cases/amsterdam/fork/call-sstore-new.md), [fork/many-create-deposit](cases/amsterdam/fork/many-create-deposit.md), [fork/many-create-revert](cases/amsterdam/fork/many-create-revert.md), [fork/many-reservoir](cases/amsterdam/fork/many-reservoir.md), [fork/many-sstore-clear](cases/amsterdam/fork/many-sstore-clear.md), [fork/many-sstore-new](cases/amsterdam/fork/many-sstore-new.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
+| [H20](decisions/H20.md) | amsterdam-signed | [authorization](cases/amsterdam-signed/authorization.md), [delegate-refill](cases/amsterdam-signed/delegate-refill.md), [delegate-spill](cases/amsterdam-signed/delegate-spill.md), [nested-create](cases/amsterdam-signed/nested-create.md), [selfdestruct](cases/amsterdam-signed/selfdestruct.md), [signed-reservoir](cases/amsterdam-signed/signed-reservoir.md), [value-call](cases/amsterdam-signed/value-call.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
 | [H21](decisions/H21.md) | amsterdam | [before/call-create-deposit](cases/amsterdam/before/call-create-deposit.md), [before/call-create-revert](cases/amsterdam/before/call-create-revert.md), [before/call-sstore-clear](cases/amsterdam/before/call-sstore-clear.md), [before/call-sstore-new](cases/amsterdam/before/call-sstore-new.md), [before/many-create-deposit](cases/amsterdam/before/many-create-deposit.md), [before/many-create-revert](cases/amsterdam/before/many-create-revert.md), [before/many-sstore-clear](cases/amsterdam/before/many-sstore-clear.md), [before/many-sstore-new](cases/amsterdam/before/many-sstore-new.md), [fork/call-create-deposit](cases/amsterdam/fork/call-create-deposit.md), [fork/call-create-revert](cases/amsterdam/fork/call-create-revert.md), [fork/call-reservoir](cases/amsterdam/fork/call-reservoir.md), [fork/call-sstore-clear](cases/amsterdam/fork/call-sstore-clear.md), [fork/call-sstore-new](cases/amsterdam/fork/call-sstore-new.md), [fork/many-create-deposit](cases/amsterdam/fork/many-create-deposit.md), [fork/many-create-revert](cases/amsterdam/fork/many-create-revert.md), [fork/many-reservoir](cases/amsterdam/fork/many-reservoir.md), [fork/many-sstore-clear](cases/amsterdam/fork/many-sstore-clear.md), [fork/many-sstore-new](cases/amsterdam/fork/many-sstore-new.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
+| [H21](decisions/H21.md) | amsterdam-signed | [authorization](cases/amsterdam-signed/authorization.md), [delegate-refill](cases/amsterdam-signed/delegate-refill.md), [delegate-spill](cases/amsterdam-signed/delegate-spill.md), [nested-create](cases/amsterdam-signed/nested-create.md), [selfdestruct](cases/amsterdam-signed/selfdestruct.md), [signed-reservoir](cases/amsterdam-signed/signed-reservoir.md), [value-call](cases/amsterdam-signed/value-call.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
 | [H23](decisions/H23.md) | probes-forks | [rewards-intersection](cases/probes-forks/rewards-intersection.md), [rewards-intersection-default](cases/probes-forks/rewards-intersection-default.md), [rewards-to](cases/probes-forks/rewards-to.md), [rewards-union](cases/probes-forks/rewards-union.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
 | [H26](decisions/H26.md) | fork-followup | [destroy-trace-55](cases/fork-followup/destroy-trace-55.md), [destroy-trace-56](cases/fork-followup/destroy-trace-56.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
 | [H27](decisions/H27.md) | forks | [filter-across-36](cases/forks/filter-across-36.md), [filter-across-56](cases/forks/filter-across-56.md), [filter-across-60](cases/forks/filter-across-60.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
 | [H28](decisions/H28.md) | fork-followup | [beacon-call-55](cases/fork-followup/beacon-call-55.md), [beacon-call-56](cases/fork-followup/beacon-call-56.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
 | [H28](decisions/H28.md) | probes-forks | [_control/beacon-root-55](cases/probes-forks/_control/beacon-root-55.md), [_control/beacon-timestamp-55](cases/probes-forks/_control/beacon-timestamp-55.md), [beacon-many-55](cases/probes-forks/beacon-many-55.md), [beacon-many-56](cases/probes-forks/beacon-many-56.md), [beacon-trace-55](cases/probes-forks/beacon-trace-55.md), [beacon-trace-56](cases/probes-forks/beacon-trace-56.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
+| [H29](decisions/H29.md) | activation | [active-cancun](cases/activation/active-cancun.md), [before-cancun](cases/activation/before-cancun.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
+| [H29](decisions/H29.md) | activation-osaka | [active-osaka](cases/activation-osaka/active-osaka.md), [before-osaka](cases/activation-osaka/before-osaka.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
+| [H29](decisions/H29.md) | amsterdam | [before/call-create-precheck](cases/amsterdam/before/call-create-precheck.md), [before/many-create-precheck](cases/amsterdam/before/many-create-precheck.md), [fork/call-create-precheck](cases/amsterdam/fork/call-create-precheck.md), [fork/many-create-precheck](cases/amsterdam/fork/many-create-precheck.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
 | [H29](decisions/H29.md) | probes-forks | [depth-limit](cases/probes-forks/depth-limit.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
 | [H32](decisions/H32.md) | pending | [trace/block](cases/pending/trace/block.md), [trace/replay](cases/pending/trace/replay.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
+| [H32](decisions/H32.md) | reinclude | [moving/restore](cases/reinclude/moving/restore.md), [moving/switch](cases/reinclude/moving/switch.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
 | [H32](decisions/H32.md) | reorg-safe | [after/call-hash-a](cases/reorg-safe/after/call-hash-a.md), [after/call-hash-a-object](cases/reorg-safe/after/call-hash-a-object.md), [after/call-hash-b](cases/reorg-safe/after/call-hash-b.md), [after/call-hash-b-canonical](cases/reorg-safe/after/call-hash-b-canonical.md), [after/many-hash-a](cases/reorg-safe/after/many-hash-a.md), [after/many-hash-a-object](cases/reorg-safe/after/many-hash-a-object.md), [after/many-hash-b](cases/reorg-safe/after/many-hash-b.md), [after/many-hash-b-canonical](cases/reorg-safe/after/many-hash-b-canonical.md), [before/call-hash-a](cases/reorg-safe/before/call-hash-a.md), [before/call-hash-a-canonical](cases/reorg-safe/before/call-hash-a-canonical.md), [before/many-hash-a](cases/reorg-safe/before/many-hash-a.md), [before/many-hash-a-canonical](cases/reorg-safe/before/many-hash-a-canonical.md), [restored/call-hash-a](cases/reorg-safe/restored/call-hash-a.md), [restored/call-hash-a-canonical](cases/reorg-safe/restored/call-hash-a-canonical.md), [restored/call-hash-b](cases/reorg-safe/restored/call-hash-b.md), [restored/call-hash-b-object](cases/reorg-safe/restored/call-hash-b-object.md), [restored/many-hash-a](cases/reorg-safe/restored/many-hash-a.md), [restored/many-hash-a-canonical](cases/reorg-safe/restored/many-hash-a-canonical.md), [restored/many-hash-b](cases/reorg-safe/restored/many-hash-b.md), [restored/many-hash-b-object](cases/reorg-safe/restored/many-hash-b-object.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
 | [H33](decisions/H33.md) | reorg-safe | [after/filter-hash-a](cases/reorg-safe/after/filter-hash-a.md), [after/filter-hash-b](cases/reorg-safe/after/filter-hash-b.md), [before/filter-hash-a](cases/reorg-safe/before/filter-hash-a.md), [before/filter-hash-b](cases/reorg-safe/before/filter-hash-b.md), [restored/filter-hash-a](cases/reorg-safe/restored/filter-hash-a.md), [restored/filter-hash-b](cases/reorg-safe/restored/filter-hash-b.md) | Anvil 1.10.2-nightly · ebcdcce9, Anvil 1.10.1 · 7c15a1dd |
 
@@ -143,6 +151,7 @@ A decision declares the cases that are its evidence. A build that never ran one 
 
 | Build | Scenario | Run evidence |
 | --- | --- | --- |
+| Nimbus · 0.4.5 · e2f4acfe | reinclude | [reinclude](../evidence/2026-12-11/supplement/reinclude/summary.json) |
 | Nimbus · 0.4.5 · e2f4acfe | reorg-safe | [reorg-safe](../evidence/2026-12-10/eval/reorg-safe/summary.json) |
 
 ## Result-shape checks
@@ -177,6 +186,7 @@ These cases returned results that differ from the draft schema. The case pages r
 | [a/many-storage-write-revert-read](cases/a/many-storage-write-revert-read.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
 | [a/transaction-tree](cases/a/transaction-tree.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
 | [a/vm-only-nonempty-output](cases/a/vm-only-nonempty-output.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [activation/before-push0](cases/activation/before-push0.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
 | [amsterdam/before/call-create-deposit](cases/amsterdam/before/call-create-deposit.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
 | [amsterdam/before/call-create-revert](cases/amsterdam/before/call-create-revert.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
 | [amsterdam/before/call-sstore-clear](cases/amsterdam/before/call-sstore-clear.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
@@ -196,6 +206,12 @@ These cases returned results that differ from the draft schema. The case pages r
 | [amsterdam/fork/many-sstore-clear](cases/amsterdam/fork/many-sstore-clear.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
 | [amsterdam/fork/many-sstore-new](cases/amsterdam/fork/many-sstore-new.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
 | [amsterdam/fork/transaction-call](cases/amsterdam/fork/transaction-call.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [amsterdam-signed/delegate-refill](cases/amsterdam-signed/delegate-refill.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [amsterdam-signed/delegate-spill](cases/amsterdam-signed/delegate-spill.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [amsterdam-signed/nested-create](cases/amsterdam-signed/nested-create.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [amsterdam-signed/selfdestruct](cases/amsterdam-signed/selfdestruct.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [amsterdam-signed/signed-reservoir](cases/amsterdam-signed/signed-reservoir.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [amsterdam-signed/value-call](cases/amsterdam-signed/value-call.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
 | [callmany-isolation/write-revert-read/many-storage-write-revert-read](cases/callmany-isolation/write-revert-read/many-storage-write-revert-read.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
 | [coverage/model-empty-runtime](cases/coverage/model-empty-runtime.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
 | [coverage/model-environment](cases/coverage/model-environment.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
@@ -690,6 +706,38 @@ These cases returned results that differ from the draft schema. The case pages r
 | [repeat/call-siblings-revert-ok](cases/repeat/call-siblings-revert-ok.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
 | [repeat/constructor](cases/repeat/constructor.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
 | [repeat/many-storage-write-revert-read](cases/repeat/many-storage-write-revert-read.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [rpc-limits/response-large](cases/rpc-limits/response-large.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [rpc-limits/response-small](cases/rpc-limits/response-small.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [transition/builtin-halt](cases/transition/builtin-halt.md) | Besu 26.12-develop · af034515 |
+| [transition/delegate-marker](cases/transition/delegate-marker.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [transition/delegate-one-hop](cases/transition/delegate-one-hop.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [transition/filter-credit](cases/transition/filter-credit.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [transition/nested-call](cases/transition/nested-call.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [transition/nested-delegatecall](cases/transition/nested-delegatecall.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [transition/static-write](cases/transition/static-write.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [vm-edges/call-window-0](cases/vm-edges/call-window-0.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [vm-edges/call-window-0-mstore8](cases/vm-edges/call-window-0-mstore8.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [vm-edges/call-window-1](cases/vm-edges/call-window-1.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [vm-edges/call-window-1-mstore8](cases/vm-edges/call-window-1-mstore8.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [vm-edges/call-window-4](cases/vm-edges/call-window-4.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [vm-edges/call-window-4-mstore8](cases/vm-edges/call-window-4-mstore8.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [vm-edges/delegatecall-window-0](cases/vm-edges/delegatecall-window-0.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [vm-edges/delegatecall-window-0-mstore8](cases/vm-edges/delegatecall-window-0-mstore8.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [vm-edges/delegatecall-window-1](cases/vm-edges/delegatecall-window-1.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [vm-edges/delegatecall-window-1-mstore8](cases/vm-edges/delegatecall-window-1-mstore8.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [vm-edges/delegatecall-window-4](cases/vm-edges/delegatecall-window-4.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [vm-edges/delegatecall-window-4-mstore8](cases/vm-edges/delegatecall-window-4-mstore8.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [vm-edges/empty-account](cases/vm-edges/empty-account.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [vm-edges/funded-eoa](cases/vm-edges/funded-eoa.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [vm-edges/repeat-invalid](cases/vm-edges/repeat-invalid.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [vm-edges/repeat-underflow](cases/vm-edges/repeat-underflow.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [vm-edges/root-bls](cases/vm-edges/root-bls.md) | Besu 26.12-develop · af034515 |
+| [vm-edges/root-bn254](cases/vm-edges/root-bn254.md) | Besu 26.12-develop · af034515 |
+| [vm-edges/zero-calldatacopy](cases/vm-edges/zero-calldatacopy.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [vm-edges/zero-codecopy](cases/vm-edges/zero-codecopy.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [vm-edges/zero-extcodecopy](cases/vm-edges/zero-extcodecopy.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [vm-edges/zero-mcopy](cases/vm-edges/zero-mcopy.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| [vm-edges/zero-returndatacopy](cases/vm-edges/zero-returndatacopy.md) | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
 
 ## Runs
 
@@ -698,7 +746,7 @@ Capture completeness records whether requests finished, not whether their result
 | Run | Corpus | Capture complete |
 | --- | --- | --- |
 | [initial](../evidence/2026-12-10/eval/initial/manifest.json) | initial | ✅ Yes |
-| [a](../evidence/2026-12-10/eval/a/manifest.json) | a | ⚠️ No |
+| [a](../evidence/2026-12-11/recapture/a/manifest.json) | a | ⚠️ No |
 | [repeat](../evidence/2026-12-10/eval/repeat/manifest.json) | repeat | ✅ Yes |
 | [forks](../evidence/2026-12-10/eval/forks/manifest.json) | forks | ✅ Yes |
 | [fork-followup](../evidence/2026-12-10/eval/fork-followup/manifest.json) | fork-followup | ✅ Yes |
@@ -718,3 +766,11 @@ Capture completeness records whether requests finished, not whether their result
 | [reorg-safe](../evidence/2026-12-10/eval/reorg-safe/manifest.json) | reorg-safe | ⚠️ No |
 | [pruned](../evidence/2026-12-10/eval/pruned/manifest.json) | pruned | ✅ Yes |
 | [amsterdam](../evidence/2026-12-10/eval/amsterdam/manifest.json) | amsterdam | ✅ Yes |
+| [vm-edges](../evidence/2026-12-11/supplement/vm-edges/manifest.json) | vm-edges | ✅ Yes |
+| [rpc-limits](../evidence/2026-12-11/supplement/rpc-limits/manifest.json) | rpc-limits | ✅ Yes |
+| [pruned-long](../evidence/2026-12-11/supplement/pruned-long/manifest.json) | pruned-long | ✅ Yes |
+| [reinclude](../evidence/2026-12-11/supplement/reinclude/manifest.json) | reinclude | ⚠️ No |
+| [amsterdam-signed](../evidence/2026-12-11/supplement/amsterdam-signed/manifest.json) | amsterdam-signed | ✅ Yes |
+| [transition](../evidence/2026-12-11/supplement/transition/manifest.json) | transition | ✅ Yes |
+| [activation](../evidence/2026-12-11/supplement/activation/manifest.json) | activation | ✅ Yes |
+| [activation-osaka](../evidence/2026-12-11/supplement/activation-osaka/manifest.json) | activation-osaka | ✅ Yes |

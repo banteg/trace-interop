@@ -2,7 +2,7 @@
 
 `trace_call` · amsterdam · [All reports](../../../README.md)
 
-**What this checks:** Unrequested vmTrace is null. Unrequested stateDiff is null. Output remains a byte string under every trace selection. Every creation names its creationMethod; a successful one uses address, code and gasUsed. From Amsterdam a CREATE that fails its balance precheck opens no frame: the trace is the root alone.
+**What this checks:** Unrequested vmTrace is null. Unrequested stateDiff is null. Output remains a byte string under every trace selection. Every creation names its creationMethod; a successful one uses address, code and gasUsed. The failed precheck creates no child and does not fail its parent after activation. From Amsterdam a CREATE that fails its balance precheck opens no frame: the trace is the root alone.
 
 | Build | Returned | Compared with draft | Evidence |
 | --- | --- | --- | --- |
@@ -39,10 +39,12 @@
 
 **Besu · 26.12-develop · af034515** (`besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25`)
 
+- [H29](../../../decisions/H29.md): The failed precheck creates no child and does not fail its parent after activation. record 0: expected {'error': None, 'subtraces': 0, 'traceAddress': [], 'type': 'create'}, got {'action': {'creationMethod': 'create', 'from': '0x0000000000000000000000000000000000000000', 'gas': '0xc16f2', 'init': '0x600060006001f000', 'value': '0x0'}, 'result': {'address': '0xbd770416a3345f91e4b34576cb804a576fa48eb1', 'code': '0x', 'gasUsed': '0x2ee9'}, 'subtraces': 1, 'traceAddress': [], 'type': 'create'}
 - [H09](../../../decisions/H09.md): From Amsterdam a CREATE that fails its balance precheck opens no frame: the trace is the root alone. record 0: expected {'subtraces': 0, 'traceAddress': [], 'type': 'create'}, got {'action': {'creationMethod': 'create', 'from': '0x0000000000000000000000000000000000000000', 'gas': '0xc16f2', 'init': '0x600060006001f000', 'value': '0x0'}, 'result': {'address': '0xbd770416a3345f91e4b34576cb804a576fa48eb1', 'code': '0x', 'gasUsed': '0x2ee9'}, 'subtraces': 1, 'traceAddress': [], 'type': 'create'}
 
 **Besu · 26.11.3 · 88978bb4** (`besu/v26.11.3/linux-x86_64/openjdk-java-25`)
 
+- [H29](../../../decisions/H29.md): The failed precheck creates no child and does not fail its parent after activation. record 0: expected {'error': None, 'subtraces': 0, 'traceAddress': [], 'type': 'create'}, got {'action': {'creationMethod': 'create', 'from': '0x0000000000000000000000000000000000000000', 'gas': '0xc16f2', 'init': '0x600060006001f000', 'value': '0x0'}, 'result': {'address': '0xbd770416a3345f91e4b34576cb804a576fa48eb1', 'code': '0x', 'gasUsed': '0x0'}, 'subtraces': 1, 'traceAddress': [], 'type': 'create'}
 - [H09](../../../decisions/H09.md): From Amsterdam a CREATE that fails its balance precheck opens no frame: the trace is the root alone. record 0: expected {'subtraces': 0, 'traceAddress': [], 'type': 'create'}, got {'action': {'creationMethod': 'create', 'from': '0x0000000000000000000000000000000000000000', 'gas': '0xc16f2', 'init': '0x600060006001f000', 'value': '0x0'}, 'result': {'address': '0xbd770416a3345f91e4b34576cb804a576fa48eb1', 'code': '0x', 'gasUsed': '0x0'}, 'subtraces': 1, 'traceAddress': [], 'type': 'create'}
 
 </details>

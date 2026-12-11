@@ -35,7 +35,8 @@ Join the [trace working group on Telegram](https://t.me/+2jfwc-YvwkliMzIy) to di
 
 - [Reproduce and review](docs/usage.md): builds, frozen chains, captures, report generation and evidence storage.
 - [Reviewing a proposed rule](docs/review.md): how to separate API decisions from execution defects and record a disagreement.
-- [Coverage backlog](docs/coverage-backlog.md): rules of the draft that have no case yet, and what each needs.
+- [Boundary checks](evidence/2026-12-11/supplement/README.md) cover signed Amsterdam gas, VM effects, re-inclusion, pruning, withdrawals, fork activation and RPC limits.
+- [Coverage backlog](docs/coverage-backlog.md) lists remaining gaps, excluded runs and what would settle each one.
 
 ## How it works
 

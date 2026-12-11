@@ -1,0 +1,125 @@
+{
+  "complete": false,
+  "eligible": {
+    "besu_development": true,
+    "besu_release": true,
+    "erigon_development": true,
+    "erigon_release": true,
+    "go-ethereum_trace": true,
+    "nethermind_development": true,
+    "nethermind_release": true,
+    "nimbus-el_development": false,
+    "reth_development": true,
+    "reth_release": true
+  },
+  "exchange_count": 210,
+  "launches": [
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db status:VALID validationError:<nil>]]\ninterop Engine engine_newPayloadV4: reply=map[latestValidHash:0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf status:VALID validationError:<nil>] error=<nil>\ninterop forkchoice accepted: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\ninterop Engine engine_newPayloadV4: reply=map[latestValidHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db status:VALID validationError:<nil>] error=<nil>\ninterop forkchoice accepted: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\n",
+      "name": "client launch (besu_development)",
+      "pass": true
+    },
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db status:VALID validationError:<nil>]]\ninterop Engine engine_newPayloadV4: reply=map[latestValidHash:0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf status:VALID validationError:<nil>] error=<nil>\ninterop forkchoice accepted: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\ninterop Engine engine_newPayloadV4: reply=map[latestValidHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db status:VALID validationError:<nil>] error=<nil>\ninterop forkchoice accepted: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\n",
+      "name": "client launch (nethermind_development)",
+      "pass": true
+    },
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db status:VALID validationError:<nil>]]\ninterop Engine engine_newPayloadV4: reply=map[latestValidHash:0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf status:VALID validationError:<nil>] error=<nil>\ninterop forkchoice accepted: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\ninterop Engine engine_newPayloadV4: reply=map[latestValidHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db status:VALID validationError:<nil>] error=<nil>\ninterop forkchoice accepted: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\n",
+      "name": "client launch (nethermind_release)",
+      "pass": true
+    },
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db status:VALID validationError:<nil>]]\ninterop Engine engine_newPayloadV4: reply=map[latestValidHash:0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf status:VALID validationError:<nil>] error=<nil>\ninterop forkchoice accepted: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\ninterop Engine engine_newPayloadV4: reply=map[latestValidHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db status:VALID validationError:<nil>] error=<nil>\ninterop forkchoice accepted: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\ncanonical RPC head did not become 0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db (last observed 0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf)\n",
+      "name": "client launch (nimbus-el_development)",
+      "pass": false
+    },
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db status:VALID validationError:<nil>]]\ninterop Engine engine_newPayloadV4: reply=map[latestValidHash:0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf status:VALID validationError:<nil>] error=<nil>\ninterop forkchoice accepted: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\ninterop Engine engine_newPayloadV4: reply=map[latestValidHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db status:VALID validationError:<nil>] error=<nil>\ninterop forkchoice accepted: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\n",
+      "name": "client launch (reth_development)",
+      "pass": true
+    },
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db status:VALID validationError:<nil>]]\ninterop Engine engine_newPayloadV4: reply=map[latestValidHash:0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf status:VALID validationError:<nil>] error=<nil>\ninterop forkchoice accepted: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\ninterop Engine engine_newPayloadV4: reply=map[latestValidHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db status:VALID validationError:<nil>] error=<nil>\ninterop forkchoice accepted: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\n",
+      "name": "client launch (reth_release)",
+      "pass": true
+    },
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db status:VALID validationError:<nil>]]\ninterop Engine engine_newPayloadV4: reply=map[latestValidHash:0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf status:VALID validationError:<nil>] error=<nil>\ninterop forkchoice accepted: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\ninterop Engine engine_newPayloadV4: reply=map[latestValidHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db status:VALID validationError:<nil>] error=<nil>\ninterop forkchoice accepted: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\n",
+      "name": "client launch (besu_release)",
+      "pass": true
+    },
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db status:VALID validationError:<nil>]]\ninterop Engine engine_newPayloadV4: reply=map[latestValidHash:0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf status:VALID validationError:<nil>] error=<nil>\ninterop forkchoice accepted: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\ninterop Engine engine_newPayloadV4: reply=map[latestValidHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db status:VALID validationError:<nil>] error=<nil>\ninterop forkchoice accepted: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\n",
+      "name": "client launch (erigon_development)",
+      "pass": true
+    },
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db status:VALID validationError:<nil>]]\ninterop Engine engine_newPayloadV4: reply=map[latestValidHash:0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf status:VALID validationError:<nil>] error=<nil>\ninterop forkchoice accepted: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\ninterop Engine engine_newPayloadV4: reply=map[latestValidHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db status:VALID validationError:<nil>] error=<nil>\ninterop forkchoice accepted: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\n",
+      "name": "client launch (erigon_release)",
+      "pass": true
+    },
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db status:VALID validationError:<nil>]]\ninterop Engine engine_newPayloadV4: reply=map[latestValidHash:0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf status:VALID validationError:<nil>] error=<nil>\ninterop forkchoice accepted: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\ninterop Engine engine_newPayloadV4: reply=map[latestValidHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db status:VALID validationError:<nil>] error=<nil>\ninterop forkchoice accepted: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\n",
+      "name": "client launch (go-ethereum_trace)",
+      "pass": true
+    }
+  ],
+  "missing": [],
+  "note": "Hive placeholder failure counts are not conformance scores.",
+  "scenario": {
+    "besu_development": {
+      "detail": "canonical switch and restoration verified",
+      "verified": true
+    },
+    "besu_release": {
+      "detail": "canonical switch and restoration verified",
+      "verified": true
+    },
+    "erigon_development": {
+      "detail": "canonical switch and restoration verified",
+      "verified": true
+    },
+    "erigon_release": {
+      "detail": "canonical switch and restoration verified",
+      "verified": true
+    },
+    "go-ethereum_trace": {
+      "detail": "canonical switch and restoration verified",
+      "verified": true
+    },
+    "nethermind_development": {
+      "detail": "canonical switch and restoration verified",
+      "verified": true
+    },
+    "nethermind_release": {
+      "detail": "canonical switch and restoration verified",
+      "verified": true
+    },
+    "nimbus-el_development": {
+      "detail": "Scenario setup stopped: canonical RPC head did not become 0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db (last observed 0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf)",
+      "verified": false
+    },
+    "reth_development": {
+      "detail": "canonical switch and restoration verified",
+      "verified": true
+    },
+    "reth_release": {
+      "detail": "canonical switch and restoration verified",
+      "verified": true
+    }
+  },
+  "transport_errors": [],
+  "versions": {
+    "besu_development": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25",
+    "besu_release": "besu/v26.11.3/linux-x86_64/openjdk-java-25",
+    "erigon_development": "3.10.0-dev-6eb5bc7c",
+    "erigon_release": "3.8.3-0c8ba465",
+    "go-ethereum_trace": "Geth/v1.17.12-unstable-a136837b-2026-12-10/linux-amd64/go1.26.1",
+    "nethermind_development": "2.4.0-preview+167b641f",
+    "nethermind_release": "2.3.0+8b187c8c",
+    "nimbus-el_development": "Nimbus/v0.4.5-e2f4acfe/linux-amd64/Nim-2.2.14",
+    "reth_development": "Reth Version: 2.12.1+94cda3c9",
+    "reth_release": "Reth Version: 2.12.1+749867fe"
+  }
+}

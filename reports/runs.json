@@ -23,8 +23,8 @@
   {
     "complete": false,
     "corpus": "a",
-    "digest": "f34548fc3e5c43007504f439f15659d396b5826615fcb4a510afb13c35e29d3d",
-    "manifest": "../evidence/2026-12-10/eval/a/manifest.json",
+    "digest": "cabf3310d7fe27a2a6f498d2035b05ba5dab8cde07e677e34828291a11b779d8",
+    "manifest": "../evidence/2026-12-11/recapture/a/manifest.json",
     "name": "a",
     "versions": {
       "anvil_development": "anvil Version: 1.10.2-nightly+ebcdcce9",
@@ -411,6 +411,163 @@
     "digest": "68d7bf2525a20bc39b4a74798f58466d1f8924905fa27bd7d09de970ced857af",
     "manifest": "../evidence/2026-12-10/eval/amsterdam/manifest.json",
     "name": "amsterdam",
+    "versions": {
+      "besu_development": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25",
+      "besu_release": "besu/v26.11.3/linux-x86_64/openjdk-java-25",
+      "erigon_development": "3.10.0-dev-6eb5bc7c",
+      "erigon_release": "3.8.3-0c8ba465",
+      "go-ethereum_trace": "Geth/v1.17.12-unstable-a136837b-2026-12-10/linux-amd64/go1.26.1",
+      "nethermind_development": "2.4.0-preview+167b641f",
+      "nethermind_release": "2.3.0+8b187c8c",
+      "nimbus-el_development": "Nimbus/v0.4.5-e2f4acfe/linux-amd64/Nim-2.2.14",
+      "reth_development": "Reth Version: 2.12.1+94cda3c9",
+      "reth_release": "Reth Version: 2.12.1+749867fe"
+    }
+  },
+  {
+    "complete": true,
+    "corpus": "vm-edges",
+    "digest": "12826c344dd39c6dfa38b18fc2777cd7b327412abddc32c2304d90a5aa049abc",
+    "manifest": "../evidence/2026-12-11/supplement/vm-edges/manifest.json",
+    "name": "vm-edges",
+    "versions": {
+      "anvil_development": "anvil Version: 1.10.2-nightly+ebcdcce9",
+      "anvil_release": "anvil Version: 1.10.1+7c15a1dd",
+      "besu_development": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25",
+      "besu_release": "besu/v26.11.3/linux-x86_64/openjdk-java-25",
+      "erigon_development": "3.10.0-dev-6eb5bc7c",
+      "erigon_release": "3.8.3-0c8ba465",
+      "go-ethereum_trace": "Geth/v1.17.12-unstable-a136837b-2026-12-10/linux-amd64/go1.26.1",
+      "nethermind_development": "2.4.0-preview+167b641f",
+      "nethermind_release": "2.3.0+8b187c8c",
+      "nimbus-el_development": "Nimbus/v0.4.5-e2f4acfe/linux-amd64/Nim-2.2.14",
+      "reth_development": "Reth Version: 2.12.1+94cda3c9",
+      "reth_release": "Reth Version: 2.12.1+749867fe"
+    }
+  },
+  {
+    "complete": true,
+    "corpus": "rpc-limits",
+    "digest": "529c355db064208d09b6d81e131dd80c209a01bc166a4411d3a78fd6e7c6ab16",
+    "manifest": "../evidence/2026-12-11/supplement/rpc-limits/manifest.json",
+    "name": "rpc-limits",
+    "versions": {
+      "anvil_development": "anvil Version: 1.10.2-nightly+ebcdcce9",
+      "anvil_release": "anvil Version: 1.10.1+7c15a1dd",
+      "besu_development": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25",
+      "besu_release": "besu/v26.11.3/linux-x86_64/openjdk-java-25",
+      "erigon_development": "3.10.0-dev-6eb5bc7c",
+      "erigon_release": "3.8.3-0c8ba465",
+      "go-ethereum_trace": "Geth/v1.17.12-unstable-a136837b-2026-12-10/linux-amd64/go1.26.1",
+      "nethermind_development": "2.4.0-preview+167b641f",
+      "nethermind_release": "2.3.0+8b187c8c",
+      "nimbus-el_development": "Nimbus/v0.4.5-e2f4acfe/linux-amd64/Nim-2.2.14",
+      "reth_development": "Reth Version: 2.12.1+94cda3c9",
+      "reth_release": "Reth Version: 2.12.1+749867fe"
+    }
+  },
+  {
+    "complete": true,
+    "corpus": "pruned-long",
+    "digest": "a6489379a17e13adeef15ac89084a9a893b03517732d4bbd493155ed458bba9e",
+    "manifest": "../evidence/2026-12-11/supplement/pruned-long/manifest.json",
+    "name": "pruned-long",
+    "versions": {
+      "besu_development": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25",
+      "besu_release": "besu/v26.11.3/linux-x86_64/openjdk-java-25",
+      "erigon_development": "3.10.0-dev-6eb5bc7c",
+      "erigon_release": "3.8.3-0c8ba465",
+      "go-ethereum_trace": "Geth/v1.17.12-unstable-a136837b-2026-12-10/linux-amd64/go1.26.1",
+      "nethermind_development": "2.4.0-preview+167b641f",
+      "nethermind_release": "2.3.0+8b187c8c",
+      "reth_development": "Reth Version: 2.12.1+94cda3c9",
+      "reth_release": "Reth Version: 2.12.1+749867fe"
+    }
+  },
+  {
+    "complete": false,
+    "corpus": "reinclude",
+    "digest": "d3e86474413aaaba8141d9c068a167bb1ad14bf538209dd2a7b7b17b853a20e9",
+    "manifest": "../evidence/2026-12-11/supplement/reinclude/manifest.json",
+    "name": "reinclude",
+    "versions": {
+      "besu_development": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25",
+      "besu_release": "besu/v26.11.3/linux-x86_64/openjdk-java-25",
+      "erigon_development": "3.10.0-dev-6eb5bc7c",
+      "erigon_release": "3.8.3-0c8ba465",
+      "go-ethereum_trace": "Geth/v1.17.12-unstable-a136837b-2026-12-10/linux-amd64/go1.26.1",
+      "nethermind_development": "2.4.0-preview+167b641f",
+      "nethermind_release": "2.3.0+8b187c8c",
+      "nimbus-el_development": "Nimbus/v0.4.5-e2f4acfe/linux-amd64/Nim-2.2.14",
+      "reth_development": "Reth Version: 2.12.1+94cda3c9",
+      "reth_release": "Reth Version: 2.12.1+749867fe"
+    }
+  },
+  {
+    "complete": true,
+    "corpus": "amsterdam-signed",
+    "digest": "58363377efcaa7f90f21c6b52d9880e92eddfba271bdda8ece868f4a565c18c0",
+    "manifest": "../evidence/2026-12-11/supplement/amsterdam-signed/manifest.json",
+    "name": "amsterdam-signed",
+    "versions": {
+      "besu_development": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25",
+      "besu_release": "besu/v26.11.3/linux-x86_64/openjdk-java-25",
+      "erigon_development": "3.10.0-dev-6eb5bc7c",
+      "erigon_release": "3.8.3-0c8ba465",
+      "go-ethereum_trace": "Geth/v1.17.12-unstable-a136837b-2026-12-10/linux-amd64/go1.26.1",
+      "nethermind_development": "2.4.0-preview+167b641f",
+      "nethermind_release": "2.3.0+8b187c8c",
+      "nimbus-el_development": "Nimbus/v0.4.5-e2f4acfe/linux-amd64/Nim-2.2.14",
+      "reth_development": "Reth Version: 2.12.1+94cda3c9",
+      "reth_release": "Reth Version: 2.12.1+749867fe"
+    }
+  },
+  {
+    "complete": true,
+    "corpus": "transition",
+    "digest": "603a0dd060428184815789a6d7ac5712a6963248181d3d19d634ff4e2c51a85d",
+    "manifest": "../evidence/2026-12-11/supplement/transition/manifest.json",
+    "name": "transition",
+    "versions": {
+      "anvil_development": "anvil Version: 1.10.2-nightly+ebcdcce9",
+      "anvil_release": "anvil Version: 1.10.1+7c15a1dd",
+      "besu_development": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25",
+      "besu_release": "besu/v26.11.3/linux-x86_64/openjdk-java-25",
+      "erigon_development": "3.10.0-dev-6eb5bc7c",
+      "erigon_release": "3.8.3-0c8ba465",
+      "go-ethereum_trace": "Geth/v1.17.12-unstable-a136837b-2026-12-10/linux-amd64/go1.26.1",
+      "nethermind_development": "2.4.0-preview+167b641f",
+      "nethermind_release": "2.3.0+8b187c8c",
+      "nimbus-el_development": "Nimbus/v0.4.5-e2f4acfe/linux-amd64/Nim-2.2.14",
+      "reth_development": "Reth Version: 2.12.1+94cda3c9",
+      "reth_release": "Reth Version: 2.12.1+749867fe"
+    }
+  },
+  {
+    "complete": true,
+    "corpus": "activation",
+    "digest": "500cc5fa4e60ff504472601c761c67655051cbd814122542c5ec12e8058244c7",
+    "manifest": "../evidence/2026-12-11/supplement/activation/manifest.json",
+    "name": "activation",
+    "versions": {
+      "besu_development": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25",
+      "besu_release": "besu/v26.11.3/linux-x86_64/openjdk-java-25",
+      "erigon_development": "3.10.0-dev-6eb5bc7c",
+      "erigon_release": "3.8.3-0c8ba465",
+      "go-ethereum_trace": "Geth/v1.17.12-unstable-a136837b-2026-12-10/linux-amd64/go1.26.1",
+      "nethermind_development": "2.4.0-preview+167b641f",
+      "nethermind_release": "2.3.0+8b187c8c",
+      "nimbus-el_development": "Nimbus/v0.4.5-e2f4acfe/linux-amd64/Nim-2.2.14",
+      "reth_development": "Reth Version: 2.12.1+94cda3c9",
+      "reth_release": "Reth Version: 2.12.1+749867fe"
+    }
+  },
+  {
+    "complete": true,
+    "corpus": "activation-osaka",
+    "digest": "201f393ea9333cd0fe73fa5aee160d2b26354c6e073bf14f33653b0dc9516003",
+    "manifest": "../evidence/2026-12-11/supplement/activation-osaka/manifest.json",
+    "name": "activation-osaka",
     "versions": {
       "besu_development": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25",
       "besu_release": "besu/v26.11.3/linux-x86_64/openjdk-java-25",

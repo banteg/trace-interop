@@ -232,6 +232,8 @@ def assess_compatibility(case, observation, peers):
             if not eth and isinstance(result, dict):
                 roots = [f for f in result.get('trace', []) if isinstance(f, dict)
                          and f.get('traceAddress') == []] if isinstance(result.get('trace'), list) else []
+                if len(roots) > 1:
+                    return None, 'multiple root frames for one call'
                 if len(roots) == 1 and roots[0].get('error'):
                     # This is a failed EVM execution, not a validation rejection.
                     # Empty output bytes alone cannot establish successful execution.
@@ -256,12 +258,14 @@ def assess_compatibility(case, observation, peers):
         return None, status
     left, left_error = outcome(peers.get(reference, {}), eth=True)
     right, right_error = outcome(observation)
-    if left and left[0] == 'halt' and right and right[0] == 'output':
+    if left and left[0] == 'halt' and right == ('output', '0x'):
         result = mapping(observation.get('response')).get('result')
         roots = [f for f in result.get('trace', []) if isinstance(f, dict)
                  and f.get('traceAddress') == []] if isinstance(result, dict) and isinstance(result.get('trace'), list) else []
         if not roots:
-            right, right_error = None, 'No root trace was returned to distinguish an execution halt from empty output'
+            requested = 'trace' in case['request']['params'][1]
+            reason = 'The requested root is missing' if requested else 'This selection omits the root'
+            right, right_error = None, reason + '. Empty bytes alone cannot distinguish a halt from an empty return'
     def describe(value, error):
         if value is None or value[1] is None:
             return error

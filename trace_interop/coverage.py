@@ -182,7 +182,10 @@ def properties(case, observation, peers, checks, expected):
                         depends=page_dependencies(method, params, baseline))
             elif name in ['filter-transfer','withdrawal-filter-51','withdrawal-filter-52','withdrawal-filter-53'] or any(t in name for t in ['page','filter-zero']):
                 explain('H03', 'blocked', 'The per-block reference lacks an independent transaction inventory.')
-    if 'H05' in declared and not covered('H05') and status == 'result':
+    # A well-formed synthetic reward can still be forbidden on the selected block.
+    # Checking its metadata does not discharge the independent PoS requirement.
+    if 'H05' in declared and status == 'result' and not any(
+            c['topic'] == 'H05' and not c.get('metadata') for c in checks):
         verdict, detail = (pos_check(result, pos_selection(method, params, context)) if method in ['trace_block', 'trace_filter']
                            else ('unassessed', 'Only block and filter records are checked for synthetic rewards.'))
         checks.append({'topic': 'H05', 'status': verdict, 'detail': detail,

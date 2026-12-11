@@ -557,7 +557,7 @@ def assess(case, observation, peers, topics):
                         'The replay/raw root VM is an object with the frozen initcode or resolved one-hop execution code, 0x when no code runs.',
                         f'Expected source {code[:100]}.')
                 # Omitted gas takes the client's default (H15): post-step gas has no independent start.
-                if 'H20' in topics and code not in ['0x',''] and tx['gas'] is not None:
+                if 'H20' in topics and not case.get('state_gas') and code not in ['0x',''] and tx['gas'] is not None:
                     env=root_environment(tx,block,context,method)
                     try:
                         gas=tx['gas']-intrinsic(tx['data'],tx['to'] is None)-tx.get('intrinsic_extra',0)

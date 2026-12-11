@@ -39,7 +39,7 @@ from .rules import (
     unavailable_state,
     violation,
 )
-from .vm_model import UnsupportedProgram, execute, store_words, words
+from .vm_model import UnsupportedProgram, execute, store_words, words, same as exact
 
 
 def mapping(value):
@@ -99,14 +99,17 @@ def step_difference(ops, expected, path=''):
     """The first vmTrace step whose execution cost, signed state cost or balances after the step differ,
     in the frame or in a child frame a step entered (`sub`, compared the same way).
     An omitted state member reads as zero; `omission_difference` owns whether it is omitted."""
-    if [mapping(o).get('pc') for o in ops] != [e['pc'] for e in expected]:
+    if not exact([mapping(o).get('pc') for o in ops], [e['pc'] for e in expected]):
         return f'{path}expected steps at pc {[e["pc"] for e in expected]}, got {[mapping(o).get("pc") for o in ops]}'
     for op, want in zip(ops, expected):
         ex = mapping(op.get('ex'))
         got = {'cost': op.get('cost'), 'stateGasCost': op.get('stateGasCost', 0), 'used': ex.get('used'), 'stateUsed': ex.get('stateUsed', 0)}
-        if got != {k: want[k] for k in got}:
+        if not exact(got, {k: want[k] for k in got}):
             return f'{path}pc {want["pc"]} {want["op"]}: expected {({k: want[k] for k in got})}, got {got}'
         if 'sub' in want:
+            if 'subCode' in want and (mapping(op.get('sub')).get('code') != want['subCode']
+                                      or not isinstance(mapping(op.get('sub')).get('ops'), list)):
+                return f'{path}pc {want["pc"]} {want["op"]}: missing child VM or different child code'
             inner = step_difference(sequence(mapping(op.get('sub')).get('ops')), want['sub'], f'{path}pc {want["pc"]} {want["op"]} sub, ')
             if inner:
                 return inner
@@ -291,6 +294,92 @@ def block_hash_check(probe, case, status, response, result, reference):
     return verdict(False, f'Partial: {described(result)}, where {has}; they first differ at record {index}.', role)
 
 
+def limit_checks(case, probe, status, response):
+    """An enforced limit, the returned bytes and VM completeness are independent properties."""
+    limits = case.get('context', {}).get('_limits', {})
+    error = mapping(response.get('error'))
+    message = str(error.get('message', '')).lower()
+    result = mapping(response.get('result'))
+
+    def check(ok, detail, **tags):
+        return dict(topic=probe['topic'], status='matches' if ok else 'change_needed',
+                    requirement=probe['requirement'], detail=detail, **tags)
+
+    if probe['kind'] == 'signed-cap':
+        cap = limits.get('gas')
+        if cap is not None and probe['gas'] > cap:
+            reached = error.get('code') == -38026 or 'gas' in message and any(k in message for k in ('limit', 'cap', 'exceed', 'too high'))
+            yield check(rejection(status, response) and reached,
+                        f'Signed gas {probe["gas"]} exceeds cap {cap}. Observed {status} {str(error)[:160]}', role='rejection')
+        else:
+            output = result.get('output')
+            yield check(status == 'result' and output == probe['expected'],
+                        f'Expected GAS word {probe["expected"]} with signed gas {probe["gas"]}, got {output}.')
+        return
+
+    bound = limits.get('response_mib')
+    over = bound is not None and 2*probe['size'] > bound*1024*1024
+    if status == 'rpc_error':
+        reached = any(k in message for k in ('too large', 'size', 'too big', 'response limit'))
+        yield check('late_failure' in case and rejection(status, response) and reached,
+                    f'Observed {str(error)[:180]}', role='rejection')
+        return
+    vm = mapping(result.get('vmTrace'))
+    ops = sequence(vm.get('ops'))
+    length = len(bytes.fromhex(probe['code'][2:]))
+    copies = [mapping(mapping(op).get('ex')).get('mem') for op in ops if mapping(op).get('pc') == length-2]
+    complete = exact(copies, [{'off': 0, 'data': '0x'+'00'*probe['size']}])
+    yield check(status == 'result' and complete and not over,
+                f'Expected {probe["size"]} copied bytes. Full delta: {complete}. Above configured limit: {over}.')
+    pcs = [mapping(op).get('pc') for op in ops]
+    ok = vm.get('code') == probe['code'] and exact(pcs, [0, length-6, length-4, length-2, length-1])
+    yield dict(topic='H20', status='matches' if ok else 'change_needed',
+               requirement='A successful CODECOPY trace includes all three pushes, the copy and the final STOP.',
+               detail=f'Observed pcs {pcs[:8]}.')
+
+
+def inclusion_difference(method, result, expected):
+    """Localized records identify the inclusion. Replay proves the block context with NUMBER."""
+    want = dict(expected, error=None, subtraces=0)
+    if method == 'trace_replayTransaction':
+        envelope = mapping(result)
+        # H07 owns the required transactionHash on the envelope. Replay frames are unlocalized.
+        if envelope.get('output') != want['result']['output']:
+            return f'Expected output {want["result"]["output"]}, got {str(envelope.get("output"))[:90]}.'
+        result = envelope.get('trace')
+        want = {k: want[k] for k in ('type', 'traceAddress', 'result', 'error', 'subtraces')}
+    elif method == 'trace_get':
+        result = [result]
+    return first_difference(result, [want])
+
+
+def moving_head_check(probe, observation):
+    """Time the RPC and forkchoice requests, without inferring when execution inside the client began."""
+    times = observation.get('overlap_ns')
+    def verdict(status, detail):
+        return dict(topic=probe['topic'], status=status, requirement=probe['requirement'], detail=detail)
+    if not isinstance(times, list) or len(times) != 4 or any(type(n) is not int for n in times):
+        return verdict('blocked', 'Missing or invalid monotonic timing for this transition.')
+    written, start, done, visible = times
+    if not (0 <= written <= start < done and start < visible):
+        return verdict('blocked', f'The capture does not establish overlapping requests. Times in ns {times}.')
+    records = mapping(observation.get('response')).get('result')
+    # Synthetic rewards are judged separately by H05. They must still carry
+    # the same block identity as every transaction in this response.
+    transactions = [r for r in sequence(records) if mapping(r).get('type') != 'reward']
+    for head in probe['heads']:
+        expected = [dict(type='call', traceAddress=[], subtraces=0, error=None,
+                         blockHash=head['hash'], blockNumber=head['number'],
+                         transactionPosition=i, transactionHash=h, result={'output':head['output']})
+                    for i, h in enumerate(probe['hashes'])]
+        consistent = all(same(mapping(r), dict(blockHash=head['hash'], blockNumber=head['number'])) for r in sequence(records))
+        if observation.get('status') == 'result' and consistent and not first_difference(transactions, expected):
+            timing = 'visible by reply' if visible <= done else 'confirmed after reply'
+            return verdict('matches', f'Complete branch {head["hash"][:12]} at height {head["number"]}. Updated head {timing}.')
+    return verdict('change_needed', f'Expected one complete branch with {len(probe["hashes"])} roots. '
+                   f'Observed {observation.get("status")} with {len(sequence(records))} records.')
+
+
 def model_steps(case):
     model = case['model']
     call = call_object(case['request']['params'][0])
@@ -339,6 +428,12 @@ def assess(case, observation, peers):
     for probe in probes:
         topic, kind = probe['topic'], probe['kind']
         requirement = probe['requirement']
+        if kind in ('signed-cap', 'response-size'):
+            checks.extend(limit_checks(case, probe, status, response))
+            continue
+        if kind == 'moving-head':
+            checks.append(moving_head_check(probe, observation))
+            continue
         if kind == 'state':
             held = mapping(peers.get(probe.get('or_dropped')))
             checks.append(state_check(probe, status, response, envelope(probe['index']) if 'index' in probe else result,
@@ -386,7 +481,48 @@ def assess(case, observation, peers):
                 continue
             add(topic, False, requirement, f'Expected a result; observed {observed}', role='result')
             continue
-        if kind == 'records':
+        if kind == 're-included':
+            detail = inclusion_difference(method, result, probe['expected'])
+            add(topic, not detail, requirement, detail)
+        elif kind == 'empty-vm':
+            vm = envelope(probe.get('index')).get('vmTrace')
+            add(topic, exact(vm, {'code': '0x', 'ops': []}), requirement, f'Got {str(vm)[:160]}')
+        elif kind == 'precompile-halt':
+            e = envelope(probe.get('index'))
+            frames = sequence(e.get('trace'))
+            ok = (e.get('output') == '0x' and 'revertReason' not in e and len(frames) == 1
+                  and same(mapping(frames[0]), {'traceAddress': [], 'error': '*', 'result': None, 'missing': ['revertReason']}))
+            add(topic, ok, requirement, f'Output {e.get("output")}, root {str(frames)[:200]}')
+        elif kind == 'call-window':
+            e = envelope(probe.get('index'))
+            ops = sequence(mapping(e.get('vmTrace')).get('ops'))
+            indices = [i for i, o in enumerate(ops) if mapping(o).get('pc') == probe['pc']]
+            i = indices[0] if indices else -1
+            call = mapping(ops[i]) if i >= 0 else {}
+            effect = mapping(call.get('ex'))
+            after = mapping(mapping(ops[i+1]).get('ex')) if 0 <= i < len(ops)-1 else {}
+            ok = (len(indices) == 1 and 0 <= i < len(ops)-1 and words(effect.get('push')) == [1] and 'mem' in effect
+                  and any(exact(effect['mem'], allowed) for allowed in probe['mem'])
+                  and exact(call.get('sub'), {'code': '0x', 'ops': []})
+                  and mapping(ops[i+1]).get('pc') == probe['pc']+1)
+            ok = ok and 'mem' in after and exact(after['mem'], probe['following']) and e.get('output') == probe['output']
+            add(topic, ok, requirement, f'Call at pc {probe["pc"]} with mem {effect.get("mem")}, next mem {after.get("mem")}, output {e.get("output")}.')
+        elif kind == 'failed-children':
+            ops = sequence(mapping(envelope(probe.get('index')).get('vmTrace')).get('ops'))
+            calls = [i for i, o in enumerate(ops) if mapping(o).get('pc') == probe['pc']]
+            def retained(i):
+                if not 0 < i < len(ops)-1:
+                    return False
+                op = mapping(ops[i])
+                before, after = (mapping(mapping(ops[j]).get('ex')).get('used') for j in (i-1, i))
+                return (exact(op.get('sub'), {'code': probe['child'], 'ops': []})
+                        and words(mapping(op.get('ex')).get('push')) == [0]
+                        and type(before) is type(after) is int and before-after == op.get('cost') == probe['cost']
+                        and mapping(ops[i+1]).get('pc') == probe['pc']+1)
+            add(topic, len(calls) == 2 and all(map(retained, calls)) and mapping(ops[-1]).get('pc') == probe['stop'],
+                requirement, f'Expected two calls at pc {probe["pc"]} costing {probe["cost"]} each, then STOP at {probe["stop"]}. '
+                f'Got calls at indices {calls}, costs {[ops[i].get("cost") for i in calls]}.')
+        elif kind == 'records':
             detail = first_difference(result, probe['expected'])
             depends = [] if topic == 'H23' else page_dependencies(method, case['request'].get('params', []), probe['expected'])
             add(topic, not detail, requirement, detail, depends=depends)

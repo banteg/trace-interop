@@ -1155,6 +1155,32 @@ def reorg_selectors(corpus, blocks, alternate, tail):
     return cases
 
 
+def signed_quantity(value):
+    return ('-' if value < 0 else '') + hex(abs(value))
+
+
+def gas_frames(frame, address=()):
+    record = {'type': frame.kind, 'traceAddress': list(address), 'subtraces': len(frame.children),
+              'action': {'gas': hex(frame.entry), 'stateGasReservoir': hex(frame.baseline)},
+              'result': {'gasUsed': hex(frame.used), 'stateGasUsed': signed_quantity(frame.state)}}
+    if frame.error:
+        record['error'] = frame.error
+    return [record] + [f for i, child in enumerate(frame.children) for f in gas_frames(child, (*address, i))]
+
+
+def gas_steps(frame, *, include_code=False):
+    steps = []
+    for op in frame.ops:
+        step = dict(pc=op['pc'], op=op['op'], cost=op['cost'], stateGasCost=op['state'],
+                    used=op['used'], stateUsed=op['reservoir'])
+        if 'child' in op:
+            step['sub'] = gas_steps(op['child'], include_code=include_code)
+            if include_code:
+                step['subCode'] = op['child'].code
+        steps.append(step)
+    return steps
+
+
 def amsterdam():
     """Two-dimensional gas from Amsterdam (EIP-8037) on the draft's own fixture chain, whose last blocks run
     the fork. Each program is a creation, so it needs no deployed contract: its expected frames and vmTrace
@@ -1167,6 +1193,7 @@ def amsterdam():
     head = max(blocks.values(), key=lambda b: b['number'])
     before = max((b for b in blocks.values() if b['timestamp'] < fork), key=lambda b: b['number'])
     assert before['number'] + 1 < head['number'] and blocks[hex(before['number']+1)]['timestamp'] >= fork
+    frames, steps = gas_frames, gas_steps
     budget, above = 1_000_000, 30_000_000
     assert budget < state_gas.TX_MAX_GAS_LIMIT < above <= head['gas_limit']
 
@@ -1181,22 +1208,6 @@ def amsterdam():
         'create-revert': (creates(stores + asm(0, 0, 'REVERT')), 'a child creation that writes a slot and reverts'),
         'create-deposit': (creates(asm(32, 0, 'RETURN')), 'a child creation that deposits 32 bytes of code'),
     }
-
-    def signed(value):
-        return ('-' if value < 0 else '') + hex(abs(value))
-
-    def frames(frame, address=()):
-        record = {'type': 'create', 'traceAddress': list(address), 'subtraces': len(frame.children),
-                  'action': {'gas': hex(frame.entry), 'stateGasReservoir': hex(frame.baseline)},
-                  'result': {'gasUsed': hex(frame.used), 'stateGasUsed': signed(frame.state)}}
-        if frame.error:
-            record['error'] = frame.error
-        return [record] + [f for i, child in enumerate(frame.children) for f in frames(child, (*address, i))]
-
-    def steps(frame):
-        # A step that entered a child frame carries the child's steps.
-        return [{'pc': o['pc'], 'op': o['op'], 'cost': o['cost'], 'stateGasCost': o['state'], 'used': o['used'], 'stateUsed': o['reservoir'],
-                 **({'sub': steps(o['child'])} if 'child' in o else {})} for o in frame.ops]
 
     def silent(listed):
         """The steps with no state gas, in every frame."""

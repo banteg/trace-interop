@@ -75,7 +75,7 @@
         {
           "code": "0x611000604060003900",
           "kind": "response-size",
-          "requirement": "A complete CODECOPY trace contains the exact destination and a final STOP. An enforced response limit requires an explicit error or an abort after output begins.",
+          "requirement": "A complete CODECOPY delta contains all bytes at the requested destination. An enforced response limit requires an explicit error or an abort after output begins.",
           "size": 4096,
           "topic": "H25"
         }
@@ -103,7 +103,7 @@
         {
           "code": "0x62081000604060003900",
           "kind": "response-size",
-          "requirement": "A complete CODECOPY trace contains the exact destination and a final STOP. An enforced response limit requires an explicit error or an abort after output begins.",
+          "requirement": "A complete CODECOPY delta contains all bytes at the requested destination. An enforced response limit requires an explicit error or an abort after output begins.",
           "size": 528384,
           "topic": "H25"
         }

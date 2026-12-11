@@ -1,20 +1,27 @@
 """Rebuild the focused VM and RPC boundary cases from the frozen chains and public fixture keys."""
-from build_probe_fixtures import (ROOT, WITNESS_KEY, WITNESS_PRICE, asm, case, deploy, load_chain,
-                                  probe, read, sha, sign_legacy, words, write)
+import rlp
+from eth_hash.auto import keccak
+from eth_keys import keys
+from build_probe_fixtures import (ROOT, WITNESS_KEY, WITNESS_PRICE, asm, case, deploy, gas_frames, gas_steps,
+                                  load_chain, probe, read, sha, sign_legacy, words, write)
+from trace_interop import state_gas
+from trace_interop.chain_model import decode_transaction
+from trace_interop.execution_models import created_address
+from trace_interop.vm_model import intrinsic
 
 
-def signed(chain, gas, init):
+def signed(chain, gas, init, value=0):
     """Nonce-zero EIP-155 creation by an untouched fixture account, valid at the selected head."""
     path = ROOT/'fixtures/chains'/chain
     genesis = read(path/'genesis.json')
     sender = WITNESS_KEY.public_key.to_checksum_address().lower()
     account = genesis['alloc'][sender[2:]]
     assert not account.get('code') and int(account.get('nonce', '0x0'), 16) == 0
-    assert int(account['balance'], 16) >= gas*WITNESS_PRICE
+    assert int(account['balance'], 16) >= gas*WITNESS_PRICE+value
     header = read(path/'headblock.json')
     assert gas <= int(header['gasLimit'], 16) and WITNESS_PRICE >= int(header['baseFeePerGas'], 16)
     assert not any(t['sender'].lower() == sender for b in load_chain(path/'chain.rlp').values() for t in b['transactions'])
-    return sign_legacy(WITNESS_KEY, genesis['config']['chainId'], 0, WITNESS_PRICE, gas, None, 0, '0x'+init)
+    return sign_legacy(WITNESS_KEY, genesis['config']['chainId'], 0, WITNESS_PRICE, gas, None, value, '0x'+init)
 
 
 def vm_edges():
@@ -85,7 +92,6 @@ def limits():
     cap = 2_000_000
     for label, gas in [('below', cap-1), ('at', cap), ('above', cap+1)]:
         init = asm('GAS', 0, 'MSTORE', 32, 0, 'RETURN')
-        from trace_interop.vm_model import intrinsic
         expected = words(gas - intrinsic('0x'+init, True) - 2)
         case(cases, 'signed-'+label, 'trace_rawTransaction', [signed('a', gas, init), ['trace']], probes=[
             probe('H13', 'signed-cap', 'A signed transaction within the limit executes with its original gas budget. '
@@ -96,15 +102,95 @@ def limits():
         init = asm(size, 64, 0, 'CODECOPY', 'STOP')
         case(cases, 'response-'+label, 'trace_call', [{'data': '0x'+init, 'gas': hex(cap)}, ['vmTrace'], 'latest'],
              **({'late_failure': 'The CODECOPY delta alone exceeds a one MiB response budget.'} if label == 'large' else {}),
-             probes=[probe('H25', 'response-size', 'A complete CODECOPY trace contains the exact destination and a final STOP. '
+             probes=[probe('H25', 'response-size', 'A complete CODECOPY delta contains all bytes at the requested destination. '
                            'An enforced response limit requires an explicit error or an abort after output begins.',
                            size=size, code='0x'+init)])
     return {'cases': cases, 'rpc_limits': {'reth': {'gas': cap, 'response_mib': 1}, 'nethermind': {'gas': cap}}}
 
 
+def signed_amsterdam():
+    """The signed excess is state gas. Every request starts at the same frozen head."""
+    cases = []
+    chain = ROOT/'fixtures/chains/spec'
+    genesis = read(chain/'genesis.json')
+    assert int(read(chain/'headblock.json')['timestamp'], 16) >= genesis['config']['amsterdamTime']
+    chain_id = genesis['config']['chainId']
+    sender = WITNESS_KEY.public_key.to_address()
+    parent = created_address(sender, 0)
+    helper = created_address(parent, 1)
+    # Public, deterministic fixture signer, never funded or used on a live network.
+    authority = keys.PrivateKey(keccak(b'trace-interop: new Amsterdam fixture authority'))
+    target = '0x'+f'{0xfeed:040x}'
+    for name, address in [('sender', sender), ('beneficiary', target), ('authority', authority.public_key.to_address()),
+                          ('contract', parent), ('helper', helper)]:
+        case(cases, '_control/'+name+'-nonce', 'eth_getTransactionCount', [address, 'latest'], expected_control='0x0')
+        case(cases, '_control/'+name+'-code', 'eth_getCode', [address, 'latest'], expected_control='0x')
+        if name != 'sender':
+            case(cases, '_control/'+name+'-balance', 'eth_getBalance', [address, 'latest'], expected_control='0x0')
+    above = 30_000_000
+
+    def record(label, raw, ran, what, *, suicide=False):
+        tx = decode_transaction(bytes.fromhex(raw[2:]))
+        assert tx['sender'] == sender and tx['nonce'] == 0
+        frames = gas_frames(ran)
+        if suicide:
+            frames[0]['subtraces'] = 1
+            frames.append(dict(type='suicide', traceAddress=[0], subtraces=0,
+                               action=dict(address=parent, refundAddress=target, balance='0x1')))
+        steps = gas_steps(ran, include_code=True)
+        case(cases, label, 'trace_rawTransaction', [raw, ['trace', 'vmTrace']], state_gas=True, probes=[
+            probe('H10', 'frames', 'The signed execution budget is capped at 2^24 before intrinsic gas. '+what,
+                  expected=frames),
+            probe('H20', 'steps', 'Every step includes the execution charge, signed state charge and remaining balances '
+                  'through every child, with no extra operations.', expected=steps),
+            probe('H21', 'omits-zero', 'A step reports each state gas member exactly when nonzero.', expected=steps)])
+
+    def create(init):
+        size = len(init)//2
+        assert 0 < size <= 32
+        return asm(int(init, 16), 0, 'MSTORE', size, 32-size, 0, 'CREATE')
+
+    def program(name, code, what, *, gas=above, value=0, suicide=False):
+        ran = state_gas.creation(gas, code, True)
+        record(name, signed('spec', gas, code, value), ran, what, suicide=suicide)
+        return ran
+
+    store = asm(1, 0, 'SSTORE')
+    stop = asm('STOP')
+    program('signed-reservoir', store+stop, 'A new slot consumes the reservoir left after account creation.')
+    deep = create(create(store+stop)+stop)+stop
+    ran = program('nested-create', deep, 'Both CREATEs pass the full remaining reservoir to the child. '
+                  'The grandchild charges a fresh storage slot.')
+    assert ran.children[0].children[0].state == state_gas.STORAGE_SET
+    # Deploy a helper that clears slot zero. DELEGATECALL uses the storage of the creating frame.
+    runtime = asm(0, 0, 'SSTORE', 'STOP')
+    size = len(runtime)//2
+    loader = asm(int(runtime, 16), 0, 'MSTORE', size, 32-size, 'RETURN')
+    code = create(loader) + asm('POP') + store + asm(0, 0, 0, 0, int(helper, 16), 100_000) + 'f4' + stop
+    for label, gas in [('delegate-refill', above), ('delegate-spill', 1_000_000)]:
+        ran = program(label, code, 'The delegate clears its parent’s fresh slot and reports negative stateGasUsed. '
+                      'The refill repays outstanding execution gas before increasing the reservoir.', gas=gas)
+        assert ran.children[1].state == -state_gas.STORAGE_SET
+    program('value-call', asm(0, 0, 0, 0, 1, 0xfeed, 50_000, 'CALL', 'STOP'),
+            'The CALL creates the recipient before entry and gives the child its stipend.', value=1)
+    program('selfdestruct', asm(0xfeed, 'SELFDESTRUCT'),
+            'SELFDESTRUCT charges for a fresh beneficiary without refunding the creating account.', value=1, suicide=True)
+
+    # The authority is distinct from both sender and destination. No code executes after the pre-frame charges.
+    auth = [chain_id, bytes.fromhex(parent[2:]), 0]
+    auth += list(authority.sign_msg_hash(keccak(b'\x05'+rlp.encode(auth))).vrs)
+    fields = [chain_id, 0, 0, WITNESS_PRICE, above, bytes.fromhex(target[2:]), 0, b'', [], [auth]]
+    fields += list(WITNESS_KEY.sign_msg_hash(keccak(b'\x04'+rlp.encode(fields))).vrs)
+    raw = '0x04'+rlp.encode(fields).hex()
+    assert decode_transaction(bytes.fromhex(raw[2:]))['authorizations'][0]['authority'] == authority.public_key.to_address()
+    record('authorization', raw, state_gas.authorization(above),
+           'A new EIP-7702 authority pays for its account and delegation before root entry, outside frame usage.')
+    return {'cases': cases}
+
+
 if __name__ == '__main__':
     checksums = read(ROOT/'fixtures/checksums.json')
-    for name, corpus in [('vm-edges', vm_edges()), ('rpc-limits', limits())]:
+    for name, corpus in [('vm-edges', vm_edges()), ('rpc-limits', limits()), ('amsterdam-signed', signed_amsterdam())]:
         path = ROOT/'fixtures/corpora'/f'{name}.json'
         write(path, corpus)
         checksums['corpora/'+path.name] = sha(path)

@@ -1,0 +1,2194 @@
+{
+  "cases": [
+    {
+      "expected_control": "0x0",
+      "name": "_control/sender-nonce",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionCount",
+        "params": [
+          "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x",
+      "name": "_control/sender-code",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x84e75c28348fb86acea1a93a39426d7d60f4cc46",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x0",
+      "name": "_control/beneficiary-nonce",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionCount",
+        "params": [
+          "0x000000000000000000000000000000000000feed",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x",
+      "name": "_control/beneficiary-code",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x000000000000000000000000000000000000feed",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x0",
+      "name": "_control/beneficiary-balance",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBalance",
+        "params": [
+          "0x000000000000000000000000000000000000feed",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x0",
+      "name": "_control/authority-nonce",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionCount",
+        "params": [
+          "0xa97a750b3a3f61c73ef49ea15083ab2f39536076",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x",
+      "name": "_control/authority-code",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0xa97a750b3a3f61c73ef49ea15083ab2f39536076",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x0",
+      "name": "_control/authority-balance",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBalance",
+        "params": [
+          "0xa97a750b3a3f61c73ef49ea15083ab2f39536076",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x0",
+      "name": "_control/contract-nonce",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionCount",
+        "params": [
+          "0x8f5f2010035e665e196b022236f98b33de7c72ca",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x",
+      "name": "_control/contract-code",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x8f5f2010035e665e196b022236f98b33de7c72ca",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x0",
+      "name": "_control/contract-balance",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBalance",
+        "params": [
+          "0x8f5f2010035e665e196b022236f98b33de7c72ca",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x0",
+      "name": "_control/helper-nonce",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionCount",
+        "params": [
+          "0x49a8db831864dd3fa92c41344c77a57b7c614d3b",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x",
+      "name": "_control/helper-code",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x49a8db831864dd3fa92c41344c77a57b7c614d3b",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x0",
+      "name": "_control/helper-balance",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBalance",
+        "params": [
+          "0x49a8db831864dd3fa92c41344c77a57b7c614d3b",
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "signed-reservoir",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "gas": "0xffa1f6",
+                "stateGasReservoir": "0xc6f650"
+              },
+              "result": {
+                "gasUsed": "0x2f4a",
+                "stateGasUsed": "0x17e80"
+              },
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "create"
+            }
+          ],
+          "kind": "frames",
+          "requirement": "The signed execution budget is capped at 2^24 before intrinsic gas. A new slot consumes the reservoir left after account creation.",
+          "topic": "H10"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16753139
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 2,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16753136
+            },
+            {
+              "cost": 12100,
+              "op": "SSTORE",
+              "pc": 4,
+              "stateGasCost": 97920,
+              "stateUsed": 12941264,
+              "used": 16741036
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 5,
+              "stateGasCost": 0,
+              "stateUsed": 12941264,
+              "used": 16741036
+            }
+          ],
+          "kind": "steps",
+          "requirement": "Every step includes the execution charge, signed state charge and remaining balances through every child, with no extra operations.",
+          "topic": "H20"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16753139
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 2,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16753136
+            },
+            {
+              "cost": 12100,
+              "op": "SSTORE",
+              "pc": 4,
+              "stateGasCost": 97920,
+              "stateUsed": 12941264,
+              "used": 16741036
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 5,
+              "stateGasCost": 0,
+              "stateUsed": 12941264,
+              "used": 16741036
+            }
+          ],
+          "kind": "omits-zero",
+          "requirement": "A step reports each state gas member exactly when nonzero.",
+          "topic": "H21"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_rawTransaction",
+        "params": [
+          "0xf85e8084773594008401c9c3808080866001600055008718e5bb3abd109fa04643d138704148bdb7f668de0e9bec3c90e0f2426d17778b9228afc829319156a01a92c648383ef0a94e3f4c2165cc271684cd8e676759775c7e79fee1ad21a48d",
+          [
+            "trace",
+            "vmTrace"
+          ]
+        ]
+      },
+      "state_gas": true
+    },
+    {
+      "name": "nested-create",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "gas": "0xffa0be",
+                "stateGasReservoir": "0xc6f650"
+              },
+              "result": {
+                "gasUsed": "0x8d38",
+                "stateGasUsed": "0x718e0"
+              },
+              "subtraces": 1,
+              "traceAddress": [],
+              "type": "create"
+            },
+            {
+              "action": {
+                "gas": "0xfb7400",
+                "stateGasReservoir": "0xc42920"
+              },
+              "result": {
+                "gasUsed": "0x5e41",
+                "stateGasUsed": "0x44bb0"
+              },
+              "subtraces": 1,
+              "traceAddress": [
+                0
+              ],
+              "type": "create"
+            },
+            {
+              "action": {
+                "gas": "0xf757f5",
+                "stateGasReservoir": "0xc15bf0"
+              },
+              "result": {
+                "gasUsed": "0x2f4a",
+                "stateGasUsed": "0x17e80"
+              },
+              "subtraces": 0,
+              "traceAddress": [
+                0,
+                0
+              ],
+              "type": "create"
+            }
+          ],
+          "kind": "frames",
+          "requirement": "The signed execution budget is capped at 2^24 before intrinsic gas. Both CREATEs pass the full remaining reservoir to the child. The grandchild charges a fresh storage slot.",
+          "topic": "H10"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH18",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752827
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 19,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752824
+            },
+            {
+              "cost": 6,
+              "op": "MSTORE",
+              "pc": 21,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752818
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 22,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752815
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 24,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752812
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 26,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752809
+            },
+            {
+              "cost": 16491234,
+              "op": "CREATE",
+              "pc": 28,
+              "stateGasCost": 183600,
+              "stateUsed": 12574064,
+              "sub": [
+                {
+                  "cost": 3,
+                  "op": "PUSH6",
+                  "pc": 0,
+                  "stateGasCost": 0,
+                  "stateUsed": 12855584,
+                  "used": 16479229
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 7,
+                  "stateGasCost": 0,
+                  "stateUsed": 12855584,
+                  "used": 16479226
+                },
+                {
+                  "cost": 6,
+                  "op": "MSTORE",
+                  "pc": 9,
+                  "stateGasCost": 0,
+                  "stateUsed": 12855584,
+                  "used": 16479220
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 10,
+                  "stateGasCost": 0,
+                  "stateUsed": 12855584,
+                  "used": 16479217
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 12,
+                  "stateGasCost": 0,
+                  "stateUsed": 12855584,
+                  "used": 16479214
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 14,
+                  "stateGasCost": 0,
+                  "stateUsed": 12855584,
+                  "used": 16479211
+                },
+                {
+                  "cost": 16221911,
+                  "op": "CREATE",
+                  "pc": 16,
+                  "stateGasCost": 183600,
+                  "stateUsed": 12574064,
+                  "sub": [
+                    {
+                      "cost": 3,
+                      "op": "PUSH1",
+                      "pc": 0,
+                      "stateGasCost": 0,
+                      "stateUsed": 12671984,
+                      "used": 16209906
+                    },
+                    {
+                      "cost": 3,
+                      "op": "PUSH1",
+                      "pc": 2,
+                      "stateGasCost": 0,
+                      "stateUsed": 12671984,
+                      "used": 16209903
+                    },
+                    {
+                      "cost": 12100,
+                      "op": "SSTORE",
+                      "pc": 4,
+                      "stateGasCost": 97920,
+                      "stateUsed": 12574064,
+                      "used": 16197803
+                    },
+                    {
+                      "cost": 0,
+                      "op": "STOP",
+                      "pc": 5,
+                      "stateGasCost": 0,
+                      "stateUsed": 12574064,
+                      "used": 16197803
+                    }
+                  ],
+                  "subCode": "0x600160005500",
+                  "used": 16455103
+                },
+                {
+                  "cost": 0,
+                  "op": "STOP",
+                  "pc": 17,
+                  "stateGasCost": 0,
+                  "stateUsed": 12574064,
+                  "used": 16455103
+                }
+              ],
+              "subCode": "0x656001600055006000526006601a6000f000",
+              "used": 16716678
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 29,
+              "stateGasCost": 0,
+              "stateUsed": 12574064,
+              "used": 16716678
+            }
+          ],
+          "kind": "steps",
+          "requirement": "Every step includes the execution charge, signed state charge and remaining balances through every child, with no extra operations.",
+          "topic": "H20"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH18",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752827
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 19,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752824
+            },
+            {
+              "cost": 6,
+              "op": "MSTORE",
+              "pc": 21,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752818
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 22,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752815
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 24,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752812
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 26,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752809
+            },
+            {
+              "cost": 16491234,
+              "op": "CREATE",
+              "pc": 28,
+              "stateGasCost": 183600,
+              "stateUsed": 12574064,
+              "sub": [
+                {
+                  "cost": 3,
+                  "op": "PUSH6",
+                  "pc": 0,
+                  "stateGasCost": 0,
+                  "stateUsed": 12855584,
+                  "used": 16479229
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 7,
+                  "stateGasCost": 0,
+                  "stateUsed": 12855584,
+                  "used": 16479226
+                },
+                {
+                  "cost": 6,
+                  "op": "MSTORE",
+                  "pc": 9,
+                  "stateGasCost": 0,
+                  "stateUsed": 12855584,
+                  "used": 16479220
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 10,
+                  "stateGasCost": 0,
+                  "stateUsed": 12855584,
+                  "used": 16479217
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 12,
+                  "stateGasCost": 0,
+                  "stateUsed": 12855584,
+                  "used": 16479214
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 14,
+                  "stateGasCost": 0,
+                  "stateUsed": 12855584,
+                  "used": 16479211
+                },
+                {
+                  "cost": 16221911,
+                  "op": "CREATE",
+                  "pc": 16,
+                  "stateGasCost": 183600,
+                  "stateUsed": 12574064,
+                  "sub": [
+                    {
+                      "cost": 3,
+                      "op": "PUSH1",
+                      "pc": 0,
+                      "stateGasCost": 0,
+                      "stateUsed": 12671984,
+                      "used": 16209906
+                    },
+                    {
+                      "cost": 3,
+                      "op": "PUSH1",
+                      "pc": 2,
+                      "stateGasCost": 0,
+                      "stateUsed": 12671984,
+                      "used": 16209903
+                    },
+                    {
+                      "cost": 12100,
+                      "op": "SSTORE",
+                      "pc": 4,
+                      "stateGasCost": 97920,
+                      "stateUsed": 12574064,
+                      "used": 16197803
+                    },
+                    {
+                      "cost": 0,
+                      "op": "STOP",
+                      "pc": 5,
+                      "stateGasCost": 0,
+                      "stateUsed": 12574064,
+                      "used": 16197803
+                    }
+                  ],
+                  "subCode": "0x600160005500",
+                  "used": 16455103
+                },
+                {
+                  "cost": 0,
+                  "op": "STOP",
+                  "pc": 17,
+                  "stateGasCost": 0,
+                  "stateUsed": 12574064,
+                  "used": 16455103
+                }
+              ],
+              "subCode": "0x656001600055006000526006601a6000f000",
+              "used": 16716678
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 29,
+              "stateGasCost": 0,
+              "stateUsed": 12574064,
+              "used": 16716678
+            }
+          ],
+          "kind": "omits-zero",
+          "requirement": "A step reports each state gas member exactly when nonzero.",
+          "topic": "H21"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_rawTransaction",
+        "params": [
+          "0xf8768084773594008401c9c38080809e71656001600055006000526006601a6000f0006000526012600e6000f0008718e5bb3abd10a0a02b99c5fa435f03b700910732ec1282d32850e21d4a7583dc77c827adff8b71bda06cd168070e812618883cb7aafefd3d2c6bba90dc5c3ca756b0a8c7e6d6116283",
+          [
+            "trace",
+            "vmTrace"
+          ]
+        ]
+      },
+      "state_gas": true
+    },
+    {
+      "name": "delegate-refill",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "gas": "0xff9e9a",
+                "stateGasReservoir": "0xc6f650"
+              },
+              "result": {
+                "gasUsed": "0x5f3b",
+                "stateGasUsed": "0x2f10c"
+              },
+              "subtraces": 2,
+              "traceAddress": [],
+              "type": "create"
+            },
+            {
+              "action": {
+                "gas": "0xfb71e5",
+                "stateGasReservoir": "0xc42920"
+              },
+              "result": {
+                "gasUsed": "0x18",
+                "stateGasUsed": "0x23dc"
+              },
+              "subtraces": 0,
+              "traceAddress": [
+                0
+              ],
+              "type": "create"
+            },
+            {
+              "action": {
+                "gas": "0x186a0",
+                "stateGasReservoir": "0xc286c4"
+              },
+              "result": {
+                "gasUsed": "0x6a",
+                "stateGasUsed": "-0x17e80"
+              },
+              "subtraces": 0,
+              "traceAddress": [
+                1
+              ],
+              "type": "call"
+            }
+          ],
+          "kind": "frames",
+          "requirement": "The signed execution budget is capped at 2^24 before intrinsic gas. The delegate clears its parent\u2019s fresh slot and reports negative stateGasUsed. The refill repays outstanding execution gas before increasing the reservoir.",
+          "topic": "H10"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH15",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752279
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 16,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752276
+            },
+            {
+              "cost": 6,
+              "op": "MSTORE",
+              "pc": 18,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752270
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 19,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752267
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 21,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752264
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 23,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752261
+            },
+            {
+              "cost": 16490695,
+              "op": "CREATE",
+              "pc": 25,
+              "stateGasCost": 183600,
+              "stateUsed": 12846404,
+              "sub": [
+                {
+                  "cost": 3,
+                  "op": "PUSH6",
+                  "pc": 0,
+                  "stateGasCost": 0,
+                  "stateUsed": 12855584,
+                  "used": 16478690
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 7,
+                  "stateGasCost": 0,
+                  "stateUsed": 12855584,
+                  "used": 16478687
+                },
+                {
+                  "cost": 6,
+                  "op": "MSTORE",
+                  "pc": 9,
+                  "stateGasCost": 0,
+                  "stateUsed": 12855584,
+                  "used": 16478681
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 10,
+                  "stateGasCost": 0,
+                  "stateUsed": 12855584,
+                  "used": 16478678
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 12,
+                  "stateGasCost": 0,
+                  "stateUsed": 12855584,
+                  "used": 16478675
+                },
+                {
+                  "cost": 0,
+                  "op": "RETURN",
+                  "pc": 14,
+                  "stateGasCost": 0,
+                  "stateUsed": 12855584,
+                  "used": 16478675
+                }
+              ],
+              "subCode": "0x656000600055006000526006601af3",
+              "used": 16740235
+            },
+            {
+              "cost": 2,
+              "op": "POP",
+              "pc": 26,
+              "stateGasCost": 0,
+              "stateUsed": 12846404,
+              "used": 16740233
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 27,
+              "stateGasCost": 0,
+              "stateUsed": 12846404,
+              "used": 16740230
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 29,
+              "stateGasCost": 0,
+              "stateUsed": 12846404,
+              "used": 16740227
+            },
+            {
+              "cost": 12100,
+              "op": "SSTORE",
+              "pc": 31,
+              "stateGasCost": 97920,
+              "stateUsed": 12748484,
+              "used": 16728127
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 32,
+              "stateGasCost": 0,
+              "stateUsed": 12748484,
+              "used": 16728124
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 34,
+              "stateGasCost": 0,
+              "stateUsed": 12748484,
+              "used": 16728121
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 36,
+              "stateGasCost": 0,
+              "stateUsed": 12748484,
+              "used": 16728118
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 38,
+              "stateGasCost": 0,
+              "stateUsed": 12748484,
+              "used": 16728115
+            },
+            {
+              "cost": 3,
+              "op": "PUSH20",
+              "pc": 40,
+              "stateGasCost": 0,
+              "stateUsed": 12748484,
+              "used": 16728112
+            },
+            {
+              "cost": 3,
+              "op": "PUSH3",
+              "pc": 61,
+              "stateGasCost": 0,
+              "stateUsed": 12748484,
+              "used": 16728109
+            },
+            {
+              "cost": 100100,
+              "op": "DELEGATECALL",
+              "pc": 65,
+              "stateGasCost": 0,
+              "stateUsed": 12846404,
+              "sub": [
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 0,
+                  "stateGasCost": 0,
+                  "stateUsed": 12748484,
+                  "used": 99997
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 2,
+                  "stateGasCost": 0,
+                  "stateUsed": 12748484,
+                  "used": 99994
+                },
+                {
+                  "cost": 100,
+                  "op": "SSTORE",
+                  "pc": 4,
+                  "stateGasCost": -97920,
+                  "stateUsed": 12846404,
+                  "used": 99894
+                },
+                {
+                  "cost": 0,
+                  "op": "STOP",
+                  "pc": 5,
+                  "stateGasCost": 0,
+                  "stateUsed": 12846404,
+                  "used": 99894
+                }
+              ],
+              "subCode": "0x600060005500",
+              "used": 16727903
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 66,
+              "stateGasCost": 0,
+              "stateUsed": 12846404,
+              "used": 16727903
+            }
+          ],
+          "kind": "steps",
+          "requirement": "Every step includes the execution charge, signed state charge and remaining balances through every child, with no extra operations.",
+          "topic": "H20"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH15",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752279
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 16,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752276
+            },
+            {
+              "cost": 6,
+              "op": "MSTORE",
+              "pc": 18,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752270
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 19,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752267
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 21,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752264
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 23,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752261
+            },
+            {
+              "cost": 16490695,
+              "op": "CREATE",
+              "pc": 25,
+              "stateGasCost": 183600,
+              "stateUsed": 12846404,
+              "sub": [
+                {
+                  "cost": 3,
+                  "op": "PUSH6",
+                  "pc": 0,
+                  "stateGasCost": 0,
+                  "stateUsed": 12855584,
+                  "used": 16478690
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 7,
+                  "stateGasCost": 0,
+                  "stateUsed": 12855584,
+                  "used": 16478687
+                },
+                {
+                  "cost": 6,
+                  "op": "MSTORE",
+                  "pc": 9,
+                  "stateGasCost": 0,
+                  "stateUsed": 12855584,
+                  "used": 16478681
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 10,
+                  "stateGasCost": 0,
+                  "stateUsed": 12855584,
+                  "used": 16478678
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 12,
+                  "stateGasCost": 0,
+                  "stateUsed": 12855584,
+                  "used": 16478675
+                },
+                {
+                  "cost": 0,
+                  "op": "RETURN",
+                  "pc": 14,
+                  "stateGasCost": 0,
+                  "stateUsed": 12855584,
+                  "used": 16478675
+                }
+              ],
+              "subCode": "0x656000600055006000526006601af3",
+              "used": 16740235
+            },
+            {
+              "cost": 2,
+              "op": "POP",
+              "pc": 26,
+              "stateGasCost": 0,
+              "stateUsed": 12846404,
+              "used": 16740233
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 27,
+              "stateGasCost": 0,
+              "stateUsed": 12846404,
+              "used": 16740230
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 29,
+              "stateGasCost": 0,
+              "stateUsed": 12846404,
+              "used": 16740227
+            },
+            {
+              "cost": 12100,
+              "op": "SSTORE",
+              "pc": 31,
+              "stateGasCost": 97920,
+              "stateUsed": 12748484,
+              "used": 16728127
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 32,
+              "stateGasCost": 0,
+              "stateUsed": 12748484,
+              "used": 16728124
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 34,
+              "stateGasCost": 0,
+              "stateUsed": 12748484,
+              "used": 16728121
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 36,
+              "stateGasCost": 0,
+              "stateUsed": 12748484,
+              "used": 16728118
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 38,
+              "stateGasCost": 0,
+              "stateUsed": 12748484,
+              "used": 16728115
+            },
+            {
+              "cost": 3,
+              "op": "PUSH20",
+              "pc": 40,
+              "stateGasCost": 0,
+              "stateUsed": 12748484,
+              "used": 16728112
+            },
+            {
+              "cost": 3,
+              "op": "PUSH3",
+              "pc": 61,
+              "stateGasCost": 0,
+              "stateUsed": 12748484,
+              "used": 16728109
+            },
+            {
+              "cost": 100100,
+              "op": "DELEGATECALL",
+              "pc": 65,
+              "stateGasCost": 0,
+              "stateUsed": 12846404,
+              "sub": [
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 0,
+                  "stateGasCost": 0,
+                  "stateUsed": 12748484,
+                  "used": 99997
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 2,
+                  "stateGasCost": 0,
+                  "stateUsed": 12748484,
+                  "used": 99994
+                },
+                {
+                  "cost": 100,
+                  "op": "SSTORE",
+                  "pc": 4,
+                  "stateGasCost": -97920,
+                  "stateUsed": 12846404,
+                  "used": 99894
+                },
+                {
+                  "cost": 0,
+                  "op": "STOP",
+                  "pc": 5,
+                  "stateGasCost": 0,
+                  "stateUsed": 12846404,
+                  "used": 99894
+                }
+              ],
+              "subCode": "0x600060005500",
+              "used": 16727903
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 66,
+              "stateGasCost": 0,
+              "stateUsed": 12846404,
+              "used": 16727903
+            }
+          ],
+          "kind": "omits-zero",
+          "requirement": "A step reports each state gas member exactly when nonzero.",
+          "topic": "H21"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_rawTransaction",
+        "params": [
+          "0xf89c8084773594008401c9c3808080b8436e656000600055006000526006601af3600052600f60116000f050600160005560006000600060007349a8db831864dd3fa92c41344c77a57b7c614d3b620186a0f4008718e5bb3abd109fa075c0c98305bbffc7c779c1c8a2040f1c7dd0515866f06c528eda4064d738ea52a04cfb3bcdce9122ecbb9af852c3b44763944bc235d50566f40eb0a51cbc6eccf9",
+          [
+            "trace",
+            "vmTrace"
+          ]
+        ]
+      },
+      "state_gas": true
+    },
+    {
+      "name": "delegate-spill",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "gas": "0xc13aa",
+                "stateGasReservoir": "0x0"
+              },
+              "result": {
+                "gasUsed": "0x5f3b",
+                "stateGasUsed": "0x2f10c"
+              },
+              "subtraces": 2,
+              "traceAddress": [],
+              "type": "create"
+            },
+            {
+              "action": {
+                "gas": "0x8f325",
+                "stateGasReservoir": "0x0"
+              },
+              "result": {
+                "gasUsed": "0x18",
+                "stateGasUsed": "0x23dc"
+              },
+              "subtraces": 0,
+              "traceAddress": [
+                0
+              ],
+              "type": "create"
+            },
+            {
+              "action": {
+                "gas": "0x186a0",
+                "stateGasReservoir": "0x0"
+              },
+              "result": {
+                "gasUsed": "0x6a",
+                "stateGasUsed": "-0x17e80"
+              },
+              "subtraces": 0,
+              "traceAddress": [
+                1
+              ],
+              "type": "call"
+            }
+          ],
+          "kind": "frames",
+          "requirement": "The signed execution budget is capped at 2^24 before intrinsic gas. The delegate clears its parent\u2019s fresh slot and reports negative stateGasUsed. The refill repays outstanding execution gas before increasing the reservoir.",
+          "topic": "H10"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH15",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 791463
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 16,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 791460
+            },
+            {
+              "cost": 6,
+              "op": "MSTORE",
+              "pc": 18,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 791454
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 19,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 791451
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 21,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 791448
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 23,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 791445
+            },
+            {
+              "cost": 598535,
+              "op": "CREATE",
+              "pc": 25,
+              "stateGasCost": 183600,
+              "stateUsed": 0,
+              "sub": [
+                {
+                  "cost": 3,
+                  "op": "PUSH6",
+                  "pc": 0,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 586530
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 7,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 586527
+                },
+                {
+                  "cost": 6,
+                  "op": "MSTORE",
+                  "pc": 9,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 586521
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 10,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 586518
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 12,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 586515
+                },
+                {
+                  "cost": 0,
+                  "op": "RETURN",
+                  "pc": 14,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 586515
+                }
+              ],
+              "subCode": "0x656000600055006000526006601af3",
+              "used": 586639
+            },
+            {
+              "cost": 2,
+              "op": "POP",
+              "pc": 26,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 586637
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 27,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 586634
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 29,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 586631
+            },
+            {
+              "cost": 12100,
+              "op": "SSTORE",
+              "pc": 31,
+              "stateGasCost": 97920,
+              "stateUsed": 0,
+              "used": 476611
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 32,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 476608
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 34,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 476605
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 36,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 476602
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 38,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 476599
+            },
+            {
+              "cost": 3,
+              "op": "PUSH20",
+              "pc": 40,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 476596
+            },
+            {
+              "cost": 3,
+              "op": "PUSH3",
+              "pc": 61,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 476593
+            },
+            {
+              "cost": 100100,
+              "op": "DELEGATECALL",
+              "pc": 65,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "sub": [
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 0,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 99997
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 2,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 99994
+                },
+                {
+                  "cost": 100,
+                  "op": "SSTORE",
+                  "pc": 4,
+                  "stateGasCost": -97920,
+                  "stateUsed": 97920,
+                  "used": 99894
+                },
+                {
+                  "cost": 0,
+                  "op": "STOP",
+                  "pc": 5,
+                  "stateGasCost": 0,
+                  "stateUsed": 97920,
+                  "used": 99894
+                }
+              ],
+              "subCode": "0x600060005500",
+              "used": 574307
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 66,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 574307
+            }
+          ],
+          "kind": "steps",
+          "requirement": "Every step includes the execution charge, signed state charge and remaining balances through every child, with no extra operations.",
+          "topic": "H20"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH15",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 791463
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 16,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 791460
+            },
+            {
+              "cost": 6,
+              "op": "MSTORE",
+              "pc": 18,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 791454
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 19,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 791451
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 21,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 791448
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 23,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 791445
+            },
+            {
+              "cost": 598535,
+              "op": "CREATE",
+              "pc": 25,
+              "stateGasCost": 183600,
+              "stateUsed": 0,
+              "sub": [
+                {
+                  "cost": 3,
+                  "op": "PUSH6",
+                  "pc": 0,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 586530
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 7,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 586527
+                },
+                {
+                  "cost": 6,
+                  "op": "MSTORE",
+                  "pc": 9,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 586521
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 10,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 586518
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 12,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 586515
+                },
+                {
+                  "cost": 0,
+                  "op": "RETURN",
+                  "pc": 14,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 586515
+                }
+              ],
+              "subCode": "0x656000600055006000526006601af3",
+              "used": 586639
+            },
+            {
+              "cost": 2,
+              "op": "POP",
+              "pc": 26,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 586637
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 27,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 586634
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 29,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 586631
+            },
+            {
+              "cost": 12100,
+              "op": "SSTORE",
+              "pc": 31,
+              "stateGasCost": 97920,
+              "stateUsed": 0,
+              "used": 476611
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 32,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 476608
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 34,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 476605
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 36,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 476602
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 38,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 476599
+            },
+            {
+              "cost": 3,
+              "op": "PUSH20",
+              "pc": 40,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 476596
+            },
+            {
+              "cost": 3,
+              "op": "PUSH3",
+              "pc": 61,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 476593
+            },
+            {
+              "cost": 100100,
+              "op": "DELEGATECALL",
+              "pc": 65,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "sub": [
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 0,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 99997
+                },
+                {
+                  "cost": 3,
+                  "op": "PUSH1",
+                  "pc": 2,
+                  "stateGasCost": 0,
+                  "stateUsed": 0,
+                  "used": 99994
+                },
+                {
+                  "cost": 100,
+                  "op": "SSTORE",
+                  "pc": 4,
+                  "stateGasCost": -97920,
+                  "stateUsed": 97920,
+                  "used": 99894
+                },
+                {
+                  "cost": 0,
+                  "op": "STOP",
+                  "pc": 5,
+                  "stateGasCost": 0,
+                  "stateUsed": 97920,
+                  "used": 99894
+                }
+              ],
+              "subCode": "0x600060005500",
+              "used": 574307
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 66,
+              "stateGasCost": 0,
+              "stateUsed": 0,
+              "used": 574307
+            }
+          ],
+          "kind": "omits-zero",
+          "requirement": "A step reports each state gas member exactly when nonzero.",
+          "topic": "H21"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_rawTransaction",
+        "params": [
+          "0xf89b808477359400830f42408080b8436e656000600055006000526006601af3600052600f60116000f050600160005560006000600060007349a8db831864dd3fa92c41344c77a57b7c614d3b620186a0f4008718e5bb3abd109fa0ed57b667606d9f28fe7c20ff38ab94db2c1abf656e4b583e6aa3974432a402fda07279743cee9b2aa6bdc13de5581db515955c217c662e05320fe50cadd917061d",
+          [
+            "trace",
+            "vmTrace"
+          ]
+        ]
+      },
+      "state_gas": true
+    },
+    {
+      "name": "value-call",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "gas": "0xffa15a",
+                "stateGasReservoir": "0xc6f650"
+              },
+              "result": {
+                "gasUsed": "0x2ef5",
+                "stateGasUsed": "0x2cd30"
+              },
+              "subtraces": 1,
+              "traceAddress": [],
+              "type": "create"
+            },
+            {
+              "action": {
+                "gas": "0xcc4c",
+                "stateGasReservoir": "0xc42920"
+              },
+              "result": {
+                "gasUsed": "0x0",
+                "stateGasUsed": "0x0"
+              },
+              "subtraces": 0,
+              "traceAddress": [
+                0
+              ],
+              "type": "call"
+            }
+          ],
+          "kind": "frames",
+          "requirement": "The signed execution budget is capped at 2^24 before intrinsic gas. The CALL creates the recipient before entry and gives the child its stipend.",
+          "topic": "H10"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752983
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 2,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752980
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 4,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752977
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 6,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752974
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 8,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752971
+            },
+            {
+              "cost": 3,
+              "op": "PUSH2",
+              "pc": 10,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752968
+            },
+            {
+              "cost": 3,
+              "op": "PUSH2",
+              "pc": 13,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752965
+            },
+            {
+              "cost": 64300,
+              "op": "CALL",
+              "pc": 16,
+              "stateGasCost": 183600,
+              "stateUsed": 12855584,
+              "sub": [],
+              "subCode": "0x",
+              "used": 16740965
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 17,
+              "stateGasCost": 0,
+              "stateUsed": 12855584,
+              "used": 16740965
+            }
+          ],
+          "kind": "steps",
+          "requirement": "Every step includes the execution charge, signed state charge and remaining balances through every child, with no extra operations.",
+          "topic": "H20"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752983
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 2,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752980
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 4,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752977
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 6,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752974
+            },
+            {
+              "cost": 3,
+              "op": "PUSH1",
+              "pc": 8,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752971
+            },
+            {
+              "cost": 3,
+              "op": "PUSH2",
+              "pc": 10,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752968
+            },
+            {
+              "cost": 3,
+              "op": "PUSH2",
+              "pc": 13,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16752965
+            },
+            {
+              "cost": 64300,
+              "op": "CALL",
+              "pc": 16,
+              "stateGasCost": 183600,
+              "stateUsed": 12855584,
+              "sub": [],
+              "subCode": "0x",
+              "used": 16740965
+            },
+            {
+              "cost": 0,
+              "op": "STOP",
+              "pc": 17,
+              "stateGasCost": 0,
+              "stateUsed": 12855584,
+              "used": 16740965
+            }
+          ],
+          "kind": "omits-zero",
+          "requirement": "A step reports each state gas member exactly when nonzero.",
+          "topic": "H21"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_rawTransaction",
+        "params": [
+          "0xf86a8084773594008401c9c3808001926000600060006000600161feed61c350f1008718e5bb3abd10a0a0655cf9a84b2d6dd4eb1e25da6c9a90c525f72fcef0f50067a0ce02f5d8683161a04bbcb09812b5f0ad5ecf8c646b32047a57df0527896911beab902b80eb0f56cd",
+          [
+            "trace",
+            "vmTrace"
+          ]
+        ]
+      },
+      "state_gas": true
+    },
+    {
+      "name": "selfdestruct",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "gas": "0xffa1fe",
+                "stateGasReservoir": "0xc6f650"
+              },
+              "result": {
+                "gasUsed": "0x426b",
+                "stateGasUsed": "0x2cd30"
+              },
+              "subtraces": 1,
+              "traceAddress": [],
+              "type": "create"
+            },
+            {
+              "action": {
+                "address": "0x8f5f2010035e665e196b022236f98b33de7c72ca",
+                "balance": "0x1",
+                "refundAddress": "0x000000000000000000000000000000000000feed"
+              },
+              "subtraces": 0,
+              "traceAddress": [
+                0
+              ],
+              "type": "suicide"
+            }
+          ],
+          "kind": "frames",
+          "requirement": "The signed execution budget is capped at 2^24 before intrinsic gas. SELFDESTRUCT charges for a fresh beneficiary without refunding the creating account.",
+          "topic": "H10"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH2",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16753147
+            },
+            {
+              "cost": 17000,
+              "op": "SELFDESTRUCT",
+              "pc": 3,
+              "stateGasCost": 183600,
+              "stateUsed": 12855584,
+              "used": 16736147
+            }
+          ],
+          "kind": "steps",
+          "requirement": "Every step includes the execution charge, signed state charge and remaining balances through every child, with no extra operations.",
+          "topic": "H20"
+        },
+        {
+          "expected": [
+            {
+              "cost": 3,
+              "op": "PUSH2",
+              "pc": 0,
+              "stateGasCost": 0,
+              "stateUsed": 13039184,
+              "used": 16753147
+            },
+            {
+              "cost": 17000,
+              "op": "SELFDESTRUCT",
+              "pc": 3,
+              "stateGasCost": 183600,
+              "stateUsed": 12855584,
+              "used": 16736147
+            }
+          ],
+          "kind": "omits-zero",
+          "requirement": "A step reports each state gas member exactly when nonzero.",
+          "topic": "H21"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_rawTransaction",
+        "params": [
+          "0xf85c8084773594008401c9c38080018461feedff8718e5bb3abd109fa09979ce2432ad504037d00ae0556da0656d6b74aa869c86fd4c5cc98b7e1eb07ca01228bd4d4d98b7d5381412979fb5a97656e5ef28f5bcc4b5d9788308f9e6615e",
+          [
+            "trace",
+            "vmTrace"
+          ]
+        ]
+      },
+      "state_gas": true
+    },
+    {
+      "name": "authorization",
+      "probes": [
+        {
+          "expected": [
+            {
+              "action": {
+                "gas": "0xff83b8",
+                "stateGasReservoir": "0xc66cda"
+              },
+              "result": {
+                "gasUsed": "0x0",
+                "stateGasUsed": "0x0"
+              },
+              "subtraces": 0,
+              "traceAddress": [],
+              "type": "call"
+            }
+          ],
+          "kind": "frames",
+          "requirement": "The signed execution budget is capped at 2^24 before intrinsic gas. A new EIP-7702 authority pays for its account and delegation before root entry, outside frame usage.",
+          "topic": "H10"
+        },
+        {
+          "expected": [],
+          "kind": "steps",
+          "requirement": "Every step includes the execution charge, signed state charge and remaining balances through every child, with no extra operations.",
+          "topic": "H20"
+        },
+        {
+          "expected": [],
+          "kind": "omits-zero",
+          "requirement": "A step reports each state gas member exactly when nonzero.",
+          "topic": "H21"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_rawTransaction",
+        "params": [
+          "0x04f8d4870c72dd9d5e883e808084773594008401c9c38094000000000000000000000000000000000000feed8080c0f863f861870c72dd9d5e883e948f5f2010035e665e196b022236f98b33de7c72ca8001a086efe70de8286f9e3d9bad6550292d2ad4bd156405a6c19e1f419a89c64d4d9ca028be8637693663c6ac33e1535474f8080199901a9bf080151790edc899fdd56580a0afcf90395cfd5f2ec1640a58acaaf8bf835b431ca3fab74d6c2ca30f6d357141a0774c73fa9f4e84fd61924ba5428a065173a1d85df6e44acd5e59baf7fc475a54",
+          [
+            "trace",
+            "vmTrace"
+          ]
+        ]
+      },
+      "state_gas": true
+    }
+  ]
+}

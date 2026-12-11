@@ -88,7 +88,11 @@ uv run trace-interop report --run runs/reth-root --output runs/reth-root-report
 The runner imports a disposable chain, waits for the canonical RPC head, verifies its hash and state/transaction/receipt roots both by number and via `latest`,
 and records the response. Read `summary.json` before interpreting results. Client launch
 or state-setup failures cannot count as semantic mismatches. Filters and tree-path queries automatically include
-the block/transaction reference queries needed by relational assertions. Case selection also retains independent setup controls; each must have a valid, correlated JSON-RPC result before its value can establish eligibility.
+the block and transaction references needed for comparison. Focused state-diff runs
+retain matching trace selections for gas accounting and, on `trace_call`, VM selections
+for refunds. The call parameters, block and overrides must be identical. Case selection
+also retains independent setup controls. Each needs a valid, correlated JSON-RPC result
+before its value can establish eligibility.
 
 ## Run the matrix
 

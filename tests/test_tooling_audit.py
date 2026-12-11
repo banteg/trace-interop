@@ -146,6 +146,20 @@ class RefreshTests(unittest.TestCase):
 
 
 class CaseSelectionTests(unittest.TestCase):
+    def test_state_diff_keeps_gas_and_refund_witnesses_for_the_same_execution(self):
+        from trace_interop.cli import read, selected_cases
+        corpus = read(ROOT/'fixtures/corpora/initial.json')
+        selected = selected_cases(corpus, '^call-tree-stateDiff-priced$')
+        self.assertCountEqual([c['name'] for c in selected if c['name'].startswith('call-')],
+                              ['call-tree-stateDiff-priced', 'call-tree-trace-priced', 'call-tree-vmTrace-priced'])
+        def item(name, modes, *extra, method='trace_call'):
+            return dict(name=name, request=dict(method=method, params=[{}, modes, *extra]))
+        cases = [item('target', ['stateDiff'], 'latest', {}), item('other-block', ['trace'], 'safe', {}),
+                 item('other-overrides', ['vmTrace'], 'latest', {'a': {}}),
+                 item('other-method', ['trace'], 'latest', {}, method='trace_rawTransaction'),
+                 item('witness', ['vmTrace','trace'], 'latest', {}), item('extra', ['trace'], 'latest', {})]
+        self.assertEqual([c['name'] for c in selected_cases({'cases':cases}, '^target$')], ['target','witness'])
+
     def test_a_selected_case_brings_the_cases_it_is_compared_with(self):
         from trace_interop.cli import read, selected_cases
         for corpus, case, reference in [('probes-prague', 'field-gas-omitted', 'field-gas-omitted-eth-call'),

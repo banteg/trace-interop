@@ -296,6 +296,28 @@ def verified_image(name, info):
     return image
 
 
+def accounting_witnesses(case, cases):
+    """Retain the gas and refund inputs used by execution_models.assess on a narrow capture."""
+    request = case.get('request', {})
+    method, params = request.get('method'), request.get('params')
+    if (method not in ('trace_call', 'trace_rawTransaction') or not isinstance(params, list)
+            or len(params) < 2 or not isinstance(params[1], list) or 'stateDiff' not in params[1]):
+        return
+    missing = [mode for mode in (('trace', 'vmTrace') if method == 'trace_call' else ('trace',))
+               if mode not in params[1]]
+    for other in cases:
+        if not missing:
+            break
+        sibling = other.get('request', {})
+        args = sibling.get('params')
+        # Include the block selector and both overrides in the identity of the execution.
+        if (sibling.get('method') == method and isinstance(args, list) and len(args) >= 2
+                and args[0] == params[0] and args[2:] == params[2:] and isinstance(args[1], list)
+                and any(mode in args[1] for mode in missing)):
+            yield other['name']
+            missing = [mode for mode in missing if mode not in args[1]]
+
+
 def selected_cases(corpus, pattern):
     cases = [c for c in corpus['cases'] if re.search(pattern, c['name'])]
     if not cases:
@@ -304,10 +326,15 @@ def selected_cases(corpus, pattern):
         from .scenarios import ordered_cases
         return ordered_cases(corpus)
     selected = {c['name'] for c in cases}
-    # A case is assessed against its probes' references and its fee reference, so they are sent with it (and theirs).
+    # Follow dependencies transitively, including those of the added cases.
     by_name = {c['name']: c for c in corpus['cases']}
     for case in cases:
-        for name in [*(p['reference'] for p in case.get('probes', []) if 'reference' in p), *filter(None, [case.get('fee_reference')])]:
+        names = [p['reference'] for p in case.get('probes', []) if 'reference' in p]
+        if case.get('fee_reference'):
+            names.append(case['fee_reference'])
+        if len(selected) < len(by_name):
+            names.extend(accounting_witnesses(case, corpus['cases']))
+        for name in names:
             if name not in selected:
                 selected.add(name)
                 cases.append(by_name[name])

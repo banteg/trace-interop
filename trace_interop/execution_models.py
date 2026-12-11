@@ -324,16 +324,24 @@ def traced_refund(vm, frames, diff, codes):
     vmTrace SSTOREs in execution order, placed in each frame's storage context by the call frames
     and priced from the state diff's original values. None when a frame cannot be placed or a
     write lacks its reported store. Failed frames keep no writes and no refund."""
-    frames=[f for f in frames if isinstance(f,dict) and isinstance(f.get('traceAddress'),list)]
-    children={}
-    try:
-        for f in frames:
-            children.setdefault(tuple(f['traceAddress'][:-1]),[]).append(f) if f['traceAddress'] else None
-    except TypeError:
-        return None  # An unhashable path entry places no frame.
+    if not isinstance(frames,list) or not isinstance(diff,dict):
+        return None
+    children,paths={},set()
+    for f in frames:
+        path=mapping(f).get('traceAddress')
+        if not isinstance(path,list) or any(type(i) is not int or i<0 for i in path) or tuple(path) in paths:
+            return None
+        if path:
+            siblings=children.setdefault(tuple(path[:-1]),[])
+            if tuple(path[:-1]) not in paths or path[-1]!=len(siblings):
+                return None
+            siblings.append(f)
+        paths.add(tuple(path))
     roots=[f for f in frames if f['traceAddress']==[]]
-    if len(roots)!=1 or not isinstance(vm,dict) or roots[0].get('error'):
-        return 0 if roots and roots[0].get('error') else None
+    if len(roots)!=1 or not isinstance(vm,dict):
+        return None
+    if roots[0].get('error'):
+        return 0
     codes=dict(codes)
 
     def callee(frame):
@@ -345,19 +353,27 @@ def traced_refund(vm, frames, diff, codes):
     writes=[]
 
     def walk(node, context, path):
-        code=bytes.fromhex(str(node.get('code','0x')).removeprefix('0x'))
+        if not hexed(node.get('code')) or not isinstance(node.get('ops'),list):
+            raise ValueError('missing VM code or operations')
+        code=bytes.fromhex(node['code'][2:])
+        if code and not node['ops']:
+            raise ValueError('missing execution of nonempty code')
         queue=list(children.get(tuple(path),[]))
-        for op in node.get('ops') or []:
-            pc=op.get('pc')
+        for op in node['ops']:
+            pc=mapping(op).get('pc')
+            if type(pc) is not int or pc<0:
+                raise ValueError('invalid VM program counter')
             ex=op.get('ex')
-            if isinstance(pc,int) and pc<len(code) and code[pc]==0x55 and ex is not None:
+            if pc<len(code) and code[pc]==0x55:
                 store=mapping(ex).get('store')
-                if not store:
+                if not all(hexed(mapping(store).get(k),'{1,64}') for k in ('key','val')):
                     raise ValueError('an executed SSTORE lacks its store')
                 writes.append((context,int(store['key'],16),int(store['val'],16)))
             sub=op.get('sub')
-            if not isinstance(sub,dict):
+            if sub is None:
                 continue
+            if not isinstance(sub,dict):
+                raise ValueError('malformed child VM trace')
             if str(sub.get('code','0x')) in ['0x',''] and not sub.get('ops'):
                 if queue and callee(queue[0])[0] in ['0x','',None]:
                     queue.pop(0)  # A call into an account without code may or may not have a frame.
@@ -373,23 +389,36 @@ def traced_refund(vm, frames, diff, codes):
                 codes[target.lower()]=mapping(frame.get('result')).get('code','0x')
             if not frame.get('error'):
                 walk(sub,str(target).lower(),frame['traceAddress'])
+        if any(callee(f)[0] not in ['0x','',None] for f in queue):
+            raise ValueError('a call into code has no VM execution')
 
     # A slot the state diff reports starts at its `from`; any other written slot ends where it started.
-    original={}
+    original,final={},{}
     try:
-        walk(vm,callee(roots[0])[1],[])
-        for address,account in mapping(diff).items():
-            for key,change in mapping(mapping(account).get('storage')).items():
+        root_code,root=callee(roots[0])
+        if root_code not in ['0x','',None] and str(vm.get('code')).lower()!=str(root_code).lower():
+            return None
+        walk(vm,root,[])
+        for address,account in diff.items():
+            if not isinstance(address,str) or not isinstance(account,dict) or not isinstance(account.get('storage',{}),dict):
+                return None
+            for key,change in account.get('storage',{}).items():
                 kind=marker(change)
-                if kind is None:
+                if kind is None or not hexed(key,'{1,64}'):
                     raise ValueError('a malformed slot change has no known start')
                 if kind!='=':
                     start='0x0' if kind=='+' else change['*']['from'] if kind=='*' else change['-']
-                    original[(address.lower(),int(key,16))]=int(start,16)
+                    end='0x0' if kind=='-' else change['*']['to'] if kind=='*' else change['+']
+                    slot=(address.lower(),int(key,16))
+                    if slot in original or not all(hexed(v,'{1,64}') for v in (start,end)):
+                        return None
+                    original[slot],final[slot]=int(start,16),int(end,16)
     except (ValueError,KeyError,TypeError):
         return None
-    for context,key,value in writes:
-        original.setdefault((context,key),[v for c,k,v in writes if (c,k)==(context,key)][-1])
+    last={(context,key):value for context,key,value in writes}
+    if any(last.get(slot)!=value for slot,value in final.items()):
+        return None
+    original={**last,**original}
     current,refund={},0
     for context,key,value in writes:
         slot=(context,key)

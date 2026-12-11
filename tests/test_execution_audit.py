@@ -184,6 +184,24 @@ class TracedRefundTests(unittest.TestCase):
         nested = deepcopy(frames)+[{'type': 'call', 'traceAddress': [[0], 0], 'action': {'callType': 'call', 'to': self.child}}]
         self.assertIsNone(traced_refund(vm, nested, {}, codes))
 
+    def test_missing_child_or_store_cannot_establish_zero_refund(self):
+        vm, frames, codes = self.tree()
+        codes[self.root] = vm['code']
+        diff = {self.child: {'storage': {'0x5': {'*': {'from': '0x5', 'to': '0x0'}}}}}
+        self.assertEqual(traced_refund(vm, frames, diff, codes), 4800)
+        for bad in ({}, {'code':'0x', 'ops':[]}, dict(vm, ops=[]), dict(vm, ops=[None]),
+                    dict(vm, ops=[dict(vm['ops'][0], sub=None)]),
+                    dict(vm, ops=[dict(vm['ops'][0], sub='invalid')])):
+            self.assertIsNone(traced_refund(bad, frames, diff, codes))
+        for bad_frames in [frames+frames[1:], [frames[0],dict(frames[1],traceAddress=[True])],
+                           [frames[0],dict(frames[1],traceAddress=[0,1])]]:
+            self.assertIsNone(traced_refund(vm, bad_frames, diff, codes))
+        for changed in [None, {}, {'store': {'key':'0x5','val':'0x2'}},
+                        {'store': {'key':'0x5','val':'-1'}}]:
+            broken = deepcopy(vm)
+            broken['ops'][0]['sub']['ops'][0]['ex'] = changed
+            self.assertIsNone(traced_refund(broken, frames, diff, codes))
+
 
 class ChecksumAddressTests(Accounts, unittest.TestCase):
     """#19: state-diff and request addresses match case-insensitively."""

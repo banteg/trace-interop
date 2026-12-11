@@ -24,7 +24,7 @@
     "evidence/2026-12-06/coverage/pruned",
     "evidence/2026-12-06/coverage/amsterdam"
   ],
-  "fixtures": "evidence/2026-12-10/eval/fixtures",
+  "fixtures": "evidence/2026-12-11/fixtures",
   "runs": [
     "evidence/2026-12-10/eval/initial",
     "evidence/2026-12-10/eval/a",

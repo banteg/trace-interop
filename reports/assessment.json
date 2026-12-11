@@ -67,7 +67,7 @@
   },
   "sources": {
     "decisions/fixes.json": "3dbcb8c8547cdd88cf46d1ec1f5f860bbee9466a01570aeafa44222e08f3019d",
-    "decisions/impact.json": "5d3d7f899c1ee0fb3011061a096fcc0b5efbbee15193f819c01ad565741b089e",
+    "decisions/impact.json": "12ce7b8c64ba7acfa25650615623d509622470914935db59477dbbf11e9a8a50",
     "decisions/laws.json": "c79e14e5b6df5261788461f231f8e8a66f803356a8b76026b8df52c89ee016ff",
     "decisions/ledger.json": "ef1a6e1229be3d1af205847e7d31de49cfc46042b4d1db80d1066b944767bf08",
     "decisions/sources.json": "c22103b5598741d31984dcbde79a32842c0c8873683ab242a75425972e7612f8",
@@ -75,9 +75,9 @@
     "fixtures/checksums.json": "4c0ea29d34a1e308c4e196d0aff30e6d3cd234ff5c31ef04b5c8259beee0b6b1",
     "locks/source-revisions.json": "fb1d189e27d19c8eb396d4de4f0bd13b9382dcd1c1a4f8539aa2953f4cd45a93",
     "pyproject.toml": "43fa1750f8f9920be91a4599e200b3d282c7b13f357c250cf40dd7c5624cb49b",
-    "reports.lock.json": "e8b07213b431de557bd564a0ec95f59a726c836965175823ebe2dc99f4e2e82b",
+    "reports.lock.json": "691ecf58a19dfa24b202974f5e8007a7ec01094f03fb9023963205f15e5ad174",
     "scripts/run_matrix.py": "00139ae14dd4a55d3d681b96da38d9541e77d24ce19267b1186ac59ef5fb6c31",
-    "spec.lock.json": "ab790bf8af6df9dd5ded56d2d2c9a90213ac8633fe8b0278015fec75be3f4ba6",
+    "spec.lock.json": "48b0d23f24ce925159aba5cda7c3fab09accc843d90bb28abd6b5f92c7f82370",
     "trace_interop/chain_model.py": "1a7e63616e5ab0d63269ecad668d1e279d2397485f84e0e85f22fc0a3d5cad08",
     "trace_interop/coverage.py": "b80cf5ce1d42f4dcd8dee11240e8306df43e80fd32e8fecb126abdcf0e21f768",
     "trace_interop/execution_models.py": "ffd8d2887379b32510083bae5c8fd0dde66d473afc27062e99b3ae74c99f7fe6",
@@ -99,5 +99,5 @@
     "trace_interop/vm_model.py": "6da6acfc1331e189323eee332be1898d98398a7c3d1e1f3466d23ac84327a6bc",
     "uv.lock": "5a37a577fcd2c3cf5bb7f113fe4bf8b1ebce6703d152b31af21d5944e0f5e3af"
   },
-  "spec_commit": "06461c881ee0bddc1d7bbe2776ae091199e9fe32"
+  "spec_commit": "ccd22e6df41bfe783f5a72a4159323c738f467c7"
 }

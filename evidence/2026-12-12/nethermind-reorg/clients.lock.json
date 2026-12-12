@@ -1,0 +1,36 @@
+{
+  "clients": {
+    "nethermind_baseline": {
+      "architecture": "amd64",
+      "channel": "baseline",
+      "client": "nethermind",
+      "created": "2026-12-12T04:44:30.0330202+04:00",
+      "image_id": "sha256:6d838430f43ade05513b3ca706b4897aa34dc0a7e6da9568c72cef121189975a",
+      "local_image": "trace-interop-local/nethermind:reorg-base",
+      "repository": "https://github.com/NethermindEth/nethermind",
+      "source": {
+        "base_image": "mcr.microsoft.com/dotnet/aspnet:11.0.1-resolute@sha256:ec42ae2b180bd5ac1bb71d9aa746edacde13428a75ebc4d859917742a63edc30",
+        "commit": "2b88ba0e3aa0e12426b509dc781313cd1ef2c108",
+        "rpc_sha256": "5d8932325d6ff3c047d480667749e85561bb029d9f84b07b1220f1984e12f4b2",
+        "version": "Version:     2.4.0-preview+2b88ba0e\nCommit:      2b88ba0e3aa0e12426b509dc781313cd1ef2c108\nSource date: 2026-12-12 00:37:51Z\nRuntime:     .NET 11.0.1\nPlatform:    Linux x64"
+      }
+    },
+    "nethermind_patched": {
+      "architecture": "amd64",
+      "channel": "patched",
+      "client": "nethermind",
+      "created": "2026-12-12T04:51:24.897452274+04:00",
+      "image_id": "sha256:b0d479cb351c7aead434dc962dc45c1d29bdcb8e7e8a171f6ce2dbda43e77330",
+      "local_image": "trace-interop-local/nethermind:reorg-fixed",
+      "repository": "https://github.com/NethermindEth/nethermind",
+      "source": {
+        "base_image": "mcr.microsoft.com/dotnet/aspnet:11.0.1-resolute@sha256:ec42ae2b180bd5ac1bb71d9aa746edacde13428a75ebc4d859917742a63edc30",
+        "commit": "555e67a210b43be80da2271b300f1998a9f027ad",
+        "rpc_sha256": "aaf18333d532069f8935573a317de9a7e38cb662455868a7dfc85371d3fda319",
+        "version": "Version:     2.4.0-preview+555e67a2\nCommit:      555e67a210b43be80da2271b300f1998a9f027ad\nSource date: 2026-12-12 00:45:29Z\nRuntime:     .NET 11.0.1\nPlatform:    Linux x64"
+      }
+    }
+  },
+  "hive_commit": "43ea47bef5761351e3da7b726050ea80ab362c52",
+  "resolution": "local-source-comparison"
+}

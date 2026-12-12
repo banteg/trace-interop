@@ -47,6 +47,48 @@ def failed(case, obs, peers, topics=None):
 
 
 class BoundaryTests(unittest.TestCase):
+    def test_nethermind_reorg_replay(self):
+        root = ROOT/'evidence/2026-12-12/nethermind-reorg'
+        builds = read(root/'clients.lock.json')['clients']
+        parent, patch = 'nethermind_baseline', 'nethermind_patched'
+        self.assertEqual(builds[parent]['source']['commit'], '2b88ba0e3aa0e12426b509dc781313cd1ef2c108')
+        self.assertEqual(builds[patch]['source']['commit'], '555e67a210b43be80da2271b300f1998a9f027ad')
+        self.assertEqual(builds[parent]['source']['base_image'], builds[patch]['source']['base_image'])
+        for corpus in ('reorg-safe', 'reinclude'):
+            run = root/corpus
+            verify_evidence(run)
+            manifest = read(run/'manifest.json')
+            self.assertFalse(manifest['source_dirty'])
+            self.assertEqual(manifest['clients'], builds)
+            self.assertNotIn(str(run.relative_to(ROOT)), read(ROOT/'reports.lock.json')['runs'])
+            summary = read(run/'summary.json')
+            self.assertTrue(summary['complete'])
+            self.assertEqual(summary['eligible'], {parent: True, patch: True})
+            obs = load_observations(run)
+            context = run_context(ROOT, manifest)
+            for client in builds:
+                self.assertTrue(verify_setup(manifest, context, obs, client, summary['launches'])[0])
+                peers = {name: pair[client] for name, pair in obs.items()}
+                for case in context['cases']:
+                    if case['name'].startswith('moving/'):
+                        self.assertFalse(failed(dict(case, context=context), peers[case['name']], peers))
+            changed = {case for case, pair in obs.items() if case != '_control/version' and not case.startswith('moving/')
+                       and pair[parent].get('response') != pair[patch].get('response')}
+            if corpus == 'reorg-safe':
+                self.assertEqual(changed, {'after/replay-tail', 'after/transaction-tail'})
+                self.assertEqual(obs['after/replay-tail'][parent]['status'], 'malformed_json')
+                self.assertEqual(result(obs['after/transaction-tail'][parent]), [])
+                for key in ('get-tail', 'transaction-tail', 'replay-tail'):
+                    self.assertTrue(result(obs['before/'+key][patch]))
+                    self.assertEqual(result(obs['before/'+key][patch]), result(obs['restored/'+key][patch]))
+                    self.assertEqual(obs['after/'+key][patch]['response'], {'jsonrpc': '2.0', 'id': 1, 'result': None})
+            else:
+                self.assertFalse(changed)
+                for phase, timestamp in [('before', 60), ('after', 72), ('restored', 60)]:
+                    replay = result(obs[phase+'/replay'][patch])
+                    self.assertEqual(replay['transactionHash'], result(obs[phase+'/receipt'][patch])['transactionHash'])
+                    self.assertEqual(replay['output'], f'0x{6:064x}{timestamp:064x}')
+
     def source_checks(self, folder, corpora):
         root = BASE.parent/folder
         builds = read(root/'clients.lock.json')['clients']

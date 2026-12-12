@@ -1,0 +1,640 @@
+{
+  "clients": {
+    "nethermind_baseline": {
+      "architecture": "amd64",
+      "channel": "baseline",
+      "client": "nethermind",
+      "created": "2026-12-12T04:44:30.0330202+04:00",
+      "image_id": "sha256:6d838430f43ade05513b3ca706b4897aa34dc0a7e6da9568c72cef121189975a",
+      "local_image": "trace-interop-local/nethermind:reorg-base",
+      "repository": "https://github.com/NethermindEth/nethermind",
+      "source": {
+        "base_image": "mcr.microsoft.com/dotnet/aspnet:11.0.1-resolute@sha256:ec42ae2b180bd5ac1bb71d9aa746edacde13428a75ebc4d859917742a63edc30",
+        "commit": "2b88ba0e3aa0e12426b509dc781313cd1ef2c108",
+        "rpc_sha256": "5d8932325d6ff3c047d480667749e85561bb029d9f84b07b1220f1984e12f4b2",
+        "version": "Version:     2.4.0-preview+2b88ba0e\nCommit:      2b88ba0e3aa0e12426b509dc781313cd1ef2c108\nSource date: 2026-12-12 00:37:51Z\nRuntime:     .NET 11.0.1\nPlatform:    Linux x64"
+      }
+    },
+    "nethermind_patched": {
+      "architecture": "amd64",
+      "channel": "patched",
+      "client": "nethermind",
+      "created": "2026-12-12T04:51:24.897452274+04:00",
+      "image_id": "sha256:b0d479cb351c7aead434dc962dc45c1d29bdcb8e7e8a171f6ce2dbda43e77330",
+      "local_image": "trace-interop-local/nethermind:reorg-fixed",
+      "repository": "https://github.com/NethermindEth/nethermind",
+      "source": {
+        "base_image": "mcr.microsoft.com/dotnet/aspnet:11.0.1-resolute@sha256:ec42ae2b180bd5ac1bb71d9aa746edacde13428a75ebc4d859917742a63edc30",
+        "commit": "555e67a210b43be80da2271b300f1998a9f027ad",
+        "rpc_sha256": "aaf18333d532069f8935573a317de9a7e38cb662455868a7dfc85371d3fda319",
+        "version": "Version:     2.4.0-preview+555e67a2\nCommit:      555e67a210b43be80da2271b300f1998a9f027ad\nSource date: 2026-12-12 00:45:29Z\nRuntime:     .NET 11.0.1\nPlatform:    Linux x64"
+      }
+    }
+  },
+  "corpus": "reinclude",
+  "finished_at": "2026-12-12T00:52:45.322359+00:00",
+  "fixture_manifest_sha256": "1346999de979bc2bb5591e4c03a5b4f6e421d443dc5cc023abf8d211766fd33d",
+  "format": 1,
+  "head": {
+    "baseFeePerGas": "0x1ac012b7",
+    "blobGasUsed": "0x0",
+    "blockAccessListHash": null,
+    "difficulty": "0x0",
+    "excessBlobGas": "0x0",
+    "extraData": "0x",
+    "gasLimit": "0x5f5e100",
+    "gasUsed": "0xa4480",
+    "hash": "0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "miner": "0x0000000000000000000000000000000000000000",
+    "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "nonce": "0x0000000000000000",
+    "number": "0x6",
+    "parentBeaconBlockRoot": "0x60c606c4c44709ac87b367f42d2453744639fc5bee099a11f170de98408c8089",
+    "parentHash": "0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e",
+    "receiptsRoot": "0xa57a67896b0d9421ff956c2387c906f8f0bbe7233a0866032692ea120bf3f040",
+    "requestsHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+    "slotNumber": null,
+    "stateRoot": "0x5b8e1b272f385f482cc2829dc0d8e884ea82a093ef1e14e56c97276186463288",
+    "timestamp": "0x3c",
+    "transactionsRoot": "0x82f3c26771286e7e4e3f1a42066986a6355396208a42696a39ad6e5fc8aefe57",
+    "withdrawalsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421"
+  },
+  "hive_binary_sha256": "fa5b27457fad13a85ea0e38182a2036aac5fa07c14959a02fd0dfdc9df091fda",
+  "hive_commit": "43ea47bef5761351e3da7b726050ea80ab362c52",
+  "runner_exit_code": 1,
+  "runner_sha256": "5e7259f84faf8aeadbf11fdafac9ce9d15edce938aa3308ecabd74aa637330bc",
+  "selected_cases": [
+    {
+      "name": "_control/head",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x6",
+          false
+        ]
+      }
+    },
+    {
+      "name": "_control/latest",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "latest",
+          false
+        ]
+      }
+    },
+    {
+      "name": "_control/version",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "web3_clientVersion",
+        "params": []
+      }
+    },
+    {
+      "name": "before/head",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "latest",
+          false
+        ]
+      }
+    },
+    {
+      "expected_control_fields": {
+        "blockHash": "0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db",
+        "blockNumber": "0x6",
+        "transactionHash": "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
+        "transactionIndex": "0x0"
+      },
+      "name": "before/receipt",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8"
+        ]
+      }
+    },
+    {
+      "name": "before/transaction",
+      "probes": [
+        {
+          "expected": {
+            "blockHash": "0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db",
+            "blockNumber": 6,
+            "result": {
+              "output": "0x0000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000003c"
+            },
+            "traceAddress": [],
+            "transactionHash": "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
+            "transactionPosition": 0,
+            "type": "call"
+          },
+          "kind": "re-included",
+          "requirement": "A transaction included on both branches resolves to its current canonical inclusion and returns its block number and timestamp.",
+          "topic": "H06"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_transaction",
+        "params": [
+          "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8"
+        ]
+      }
+    },
+    {
+      "name": "before/get",
+      "probes": [
+        {
+          "expected": {
+            "blockHash": "0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db",
+            "blockNumber": 6,
+            "result": {
+              "output": "0x0000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000003c"
+            },
+            "traceAddress": [],
+            "transactionHash": "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
+            "transactionPosition": 0,
+            "type": "call"
+          },
+          "kind": "re-included",
+          "requirement": "A transaction included on both branches resolves to its current canonical inclusion and returns its block number and timestamp.",
+          "topic": "H06"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_get",
+        "params": [
+          "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
+          []
+        ]
+      }
+    },
+    {
+      "name": "before/replay",
+      "probes": [
+        {
+          "expected": {
+            "blockHash": "0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db",
+            "blockNumber": 6,
+            "result": {
+              "output": "0x0000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000003c"
+            },
+            "traceAddress": [],
+            "transactionHash": "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
+            "transactionPosition": 0,
+            "type": "call"
+          },
+          "kind": "re-included",
+          "requirement": "A transaction included on both branches resolves to its current canonical inclusion and returns its block number and timestamp.",
+          "topic": "H06"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayTransaction",
+        "params": [
+          "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
+          [
+            "trace"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "after/head",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "latest",
+          false
+        ]
+      }
+    },
+    {
+      "expected_control_fields": {
+        "blockHash": "0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf",
+        "blockNumber": "0x6",
+        "transactionHash": "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
+        "transactionIndex": "0x0"
+      },
+      "name": "after/receipt",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8"
+        ]
+      }
+    },
+    {
+      "name": "after/transaction",
+      "probes": [
+        {
+          "expected": {
+            "blockHash": "0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf",
+            "blockNumber": 6,
+            "result": {
+              "output": "0x00000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000048"
+            },
+            "traceAddress": [],
+            "transactionHash": "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
+            "transactionPosition": 0,
+            "type": "call"
+          },
+          "kind": "re-included",
+          "requirement": "A transaction included on both branches resolves to its current canonical inclusion and returns its block number and timestamp.",
+          "topic": "H06"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_transaction",
+        "params": [
+          "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8"
+        ]
+      }
+    },
+    {
+      "name": "after/get",
+      "probes": [
+        {
+          "expected": {
+            "blockHash": "0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf",
+            "blockNumber": 6,
+            "result": {
+              "output": "0x00000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000048"
+            },
+            "traceAddress": [],
+            "transactionHash": "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
+            "transactionPosition": 0,
+            "type": "call"
+          },
+          "kind": "re-included",
+          "requirement": "A transaction included on both branches resolves to its current canonical inclusion and returns its block number and timestamp.",
+          "topic": "H06"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_get",
+        "params": [
+          "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
+          []
+        ]
+      }
+    },
+    {
+      "name": "after/replay",
+      "probes": [
+        {
+          "expected": {
+            "blockHash": "0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf",
+            "blockNumber": 6,
+            "result": {
+              "output": "0x00000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000048"
+            },
+            "traceAddress": [],
+            "transactionHash": "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
+            "transactionPosition": 0,
+            "type": "call"
+          },
+          "kind": "re-included",
+          "requirement": "A transaction included on both branches resolves to its current canonical inclusion and returns its block number and timestamp.",
+          "topic": "H06"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayTransaction",
+        "params": [
+          "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
+          [
+            "trace"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "restored/head",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "latest",
+          false
+        ]
+      }
+    },
+    {
+      "expected_control_fields": {
+        "blockHash": "0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db",
+        "blockNumber": "0x6",
+        "transactionHash": "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
+        "transactionIndex": "0x0"
+      },
+      "name": "restored/receipt",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8"
+        ]
+      }
+    },
+    {
+      "name": "restored/transaction",
+      "probes": [
+        {
+          "expected": {
+            "blockHash": "0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db",
+            "blockNumber": 6,
+            "result": {
+              "output": "0x0000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000003c"
+            },
+            "traceAddress": [],
+            "transactionHash": "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
+            "transactionPosition": 0,
+            "type": "call"
+          },
+          "kind": "re-included",
+          "requirement": "A transaction included on both branches resolves to its current canonical inclusion and returns its block number and timestamp.",
+          "topic": "H06"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_transaction",
+        "params": [
+          "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8"
+        ]
+      }
+    },
+    {
+      "name": "restored/get",
+      "probes": [
+        {
+          "expected": {
+            "blockHash": "0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db",
+            "blockNumber": 6,
+            "result": {
+              "output": "0x0000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000003c"
+            },
+            "traceAddress": [],
+            "transactionHash": "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
+            "transactionPosition": 0,
+            "type": "call"
+          },
+          "kind": "re-included",
+          "requirement": "A transaction included on both branches resolves to its current canonical inclusion and returns its block number and timestamp.",
+          "topic": "H06"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_get",
+        "params": [
+          "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
+          []
+        ]
+      }
+    },
+    {
+      "name": "restored/replay",
+      "probes": [
+        {
+          "expected": {
+            "blockHash": "0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db",
+            "blockNumber": 6,
+            "result": {
+              "output": "0x0000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000003c"
+            },
+            "traceAddress": [],
+            "transactionHash": "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
+            "transactionPosition": 0,
+            "type": "call"
+          },
+          "kind": "re-included",
+          "requirement": "A transaction included on both branches resolves to its current canonical inclusion and returns its block number and timestamp.",
+          "topic": "H06"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayTransaction",
+        "params": [
+          "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
+          [
+            "trace"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "moving/switch",
+      "probes": [
+        {
+          "hashes": [
+            "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
+            "0xcd375ad516bbeeaea924b6e78e80f308a6e43b77bdf1ab96ad903a2f06f9437f",
+            "0x8d3e8da32b7110b733726ca9799e86ea5734f9537cdbeb27c313b905f39f115e",
+            "0x7e1caf62876d6631c162b2a23aa4be0fba0278628929aaa223a07471f1274f2c",
+            "0xe9341b00fef24139847ce666ddf643cec33c5e530655243422dc5adaf49ecd54",
+            "0x910edb2d330940490e452bf78edf5f2400a917ff0c68822d957b24b02c129619",
+            "0x220a12d0d37672664302749de32fa4dac1facbb79e114b6e72f61a74d5596f18",
+            "0xccb5f415b6cc9d512a88d84e5c1f08e1894b40bd95e8185b00fb98f80175fcdf",
+            "0x57de0595bb93055a222b809be959a9380dbfd280b2e35bac3c2c4a825b8ceb28",
+            "0x2a61eaf5cad9fe1b3fb32bf6eec58ff2987d7ef323d57302fbcaf997e6e1478d",
+            "0x455d7aef56211d587cdedeb12b180e097103ed6b3ac382a9e20e9f7bc97e5a4c",
+            "0x212a5023f82b77effda344abb56373c96785e37690e9e21dff9767c9a4928177",
+            "0x2c32fa337b1b96dd399861fa3a59d30f74b4f1eda05b4e3fb0354166c8198859",
+            "0x2282882dc735053511d42c14a8820d56c5af5453242e348e4e250333ba3dc42c",
+            "0xebaf881301ccacbbb0b736ef03cf62cab2fa701cc4e6d44f17e0cd0b13c11979",
+            "0xa183b1743557d157048b0a35cdd9bbd57523a886f1f7b6f25197be6a4546563d",
+            "0x112d60d235e3d1fcca5e99f101598ea9a406a721d9f47747b0d80fd1da94e1bd",
+            "0xfe7992cd70550ed4c82afb1d43f16abf01b1c6dcd0dabc3a41724bae985cf639",
+            "0x01acad4e00cebf476e5ac2b5275ba624c5acbdc233c3a252259e61b3a0c10fd9",
+            "0xd53d98bc14e2808c6c883efc57eaec206c8090b4237a14075ef77493500aa6c1",
+            "0x5460d1cc0fa637862444b1df5442b2ba0f3fd86f19b8cec21a70794a36a2c0d0",
+            "0x5c18fa470c0faa9b9dc5774eb758f59911e6768ee3168fb7a58157bc7870317c",
+            "0xc592dc855f766ba91af99dcf99cda629779dd824e18ec80906377d078b8e3e18",
+            "0x619527df6536b0cce80e74069172eb8a14f2ac3dbdba0a43eddcfda2770ff262",
+            "0x175ac56e057d79e7f03a51035f2a3a50d25e7236cf5022a01aec09efed8aea84",
+            "0x887cb5beeb656cc0b42b63c21b024a5ac1950e3783550fa1c9e6622af8a4d5b1",
+            "0xa955aa83bd75cb7184b6f1d76e625c079bc8ce88a2b1f39d08c0e823c490cdb4",
+            "0xe15c73979b2109115b8be1ac0c3e8756db0a4e2b5a4d82cf94266df7edf1791a",
+            "0x3abb19739f6b01c1acf9b0a3002019cacc817d150fb2528ca9c0c110c9b496bb",
+            "0xce6971da1bbb8fe23bbc436e78f2e1cfcf6a3798ceb7d17d888ebab36c3cef17",
+            "0x4941e09611575b75c40d7f5821543f7b3bd3428919a6d3ec4de461ca60d8e44b",
+            "0x75054c305306a909e1c193766a7aa8a57ae2e7a65389bb736478ee16e21de856"
+          ],
+          "heads": [
+            {
+              "hash": "0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db",
+              "number": 6,
+              "output": "0x0000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000003c"
+            },
+            {
+              "hash": "0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf",
+              "number": 6,
+              "output": "0x00000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000048"
+            }
+          ],
+          "kind": "moving-head",
+          "requirement": "A latest lookup concurrent with forkchoice uses one complete branch for its header, transaction order and execution output.",
+          "topic": "H32"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_block",
+        "params": [
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "moving/restore",
+      "probes": [
+        {
+          "hashes": [
+            "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
+            "0xcd375ad516bbeeaea924b6e78e80f308a6e43b77bdf1ab96ad903a2f06f9437f",
+            "0x8d3e8da32b7110b733726ca9799e86ea5734f9537cdbeb27c313b905f39f115e",
+            "0x7e1caf62876d6631c162b2a23aa4be0fba0278628929aaa223a07471f1274f2c",
+            "0xe9341b00fef24139847ce666ddf643cec33c5e530655243422dc5adaf49ecd54",
+            "0x910edb2d330940490e452bf78edf5f2400a917ff0c68822d957b24b02c129619",
+            "0x220a12d0d37672664302749de32fa4dac1facbb79e114b6e72f61a74d5596f18",
+            "0xccb5f415b6cc9d512a88d84e5c1f08e1894b40bd95e8185b00fb98f80175fcdf",
+            "0x57de0595bb93055a222b809be959a9380dbfd280b2e35bac3c2c4a825b8ceb28",
+            "0x2a61eaf5cad9fe1b3fb32bf6eec58ff2987d7ef323d57302fbcaf997e6e1478d",
+            "0x455d7aef56211d587cdedeb12b180e097103ed6b3ac382a9e20e9f7bc97e5a4c",
+            "0x212a5023f82b77effda344abb56373c96785e37690e9e21dff9767c9a4928177",
+            "0x2c32fa337b1b96dd399861fa3a59d30f74b4f1eda05b4e3fb0354166c8198859",
+            "0x2282882dc735053511d42c14a8820d56c5af5453242e348e4e250333ba3dc42c",
+            "0xebaf881301ccacbbb0b736ef03cf62cab2fa701cc4e6d44f17e0cd0b13c11979",
+            "0xa183b1743557d157048b0a35cdd9bbd57523a886f1f7b6f25197be6a4546563d",
+            "0x112d60d235e3d1fcca5e99f101598ea9a406a721d9f47747b0d80fd1da94e1bd",
+            "0xfe7992cd70550ed4c82afb1d43f16abf01b1c6dcd0dabc3a41724bae985cf639",
+            "0x01acad4e00cebf476e5ac2b5275ba624c5acbdc233c3a252259e61b3a0c10fd9",
+            "0xd53d98bc14e2808c6c883efc57eaec206c8090b4237a14075ef77493500aa6c1",
+            "0x5460d1cc0fa637862444b1df5442b2ba0f3fd86f19b8cec21a70794a36a2c0d0",
+            "0x5c18fa470c0faa9b9dc5774eb758f59911e6768ee3168fb7a58157bc7870317c",
+            "0xc592dc855f766ba91af99dcf99cda629779dd824e18ec80906377d078b8e3e18",
+            "0x619527df6536b0cce80e74069172eb8a14f2ac3dbdba0a43eddcfda2770ff262",
+            "0x175ac56e057d79e7f03a51035f2a3a50d25e7236cf5022a01aec09efed8aea84",
+            "0x887cb5beeb656cc0b42b63c21b024a5ac1950e3783550fa1c9e6622af8a4d5b1",
+            "0xa955aa83bd75cb7184b6f1d76e625c079bc8ce88a2b1f39d08c0e823c490cdb4",
+            "0xe15c73979b2109115b8be1ac0c3e8756db0a4e2b5a4d82cf94266df7edf1791a",
+            "0x3abb19739f6b01c1acf9b0a3002019cacc817d150fb2528ca9c0c110c9b496bb",
+            "0xce6971da1bbb8fe23bbc436e78f2e1cfcf6a3798ceb7d17d888ebab36c3cef17",
+            "0x4941e09611575b75c40d7f5821543f7b3bd3428919a6d3ec4de461ca60d8e44b",
+            "0x75054c305306a909e1c193766a7aa8a57ae2e7a65389bb736478ee16e21de856"
+          ],
+          "heads": [
+            {
+              "hash": "0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db",
+              "number": 6,
+              "output": "0x0000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000003c"
+            },
+            {
+              "hash": "0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf",
+              "number": 6,
+              "output": "0x00000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000048"
+            }
+          ],
+          "kind": "moving-head",
+          "requirement": "A latest lookup concurrent with forkchoice uses one complete branch for its header, transaction order and execution output.",
+          "topic": "H32"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_block",
+        "params": [
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "_control/receipt/0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x730fc06c00de598bec7eb25e2634843a7298018383d86e225f4a59d960c8dbf8"
+        ]
+      }
+    }
+  ],
+  "source_commit": "b80f05d2a45f232e57901c734aace679afdd4798",
+  "source_dirty": false,
+  "spec": {
+    "branch": "feat/trace",
+    "commit": "ccd22e6df41bfe783f5a72a4159323c738f467c7",
+    "fixtures": [
+      "trace_block/trace-block-call-tree",
+      "trace_block/trace-block-rewards",
+      "trace_block/trace-block-unknown",
+      "trace_call/trace-call-amsterdam-create-state-gas",
+      "trace_call/trace-call-amsterdam-state-gas",
+      "trace_call/trace-call-call-tree",
+      "trace_call/trace-call-create",
+      "trace_call/trace-call-create-vm-trace",
+      "trace_call/trace-call-state-diff",
+      "trace_callMany/trace-call-many-selfdestruct-storage",
+      "trace_callMany/trace-call-many-sequence",
+      "trace_filter/trace-filter-block-hash",
+      "trace_filter/trace-filter-page",
+      "trace_filter/trace-filter-range",
+      "trace_filter/trace-filter-to-address",
+      "trace_get/trace-get-child",
+      "trace_get/trace-get-missing-path",
+      "trace_get/trace-get-root",
+      "trace_rawTransaction/trace-raw-transfer",
+      "trace_replayBlockTransactions/trace-replay-block",
+      "trace_replayTransaction/trace-replay-call-tree",
+      "trace_replayTransaction/trace-replay-unknown",
+      "trace_replayTransaction/trace-replay-vm-trace",
+      "trace_transaction/trace-transaction-call-tree",
+      "trace_transaction/trace-transaction-revert",
+      "trace_transaction/trace-transaction-unknown"
+    ],
+    "generated_sha256": "639e4114596ef8e29a70d3ac498b6519d8ecf9da8b8547e6688abbda3ec9e514",
+    "notes_sha256": "083709032391796b8eabf80009278440139ecb63bb85662f5cf8469826f0bcf7",
+    "repository": "https://github.com/banteg/execution-apis"
+  },
+  "started_at": "2026-12-12T00:52:07.440777+00:00"
+}

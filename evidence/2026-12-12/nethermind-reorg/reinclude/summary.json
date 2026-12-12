@@ -1,0 +1,37 @@
+{
+  "complete": true,
+  "eligible": {
+    "nethermind_baseline": true,
+    "nethermind_patched": true
+  },
+  "exchange_count": 42,
+  "launches": [
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db status:VALID validationError:<nil>]]\ninterop Engine engine_newPayloadV4: reply=map[latestValidHash:0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf status:VALID validationError:<nil>] error=<nil>\ninterop forkchoice accepted: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\ninterop Engine engine_newPayloadV4: reply=map[latestValidHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db status:VALID validationError:<nil>] error=<nil>\ninterop forkchoice accepted: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\n",
+      "name": "client launch (nethermind_baseline)",
+      "pass": true
+    },
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db status:VALID validationError:<nil>]]\ninterop Engine engine_newPayloadV4: reply=map[latestValidHash:0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf status:VALID validationError:<nil>] error=<nil>\ninterop forkchoice accepted: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0xd7e70d24537f8f821605fcfb4c155ff2dea60bd4f6681c94049cee82286bfdaf safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\ninterop Engine engine_newPayloadV4: reply=map[latestValidHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db status:VALID validationError:<nil>] error=<nil>\ninterop forkchoice accepted: [map[finalizedBlockHash:0x89dbad387fd3923da785545930d2b75df624eb449490077dd7c9ff0e756ffef0 headBlockHash:0x05bc0a7b0dd6043ccebbe6a47d619277babc664a5b264641abb26efeffeb28db safeBlockHash:0xd855e479205fccfd72752c3ef1b24fccc7b3e46b0feddf88649e226b46dd856e] <nil>]\n",
+      "name": "client launch (nethermind_patched)",
+      "pass": true
+    }
+  ],
+  "missing": [],
+  "note": "Hive placeholder failure counts are not conformance scores.",
+  "scenario": {
+    "nethermind_baseline": {
+      "detail": "canonical switch and restoration verified",
+      "verified": true
+    },
+    "nethermind_patched": {
+      "detail": "canonical switch and restoration verified",
+      "verified": true
+    }
+  },
+  "transport_errors": [],
+  "versions": {
+    "nethermind_baseline": "2.4.0-preview+2b88ba0e",
+    "nethermind_patched": "2.4.0-preview+555e67a2"
+  }
+}

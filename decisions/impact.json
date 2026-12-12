@@ -22,7 +22,7 @@
     },
     "nimbus": {
       "name": "Nimbus",
-      "summary": "Nimbus master exposes trace behind `--rpc-api:trace`. The chain A recapture recovered 35 replies. One request still lacks a response. Both reorg scenarios are excluded because the original head never reappeared. Check system state, selectors, VM termination and Amsterdam gas."
+      "summary": "Nimbus master exposes trace behind `--rpc-api:trace`. The chain A recapture recovered 35 replies. One request still lacks a response. Nimbus #5304 is pending verification on a fresh build. Both reorg scenarios are excluded because the original head never reappeared. Check system state, selectors, VM termination and Amsterdam gas."
     },
     "anvil": {
       "name": "Anvil",
@@ -32,8 +32,8 @@
   "topics": {
     "H01": {
       "besu": {
-        "observed": "Individual transaction replay is unavailable.",
-        "change": "Add `trace_replayTransaction`; the draft requires all nine methods."
+        "observed": "Both measured builds serve all nine methods following #11406.",
+        "change": "Check replay response shapes separately from method availability."
       }
     },
     "H03": {
@@ -304,8 +304,8 @@
     },
     "H29": {
       "besu": {
-        "observed": "Nested precompile frames are omitted even when their value is nonzero. A CALL that fails its balance precheck has no frame, and a CREATE that fails it leaves a successful-looking frame at `[0]`, moves the real creation below it and reports the root as using no gas.",
-        "change": "Retain nested precompile frames with transferred or inherited nonzero value (#11360). Continue omitting zero-value nested frames and retaining root frames. Give a CALL or CREATE that fails its balance or depth precheck a failed frame with error \"Insufficient balance for transfer\", no result and no children, as Besu's callTracer already records it; no submitted fix covers this."
+        "observed": "Both builds include #11360 for nonzero-value precompiles. A CALL that fails its balance precheck has no frame. A failed CREATE precheck leaves a successful-looking frame and nests the real creation under it.",
+        "change": "Report failed balance and depth prechecks as failed frames with the corresponding error, no result and no children. Preserve the existing nonzero-value precompile frames."
       },
       "nethermind": {
         "observed": "In 2.0.0 \u00b7 bec830cd a CALL or CREATE that fails its balance precheck has no frame, and a CREATE2 address collision has no frame either; its callTracer also omits the precheck failure. 2.2.0-preview \u00b7 287f54f0 includes #13957 and emits the failed frames, labelled \"Insufficient balance for transfer\" and \"Contract address collision\", in trace_* and in its callTracer.",
@@ -362,8 +362,8 @@
         "change": "Reject an unknown override member as invalid parameters."
       },
       "nethermind": {
-        "observed": "A trace_call with conflicting data and input executes input on both builds despite #14089.",
-        "change": "Reject conflicting data and input in either member order. Accept equal values and either field alone."
+        "observed": "Both builds select input when trace_call receives conflicting data and input. Nethermind deliberately changed the simulation rule from #14089 in #15744.",
+        "change": "Confirm whether trace calls should follow the simulation rule or the draft\u2019s rejection rule. Keep equal aliases and single-field calls valid."
       },
       "besu": {
         "observed": "Wrong address-list types and negative count can return results rather than invalid params.",

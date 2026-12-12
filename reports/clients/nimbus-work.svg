@@ -65,7 +65,8 @@
 <rect class="b-converged" x="16" y="212" width="44" height="18" rx="4"/>
 <text class="n-converged" x="38" y="225" text-anchor="middle">H14</text>
 <text class="label" x="70" y="225">Invalid parameters and rejected calls</text>
-<text class="muted" x="400" y="225">no fix PR</text>
+<rect class="pr edge partial" x="400" y="212" width="48" height="18" rx="4"/>
+<text class="label" x="424" y="225" text-anchor="middle">#5304</text>
 <rect class="b-converged" x="16" y="236" width="44" height="18" rx="4"/>
 <text class="n-converged" x="38" y="249" text-anchor="middle">H15</text>
 <text class="label" x="70" y="249">Unsigned simulation fees and block environment</text>

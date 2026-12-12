@@ -96,8 +96,8 @@
       "client": "nethermind",
       "counts": {
         "agree": 26,
-        "converged": 7,
-        "fix": 0,
+        "converged": 6,
+        "fix": 1,
         "policy": 0,
         "review": 0,
         "unmeasured": 0
@@ -105,13 +105,14 @@
       "dev_only": 1,
       "name": "Nethermind",
       "partial": [
+        "H06",
         "H10",
         "H20",
         "H21"
       ],
       "prs": {
         "merged": 52,
-        "open": 1
+        "open": 2
       }
     },
     {
@@ -251,12 +252,13 @@
       "name": "Nimbus",
       "partial": [
         "H10",
+        "H14",
         "H20",
         "H21"
       ],
       "prs": {
         "merged": 1,
-        "open": 3
+        "open": 4
       }
     }
   ]

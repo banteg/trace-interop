@@ -8,7 +8,7 @@ For verdicts that changed since the last capture, see [changes since the previou
 
 ## Progress
 
-Across the Besu, Erigon, Nethermind, Reth and Anvil development builds, **122 of 165** client decisions agree with the draft (-1 since the previous capture). Submitted fixes cover 3 more. Of the **26 differences without a complete fix**, 10 have partial fixes and 16 have no pending fix tracked. 9 agreements are in development builds but not yet in a stable release.
+Across the Besu, Erigon, Nethermind, Reth and Anvil development builds, **122 of 165** client decisions agree with the draft (-1 since the previous capture). Submitted fixes cover 4 more. Of the **25 differences without a complete fix**, 11 have partial fixes and 14 have no pending fix tracked. 9 agreements are in development builds but not yet in a stable release.
 
 ![Decision outcomes per client development build](progress.svg)
 
@@ -16,7 +16,7 @@ Across the Besu, Erigon, Nethermind, Reth and Anvil development builds, **122 of
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Besu](clients/besu.md) | 26.12-develop · af034515 | 20 | 2 | 11 | 0 | 0 | 0 | 3 | 23 / 3 |
 | [Erigon](clients/erigon.md) | 3.10.0-dev · 6eb5bc7c | 33 (+1) | 0 | 0 | 0 | 0 | 0 | 4 | 31 / 0 |
-| [Nethermind](clients/nethermind.md) | 2.4.0-preview · 167b641f | 26 | 0 | 7 | 0 | 0 | 0 | 1 | 52 / 1 |
+| [Nethermind](clients/nethermind.md) | 2.4.0-preview · 167b641f | 26 | 1 | 6 | 0 | 0 | 0 | 1 | 52 / 2 |
 | [Reth](clients/reth.md) | 2.12.1 · 94cda3c9 | 26 (-1) | 0 | 7 | 0 | 0 | 0 | 1 | 29 / 8 |
 | [Anvil](clients/anvil.md) | 1.10.2-nightly · ebcdcce9 | 17 (-1) | 1 | 1 | 0 | 0 | 14 | 0 | 19 / 4 |
 
@@ -41,7 +41,7 @@ The project has three finish lines, measured separately. The progress count abov
 | [Erigon](clients/erigon.md) | The development build agrees on every measured decision, including the signed Amsterdam transactions. The stable build still differs on noncanonical selectors, an invalid override member and the state gas reservoir on call frames. Keep these cases in the release check. |
 | [Geth](clients/geth.md) | Upstream master agrees on all measured decisions, including the 160-block pruning scenario, and passes the upstream fixtures. This is development evidence. The earlier draft branch and release builds do not contribute to this result. |
 | [Nethermind](clients/nethermind.md) | Both builds enforce the signed gas cap. Check the failure label for the BLS precompile, the incomplete response when replaying an orphaned transaction, and the missing Amsterdam gas fields. The preview also corrects the pre-Cancun deletion case. |
-| [Nimbus](clients/nimbus.md) | Nimbus master exposes trace behind `--rpc-api:trace`. The chain A recapture recovered 35 replies. One request still lacks a response. Both reorg scenarios are excluded because the original head never reappeared. Check system state, selectors, VM termination and Amsterdam gas. |
+| [Nimbus](clients/nimbus.md) | Nimbus master exposes trace behind `--rpc-api:trace`. The chain A recapture recovered 35 replies. One request still lacks a response. Nimbus #5304 is pending verification on a fresh build. Both reorg scenarios are excluded because the original head never reappeared. Check system state, selectors, VM termination and Amsterdam gas. |
 | [Reth](clients/reth.md) | The pinned builds pair a pending header with the latest balance and reject all four permitted filter tags. Both execute one gas above the configured cap. A separate December 11 nightly with #29128 enforces it. Other work includes evm2 CREATE gas, Amsterdam accounting and simulation fees. |
 
 ## Decisions to review

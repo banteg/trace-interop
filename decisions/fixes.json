@@ -18,7 +18,7 @@
       }
     ]
   },
-  "checked_at": "2026-12-11",
+  "checked_at": "2026-12-12",
   "repositories": {
     "alloy-rs/alloy": "Alloy",
     "alloy-rs/evm": "Alloy EVM",
@@ -2824,7 +2824,7 @@
       "decisions": [
         "H14"
       ],
-      "note": "differing data and input in a call object are rejected with -32602 and Geth's message instead of the last member winning; equal values, either alone, or one null stay accepted. Shared by eth_call, eth_estimateGas, eth_createAccessList, eth_simulateV1, eth_send/sign/fillTransaction, debug_traceCall and trace_call(Many)",
+      "note": "Originally rejected unequal data and input with -32602. Nethermind #15744 subsequently changed simulations, including trace_call and trace_callMany, to prefer non-null input. Submissions still reject conflicts.",
       "state": "merged",
       "draft": false,
       "merged_at": "2026-10-01T04:42:49Z",
@@ -4563,6 +4563,47 @@
         "amsterdam-signed/value-call",
         "amsterdam-signed/selfdestruct",
         "amsterdam-signed/authorization"
+      ]
+    },
+    {
+      "url": "https://github.com/status-im/nimbus-eth1/pull/5304",
+      "title": "rpc: reject negative after/count in trace_filter",
+      "client": "nimbus",
+      "decisions": [
+        "H14"
+      ],
+      "partial": [
+        "H14"
+      ],
+      "state": "open",
+      "draft": false,
+      "merged_at": null,
+      "note": "Validates trace_filter pagination. The measured build has a transport failure on the count case. Verification requires a fresh client build.",
+      "verified_cases": [
+        "a/filter-negative-count"
+      ],
+      "verified_error_code": -32602
+    },
+    {
+      "url": "https://github.com/NethermindEth/nethermind/pull/16870",
+      "title": "fix(trace): return null when a replay target leaves the canonical chain",
+      "client": "nethermind",
+      "decisions": [
+        "H06",
+        "H25"
+      ],
+      "partial": [
+        "H06"
+      ],
+      "state": "open",
+      "draft": false,
+      "merged_at": null,
+      "note": "Checks the replay target against the resolved block and reuses its index. A removed transaction returns null from trace_replayTransaction and trace_transaction. The separate requireCanonical selector errors remain. See the [paired reorg checks](../evidence/2026-12-12/nethermind-reorg/README.md).",
+      "verified_cases": [
+        "reorg-safe/after/replay-tail",
+        "reorg-safe/after/transaction-tail",
+        "reinclude/after/replay",
+        "reinclude/restored/replay"
       ]
     }
   ]

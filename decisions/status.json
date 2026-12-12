@@ -1,7 +1,7 @@
 {
   "H01": {
     "policy": "converged",
-    "note": "Converged on the full namespace: a client that serves `trace_*` implements all nine methods, with no optional subset or discovery mechanism. Erigon, Nethermind and Reth expose all nine, and so does the Geth draft fork; Besu lacks only individual replay, `trace_replayTransaction`; a Besu maintainer called adding it a good suggestion on #11357, and Besu #11406 implements it. A method a client does not serve still returns -32601, never an empty result. This records direction from implementations, not unanimous formal approval.",
+    "note": "The draft requires all nine methods. Besu added individual replay in #11406. Both measured Besu builds expose it alongside the other eight methods. A method a client does not serve returns -32601. An empty result has a different meaning. Method coverage alone does not establish agreement on response shapes.",
     "sources": [
       {
         "label": "Besu #11357: reconsider trace_replayTransaction",
@@ -273,7 +273,7 @@
   },
   "H14": {
     "policy": "converged",
-    "note": "Converged on the core parameter and rejection direction: malformed input and conflicting data/input are rejected, equal calldata values are accepted, and validation errors name the actual violation. Erigon agrees with the direction; Nethermind explicitly supports the calldata rule and prefers one error map shared by all methods (2026-09-30). The shared-map preference is recorded without treating it as approval of every recommended numeric code or every H14 clause. Codes remain recommended, implementation differences remain, and this is direction aligned rather than unanimous formal approval.",
+    "note": "The draft rejects malformed input and conflicting data/input, accepts equal values and asks errors to identify the violation. Erigon and Nethermind supported this direction in September. Nethermind subsequently chose input precedence for simulations in #15744. The alias rule needs confirmation. Numeric codes remain recommendations.",
     "sources": [
       {
         "label": "Erigon on execution-apis#890",
@@ -282,6 +282,10 @@
       {
         "label": "Nethermind positions (2026-09-30)",
         "url": "https://github.com/ethereum/execution-apis/issues/890#issuecomment-5906720536"
+      },
+      {
+        "label": "Nethermind #15744 (simulation and submission rules)",
+        "url": "https://github.com/NethermindEth/nethermind/pull/15744"
       }
     ],
     "positions": {
@@ -297,11 +301,15 @@
       },
       "nethermind": {
         "position": "scoped",
-        "note": "Supports rejecting unequal data/input everywhere with -32602, matching Geth, while accepting equal values. Prefers one shared error map so the same failure gets the same code across methods. The comment does not endorse every H14 clause or settle the full numeric map; the draft still recommends codes rather than requiring them.",
+        "note": "On September 30, Nethermind supported rejecting conflicting aliases with -32602 and preferred one error map across methods. In November #15744 changed the implementation. Simulations prefer non-null input, while send, sign and fill still reject conflicts. The earlier comment does not establish current agreement on simulation behavior.",
         "sources": [
           {
             "label": "Nethermind positions (2026-09-30)",
             "url": "https://github.com/ethereum/execution-apis/issues/890#issuecomment-5906720536"
+          },
+          {
+            "label": "Nethermind #15744 (simulation and submission rules)",
+            "url": "https://github.com/NethermindEth/nethermind/pull/15744"
           }
         ]
       }
@@ -579,14 +587,14 @@
   },
   "H29": {
     "policy": "converged",
-    "note": "Erigon, Nethermind (#13957), Reth and the Geth draft keep root precompile calls and omit nested zero-value precompile frames while keeping value-bearing ones. Besu has a partial fix open (#11360); Anvil nightly keeps nested zero-value frames in mined traces. This records direction from implementations, not unanimous formal approval.",
+    "note": "The draft keeps root precompiles and value-bearing nested calls and omits zero-value nested precompiles. Besu merged #11360 and both measured builds include it. Failed prechecks and depth limits remain separate frame-inclusion questions.",
     "sources": [
       {
         "label": "NethermindEth/nethermind#13957 (merged)",
         "url": "https://github.com/NethermindEth/nethermind/pull/13957"
       },
       {
-        "label": "besu-eth/besu#11360 (open, partial)",
+        "label": "besu-eth/besu#11360 (merged, partial)",
         "url": "https://github.com/besu-eth/besu/pull/11360"
       }
     ]

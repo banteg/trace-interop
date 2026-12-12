@@ -1,0 +1,18 @@
+[
+  {
+    "build_args": {
+      "baseimage": "trace-interop/nethermind",
+      "tag": "6d838430f43ade05513b3ca706b4897aa34dc0a7e6da9568c72cef121189975a"
+    },
+    "client": "nethermind",
+    "nametag": "baseline"
+  },
+  {
+    "build_args": {
+      "baseimage": "trace-interop/nethermind",
+      "tag": "b0d479cb351c7aead434dc962dc45c1d29bdcb8e7e8a171f6ce2dbda43e77330"
+    },
+    "client": "nethermind",
+    "nametag": "patched"
+  }
+]

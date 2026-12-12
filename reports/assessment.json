@@ -86,12 +86,12 @@
     "../evidence/2026-12-05/eval/preflight.json": "cba2bf31f876d138d1b7029691cc955ca5489e58d1bcfb46254893dce40a4176"
   },
   "sources": {
-    "decisions/fixes.json": "f2ddab844e9d00a4ab340f90d479df13da30a8b77c7693d213e161fe31c2e52b",
-    "decisions/impact.json": "79a9f8492e5d3c6a2eb30dba6c69667966346c58dd5ec33b483f095feee63746",
+    "decisions/fixes.json": "149e525e16eb8aa1422bf498e9f83cc20a4f95e2a3fcf8c6d524f30cb8279c50",
+    "decisions/impact.json": "215e89783aedeece10e91d11e7f0cb2dcafbcf4846a8464ca9f33b577bf59729",
     "decisions/laws.json": "c79e14e5b6df5261788461f231f8e8a66f803356a8b76026b8df52c89ee016ff",
-    "decisions/ledger.json": "0951f25960d12482291ba7a0fe75f391544c6e2d4bd46c0f74f56469fc42faa1",
+    "decisions/ledger.json": "2f43b1fc39565e05ea537f9fc77d15a93bd555552299951103022a222cdb461c",
     "decisions/sources.json": "c22103b5598741d31984dcbde79a32842c0c8873683ab242a75425972e7612f8",
-    "decisions/status.json": "10460e6f795d72626749e1cd8c0d7d9105d37d30381b3abc73c920eddb2059ba",
+    "decisions/status.json": "833ede231af503a2ad232a3a0f6c10e817e249f53c057340228b8dca7dee2052",
     "fixtures/checksums.json": "1346999de979bc2bb5591e4c03a5b4f6e421d443dc5cc023abf8d211766fd33d",
     "locks/source-revisions.json": "fb1d189e27d19c8eb396d4de4f0bd13b9382dcd1c1a4f8539aa2953f4cd45a93",
     "pyproject.toml": "43fa1750f8f9920be91a4599e200b3d282c7b13f357c250cf40dd7c5624cb49b",

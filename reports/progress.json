@@ -31,11 +31,12 @@
       "dev_only": 3,
       "name": "Besu",
       "partial": [
+        "H10",
         "H20"
       ],
       "prs": {
         "merged": 23,
-        "open": 3
+        "open": 4
       }
     },
     {
@@ -253,11 +254,12 @@
       "partial": [
         "H10",
         "H14",
+        "H15",
         "H20",
         "H21"
       ],
       "prs": {
-        "merged": 1,
+        "merged": 2,
         "open": 4
       }
     }

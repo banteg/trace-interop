@@ -4605,6 +4605,42 @@
         "reinclude/after/replay",
         "reinclude/restored/replay"
       ]
+    },
+    {
+      "url": "https://github.com/status-im/nimbus-eth1/pull/5288",
+      "title": "rpc: add --rpc-gas-cap option, default 200M",
+      "client": "nimbus",
+      "decisions": [
+        "H15"
+      ],
+      "partial": [
+        "H15"
+      ],
+      "state": "merged",
+      "draft": false,
+      "merged_at": "2026-12-12T05:45:28Z",
+      "note": "Applies the configured eth_call gas cap to trace_call and trace_callMany. The default is 200 million gas. The December 10 Nimbus build predates this change.",
+      "uptake": {
+        "merge_commit": "0746a0feb24fe3a7d035921c227af056aa3aeb1f",
+        "builds": {
+          "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44": false
+        }
+      }
+    },
+    {
+      "url": "https://github.com/besu-eth/besu/pull/12252",
+      "title": "Lift the execution gas cap in eth_call, debug_traceCall and trace_call",
+      "client": "besu",
+      "decisions": [
+        "H10"
+      ],
+      "partial": [
+        "H10"
+      ],
+      "state": "open",
+      "draft": false,
+      "merged_at": null,
+      "note": "Proposes the full execution gas budget for unsigned trace_call and trace_callMany after Amsterdam, matching eth_call. The draft permits both budgets."
     }
   ]
 }

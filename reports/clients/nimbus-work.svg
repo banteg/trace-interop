@@ -70,7 +70,8 @@
 <rect class="b-converged" x="16" y="236" width="44" height="18" rx="4"/>
 <text class="n-converged" x="38" y="249" text-anchor="middle">H15</text>
 <text class="label" x="70" y="249">Unsigned simulation fees and block environment</text>
-<text class="muted" x="400" y="249">no fix PR</text>
+<rect class="b-fix edge partial" x="400" y="236" width="48" height="18" rx="4"/>
+<text class="n-fix" x="424" y="249" text-anchor="middle">#5288</text>
 <rect class="b-converged" x="16" y="260" width="44" height="18" rx="4"/>
 <text class="n-converged" x="38" y="273" text-anchor="middle">H16</text>
 <text class="label" x="70" y="273">Fee accounting and sequential state diffs</text>

@@ -7,6 +7,7 @@ The page is site/tech-tree/index.html with that data embedded, written to site/d
 Standard library only, so Cloudflare's build image runs it without installing the project.
 """
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -31,12 +32,15 @@ def client_facts(spec, client, decisions):
     builds = client['builds']
     build, dev = builds[spec['build']], builds['development']
     version = build['build'][0].split(' · ')[0]
+    if 'release' in builds and builds['release']['build'][0].split(' · ')[0] == dev['build'][0].split(' · ')[0]:
+        version = build['build'][0]
     settled = not any(client['counts'][key] for key in UNSETTLED)
     facts = {'sub': spec['sub'].format(version=version), 'progress': [build['agree'], decisions, 'decisions agree']}
     if spec['build'] == 'development':
         counts, prs = client['counts'], client['prs']
         notes = [f'{counts["fix"]} more covered by submitted fixes' if counts['fix'] else '',
-                 f'{plural(counts["converged"], "converged difference")} without a fix' if counts['converged'] else '',
+                 f'{plural(counts["converged"], "converged difference")} without a complete fix' if counts['converged'] else '',
+                 f'{len(client["partial"])} with partial fixes' if client.get('partial') else '',
                  f'{plural(counts["unmeasured"], "decision")} not fully measured' if counts['unmeasured'] else '']
         facts |= {'status': 'done' if settled else 'active', 'prs': {'merged': prs['merged'], 'open': prs['open']},
                   'summary': f'Agrees on {build["agree"]} of {decisions} decisions'
@@ -46,7 +50,7 @@ def client_facts(spec, client, decisions):
         behind = dev['agree'] - build['agree']
         facts |= {'status': 'done' if settled and not behind else 'active',
                   'summary': f'{version} agrees on {build["agree"]} of {decisions} decisions'
-                             + (f'; {behind} more agree in {dev["build"][0].split(" · ")[0]}.' if behind > 0 else ', as the dev build does.')}
+                             + f'. The development build {dev["build"][0]} agrees on {dev["agree"]}.'}
     return facts
 
 
@@ -62,27 +66,35 @@ def pr_facts(spec, prs):
     pr = prs[spec['pr']]
     if pr['state'] == 'merged':
         return {'status': 'done', 'label': 'merged'}
+    if pr['state'] == 'closed':
+        return {'status': 'locked', 'label': 'closed without merge'}
     return {'status': 'active', 'label': 'draft PR' if pr['draft'] else 'open PR'}
 
 
-def replay_facts(spec, fixtures, clients):
-    """How many of the draft's fixtures each replayed build of the node's channel passes in upstream Hive.
-    `reached` once every such build passes every one; never with no fixture or no build."""
+def replay_facts(spec, fixtures, clients, required):
+    """A missing release stays in the denominator even if its entire replay disappeared."""
     total, channel = len(fixtures['fixtures']), spec['replay']['build']
     passed = {name.rsplit('_', 1)[0]: build['passed'] for name, build in fixtures['builds'].items() if name.endswith('_' + channel)}
     versions = {client: clients[client]['builds'][channel]['build'][0].split(' · ')[0] for client in passed}
-    passing = sum(count == total > 0 for count in passed.values())
-    return {'progress': [passing, len(passed), spec['replay']['label']], 'reached': 0 < len(passed) == passing,
-            'summary': f'Of the draft’s {total} fixtures, ' + ', '.join(
-                f'{clients[client]["name"]} {versions[client]} passes {count}' for client, count in sorted(passed.items(), key=lambda item: -item[1])) + '.'}
+    passing = sum(type(count) is int and count == total > 0 and not fixtures['builds'][f'{name}_{channel}']['failed']
+                  for name, count in passed.items())
+    results = [f'{clients[client]["name"]} {versions[client]} passes {count}'
+               for client, count in sorted(passed.items(), key=lambda item: -item[1])]
+    results.extend(f'{clients[client]["name"]} has no replay' for client in sorted(required - passed.keys()))
+    return {'progress': [passing, len(results), spec['replay']['label']], 'reached': 0 < len(results) == passing,
+            'summary': f'Of the draft’s {total} fixtures, ' + ', '.join(results) + '.' if results else 'No replay is available.'}
 
 
-def build(tree, progress, fixes, status, captured, fixtures):
+def build(tree, progress, fixes, status, captured, fixtures, draft=None, supplemented=None, lock_sha256=None):
     """The page data: tree.toml's nodes with states, labels, progress and PR counts from the tracker."""
     decisions = progress['decisions']
-    clients = {client['client']: client for client in progress['clients']}
+    clients = {client['client']: client for client in progress['clients'] + progress.get('separate', [])}
     prs = {pr['url']: pr for pr in fixes['prs']}
     converged = sum(entry['policy'] == 'converged' for entry in status.values())
+    names = draft['fixtures'] if draft else fixtures['fixtures'] if fixtures else []
+    ready = bool(names and fixtures and len(names) == len(set(names)) and sorted(names) == sorted(fixtures['fixtures'])
+                 and (not draft or fixtures.get('spec', {}).get('commit') == draft['commit'])
+                 and (not lock_sha256 or fixtures.get('lock_sha256') == lock_sha256))
 
     nodes = {}
     for spec in tree['node']:
@@ -98,8 +110,28 @@ def build(tree, progress, fixes, status, captured, fixtures):
             node |= library_facts(spec, prs)
         elif 'pr' in spec:
             node |= pr_facts(spec, prs)
-        if 'replay' in spec and fixtures:
-            node |= replay_facts(spec, fixtures, clients)
+            if 'reference' in spec:
+                ref = clients[spec['reference']]['builds']['development']
+                node['progress'] = [ref['agree'], decisions, 'reference checks agree']
+                node['summary'] = f'{ref["build"][0]} agrees on {ref["agree"]} of {decisions} decisions. Counted separately.'
+        elif spec.get('reviews'):
+            review = fixes['spec_review']
+            latest = {entry['author']: entry for entry in review['reviews']}
+            evidence = review.get('consensus')
+            accepted = bool(evidence and evidence['commit'] == review['head'] and evidence['url'].startswith(review['url']+'#'))
+            node |= {'status': 'done' if accepted else 'active',
+                     'label': 'recorded' if accepted else plural(len(latest), 'reviewer'),
+                     'summary': ' '.join(f'@{author} {entry["state"].replace("_", " ").lower()} on {entry["commit"][:8]} ({entry["date"]}).'
+                                         for author, entry in latest.items()) +
+                                ('' if accepted else ' No consensus conclusion recorded for '+review['head'][:8]+'.'),
+                     'url': evidence['url'] if accepted else review['url']}
+        elif spec.get('generated'):
+            node |= {'status': 'done' if ready and draft else 'active',
+                     'label': plural(len(names), 'fixture') if ready and draft else 'check pins',
+                     'summary': f'The replay uses all {len(names)} fixtures at {draft["commit"][:8]}.' if ready and draft else 'Matching fixture evidence is missing.'}
+        if 'replay' in spec and ready:
+            required = {n['client'] for n in tree['node'] if n['id'] in node['requires'] and n.get('build') == spec['replay']['build']}
+            node |= replay_facts(spec, fixtures, clients, required)
         if spec.get('progress') == 'converged':
             node |= {'progress': [converged, decisions, 'decisions converged'], 'label': f'{converged}/{decisions} converged',
                      'summary': f'{converged} of {decisions} decisions have converged on a policy.'}
@@ -127,11 +159,19 @@ def build(tree, progress, fixes, status, captured, fixtures):
     if researching:
         researching['now'] = True
 
+    if not researching:
+        researching = next((n for n in nodes.values() if n['status'] == 'active'), None)
+        if researching:
+            researching['now'] = True
     clients = progress['clients']
     states = {pr['url']: pr['state'] for pr in fixes['prs']}  # a PR listed for several clients counts once
     return {
         'decisions': decisions,
         'captured': captured,
+        'supplemented': supplemented,
+        'milestones': {'policy': converged, **progress.get('harmonized', {}),
+                       'fixtures': len(names) if ready else 0,
+                       'stable': nodes.get('hive', {}).get('progress')},
         'fixes_checked': fixes['checked_at'],
         'researching': researching and researching['id'],
         'totals': {'agree': sum(client['builds']['development']['agree'] for client in clients),
@@ -155,7 +195,10 @@ def load(root=ROOT):
     read = lambda path: json.loads((root/path).read_text())
     selection = read('reports.lock.json')
     matrix = selection['matrix']
+    extra = [read(f'{run}/manifest.json')['started_at'][:10] for run in selection['runs'] if not run.startswith(matrix+'/')]
     return {'tree': tomllib.loads((root/'site/tech-tree/tree.toml').read_text()),
+            'lock_sha256': hashlib.sha256((root/matrix/'clients.lock.json').read_bytes()).hexdigest(),
+            'draft': read('spec.lock.json'), 'supplemented': max(extra, default=None),
             'progress': read('reports/progress.json'),
             'fixes': read('decisions/fixes.json'),
             'status': read('decisions/status.json'),
@@ -174,7 +217,7 @@ def main():
     parser.add_argument('--out', type=Path, default=ROOT/'site/dist', help='output directory (default: site/dist)')
     args = parser.parse_args()
     data = build(**load())
-    data['commit'] = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=ROOT, check=True,
+    data['commit'] = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, check=True,
                                     capture_output=True, text=True).stdout.strip()
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out/'index.html').write_text(render(data, (SITE/'index.html').read_text()))

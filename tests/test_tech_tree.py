@@ -52,6 +52,62 @@ def states(data):
 
 
 class TechTreeTests(unittest.TestCase):
+    def test_review_milestone_requires_evidence_for_the_current_revision(self):
+        files = tech_tree.load()
+        review = files['fixes']['spec_review']
+        review['consensus'] = None
+        pr = next(p for p in files['fixes']['prs'] if p['url'] == review['url'])
+        pr['state'] = 'merged'
+        self.assertEqual(states(tech_tree.build(**files))['consensus'][0], 'active')
+        review['consensus'] = {'commit': 'old', 'url': review['url']+'#issuecomment-1'}
+        self.assertEqual(states(tech_tree.build(**files))['consensus'][0], 'active')
+        review['consensus']['commit'] = review['head']
+        self.assertEqual(states(tech_tree.build(**files))['consensus'][0], 'done')
+
+    def test_replay_inventory_and_rust_dependencies(self):
+        files = tech_tree.load()
+        data = tech_tree.build(**files)
+        nodes = {n['id']: n for n in data['nodes']}
+        for name in ('reth', 'anvil'):
+            self.assertIn('evm2', nodes[name]['requires'])
+            self.assertNotIn('inspectors', nodes[name]['requires'])
+        self.assertIn('nimbus', nodes)
+        ref = next(c for c in files['progress']['separate'] if c['client'] == 'geth')
+        self.assertEqual(nodes['geth']['progress'][0], ref['builds']['development']['agree'])
+        self.assertNotIn('Geth', data['totals']['clients'])
+        self.assertNotIn('Nimbus', data['totals']['clients'])
+        self.assertNotIn('consensus', nodes['geth']['requires'])
+        self.assertEqual(data['milestones']['development'], files['progress']['harmonized']['development'])
+        self.assertEqual(nodes['fixtures']['status'], 'done')
+        files['fixtures']['spec']['commit'] = 'stale'
+        self.assertNotEqual(states(tech_tree.build(**files))['fixtures'][0], 'done')
+
+    def test_hive_keeps_missing_releases_and_rejects_stale_pins(self):
+        files = tech_tree.load()
+        replay = files['fixtures']
+        for build in replay['builds'].values():
+            build.update(passed=len(replay['fixtures']), failed=[])
+        del replay['builds']['besu_release']
+        data = tech_tree.build(**files)
+        self.assertEqual(data['milestones']['stable'][:2], [3, 4])
+        self.assertIn('Besu has no replay', next(n for n in data['nodes'] if n['id']=='hive')['summary'])
+        replay['lock_sha256'] = 'old'
+        data = tech_tree.build(**files)
+        self.assertIsNone(data['milestones']['stable'])
+        self.assertNotEqual(states(data)['fixtures'][0], 'done')
+        replay['lock_sha256'] = files['lock_sha256']
+        replay['fixtures'].append(replay['fixtures'][0])
+        self.assertIsNone(tech_tree.build(**files)['milestones']['stable'])
+
+    def test_matching_versions_keep_their_commits_and_a_failed_fixture_never_passes(self):
+        files = tracker()
+        files['progress']['clients'][0]['builds']['release']['build'] = ['2.0.0-dev · bbbb']
+        files['fixtures']['builds']['x_release']['passed'] = 2
+        nodes = {n['id']: n for n in tech_tree.build(tree(), **files)['nodes']}
+        for commit in ('aaaa', 'bbbb'):
+            self.assertIn(commit, nodes['rel']['summary'])
+        self.assertEqual(nodes['hive']['progress'][0], 0)
+
     def test_pr_totals_cover_every_tracked_pr_except_closed(self):
         totals = tech_tree.build(tree(), **tracker(lib=('merged', 'open', 'closed')))['totals']
         self.assertEqual((totals['merged'], totals['open']), (1, 3))

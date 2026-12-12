@@ -51,6 +51,19 @@ a { color: inherit; }
 .masthead h1 { font-size: clamp(30px, 5vw, 52px); color: var(--gold); letter-spacing: .04em;
   text-shadow: 2px 2px 0 #3a2a05, 4px 4px 0 rgba(0,0,0,.35); }
 .lede { color: var(--desk-ink); font-size: 16px; }
+.milestones { display: flex; flex-wrap: wrap; gap: 7px; align-self: center; }
+.milestones a { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 3px 10px;
+  padding: 9px 12px; background: #055c5b; color: var(--desk-ink); text-decoration: none;
+  box-shadow: inset 1px 1px #003b3b, 1px 1px #50a7a0; }
+.milestones b { font-size: 24px; color: var(--gold); font-variant-numeric: tabular-nums; }
+.milestones span { line-height: 1.1; font-size: 14px; }
+.milestones a:hover span { text-decoration: underline; }
+@media (max-width: 680px) {
+  .milestones { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .milestones a { grid-template-columns: 1fr; align-content: start; padding: 7px; }
+  .milestones b { font-size: 21px; }
+  .milestones span { font-size: 13px; }
+}
 
 /* ---------- windows ---------- */
 .win { position: relative; min-width: 0; }
@@ -252,6 +265,7 @@ ol.steps li:last-child { border-bottom: 0; padding-bottom: 0; }
       <h1>Trace Tech Tree</h1>
       <p class="lede" id="lede"></p>
     </div>
+    <nav class="milestones" id="milestones" aria-label="Project milestones"></nav>
   </header>
 
   <section class="win" aria-labelledby="tree-title">
@@ -315,6 +329,24 @@ const PAL = {
 };
 
 const SPR = {
+  cloud: [
+    "................",
+    ".......kkkk.....",
+    "......kwwwLk....",
+    "....kkwwwwLLk...",
+    "...kwwwwwwwBLkk.",
+    "..kwwwwwwwwLLwLk",
+    ".kwwwwwwwwwwwwLk",
+    ".kwLLwwwwwwLLLBk",
+    ".kBLLLkkLLLLBBk.",
+    "..kkkkYYkBkkkk..",
+    ".....kYyk.......",
+    "....kYYYYk......",
+    "....kkkyk.......",
+    "......kyk.......",
+    ".....kkk........",
+    "................"
+  ],
   scroll: [
     "................",
     "..kkkkkkkkkkkk..",
@@ -951,7 +983,7 @@ const CAT_COLORS = {
 };
 
 const UI = {
-  lede: 'The merge order for the trace_* standard. Clients research in parallel, the Geth namespace unlocks the spec, and Hive is the wonder at the end.',
+  lede: 'The road to a shared Ethereum trace_* API. Explore the client fixes, reviews and release tests behind each advance.',
   tree: 'Science Advisor: trace_* standard', order: 'Science Advisor', info: 'Civilopedia', council: 'High Council', repos: 'Known world (repositories)', roster: 'Reviewers and contributors',
   legend: { done: 'Known advance', active: 'Researching', locked: 'Not yet discovered' },
   crit: 'Critical path',
@@ -1117,7 +1149,7 @@ function renderBoard() {
     body.append(el('span', 'nt', n.title), el('span', 'ns', n.sub));
     if (pr) {
       const m = el('span', 'meter'); const fill = el('i');
-      fill.style.width = (100 * pr[0] / pr[1]) + '%';
+      fill.style.width = (pr[1] ? 100 * pr[0] / pr[1] : 0) + '%';
       m.append(fill); body.append(m);
     }
     if (tall) body.append(el('span', 'nd', n.tag));
@@ -1183,7 +1215,7 @@ function renderInfo() {
   const big = el('div', 'big'); big.append(spr(n.icon, 96, badged(n)));
   const txt = el('div');
   txt.append(el('div', 'info-kicker', S.cat[n.category]), el('h2', null, n.title), el('div', 'info-sub', n.sub));
-  txt.append(el('span', `chip st-${n.status}`, n.status === 'locked' ? `${S.st.locked}: ${n.label.replace(/^waits on /, '')}` : S.st[n.status]));
+  txt.append(el('span', `chip st-${n.status}`, n.status === 'locked' ? n.label : S.st[n.status]));
   if (n.medal) {
     const chip = el('span', 'chip place', `${ordinal(n.medal.place)} ${S.finished} · ${fmtDate(n.medal.date)}`);
     const metal = METAL[n.medal.place];
@@ -1278,6 +1310,19 @@ function renderCouncil() {
 function renderChrome() {
   const S = UI, T = DATA.totals;
   $('lede').textContent = S.lede;
+  const M = DATA.milestones, ms = $('milestones');
+  ms.replaceChildren();
+  function milestone(value, label, path) {
+    const link = el('a');
+    link.href = `https://github.com/banteg/trace-interop/blob/${DATA.commit}/${path}`;
+    link.append(el('b', null, value), el('span', null, label));
+    ms.append(link);
+  }
+  milestone(`${M.policy}/${DATA.decisions}`, 'Policies converged', 'decisions/README.md');
+  const parity = M.development === M.release;
+  milestone(`${M.development}/${DATA.decisions}`, parity ? 'Harmonized in dev & stable' : `Harmonized in dev · ${M.release} stable`, 'reports/README.md#finish-lines');
+  if (M.stable && M.stable[1] && M.fixtures)
+    milestone(`${M.stable[0]}/${M.stable[1]}`, `Stable clients passing all ${M.fixtures} fixtures`, 'reports/fixtures.md');
   $('tree-title').textContent = S.tree;
   $('order-title').textContent = S.order;
   $('info-title').textContent = S.info;
@@ -1298,20 +1343,25 @@ function renderChrome() {
   const fill = el('i'); fill.style.backgroundImage = `url(${beakerURL('civ')})`; fill.style.width = (176 * T.agree / T.of) + 'px';
   bk.append(fill);
   c1.append(document.createTextNode(`${researching ? `Researching: ${researching}` : 'Research complete'} · ${T.agree}/${T.of} decisions agree`), bk);
-  sb.append(c1, el('span', 'cell', `${T.merged} PRs merged · ${T.open} open`), el('span', 'cell', `${captured} A.D.`));
+  const date = el('span', 'cell', `${DATA.supplemented ? fmtDate(DATA.supplemented) : captured} A.D.`);
+  date.title = `Matrix pins from ${captured}` + (DATA.supplemented ? ', date of latest additional cases shown' : '');
+  sb.append(c1, el('span', 'cell', `${T.merged} PRs merged · ${T.open} open`), date);
 
   const foot = $('foot'); foot.innerHTML = '';
-  const commit = el('a', null, DATA.commit);
+  const commit = el('a', null, DATA.commit.slice(0, 8));
   commit.href = `https://github.com/banteg/trace-interop/commit/${DATA.commit}`;
+  const coverage = el('a', null, 'Coverage and follow-ups');
+  coverage.href = `https://github.com/banteg/trace-interop/blob/${DATA.commit}/docs/coverage-backlog.md`;
   foot.append(document.createTextNode('Built from trace-interop '), commit,
-    document.createTextNode(`, with the matrix captured ${captured} and PR states checked ${fmtDate(DATA.fixes_checked)}. `
-      + `Totals count the ${T.clients.join(', ')} dev builds, with library PRs included. Click any node for details; hover to trace its prerequisites.`));
+    document.createTextNode(`. Matrix captured ${captured}.`
+      + (DATA.supplemented ? ` Additional cases captured through ${fmtDate(DATA.supplemented)} on the same builds.` : '')
+      + ` PR states checked ${fmtDate(DATA.fixes_checked)}. Agreement counts the ${T.clients.join(', ')} dev builds. Geth and Nimbus are shown separately. PR totals include libraries and tooling. Select a node for details. `), coverage);
 }
 
 function applyFit() {
   const wrap = $('board-wrap'), scale = $('board-scale'), board = $('board');
   const s = Math.min(1, wrap.clientWidth / BW);
-  if (fitMode === null) fitMode = s >= 0.8;
+  if (fitMode === null) fitMode = s >= 0.70;
   const k = fitMode ? s : 1;
   board.style.transform = k < 1 ? `scale(${k})` : '';
   scale.style.width = (BW * k) + 'px';

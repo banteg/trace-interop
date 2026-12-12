@@ -1,0 +1,1632 @@
+{
+  "clients": {
+    "reth_combined": {
+      "architecture": "amd64",
+      "channel": "combined",
+      "client": "reth",
+      "created": "2026-12-12T03:58:40.31734793+04:00",
+      "image_id": "sha256:526aa3c35ce71b187e1d3ed7aaf5513fbe6d266844e55b0372f18e6120e8daa5",
+      "local_image": "trace-interop-local/reth:combined-c563fbe08512",
+      "repository": "https://github.com/paradigmxyz/reth",
+      "source": {
+        "base_image": "ghcr.io/paradigmxyz/reth@sha256:11d1f115de8010863b2ec42326655189c6c22fd06ff56c9d3f817e49094f20aa",
+        "binary_sha256": "d3020ed44a297fab362f72fc050157de907ac7632ad5b1164e2d21a124a88296",
+        "cargo_lock_sha256": "208054bb75ada787f7b1251e276f459c5a08e31ab717f7ee7582e2597f925511",
+        "commit": "c563fbe08512e4735d59d175600d92d10110702c",
+        "parents": [
+          "8ba3f50846359996228f14f5c474463dd16599aa",
+          "e1ef36c59cdb6e8061435c8e6c58a57326a96a33"
+        ],
+        "tree": "494eeec88fa420eca725ae899d9c38cb7c4e3c4c",
+        "version": "Reth Version: 2.12.1-dev\nCommit SHA: c563fbe08512e4735d59d175600d92d10110702c\nBuild Timestamp: VERGEN_IDEMPOTENT_OUTPUT\nBuild Features: asm_keccak,jemalloc,keccak_cache_global,min_trace_logs,portable\nBuild Profile: build"
+      }
+    }
+  },
+  "corpus": "probes-prague",
+  "finished_at": "2026-12-12T00:00:47.334760+00:00",
+  "fixture_manifest_sha256": "1346999de979bc2bb5591e4c03a5b4f6e421d443dc5cc023abf8d211766fd33d",
+  "format": 1,
+  "head": {
+    "baseFeePerGas": "0x2da282a8",
+    "blobGasUsed": "0x0",
+    "blockAccessListHash": null,
+    "difficulty": "0x0",
+    "excessBlobGas": "0x0",
+    "extraData": "0x",
+    "gasLimit": "0x5f5e100",
+    "gasUsed": "0x0",
+    "hash": "0xece1ea9c0789c9e24dc1970864375ee1304b9627d389e4a6a519233b76cf7956",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "miner": "0x0000000000000000000000000000000000000000",
+    "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "nonce": "0x0000000000000000",
+    "number": "0x2",
+    "parentBeaconBlockRoot": "0x2c809fbc7e3991c8ab560d1431fa8b6f25be4ab50977f0294dfeca9677866b6e",
+    "parentHash": "0x112d8dc6ab9c564c963233acc13ed1b382f42c42b1ddacd345a0b18a1c3e385b",
+    "receiptsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+    "requestsHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+    "slotNumber": null,
+    "stateRoot": "0x842ee32b527dc0e28b92a8479b9a8ec6b7bbdf85c5d055e1fafbac3c2d19b1a1",
+    "timestamp": "0x14",
+    "transactionsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+    "withdrawalsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421"
+  },
+  "hive_binary_sha256": "fa5b27457fad13a85ea0e38182a2036aac5fa07c14959a02fd0dfdc9df091fda",
+  "hive_commit": "43ea47bef5761351e3da7b726050ea80ab362c52",
+  "runner_exit_code": 1,
+  "runner_sha256": "5e7259f84faf8aeadbf11fdafac9ce9d15edce938aa3308ecabd74aa637330bc",
+  "selected_cases": [
+    {
+      "name": "_control/head",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x2",
+          false
+        ]
+      }
+    },
+    {
+      "name": "_control/latest",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "latest",
+          false
+        ]
+      }
+    },
+    {
+      "name": "_control/version",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "web3_clientVersion",
+        "params": []
+      }
+    },
+    {
+      "name": "field-authorization",
+      "probes": [
+        {
+          "expected": [
+            "0x000000000000000000000000000000000000000000000000000000000000002a"
+          ],
+          "kind": "outputs",
+          "requirement": "A legacy gasPrice with an authorizationList is accepted and priced as both fee caps; the valid authorization still delegates key 1 to the marker contract, which returns word 42.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "authorizationList": [
+              {
+                "address": "0x0000000000000000000000000000000000001002",
+                "chainId": "0xc72dd9d5e883e",
+                "nonce": "0xa",
+                "r": "0x4e9c1a2430ff1f88a19f6567e51648c181b00616b4adcff8548b9785e3898814",
+                "s": "0x707840665ae678f4933987814326a609a2ddb271ed461970ad744c0aae11779f",
+                "yParity": "0x0"
+              }
+            ],
+            "data": "0x",
+            "from": "0x0c2c51a0990aee1d73c1228de158688341557508",
+            "gas": "0x493e0",
+            "gasPrice": "0x77359400",
+            "to": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf"
+          },
+          [
+            "trace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "field-authorization-absent",
+      "probes": [
+        {
+          "expected": [
+            "0x"
+          ],
+          "kind": "outputs",
+          "requirement": "Without the authorization the same call reaches an EOA and returns no bytes.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x",
+            "from": "0x0c2c51a0990aee1d73c1228de158688341557508",
+            "gas": "0x493e0",
+            "gasPrice": "0x77359400",
+            "to": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf"
+          },
+          [
+            "trace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "field-authorization-1559",
+      "probes": [
+        {
+          "expected": [
+            "0x000000000000000000000000000000000000000000000000000000000000002a"
+          ],
+          "kind": "outputs",
+          "requirement": "A valid authorization on an EIP-1559-priced call delegates key 1 to the marker contract, which returns word 42.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "authorizationList": [
+              {
+                "address": "0x0000000000000000000000000000000000001002",
+                "chainId": "0xc72dd9d5e883e",
+                "nonce": "0xa",
+                "r": "0x4e9c1a2430ff1f88a19f6567e51648c181b00616b4adcff8548b9785e3898814",
+                "s": "0x707840665ae678f4933987814326a609a2ddb271ed461970ad744c0aae11779f",
+                "yParity": "0x0"
+              }
+            ],
+            "data": "0x",
+            "from": "0x0c2c51a0990aee1d73c1228de158688341557508",
+            "gas": "0x493e0",
+            "maxFeePerGas": "0x77359400",
+            "maxPriorityFeePerGas": "0x77359400",
+            "to": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf"
+          },
+          [
+            "trace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "field-authorization-absent-1559",
+      "probes": [
+        {
+          "expected": [
+            "0x"
+          ],
+          "kind": "outputs",
+          "requirement": "Without the authorization the same EIP-1559-priced call reaches an EOA and returns no bytes.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x",
+            "from": "0x0c2c51a0990aee1d73c1228de158688341557508",
+            "gas": "0x493e0",
+            "maxFeePerGas": "0x77359400",
+            "maxPriorityFeePerGas": "0x77359400",
+            "to": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf"
+          },
+          [
+            "trace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "blob-fee-defaulted",
+      "probes": [
+        {
+          "expected": {
+            "error": null,
+            "result": {
+              "code": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          },
+          "kind": "frame",
+          "requirement": "A blob call without maxFeePerBlobGas runs with BLOBBASEFEE 0. The factory's CREATE2 child deploys the word it read.",
+          "select": {
+            "traceAddress": [
+              0
+            ],
+            "type": "create"
+          },
+          "topic": "H15"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "blobVersionedHashes": [
+              "0x015a4cab4911426699ed34483de6640cf55a568afc5c5edffdcbd8bcd4452f68"
+            ],
+            "data": "0x00000000000000000000000000000000000000000000000000000000000000004a60005260206000f3",
+            "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+            "gas": "0x493e0",
+            "maxFeePerGas": "0x77359400",
+            "maxPriorityFeePerGas": "0x77359400",
+            "to": "0x4e59b44847b379578588920ca78fbf26c0b4956c"
+          },
+          [
+            "trace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "blob-fee-zero",
+      "probes": [
+        {
+          "expected": {
+            "error": null,
+            "result": {
+              "code": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          },
+          "kind": "frame",
+          "requirement": "An explicit zero maxFeePerBlobGas is accepted, not rejected, and runs with BLOBBASEFEE 0. The factory's CREATE2 child deploys the word it read.",
+          "select": {
+            "traceAddress": [
+              0
+            ],
+            "type": "create"
+          },
+          "topic": "H15"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "blobVersionedHashes": [
+              "0x015a4cab4911426699ed34483de6640cf55a568afc5c5edffdcbd8bcd4452f68"
+            ],
+            "data": "0x00000000000000000000000000000000000000000000000000000000000000004a60005260206000f3",
+            "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+            "gas": "0x493e0",
+            "maxFeePerBlobGas": "0x0",
+            "maxFeePerGas": "0x77359400",
+            "maxPriorityFeePerGas": "0x77359400",
+            "to": "0x4e59b44847b379578588920ca78fbf26c0b4956c"
+          },
+          [
+            "trace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "blob-fee-priced",
+      "probes": [
+        {
+          "expected": {
+            "error": null,
+            "result": {
+              "code": "0x0000000000000000000000000000000000000000000000000000000000000001"
+            }
+          },
+          "kind": "frame",
+          "requirement": "A maxFeePerBlobGas that covers the blob base fee keeps the selected block's BLOBBASEFEE. The factory's CREATE2 child deploys the word it read.",
+          "select": {
+            "traceAddress": [
+              0
+            ],
+            "type": "create"
+          },
+          "topic": "H15"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "blobVersionedHashes": [
+              "0x015a4cab4911426699ed34483de6640cf55a568afc5c5edffdcbd8bcd4452f68"
+            ],
+            "data": "0x00000000000000000000000000000000000000000000000000000000000000004a60005260206000f3",
+            "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+            "gas": "0x493e0",
+            "maxFeePerBlobGas": "0x1",
+            "maxFeePerGas": "0x77359400",
+            "maxPriorityFeePerGas": "0x77359400",
+            "to": "0x4e59b44847b379578588920ca78fbf26c0b4956c"
+          },
+          [
+            "trace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "blob-fee-none",
+      "probes": [
+        {
+          "expected": {
+            "error": null,
+            "result": {
+              "code": "0x0000000000000000000000000000000000000000000000000000000000000001"
+            }
+          },
+          "kind": "frame",
+          "requirement": "A call without blob fields keeps the selected block's BLOBBASEFEE. The factory's CREATE2 child deploys the word it read.",
+          "select": {
+            "traceAddress": [
+              0
+            ],
+            "type": "create"
+          },
+          "topic": "H15"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x00000000000000000000000000000000000000000000000000000000000000004a60005260206000f3",
+            "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+            "gas": "0x493e0",
+            "maxFeePerGas": "0x77359400",
+            "maxPriorityFeePerGas": "0x77359400",
+            "to": "0x4e59b44847b379578588920ca78fbf26c0b4956c"
+          },
+          [
+            "trace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "blob-fee-none-stateDiff",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x00000000000000000000000000000000000000000000000000000000000000004a60005260206000f3",
+            "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+            "gas": "0x493e0",
+            "maxFeePerGas": "0x77359400",
+            "maxPriorityFeePerGas": "0x77359400",
+            "to": "0x4e59b44847b379578588920ca78fbf26c0b4956c"
+          },
+          [
+            "stateDiff"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "blob-fee-defaulted-stateDiff",
+      "probes": [
+        {
+          "address": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+          "expected": 0,
+          "kind": "extra-charge",
+          "reference": "blob-fee-none-stateDiff",
+          "requirement": "A blob call whose maxFeePerBlobGas is omitted or 0 pays no blob fee, so the sender pays 0 wei more than the same call without blob fields.",
+          "topic": "H15"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "blobVersionedHashes": [
+              "0x015a4cab4911426699ed34483de6640cf55a568afc5c5edffdcbd8bcd4452f68"
+            ],
+            "data": "0x00000000000000000000000000000000000000000000000000000000000000004a60005260206000f3",
+            "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+            "gas": "0x493e0",
+            "maxFeePerGas": "0x77359400",
+            "maxPriorityFeePerGas": "0x77359400",
+            "to": "0x4e59b44847b379578588920ca78fbf26c0b4956c"
+          },
+          [
+            "stateDiff"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "blob-fee-zero-stateDiff",
+      "probes": [
+        {
+          "address": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+          "expected": 0,
+          "kind": "extra-charge",
+          "reference": "blob-fee-none-stateDiff",
+          "requirement": "A blob call whose maxFeePerBlobGas is omitted or 0 pays no blob fee, so the sender pays 0 wei more than the same call without blob fields.",
+          "topic": "H15"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "blobVersionedHashes": [
+              "0x015a4cab4911426699ed34483de6640cf55a568afc5c5edffdcbd8bcd4452f68"
+            ],
+            "data": "0x00000000000000000000000000000000000000000000000000000000000000004a60005260206000f3",
+            "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+            "gas": "0x493e0",
+            "maxFeePerBlobGas": "0x0",
+            "maxFeePerGas": "0x77359400",
+            "maxPriorityFeePerGas": "0x77359400",
+            "to": "0x4e59b44847b379578588920ca78fbf26c0b4956c"
+          },
+          [
+            "stateDiff"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "blob-fee-priced-stateDiff",
+      "probes": [
+        {
+          "address": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+          "expected": 131072,
+          "kind": "extra-charge",
+          "reference": "blob-fee-none-stateDiff",
+          "requirement": "A covering positive maxFeePerBlobGas is charged: blob gas 131072 at blob base fee 1, so the sender pays 131072 wei more than the same call without blob fields.",
+          "topic": "H15"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "blobVersionedHashes": [
+              "0x015a4cab4911426699ed34483de6640cf55a568afc5c5edffdcbd8bcd4452f68"
+            ],
+            "data": "0x00000000000000000000000000000000000000000000000000000000000000004a60005260206000f3",
+            "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+            "gas": "0x493e0",
+            "maxFeePerBlobGas": "0x1",
+            "maxFeePerGas": "0x77359400",
+            "maxPriorityFeePerGas": "0x77359400",
+            "to": "0x4e59b44847b379578588920ca78fbf26c0b4956c"
+          },
+          [
+            "stateDiff"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "blob-fee-cap-unpriced",
+      "probes": [
+        {
+          "expected": {
+            "error": null,
+            "result": {
+              "code": "0x0000000000000000000000000000000000000000000000000000000000000001"
+            }
+          },
+          "kind": "frame",
+          "requirement": "A positive maxFeePerBlobGas on a call without execution fee fields keeps the selected block's BLOBBASEFEE. The factory's CREATE2 child deploys the word it read.",
+          "select": {
+            "traceAddress": [
+              0
+            ],
+            "type": "create"
+          },
+          "topic": "H15"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "blobVersionedHashes": [
+              "0x015a4cab4911426699ed34483de6640cf55a568afc5c5edffdcbd8bcd4452f68"
+            ],
+            "data": "0x00000000000000000000000000000000000000000000000000000000000000004a60005260206000f3",
+            "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+            "gas": "0x493e0",
+            "maxFeePerBlobGas": "0x1",
+            "to": "0x4e59b44847b379578588920ca78fbf26c0b4956c"
+          },
+          [
+            "trace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "blob-fee-cap-unpriced-eth-call",
+      "probes": [
+        {
+          "control": "eth_call parity control for blob-fee-cap-unpriced.",
+          "expected": [
+            null
+          ],
+          "kind": "outputs",
+          "requirement": "A positive maxFeePerBlobGas on a call without execution fee fields keeps the selected block's BLOBBASEFEE.",
+          "topic": "H15"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "blobVersionedHashes": [
+              "0x015a4cab4911426699ed34483de6640cf55a568afc5c5edffdcbd8bcd4452f68"
+            ],
+            "data": "0x00000000000000000000000000000000000000000000000000000000000000004a60005260206000f3",
+            "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+            "gas": "0x493e0",
+            "maxFeePerBlobGas": "0x1",
+            "to": "0x4e59b44847b379578588920ca78fbf26c0b4956c"
+          },
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "blob-fee-none-unpriced-stateDiff",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x00000000000000000000000000000000000000000000000000000000000000004a60005260206000f3",
+            "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+            "gas": "0x493e0",
+            "to": "0x4e59b44847b379578588920ca78fbf26c0b4956c"
+          },
+          [
+            "stateDiff"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "blob-fee-cap-unpriced-stateDiff",
+      "probes": [
+        {
+          "address": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+          "expected": 131072,
+          "kind": "extra-charge",
+          "reference": "blob-fee-none-unpriced-stateDiff",
+          "requirement": "A covering positive maxFeePerBlobGas is charged on an unpriced call: blob gas 131072 at blob base fee 1, so the sender pays 131072 wei more than the same call without blob fields.",
+          "topic": "H15"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "blobVersionedHashes": [
+              "0x015a4cab4911426699ed34483de6640cf55a568afc5c5edffdcbd8bcd4452f68"
+            ],
+            "data": "0x00000000000000000000000000000000000000000000000000000000000000004a60005260206000f3",
+            "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+            "gas": "0x493e0",
+            "maxFeePerBlobGas": "0x1",
+            "to": "0x4e59b44847b379578588920ca78fbf26c0b4956c"
+          },
+          [
+            "stateDiff"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "combo-auth-type4-dynamic",
+      "probes": [
+        {
+          "expected": [
+            "0x000000000000000000000000000000000000000000000000000000000000002a"
+          ],
+          "kind": "outputs",
+          "requirement": "The call runs with type 4, which does not change execution, with its authorization applied, so the delegated marker returns word 42.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "authorizationList": [
+              {
+                "address": "0x0000000000000000000000000000000000001002",
+                "chainId": "0xc72dd9d5e883e",
+                "nonce": "0xa",
+                "r": "0x4e9c1a2430ff1f88a19f6567e51648c181b00616b4adcff8548b9785e3898814",
+                "s": "0x707840665ae678f4933987814326a609a2ddb271ed461970ad744c0aae11779f",
+                "yParity": "0x0"
+              }
+            ],
+            "data": "0x",
+            "from": "0x0c2c51a0990aee1d73c1228de158688341557508",
+            "gas": "0x493e0",
+            "maxFeePerGas": "0xb2d05e00",
+            "maxPriorityFeePerGas": "0xb2d05e00",
+            "to": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+            "type": "0x4"
+          },
+          [
+            "trace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "combo-auth-type4-dynamic-eth-call",
+      "probes": [
+        {
+          "control": "eth_call parity control for combo-auth-type4-dynamic.",
+          "expected": [
+            "0x000000000000000000000000000000000000000000000000000000000000002a"
+          ],
+          "kind": "outputs",
+          "requirement": "The call runs with type 4, which does not change execution, with its authorization applied, so the delegated marker returns word 42.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "authorizationList": [
+              {
+                "address": "0x0000000000000000000000000000000000001002",
+                "chainId": "0xc72dd9d5e883e",
+                "nonce": "0xa",
+                "r": "0x4e9c1a2430ff1f88a19f6567e51648c181b00616b4adcff8548b9785e3898814",
+                "s": "0x707840665ae678f4933987814326a609a2ddb271ed461970ad744c0aae11779f",
+                "yParity": "0x0"
+              }
+            ],
+            "data": "0x",
+            "from": "0x0c2c51a0990aee1d73c1228de158688341557508",
+            "gas": "0x493e0",
+            "maxFeePerGas": "0xb2d05e00",
+            "maxPriorityFeePerGas": "0xb2d05e00",
+            "to": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+            "type": "0x4"
+          },
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "combo-auth-type4-gasprice",
+      "probes": [
+        {
+          "expected": [
+            "0x000000000000000000000000000000000000000000000000000000000000002a"
+          ],
+          "kind": "outputs",
+          "requirement": "The call runs with type 4, which does not change execution, with its authorization applied, so the delegated marker returns word 42.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "authorizationList": [
+              {
+                "address": "0x0000000000000000000000000000000000001002",
+                "chainId": "0xc72dd9d5e883e",
+                "nonce": "0xa",
+                "r": "0x4e9c1a2430ff1f88a19f6567e51648c181b00616b4adcff8548b9785e3898814",
+                "s": "0x707840665ae678f4933987814326a609a2ddb271ed461970ad744c0aae11779f",
+                "yParity": "0x0"
+              }
+            ],
+            "data": "0x",
+            "from": "0x0c2c51a0990aee1d73c1228de158688341557508",
+            "gas": "0x493e0",
+            "gasPrice": "0x77359400",
+            "to": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+            "type": "0x4"
+          },
+          [
+            "trace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "combo-auth-type4-gasprice-eth-call",
+      "probes": [
+        {
+          "control": "eth_call parity control for combo-auth-type4-gasprice.",
+          "expected": [
+            "0x000000000000000000000000000000000000000000000000000000000000002a"
+          ],
+          "kind": "outputs",
+          "requirement": "The call runs with type 4, which does not change execution, with its authorization applied, so the delegated marker returns word 42.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "authorizationList": [
+              {
+                "address": "0x0000000000000000000000000000000000001002",
+                "chainId": "0xc72dd9d5e883e",
+                "nonce": "0xa",
+                "r": "0x4e9c1a2430ff1f88a19f6567e51648c181b00616b4adcff8548b9785e3898814",
+                "s": "0x707840665ae678f4933987814326a609a2ddb271ed461970ad744c0aae11779f",
+                "yParity": "0x0"
+              }
+            ],
+            "data": "0x",
+            "from": "0x0c2c51a0990aee1d73c1228de158688341557508",
+            "gas": "0x493e0",
+            "gasPrice": "0x77359400",
+            "to": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+            "type": "0x4"
+          },
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "combo-auth-gasprice-dynamic",
+      "probes": [
+        {
+          "kind": "error",
+          "recommended": -32602,
+          "requirement": "gasPrice with maxFeePerGas or maxPriorityFeePerGas is a fee combination no call can carry, so the call is rejected (-32602 recommended).",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "authorizationList": [
+              {
+                "address": "0x0000000000000000000000000000000000001002",
+                "chainId": "0xc72dd9d5e883e",
+                "nonce": "0xa",
+                "r": "0x4e9c1a2430ff1f88a19f6567e51648c181b00616b4adcff8548b9785e3898814",
+                "s": "0x707840665ae678f4933987814326a609a2ddb271ed461970ad744c0aae11779f",
+                "yParity": "0x0"
+              }
+            ],
+            "data": "0x",
+            "from": "0x0c2c51a0990aee1d73c1228de158688341557508",
+            "gas": "0x493e0",
+            "gasPrice": "0x77359400",
+            "maxFeePerGas": "0xb2d05e00",
+            "maxPriorityFeePerGas": "0xb2d05e00",
+            "to": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf"
+          },
+          [
+            "trace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "combo-auth-gasprice-dynamic-eth-call",
+      "probes": [
+        {
+          "control": "eth_call parity control for combo-auth-gasprice-dynamic.",
+          "kind": "error",
+          "recommended": -32602,
+          "requirement": "gasPrice with maxFeePerGas or maxPriorityFeePerGas is a fee combination no call can carry, so the call is rejected (-32602 recommended).",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "authorizationList": [
+              {
+                "address": "0x0000000000000000000000000000000000001002",
+                "chainId": "0xc72dd9d5e883e",
+                "nonce": "0xa",
+                "r": "0x4e9c1a2430ff1f88a19f6567e51648c181b00616b4adcff8548b9785e3898814",
+                "s": "0x707840665ae678f4933987814326a609a2ddb271ed461970ad744c0aae11779f",
+                "yParity": "0x0"
+              }
+            ],
+            "data": "0x",
+            "from": "0x0c2c51a0990aee1d73c1228de158688341557508",
+            "gas": "0x493e0",
+            "gasPrice": "0x77359400",
+            "maxFeePerGas": "0xb2d05e00",
+            "maxPriorityFeePerGas": "0xb2d05e00",
+            "to": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf"
+          },
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "combo-auth-type2-dynamic",
+      "probes": [
+        {
+          "expected": [
+            "0x000000000000000000000000000000000000000000000000000000000000002a"
+          ],
+          "kind": "outputs",
+          "requirement": "The call runs with type 2, which does not change execution, with its authorization applied, so the delegated marker returns word 42.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "authorizationList": [
+              {
+                "address": "0x0000000000000000000000000000000000001002",
+                "chainId": "0xc72dd9d5e883e",
+                "nonce": "0xa",
+                "r": "0x4e9c1a2430ff1f88a19f6567e51648c181b00616b4adcff8548b9785e3898814",
+                "s": "0x707840665ae678f4933987814326a609a2ddb271ed461970ad744c0aae11779f",
+                "yParity": "0x0"
+              }
+            ],
+            "data": "0x",
+            "from": "0x0c2c51a0990aee1d73c1228de158688341557508",
+            "gas": "0x493e0",
+            "maxFeePerGas": "0xb2d05e00",
+            "maxPriorityFeePerGas": "0xb2d05e00",
+            "to": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+            "type": "0x2"
+          },
+          [
+            "trace"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "combo-auth-type2-dynamic-eth-call",
+      "probes": [
+        {
+          "control": "eth_call parity control for combo-auth-type2-dynamic.",
+          "expected": [
+            "0x000000000000000000000000000000000000000000000000000000000000002a"
+          ],
+          "kind": "outputs",
+          "requirement": "The call runs with type 2, which does not change execution, with its authorization applied, so the delegated marker returns word 42.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "authorizationList": [
+              {
+                "address": "0x0000000000000000000000000000000000001002",
+                "chainId": "0xc72dd9d5e883e",
+                "nonce": "0xa",
+                "r": "0x4e9c1a2430ff1f88a19f6567e51648c181b00616b4adcff8548b9785e3898814",
+                "s": "0x707840665ae678f4933987814326a609a2ddb271ed461970ad744c0aae11779f",
+                "yParity": "0x0"
+              }
+            ],
+            "data": "0x",
+            "from": "0x0c2c51a0990aee1d73c1228de158688341557508",
+            "gas": "0x493e0",
+            "maxFeePerGas": "0xb2d05e00",
+            "maxPriorityFeePerGas": "0xb2d05e00",
+            "to": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+            "type": "0x2"
+          },
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "combo-blob-type3-dynamic",
+      "probes": [
+        {
+          "expected": {
+            "error": null,
+            "result": {
+              "code": "0x00000000000000000000000000000000000000000000000000000000b2d05e00"
+            }
+          },
+          "kind": "frame",
+          "requirement": "The blob call runs with type 3, which does not change execution, at GASPRICE 3000000000, the word its CREATE2 child deploys.",
+          "select": {
+            "traceAddress": [
+              0
+            ],
+            "type": "create"
+          },
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "blobVersionedHashes": [
+              "0x015a4cab4911426699ed34483de6640cf55a568afc5c5edffdcbd8bcd4452f68"
+            ],
+            "data": "0x00000000000000000000000000000000000000000000000000000000000000003a60005260206000f3",
+            "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+            "gas": "0x493e0",
+            "maxFeePerBlobGas": "0x1",
+            "maxFeePerGas": "0xb2d05e00",
+            "maxPriorityFeePerGas": "0xb2d05e00",
+            "to": "0x4e59b44847b379578588920ca78fbf26c0b4956c",
+            "type": "0x3"
+          },
+          [
+            "trace",
+            "stateDiff"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "combo-blob-type3-dynamic-eth-call",
+      "probes": [
+        {
+          "control": "eth_call parity control for combo-blob-type3-dynamic.",
+          "expected": [
+            null
+          ],
+          "kind": "outputs",
+          "requirement": "The blob call runs with type 3, which does not change execution, at GASPRICE 3000000000, the word its CREATE2 child deploys.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "blobVersionedHashes": [
+              "0x015a4cab4911426699ed34483de6640cf55a568afc5c5edffdcbd8bcd4452f68"
+            ],
+            "data": "0x00000000000000000000000000000000000000000000000000000000000000003a60005260206000f3",
+            "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+            "gas": "0x493e0",
+            "maxFeePerBlobGas": "0x1",
+            "maxFeePerGas": "0xb2d05e00",
+            "maxPriorityFeePerGas": "0xb2d05e00",
+            "to": "0x4e59b44847b379578588920ca78fbf26c0b4956c",
+            "type": "0x3"
+          },
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "combo-blob-gasprice",
+      "probes": [
+        {
+          "expected": {
+            "error": null,
+            "result": {
+              "code": "0x0000000000000000000000000000000000000000000000000000000077359400"
+            }
+          },
+          "kind": "frame",
+          "requirement": "The blob call runs at GASPRICE 2000000000, the word its CREATE2 child deploys.",
+          "select": {
+            "traceAddress": [
+              0
+            ],
+            "type": "create"
+          },
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "blobVersionedHashes": [
+              "0x015a4cab4911426699ed34483de6640cf55a568afc5c5edffdcbd8bcd4452f68"
+            ],
+            "data": "0x00000000000000000000000000000000000000000000000000000000000000003a60005260206000f3",
+            "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+            "gas": "0x493e0",
+            "gasPrice": "0x77359400",
+            "to": "0x4e59b44847b379578588920ca78fbf26c0b4956c"
+          },
+          [
+            "trace",
+            "stateDiff"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "combo-blob-gasprice-eth-call",
+      "probes": [
+        {
+          "control": "eth_call parity control for combo-blob-gasprice.",
+          "expected": [
+            null
+          ],
+          "kind": "outputs",
+          "requirement": "The blob call runs at GASPRICE 2000000000, the word its CREATE2 child deploys.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "blobVersionedHashes": [
+              "0x015a4cab4911426699ed34483de6640cf55a568afc5c5edffdcbd8bcd4452f68"
+            ],
+            "data": "0x00000000000000000000000000000000000000000000000000000000000000003a60005260206000f3",
+            "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+            "gas": "0x493e0",
+            "gasPrice": "0x77359400",
+            "to": "0x4e59b44847b379578588920ca78fbf26c0b4956c"
+          },
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "combo-blob-gasprice-capped",
+      "probes": [
+        {
+          "expected": {
+            "error": null,
+            "result": {
+              "code": "0x0000000000000000000000000000000000000000000000000000000077359400"
+            }
+          },
+          "kind": "frame",
+          "requirement": "The blob call runs at GASPRICE 2000000000, the word its CREATE2 child deploys.",
+          "select": {
+            "traceAddress": [
+              0
+            ],
+            "type": "create"
+          },
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "blobVersionedHashes": [
+              "0x015a4cab4911426699ed34483de6640cf55a568afc5c5edffdcbd8bcd4452f68"
+            ],
+            "data": "0x00000000000000000000000000000000000000000000000000000000000000003a60005260206000f3",
+            "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+            "gas": "0x493e0",
+            "gasPrice": "0x77359400",
+            "maxFeePerBlobGas": "0x1",
+            "to": "0x4e59b44847b379578588920ca78fbf26c0b4956c"
+          },
+          [
+            "trace",
+            "stateDiff"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "combo-blob-gasprice-capped-eth-call",
+      "probes": [
+        {
+          "control": "eth_call parity control for combo-blob-gasprice-capped.",
+          "expected": [
+            null
+          ],
+          "kind": "outputs",
+          "requirement": "The blob call runs at GASPRICE 2000000000, the word its CREATE2 child deploys.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "blobVersionedHashes": [
+              "0x015a4cab4911426699ed34483de6640cf55a568afc5c5edffdcbd8bcd4452f68"
+            ],
+            "data": "0x00000000000000000000000000000000000000000000000000000000000000003a60005260206000f3",
+            "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+            "gas": "0x493e0",
+            "gasPrice": "0x77359400",
+            "maxFeePerBlobGas": "0x1",
+            "to": "0x4e59b44847b379578588920ca78fbf26c0b4956c"
+          },
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "combo-blob-type3-gasprice",
+      "probes": [
+        {
+          "expected": {
+            "error": null,
+            "result": {
+              "code": "0x0000000000000000000000000000000000000000000000000000000077359400"
+            }
+          },
+          "kind": "frame",
+          "requirement": "The blob call runs with type 3, which does not change execution, at GASPRICE 2000000000, the word its CREATE2 child deploys.",
+          "select": {
+            "traceAddress": [
+              0
+            ],
+            "type": "create"
+          },
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "blobVersionedHashes": [
+              "0x015a4cab4911426699ed34483de6640cf55a568afc5c5edffdcbd8bcd4452f68"
+            ],
+            "data": "0x00000000000000000000000000000000000000000000000000000000000000003a60005260206000f3",
+            "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+            "gas": "0x493e0",
+            "gasPrice": "0x77359400",
+            "maxFeePerBlobGas": "0x1",
+            "to": "0x4e59b44847b379578588920ca78fbf26c0b4956c",
+            "type": "0x3"
+          },
+          [
+            "trace",
+            "stateDiff"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "combo-blob-type3-gasprice-eth-call",
+      "probes": [
+        {
+          "control": "eth_call parity control for combo-blob-type3-gasprice.",
+          "expected": [
+            null
+          ],
+          "kind": "outputs",
+          "requirement": "The blob call runs with type 3, which does not change execution, at GASPRICE 2000000000, the word its CREATE2 child deploys.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "blobVersionedHashes": [
+              "0x015a4cab4911426699ed34483de6640cf55a568afc5c5edffdcbd8bcd4452f68"
+            ],
+            "data": "0x00000000000000000000000000000000000000000000000000000000000000003a60005260206000f3",
+            "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+            "gas": "0x493e0",
+            "gasPrice": "0x77359400",
+            "maxFeePerBlobGas": "0x1",
+            "to": "0x4e59b44847b379578588920ca78fbf26c0b4956c",
+            "type": "0x3"
+          },
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "combo-blob-type2-dynamic",
+      "probes": [
+        {
+          "expected": {
+            "error": null,
+            "result": {
+              "code": "0x00000000000000000000000000000000000000000000000000000000b2d05e00"
+            }
+          },
+          "kind": "frame",
+          "requirement": "The blob call runs with type 2, which does not change execution, at GASPRICE 3000000000, the word its CREATE2 child deploys.",
+          "select": {
+            "traceAddress": [
+              0
+            ],
+            "type": "create"
+          },
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "blobVersionedHashes": [
+              "0x015a4cab4911426699ed34483de6640cf55a568afc5c5edffdcbd8bcd4452f68"
+            ],
+            "data": "0x00000000000000000000000000000000000000000000000000000000000000003a60005260206000f3",
+            "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+            "gas": "0x493e0",
+            "maxFeePerBlobGas": "0x1",
+            "maxFeePerGas": "0xb2d05e00",
+            "maxPriorityFeePerGas": "0xb2d05e00",
+            "to": "0x4e59b44847b379578588920ca78fbf26c0b4956c",
+            "type": "0x2"
+          },
+          [
+            "trace",
+            "stateDiff"
+          ],
+          "latest"
+        ]
+      }
+    },
+    {
+      "name": "combo-blob-type2-dynamic-eth-call",
+      "probes": [
+        {
+          "control": "eth_call parity control for combo-blob-type2-dynamic.",
+          "expected": [
+            null
+          ],
+          "kind": "outputs",
+          "requirement": "The blob call runs with type 2, which does not change execution, at GASPRICE 3000000000, the word its CREATE2 child deploys.",
+          "topic": "H14"
+        }
+      ],
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_call",
+        "params": [
+          {
+            "blobVersionedHashes": [
+              "0x015a4cab4911426699ed34483de6640cf55a568afc5c5edffdcbd8bcd4452f68"
+            ],
+            "data": "0x00000000000000000000000000000000000000000000000000000000000000003a60005260206000f3",
+            "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+            "gas": "0x493e0",
+            "maxFeePerBlobGas": "0x1",
+            "maxFeePerGas": "0xb2d05e00",
+            "maxPriorityFeePerGas": "0xb2d05e00",
+            "to": "0x4e59b44847b379578588920ca78fbf26c0b4956c",
+            "type": "0x2"
+          },
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0xa",
+      "name": "_control/sender-nonce",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionCount",
+        "params": [
+          "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0xde0b6b3a7640000",
+      "name": "_control/sender-balance",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBalance",
+        "params": [
+          "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x",
+      "name": "_control/sender-code",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x0",
+      "name": "_control/creation-nonce",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionCount",
+        "params": [
+          "0x00de48310d77a4d56aa400248b0b1613508f5b73",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x0",
+      "name": "_control/creation-balance",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBalance",
+        "params": [
+          "0x00de48310d77a4d56aa400248b0b1613508f5b73",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x",
+      "name": "_control/creation-code",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x00de48310d77a4d56aa400248b0b1613508f5b73",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x602a600055602a60005260206000f3",
+      "name": "_control/marker-code",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x0000000000000000000000000000000000001002",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x0",
+      "name": "_control/empty-probe-nonce",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionCount",
+        "params": [
+          "0x000000000000000000000000000000000000c0de",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x0",
+      "name": "_control/empty-probe-balance",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBalance",
+        "params": [
+          "0x000000000000000000000000000000000000c0de",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x",
+      "name": "_control/empty-probe-code",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x000000000000000000000000000000000000c0de",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x0",
+      "name": "_control/beneficiary-balance",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBalance",
+        "params": [
+          "0x000000000000000000000000000000000000beef",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x",
+      "name": "_control/beneficiary-code",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x000000000000000000000000000000000000beef",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x",
+      "name": "_control/funder-code",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x0c2c51a0990aee1d73c1228de158688341557508",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "name": "_control/marker-slot",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getStorageAt",
+        "params": [
+          "0x0000000000000000000000000000000000001002",
+          "0x0",
+          "latest"
+        ]
+      }
+    },
+    {
+      "expected_control": "0xc72dd9d5e883e",
+      "name": "_control/chain-id",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_chainId",
+        "params": []
+      }
+    }
+  ],
+  "source_commit": "bf3aca78b0665d5090d5e6152d981c0974f0d720",
+  "source_dirty": false,
+  "spec": {
+    "branch": "feat/trace",
+    "commit": "ccd22e6df41bfe783f5a72a4159323c738f467c7",
+    "fixtures": [
+      "trace_block/trace-block-call-tree",
+      "trace_block/trace-block-rewards",
+      "trace_block/trace-block-unknown",
+      "trace_call/trace-call-amsterdam-create-state-gas",
+      "trace_call/trace-call-amsterdam-state-gas",
+      "trace_call/trace-call-call-tree",
+      "trace_call/trace-call-create",
+      "trace_call/trace-call-create-vm-trace",
+      "trace_call/trace-call-state-diff",
+      "trace_callMany/trace-call-many-selfdestruct-storage",
+      "trace_callMany/trace-call-many-sequence",
+      "trace_filter/trace-filter-block-hash",
+      "trace_filter/trace-filter-page",
+      "trace_filter/trace-filter-range",
+      "trace_filter/trace-filter-to-address",
+      "trace_get/trace-get-child",
+      "trace_get/trace-get-missing-path",
+      "trace_get/trace-get-root",
+      "trace_rawTransaction/trace-raw-transfer",
+      "trace_replayBlockTransactions/trace-replay-block",
+      "trace_replayTransaction/trace-replay-call-tree",
+      "trace_replayTransaction/trace-replay-unknown",
+      "trace_replayTransaction/trace-replay-vm-trace",
+      "trace_transaction/trace-transaction-call-tree",
+      "trace_transaction/trace-transaction-revert",
+      "trace_transaction/trace-transaction-unknown"
+    ],
+    "generated_sha256": "639e4114596ef8e29a70d3ac498b6519d8ecf9da8b8547e6688abbda3ec9e514",
+    "notes_sha256": "083709032391796b8eabf80009278440139ecb63bb85662f5cf8469826f0bcf7",
+    "repository": "https://github.com/banteg/execution-apis"
+  },
+  "started_at": "2026-12-12T00:00:41.339031+00:00"
+}

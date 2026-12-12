@@ -73,6 +73,12 @@ each build's own independent header for the requested tag.
 
 ## Simulation fees
 
+The [paired Reth builds](../evidence/2026-12-11/reth-fees/README.md) distinguish
+fee charging in [#27977](https://github.com/paradigmxyz/reth/pull/27977) from
+defaults and validation in [#28773](https://github.com/paradigmxyz/reth/pull/28773).
+Their local combination passes all 752 H15 fee-policy cases and all 256 paired cases.
+Check the combination again on an upstream build once both changes land.
+
 Eight cases on each Reth build remain inconclusive. The `funding-free-short` and
 `funding-typed-free-short` probes each request four selections without `trace` (none,
 `stateDiff`, `vmTrace`, or both). An empty output alone cannot distinguish a halt from an
@@ -83,6 +89,14 @@ requested result is needed. These requests do not require a root frame.
 Several Besu and Nimbus failure checks are blocked by absent frames. The failed shape or
 missing frame is scored independently wherever it is observable. For a Besu reverted root
 without gas, the bounded VM model can still determine fee accounting in the supported cases.
+
+## VM memory
+
+Both [Besu patches](../evidence/2026-12-11/besu-vm/README.md) clear their targeted
+cases independently. With both applied the local build passes all 23. A published
+build still needs to pick them up. The unrelated Reth CREATE step at PC 328 still
+omits forwarded gas in [all three local fee builds](../evidence/2026-12-11/reth-fees/README.md),
+as on the matrix pins. See [evm2 #876](https://github.com/alloy-rs/evm2/pull/876).
 
 ## Verification of merged fixes
 

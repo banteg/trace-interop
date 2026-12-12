@@ -1,0 +1,436 @@
+{
+  "clients": {
+    "besu_base": {
+      "architecture": "amd64",
+      "channel": "base",
+      "client": "besu",
+      "created": "2026-12-12T03:49:48.47897809+04:00",
+      "image_id": "sha256:640d55bff0dfdc75637e5046743d60f36f12943f6028612bdfc946b03d881910",
+      "local_image": "trace-interop-local/besu:trace-49b3d0069bec",
+      "repository": "https://github.com/besu-eth/besu",
+      "source": {
+        "base_image": "hyperledger/besu@sha256:909e3562cc7ed7f57556fdb57d1d180f11a28c1f0dc836d0c8f558aec3ff0a4b",
+        "commit": "49b3d0069bec2b70a41fdd8e4779a80ffc16224e",
+        "gradle_verification_sha256": "af34d9f25f8fde6f4e3fb7440f3ff4500f3348bc55dc78d35594c5670928df3a",
+        "lib_sha256": "b2ee82ea9079e720645da1918efcd54515089a862732158a981715ac1529ad50",
+        "version": "besu/v26.12-develop-49b3d00/linux-x86_64/openjdk-java-25"
+      }
+    },
+    "besu_copy": {
+      "architecture": "amd64",
+      "channel": "copy",
+      "client": "besu",
+      "created": "2026-12-12T03:50:03.160352963+04:00",
+      "image_id": "sha256:036ee8ec8f509779e13a769ce3f9550f922362d9584a0aab0c8ac6472caf3b3f",
+      "local_image": "trace-interop-local/besu:trace-c5b2e9929445",
+      "repository": "https://github.com/besu-eth/besu",
+      "source": {
+        "base_image": "hyperledger/besu@sha256:909e3562cc7ed7f57556fdb57d1d180f11a28c1f0dc836d0c8f558aec3ff0a4b",
+        "commit": "c5b2e992944590d66a56f710f40e9e9f93575bcf",
+        "gradle_verification_sha256": "af34d9f25f8fde6f4e3fb7440f3ff4500f3348bc55dc78d35594c5670928df3a",
+        "lib_sha256": "923f95ed2b9f556c6942d558a2e5b95bad4170c9f01a409bd2eaa8a695426e4d",
+        "version": "besu/v26.12-develop-c5b2e99/linux-x86_64/openjdk-java-25"
+      }
+    },
+    "besu_memory": {
+      "architecture": "amd64",
+      "channel": "memory",
+      "client": "besu",
+      "created": "2026-12-12T03:49:56.2962441+04:00",
+      "image_id": "sha256:5501e4c8e5cc9fc42e9d67a6acfec701c20ed4d85d06e5ba6dd0404ccb0776d0",
+      "local_image": "trace-interop-local/besu:trace-5b9c9b265384",
+      "repository": "https://github.com/besu-eth/besu",
+      "source": {
+        "base_image": "hyperledger/besu@sha256:909e3562cc7ed7f57556fdb57d1d180f11a28c1f0dc836d0c8f558aec3ff0a4b",
+        "commit": "5b9c9b265384a65960469f7bcf47cef2c39bd202",
+        "gradle_verification_sha256": "af34d9f25f8fde6f4e3fb7440f3ff4500f3348bc55dc78d35594c5670928df3a",
+        "lib_sha256": "850e97069c8c2b6ada9d50539dcaa6a5ea838af6c9a931d0921c188f11c0eda3",
+        "version": "besu/v26.12-develop-5b9c9b2/linux-x86_64/openjdk-java-25"
+      }
+    }
+  },
+  "corpus": "a",
+  "finished_at": "2026-12-11T23:52:24.628336+00:00",
+  "fixture_manifest_sha256": "1346999de979bc2bb5591e4c03a5b4f6e421d443dc5cc023abf8d211766fd33d",
+  "format": 1,
+  "head": {
+    "baseFeePerGas": "0x199876",
+    "blobGasUsed": "0x0",
+    "blockAccessListHash": null,
+    "difficulty": "0x0",
+    "excessBlobGas": "0x0",
+    "extraData": "0x",
+    "gasLimit": "0x5f5e100",
+    "gasUsed": "0xf618",
+    "hash": "0xf0b1510b2a9c8d4c4bd1ff2c578ddbffc04741aa06b3cc8680a343741ef15e84",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "miner": "0x0000000000000000000000000000000000000000",
+    "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "nonce": "0x0000000000000000",
+    "number": "0x30",
+    "parentBeaconBlockRoot": "0x5b5b49487967b3b60bd859ba2fb13290c6eaf67e97e9f9f9dda935c08564b5f6",
+    "parentHash": "0xaede89efdac80ce5f55b93ee934eddc67b5c8a4282b18a86ca635d69234301f3",
+    "receiptsRoot": "0x4b7fefa97a453e0ee0cea1d51ca4ab3729f3a2a6a8388a5a3b13765eec3720b7",
+    "requestsHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+    "slotNumber": null,
+    "stateRoot": "0xbce840ac9806ecb3d791bf55bfcfa9460ff3275996aff265fc75e2a2f3efdb26",
+    "timestamp": "0x1e0",
+    "transactionsRoot": "0x3d96f46f0efae36059fcba93396d90ed19260e009e9dac0057a1d87e66dc17d0",
+    "withdrawalsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421"
+  },
+  "hive_binary_sha256": "fa5b27457fad13a85ea0e38182a2036aac5fa07c14959a02fd0dfdc9df091fda",
+  "hive_commit": "43ea47bef5761351e3da7b726050ea80ab362c52",
+  "runner_exit_code": 1,
+  "runner_sha256": "dc9b8e1f6e8b0d6521a7eda47950977b27600e1a2c5e473fbffa37232dbb52e5",
+  "selected_cases": [
+    {
+      "name": "_control/head",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x30",
+          false
+        ]
+      }
+    },
+    {
+      "name": "_control/latest",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "latest",
+          false
+        ]
+      }
+    },
+    {
+      "name": "_control/version",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "web3_clientVersion",
+        "params": []
+      }
+    },
+    {
+      "category": "semantic",
+      "expected_control": null,
+      "name": "call-mcopy",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x927c0",
+            "gasPrice": "0x77359400",
+            "to": "0x000000000000000000000000000000000000100a"
+          },
+          [
+            "trace",
+            "stateDiff",
+            "vmTrace"
+          ],
+          "0x30"
+        ]
+      }
+    },
+    {
+      "category": "semantic",
+      "expected_control": null,
+      "name": "control-head",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x30",
+          false
+        ]
+      }
+    },
+    {
+      "category": "semantic",
+      "expected_control": "0x30",
+      "name": "control-height",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_blockNumber",
+        "params": []
+      }
+    },
+    {
+      "category": "semantic",
+      "expected_control": "0xc72dd9d5e883e",
+      "name": "control-chain",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_chainId",
+        "params": []
+      }
+    },
+    {
+      "category": "semantic",
+      "expected_control": "0x85",
+      "name": "control-nonce",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionCount",
+        "params": [
+          "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+          "0x30"
+        ]
+      }
+    },
+    {
+      "category": "semantic",
+      "expected_control": null,
+      "name": "control-version",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "web3_clientVersion",
+        "params": []
+      }
+    },
+    {
+      "category": "semantic",
+      "expected_control": "0x602a60005260206000f3",
+      "name": "control-code-return42",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x0000000000000000000000000000000000001002",
+          "0x30"
+        ]
+      }
+    },
+    {
+      "category": "semantic",
+      "expected_control": "0x60006000fd",
+      "name": "control-code-revert",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x0000000000000000000000000000000000001003",
+          "0x30"
+        ]
+      }
+    },
+    {
+      "category": "semantic",
+      "expected_control": "0x361561001957600035600055602035156100195760006000fd5b60005460005260206000f3",
+      "name": "control-code-storage",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x0000000000000000000000000000000000001001",
+          "0x30"
+        ]
+      }
+    },
+    {
+      "category": "semantic",
+      "expected_control": "0x6020600060006000600061100261ea60f1506020600060006000600061100361ea60f15000",
+      "name": "control-code-siblings-ok-revert",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x0000000000000000000000000000000000001004",
+          "0x30"
+        ]
+      }
+    },
+    {
+      "category": "semantic",
+      "expected_control": "0x6020600060006000600061100361ea60f1506020600060006000600061100261ea60f15000",
+      "name": "control-code-siblings-revert-ok",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x0000000000000000000000000000000000001005",
+          "0x30"
+        ]
+      }
+    },
+    {
+      "category": "semantic",
+      "expected_control": "0x601761001b600039601760006000f050607b601760006000f55000600a61000d600039600a6000f3602a60005260206000f3",
+      "name": "control-code-mixed-create",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x0000000000000000000000000000000000001006",
+          "0x30"
+        ]
+      }
+    },
+    {
+      "category": "semantic",
+      "expected_control": "0x611008ff",
+      "name": "control-code-destroy",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x0000000000000000000000000000000000001007",
+          "0x30"
+        ]
+      }
+    },
+    {
+      "category": "semantic",
+      "expected_control": "0x6174e060006101803700",
+      "name": "control-code-gas7400",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x0000000000000000000000000000000000001009",
+          "0x30"
+        ]
+      }
+    },
+    {
+      "category": "semantic",
+      "expected_control": "0x602a6000526020600060205e00",
+      "name": "control-code-mcopy",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x000000000000000000000000000000000000100a",
+          "0x30"
+        ]
+      }
+    },
+    {
+      "category": "semantic",
+      "expected_control": "0x",
+      "name": "control-code-prefunded-empty",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x000000000000000000000000000000000000100b",
+          "0x30"
+        ]
+      }
+    },
+    {
+      "category": "semantic",
+      "expected_control": "0xef01000000000000000000000000000000000000001002",
+      "name": "control-code-delegated",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a",
+          "0x30"
+        ]
+      }
+    },
+    {
+      "category": "semantic",
+      "expected_control": "0x",
+      "name": "control-code-undelegated",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x1563915e194d8cfba1943570603f7606a3115508",
+          "0x30"
+        ]
+      }
+    },
+    {
+      "category": "semantic",
+      "expected_control": null,
+      "name": "control-storage-after-many",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x927c0",
+            "gasPrice": "0x77359400",
+            "to": "0x0000000000000000000000000000000000001001"
+          },
+          [
+            "trace"
+          ],
+          "0x30"
+        ]
+      }
+    }
+  ],
+  "source_commit": "39523b361d76923649fa3c9e92732f3bc6cd0e4c",
+  "source_dirty": false,
+  "spec": {
+    "branch": "feat/trace",
+    "commit": "ccd22e6df41bfe783f5a72a4159323c738f467c7",
+    "fixtures": [
+      "trace_block/trace-block-call-tree",
+      "trace_block/trace-block-rewards",
+      "trace_block/trace-block-unknown",
+      "trace_call/trace-call-amsterdam-create-state-gas",
+      "trace_call/trace-call-amsterdam-state-gas",
+      "trace_call/trace-call-call-tree",
+      "trace_call/trace-call-create",
+      "trace_call/trace-call-create-vm-trace",
+      "trace_call/trace-call-state-diff",
+      "trace_callMany/trace-call-many-selfdestruct-storage",
+      "trace_callMany/trace-call-many-sequence",
+      "trace_filter/trace-filter-block-hash",
+      "trace_filter/trace-filter-page",
+      "trace_filter/trace-filter-range",
+      "trace_filter/trace-filter-to-address",
+      "trace_get/trace-get-child",
+      "trace_get/trace-get-missing-path",
+      "trace_get/trace-get-root",
+      "trace_rawTransaction/trace-raw-transfer",
+      "trace_replayBlockTransactions/trace-replay-block",
+      "trace_replayTransaction/trace-replay-call-tree",
+      "trace_replayTransaction/trace-replay-unknown",
+      "trace_replayTransaction/trace-replay-vm-trace",
+      "trace_transaction/trace-transaction-call-tree",
+      "trace_transaction/trace-transaction-revert",
+      "trace_transaction/trace-transaction-unknown"
+    ],
+    "generated_sha256": "639e4114596ef8e29a70d3ac498b6519d8ecf9da8b8547e6688abbda3ec9e514",
+    "notes_sha256": "083709032391796b8eabf80009278440139ecb63bb85662f5cf8469826f0bcf7",
+    "repository": "https://github.com/banteg/execution-apis"
+  },
+  "started_at": "2026-12-11T23:51:54.810385+00:00"
+}

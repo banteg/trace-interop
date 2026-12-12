@@ -1,0 +1,335 @@
+{
+  "clients": {
+    "reth_combined": {
+      "architecture": "amd64",
+      "channel": "combined",
+      "client": "reth",
+      "created": "2026-12-12T03:58:40.31734793+04:00",
+      "image_id": "sha256:526aa3c35ce71b187e1d3ed7aaf5513fbe6d266844e55b0372f18e6120e8daa5",
+      "local_image": "trace-interop-local/reth:combined-c563fbe08512",
+      "repository": "https://github.com/paradigmxyz/reth",
+      "source": {
+        "base_image": "ghcr.io/paradigmxyz/reth@sha256:11d1f115de8010863b2ec42326655189c6c22fd06ff56c9d3f817e49094f20aa",
+        "binary_sha256": "d3020ed44a297fab362f72fc050157de907ac7632ad5b1164e2d21a124a88296",
+        "cargo_lock_sha256": "208054bb75ada787f7b1251e276f459c5a08e31ab717f7ee7582e2597f925511",
+        "commit": "c563fbe08512e4735d59d175600d92d10110702c",
+        "parents": [
+          "8ba3f50846359996228f14f5c474463dd16599aa",
+          "e1ef36c59cdb6e8061435c8e6c58a57326a96a33"
+        ],
+        "tree": "494eeec88fa420eca725ae899d9c38cb7c4e3c4c",
+        "version": "Reth Version: 2.12.1-dev\nCommit SHA: c563fbe08512e4735d59d175600d92d10110702c\nBuild Timestamp: VERGEN_IDEMPOTENT_OUTPUT\nBuild Features: asm_keccak,jemalloc,keccak_cache_global,min_trace_logs,portable\nBuild Profile: build"
+      }
+    }
+  },
+  "corpus": "initial",
+  "finished_at": "2026-12-12T00:00:21.576348+00:00",
+  "fixture_manifest_sha256": "1346999de979bc2bb5591e4c03a5b4f6e421d443dc5cc023abf8d211766fd33d",
+  "format": 1,
+  "head": {
+    "baseFeePerGas": "0x199876",
+    "blobGasUsed": "0x0",
+    "blockAccessListHash": null,
+    "difficulty": "0x0",
+    "excessBlobGas": "0x0",
+    "extraData": "0x",
+    "gasLimit": "0x5f5e100",
+    "gasUsed": "0xf618",
+    "hash": "0xdf99e6ef33b28babbdb93969e3a60851928f4912294c4fc26b5e6aebb4bd2fe5",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "miner": "0x0000000000000000000000000000000000000000",
+    "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "nonce": "0x0000000000000000",
+    "number": "0x30",
+    "parentBeaconBlockRoot": "0x5b5b49487967b3b60bd859ba2fb13290c6eaf67e97e9f9f9dda935c08564b5f6",
+    "parentHash": "0x04d1e4ca6580b91666187a147f8d73a9f2057fb40806cd629228c40da61f35da",
+    "receiptsRoot": "0x4b7fefa97a453e0ee0cea1d51ca4ab3729f3a2a6a8388a5a3b13765eec3720b7",
+    "requestsHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+    "slotNumber": null,
+    "stateRoot": "0x49efb89bc8d0142ac4ad09280950583c3050ee48988e66772dded8aba7087bc9",
+    "timestamp": "0x1e0",
+    "transactionsRoot": "0x3d96f46f0efae36059fcba93396d90ed19260e009e9dac0057a1d87e66dc17d0",
+    "withdrawalsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421"
+  },
+  "hive_binary_sha256": "fa5b27457fad13a85ea0e38182a2036aac5fa07c14959a02fd0dfdc9df091fda",
+  "hive_commit": "43ea47bef5761351e3da7b726050ea80ab362c52",
+  "runner_exit_code": 1,
+  "runner_sha256": "5e7259f84faf8aeadbf11fdafac9ce9d15edce938aa3308ecabd74aa637330bc",
+  "selected_cases": [
+    {
+      "name": "_control/head",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x30",
+          false
+        ]
+      }
+    },
+    {
+      "name": "_control/latest",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "latest",
+          false
+        ]
+      }
+    },
+    {
+      "name": "_control/version",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "web3_clientVersion",
+        "params": []
+      }
+    },
+    {
+      "capture_only": true,
+      "name": "call-tree-stateDiff-priced",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x927c0",
+            "gasPrice": "0x77359400",
+            "to": "0x9dcd17433742f4c0ca53122ab541d0ba67fc27d0"
+          },
+          [
+            "stateDiff"
+          ],
+          "0x30"
+        ]
+      }
+    },
+    {
+      "capture_only": true,
+      "name": "call-transfer-stateDiff",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "gasPrice": "0x77359400",
+            "to": "0x0000000000000000000000000000000000001234",
+            "value": "0x1"
+          },
+          [
+            "stateDiff"
+          ],
+          "0x30"
+        ]
+      }
+    },
+    {
+      "capture_only": true,
+      "name": "call-tree-trace-priced",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x927c0",
+            "gasPrice": "0x77359400",
+            "to": "0x9dcd17433742f4c0ca53122ab541d0ba67fc27d0"
+          },
+          [
+            "trace"
+          ],
+          "0x30"
+        ]
+      }
+    },
+    {
+      "capture_only": true,
+      "name": "call-tree-vmTrace-priced",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x927c0",
+            "gasPrice": "0x77359400",
+            "to": "0x9dcd17433742f4c0ca53122ab541d0ba67fc27d0"
+          },
+          [
+            "vmTrace"
+          ],
+          "0x30"
+        ]
+      }
+    },
+    {
+      "capture_only": true,
+      "name": "call-transfer-trace",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "gasPrice": "0x77359400",
+            "to": "0x0000000000000000000000000000000000001234",
+            "value": "0x1"
+          },
+          [
+            "trace"
+          ],
+          "0x30"
+        ]
+      }
+    },
+    {
+      "capture_only": true,
+      "name": "call-transfer-vmTrace",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "data": "0x",
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x186a0",
+            "gasPrice": "0x77359400",
+            "to": "0x0000000000000000000000000000000000001234",
+            "value": "0x1"
+          },
+          [
+            "vmTrace"
+          ],
+          "0x30"
+        ]
+      }
+    },
+    {
+      "capture_only": false,
+      "name": "control-chain-id",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_chainId",
+        "params": []
+      }
+    },
+    {
+      "capture_only": false,
+      "name": "control-height",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_blockNumber",
+        "params": []
+      }
+    },
+    {
+      "capture_only": true,
+      "name": "control-head",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x30",
+          false
+        ]
+      }
+    },
+    {
+      "capture_only": true,
+      "name": "control-version",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "web3_clientVersion",
+        "params": []
+      }
+    },
+    {
+      "capture_only": true,
+      "name": "control-tree-receipt",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x55d219e322321525fb6d15c388d730e0f6d0ae119e68163ffcea6d3ee50fa738"
+        ]
+      }
+    },
+    {
+      "capture_only": true,
+      "name": "control-sender-nonce",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionCount",
+        "params": [
+          "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+          "0x30"
+        ]
+      }
+    }
+  ],
+  "source_commit": "bf3aca78b0665d5090d5e6152d981c0974f0d720",
+  "source_dirty": false,
+  "spec": {
+    "branch": "feat/trace",
+    "commit": "ccd22e6df41bfe783f5a72a4159323c738f467c7",
+    "fixtures": [
+      "trace_block/trace-block-call-tree",
+      "trace_block/trace-block-rewards",
+      "trace_block/trace-block-unknown",
+      "trace_call/trace-call-amsterdam-create-state-gas",
+      "trace_call/trace-call-amsterdam-state-gas",
+      "trace_call/trace-call-call-tree",
+      "trace_call/trace-call-create",
+      "trace_call/trace-call-create-vm-trace",
+      "trace_call/trace-call-state-diff",
+      "trace_callMany/trace-call-many-selfdestruct-storage",
+      "trace_callMany/trace-call-many-sequence",
+      "trace_filter/trace-filter-block-hash",
+      "trace_filter/trace-filter-page",
+      "trace_filter/trace-filter-range",
+      "trace_filter/trace-filter-to-address",
+      "trace_get/trace-get-child",
+      "trace_get/trace-get-missing-path",
+      "trace_get/trace-get-root",
+      "trace_rawTransaction/trace-raw-transfer",
+      "trace_replayBlockTransactions/trace-replay-block",
+      "trace_replayTransaction/trace-replay-call-tree",
+      "trace_replayTransaction/trace-replay-unknown",
+      "trace_replayTransaction/trace-replay-vm-trace",
+      "trace_transaction/trace-transaction-call-tree",
+      "trace_transaction/trace-transaction-revert",
+      "trace_transaction/trace-transaction-unknown"
+    ],
+    "generated_sha256": "639e4114596ef8e29a70d3ac498b6519d8ecf9da8b8547e6688abbda3ec9e514",
+    "notes_sha256": "083709032391796b8eabf80009278440139ecb63bb85662f5cf8469826f0bcf7",
+    "repository": "https://github.com/banteg/execution-apis"
+  },
+  "started_at": "2026-12-11T23:59:56.818711+00:00"
+}

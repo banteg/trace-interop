@@ -1,0 +1,48 @@
+{
+  "complete": true,
+  "eligible": {
+    "besu_base": true,
+    "besu_copy": true,
+    "besu_memory": true
+  },
+  "exchange_count": 45,
+  "launches": [
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0xece1ea9c0789c9e24dc1970864375ee1304b9627d389e4a6a519233b76cf7956 headBlockHash:0xece1ea9c0789c9e24dc1970864375ee1304b9627d389e4a6a519233b76cf7956 safeBlockHash:0xece1ea9c0789c9e24dc1970864375ee1304b9627d389e4a6a519233b76cf7956] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0xece1ea9c0789c9e24dc1970864375ee1304b9627d389e4a6a519233b76cf7956 status:VALID validationError:<nil>]]\n",
+      "name": "client launch (besu_base)",
+      "pass": true
+    },
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0xece1ea9c0789c9e24dc1970864375ee1304b9627d389e4a6a519233b76cf7956 headBlockHash:0xece1ea9c0789c9e24dc1970864375ee1304b9627d389e4a6a519233b76cf7956 safeBlockHash:0xece1ea9c0789c9e24dc1970864375ee1304b9627d389e4a6a519233b76cf7956] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0xece1ea9c0789c9e24dc1970864375ee1304b9627d389e4a6a519233b76cf7956 status:VALID validationError:<nil>]]\n",
+      "name": "client launch (besu_copy)",
+      "pass": true
+    },
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0xece1ea9c0789c9e24dc1970864375ee1304b9627d389e4a6a519233b76cf7956 headBlockHash:0xece1ea9c0789c9e24dc1970864375ee1304b9627d389e4a6a519233b76cf7956 safeBlockHash:0xece1ea9c0789c9e24dc1970864375ee1304b9627d389e4a6a519233b76cf7956] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0xece1ea9c0789c9e24dc1970864375ee1304b9627d389e4a6a519233b76cf7956 status:VALID validationError:<nil>]]\n",
+      "name": "client launch (besu_memory)",
+      "pass": true
+    }
+  ],
+  "missing": [],
+  "note": "Hive placeholder failure counts are not conformance scores.",
+  "scenario": {
+    "besu_base": {
+      "detail": "ordinary imported-chain scenario",
+      "verified": true
+    },
+    "besu_copy": {
+      "detail": "ordinary imported-chain scenario",
+      "verified": true
+    },
+    "besu_memory": {
+      "detail": "ordinary imported-chain scenario",
+      "verified": true
+    }
+  },
+  "transport_errors": [],
+  "versions": {
+    "besu_base": "besu/v26.12-develop-49b3d00/linux-x86_64/openjdk-java-25",
+    "besu_copy": "besu/v26.12-develop-c5b2e99/linux-x86_64/openjdk-java-25",
+    "besu_memory": "besu/v26.12-develop-5b9c9b2/linux-x86_64/openjdk-java-25"
+  }
+}

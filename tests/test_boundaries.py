@@ -1,5 +1,6 @@
 """Mutations of the retained boundary responses must fail the decision that owns the defect."""
 from copy import deepcopy
+from collections import defaultdict
 from functools import lru_cache
 import re
 import unittest
@@ -46,14 +47,25 @@ def failed(case, obs, peers, topics=None):
 
 
 class BoundaryTests(unittest.TestCase):
-    def check_source_pair(self, folder, corpus, number, commit):
+    def source_checks(self, folder, corpora):
         root = BASE.parent/folder
-        run = root/corpus
-        manifest = read(run/'manifest.json')
-        self.assertFalse(manifest['source_dirty'])
-        self.assertEqual(manifest['clients'], read(root/'clients.lock.json')['clients'])
-        self.assertNotIn(str(run.relative_to(ROOT)), read(ROOT/'reports.lock.json')['runs'])
-        baseline, patched = (manifest['clients']['reth_'+label]['source'] for label in ('baseline', 'patched'))
+        builds = read(root/'clients.lock.json')['clients']
+        matrix = read(ROOT/'reports.lock.json')['runs']
+        runs = [root/corpus for corpus in corpora]
+        for run in runs:
+            manifest = read(run/'manifest.json')
+            self.assertFalse(manifest['source_dirty'])
+            self.assertEqual(manifest['clients'], builds)
+            self.assertNotIn(str(run.relative_to(ROOT)), matrix)
+            self.assertTrue(read(run/'summary.json')['complete'])
+        decisions = {x['id']: x for x in read(ROOT/'decisions/ledger.json')['items']}
+        records, checks = assess_runs(ROOT, runs, ROOT/'reports', decisions, None)[:2]
+        self.assertTrue(records and all(r['eligible'] and r['status'] in ('rpc_error','result') for r in records))
+        return builds,checks
+
+    def check_source_pair(self, folder, corpora, number, commit):
+        builds,checks = self.source_checks(folder, corpora)
+        baseline, patched = (builds['reth_'+label]['source'] for label in ('baseline', 'patched'))
         self.assertEqual(baseline['commit'], '3d9dbaec229181bfdab760b527f6ca59f7e2e19a')
         self.assertEqual(patched['commit'], commit)
         for k in ('base_image', 'cargo_lock_sha256'):
@@ -61,16 +73,14 @@ class BoundaryTests(unittest.TestCase):
         self.assertNotEqual(baseline['binary_sha256'], patched['binary_sha256'])
         pr = next(p for p in read(ROOT/'decisions/fixes.json')['prs']
                   if p['url'] == f'https://github.com/paradigmxyz/reth/pull/{number}')
-        decisions = {x['id']: x for x in read(ROOT/'decisions/ledger.json')['items']}
-        records, checks = assess_runs(ROOT, [run], ROOT/'reports', decisions, None)[:2]
-        self.assertTrue(records and all(r['eligible'] and r['status'] in ('rpc_error','result') for r in records))
         self.assertFalse(fix_verified(pr, checks['reth_baseline']))
         self.assertTrue(fix_verified(pr, checks['reth_patched']))
-        return load_observations(run), run_context(ROOT, manifest)
+        return checks
 
     def test_reth_pending_patch_uses_the_included_transfer(self):
-        raw, context = self.check_source_pair('reth-pending', 'pending-state', 27593,
-                                              'a49db921d18184babb5ace8b2ef7a87894759d80')
+        self.check_source_pair('reth-pending', ['pending-state'], 27593, 'a49db921d18184babb5ace8b2ef7a87894759d80')
+        run = BASE.parent/'reth-pending/pending-state'
+        raw, context = load_observations(run), run_context(ROOT, read(run/'manifest.json'))
         for client, balance in [('reth_baseline', 0), ('reth_patched', 1)]:
             for phase in ('before','after'):
                 block = result(raw[phase+'/header'][client])
@@ -82,6 +92,64 @@ class BoundaryTests(unittest.TestCase):
             self.assertEqual(result(raw['simulate/eth'][client]), output)
             self.assertEqual(result(raw['simulate/call'][client])['output'], output)
             self.assertEqual(result(raw['simulate/many'][client])[0]['output'], output)
+
+    def test_reth_priced_calls_separate_policy_from_method_agreement(self):
+        from trace_interop.fee_policy import assess_compatibility
+        corpora = ['initial','fee-policy','fee-compat']
+        checks = self.check_source_pair('reth-fees', corpora, 27977, '8ba3f50846359996228f14f5c474463dd16599aa')
+        builds, combined = self.source_checks('reth-fees/combined', corpora+['probes-prague'])
+        self.assertEqual(builds['reth_combined']['source']['parents'],
+                         ['8ba3f50846359996228f14f5c474463dd16599aa',
+                          'e1ef36c59cdb6e8061435c8e6c58a57326a96a33'])
+        merged = combined['reth_combined']
+        for corpus, topic, count in [('fee-policy','H15',752),('fee-compat','H15',256),
+                                     ('probes-prague','H14',13),('probes-prague','H15',10)]:
+            scored = [c for c in merged[topic] if c['corpus']==corpus and c['status']!='control']
+            self.assertEqual(len({c['case'] for c in scored}),count)
+            self.assertEqual({c['status'] for c in scored},{'matches'})
+        pr = next(p for p in read(ROOT/'decisions/fixes.json')['prs'] if p['url'].endswith('/reth/pull/27977'))
+        self.assertTrue(fix_verified(pr,merged))
+        run = BASE.parent/'reth-fees/fee-compat'
+        raw, context = load_observations(run), run_context(ROOT, read(run/'manifest.json'))
+        for client, expected in [('reth_baseline',248),('reth_patched',256)]:
+            peers = {n: builds[client] for n,builds in raw.items()}
+            direct = [c['status'] for case in context['cases']
+                      for c in assess_compatibility(dict(case,context=context),peers[case['name']],peers)]
+            self.assertEqual(len(direct),256)
+            self.assertEqual(direct.count('matches'),expected)
+            self.assertEqual(direct.count('blocked'),256-expected)
+        for corpus, total, counts in [('fee-policy',752,[240,672]),('fee-compat',256,[88,224])]:
+            agreements = []
+            for client in ('reth_baseline','reth_patched'):
+                by_case = defaultdict(set)
+                for check in checks[client]['H15']:
+                    if check['corpus']==corpus and check['status'] not in ('control','observation'):
+                        by_case[check['case']].add(check['status'])
+                self.assertEqual(len(by_case),total)
+                agreements.append({n for n,v in by_case.items() if v=={'matches'}})
+            self.assertEqual(list(map(len,agreements)),counts)
+            self.assertLess(agreements[0],agreements[1])
+
+    def test_besu_copy_and_call_memory_are_independent(self):
+        corpora = ['a','coverage','vm-edges']
+        builds,checks = self.source_checks('besu-vm', corpora)
+        combined,merged_checks = self.source_checks('besu-vm/combined', corpora)
+        self.assertEqual(combined['besu_both']['source']['parents'],
+                         [builds[k]['source']['commit'] for k in ('besu_copy','besu_memory')])
+        self.assertEqual({b['source']['commit'] for b in builds.values()},
+                         {'49b3d0069bec2b70a41fdd8e4779a80ffc16224e',
+                          'c5b2e992944590d66a56f710f40e9e9f93575bcf',
+                          '5b9c9b265384a65960469f7bcf47cef2c39bd202'})
+        for key in ('base_image','gradle_verification_sha256'):
+            self.assertEqual(len({b['source'][key] for b in (builds | combined).values()}),1)
+        for number,expected in [(11286,[2,9,2]),(11350,[4,4,14])]:
+            pr = next(p for p in read(ROOT/'decisions/fixes.json')['prs']
+                      if p['url']==f'https://github.com/besu-eth/besu/pull/{number}')
+            self.assertTrue(fix_verified(pr,merged_checks['besu_both']))
+            for client,count in zip(('besu_base','besu_copy','besu_memory'),expected,strict=True):
+                self.assertEqual(sum(fix_verified(dict(pr,verified_cases=[case]),checks[client])
+                                     for case in pr['verified_cases']),count)
+                self.assertEqual(fix_verified(pr,checks[client]),count==len(pr['verified_cases']))
 
     def test_recapture_preserves_requests_answers_and_actual_order(self):
         original, replay = ROOT/'evidence/2026-12-10/eval/a', BASE.parent/'recapture/a'

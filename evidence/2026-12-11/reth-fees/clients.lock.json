@@ -1,0 +1,38 @@
+{
+  "clients": {
+    "reth_baseline": {
+      "architecture": "amd64",
+      "channel": "baseline",
+      "client": "reth",
+      "created": "2026-12-12T03:40:40.152404804+04:00",
+      "image_id": "sha256:a8cd917a892b7999432ad45f6dd79122bd3009d72432f07606dd69d24d7c5b70",
+      "local_image": "trace-interop-local/reth:pending-3d9dbaec2291",
+      "repository": "https://github.com/paradigmxyz/reth",
+      "source": {
+        "base_image": "ghcr.io/paradigmxyz/reth@sha256:11d1f115de8010863b2ec42326655189c6c22fd06ff56c9d3f817e49094f20aa",
+        "binary_sha256": "ea36517c8aa37c4ce7d313a95f39cf61629c1cffacc99c8b8811e32600b47a1a",
+        "cargo_lock_sha256": "208054bb75ada787f7b1251e276f459c5a08e31ab717f7ee7582e2597f925511",
+        "commit": "3d9dbaec229181bfdab760b527f6ca59f7e2e19a",
+        "version": "Reth Version: 2.12.1-dev\nCommit SHA: 3d9dbaec229181bfdab760b527f6ca59f7e2e19a\nBuild Timestamp: VERGEN_IDEMPOTENT_OUTPUT\nBuild Features: asm_keccak,jemalloc,keccak_cache_global,min_trace_logs,portable\nBuild Profile: build"
+      }
+    },
+    "reth_patched": {
+      "architecture": "amd64",
+      "channel": "patched",
+      "client": "reth",
+      "created": "2026-12-12T03:45:47.637209411+04:00",
+      "image_id": "sha256:79d334f54b53e3dc2992b481fe26e23ffbb78a9e449753964710cc75fa699991",
+      "local_image": "trace-interop-local/reth:fees-8ba3f5084635",
+      "repository": "https://github.com/paradigmxyz/reth",
+      "source": {
+        "base_image": "ghcr.io/paradigmxyz/reth@sha256:11d1f115de8010863b2ec42326655189c6c22fd06ff56c9d3f817e49094f20aa",
+        "binary_sha256": "6b9ccdd8b7df8e0d57cbbc6a2be950fc03a6f4685294b9aaa83a49ec907e094a",
+        "cargo_lock_sha256": "208054bb75ada787f7b1251e276f459c5a08e31ab717f7ee7582e2597f925511",
+        "commit": "8ba3f50846359996228f14f5c474463dd16599aa",
+        "version": "Reth Version: 2.12.1-dev\nCommit SHA: 8ba3f50846359996228f14f5c474463dd16599aa\nBuild Timestamp: VERGEN_IDEMPOTENT_OUTPUT\nBuild Features: asm_keccak,jemalloc,keccak_cache_global,min_trace_logs,portable\nBuild Profile: build"
+      }
+    }
+  },
+  "hive_commit": "43ea47bef5761351e3da7b726050ea80ab362c52",
+  "resolution": "local-source-comparison"
+}

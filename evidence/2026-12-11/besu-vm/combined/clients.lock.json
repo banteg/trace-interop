@@ -1,0 +1,27 @@
+{
+  "clients": {
+    "besu_both": {
+      "architecture": "amd64",
+      "channel": "both",
+      "client": "besu",
+      "created": "2026-12-12T03:58:07.995848586+04:00",
+      "image_id": "sha256:5aa5a5e26276b7c6722ba4b48a002eaa968c964ddbaf72e7a3b5e149831eb0e2",
+      "local_image": "trace-interop-local/besu:trace-29f15c12a277",
+      "repository": "https://github.com/besu-eth/besu",
+      "source": {
+        "base_image": "hyperledger/besu@sha256:909e3562cc7ed7f57556fdb57d1d180f11a28c1f0dc836d0c8f558aec3ff0a4b",
+        "commit": "29f15c12a277ddad66cf8181a7cccbbb3d7b2199",
+        "gradle_verification_sha256": "af34d9f25f8fde6f4e3fb7440f3ff4500f3348bc55dc78d35594c5670928df3a",
+        "lib_sha256": "e999072a28e97d09396d9b970569e3078354f518419bc54b6e4fd02004658144",
+        "parents": [
+          "c5b2e992944590d66a56f710f40e9e9f93575bcf",
+          "5b9c9b265384a65960469f7bcf47cef2c39bd202"
+        ],
+        "tree": "9d723c494ac0bc1fbf586348b0fe0ceb8a0c776d",
+        "version": "besu/v26.12-develop-29f15c1/linux-x86_64/openjdk-java-25"
+      }
+    }
+  },
+  "hive_commit": "43ea47bef5761351e3da7b726050ea80ab362c52",
+  "resolution": "local-integration-comparison"
+}

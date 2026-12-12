@@ -1,0 +1,26 @@
+[
+  {
+    "build_args": {
+      "baseimage": "trace-interop/besu",
+      "tag": "640d55bff0dfdc75637e5046743d60f36f12943f6028612bdfc946b03d881910"
+    },
+    "client": "besu",
+    "nametag": "base"
+  },
+  {
+    "build_args": {
+      "baseimage": "trace-interop/besu",
+      "tag": "036ee8ec8f509779e13a769ce3f9550f922362d9584a0aab0c8ac6472caf3b3f"
+    },
+    "client": "besu",
+    "nametag": "copy"
+  },
+  {
+    "build_args": {
+      "baseimage": "trace-interop/besu",
+      "tag": "5501e4c8e5cc9fc42e9d67a6acfec701c20ed4d85d06e5ba6dd0404ccb0776d0"
+    },
+    "client": "besu",
+    "nametag": "memory"
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "clients": {
+    "besu_base": {
+      "architecture": "amd64",
+      "channel": "base",
+      "client": "besu",
+      "created": "2026-12-12T03:49:48.47897809+04:00",
+      "image_id": "sha256:640d55bff0dfdc75637e5046743d60f36f12943f6028612bdfc946b03d881910",
+      "local_image": "trace-interop-local/besu:trace-49b3d0069bec",
+      "repository": "https://github.com/besu-eth/besu",
+      "source": {
+        "base_image": "hyperledger/besu@sha256:909e3562cc7ed7f57556fdb57d1d180f11a28c1f0dc836d0c8f558aec3ff0a4b",
+        "commit": "49b3d0069bec2b70a41fdd8e4779a80ffc16224e",
+        "gradle_verification_sha256": "af34d9f25f8fde6f4e3fb7440f3ff4500f3348bc55dc78d35594c5670928df3a",
+        "lib_sha256": "b2ee82ea9079e720645da1918efcd54515089a862732158a981715ac1529ad50",
+        "version": "besu/v26.12-develop-49b3d00/linux-x86_64/openjdk-java-25"
+      }
+    },
+    "besu_copy": {
+      "architecture": "amd64",
+      "channel": "copy",
+      "client": "besu",
+      "created": "2026-12-12T03:50:03.160352963+04:00",
+      "image_id": "sha256:036ee8ec8f509779e13a769ce3f9550f922362d9584a0aab0c8ac6472caf3b3f",
+      "local_image": "trace-interop-local/besu:trace-c5b2e9929445",
+      "repository": "https://github.com/besu-eth/besu",
+      "source": {
+        "base_image": "hyperledger/besu@sha256:909e3562cc7ed7f57556fdb57d1d180f11a28c1f0dc836d0c8f558aec3ff0a4b",
+        "commit": "c5b2e992944590d66a56f710f40e9e9f93575bcf",
+        "gradle_verification_sha256": "af34d9f25f8fde6f4e3fb7440f3ff4500f3348bc55dc78d35594c5670928df3a",
+        "lib_sha256": "923f95ed2b9f556c6942d558a2e5b95bad4170c9f01a409bd2eaa8a695426e4d",
+        "version": "besu/v26.12-develop-c5b2e99/linux-x86_64/openjdk-java-25"
+      }
+    },
+    "besu_memory": {
+      "architecture": "amd64",
+      "channel": "memory",
+      "client": "besu",
+      "created": "2026-12-12T03:49:56.2962441+04:00",
+      "image_id": "sha256:5501e4c8e5cc9fc42e9d67a6acfec701c20ed4d85d06e5ba6dd0404ccb0776d0",
+      "local_image": "trace-interop-local/besu:trace-5b9c9b265384",
+      "repository": "https://github.com/besu-eth/besu",
+      "source": {
+        "base_image": "hyperledger/besu@sha256:909e3562cc7ed7f57556fdb57d1d180f11a28c1f0dc836d0c8f558aec3ff0a4b",
+        "commit": "5b9c9b265384a65960469f7bcf47cef2c39bd202",
+        "gradle_verification_sha256": "af34d9f25f8fde6f4e3fb7440f3ff4500f3348bc55dc78d35594c5670928df3a",
+        "lib_sha256": "850e97069c8c2b6ada9d50539dcaa6a5ea838af6c9a931d0921c188f11c0eda3",
+        "version": "besu/v26.12-develop-5b9c9b2/linux-x86_64/openjdk-java-25"
+      }
+    }
+  },
+  "hive_commit": "43ea47bef5761351e3da7b726050ea80ab362c52",
+  "resolution": "local-source-comparison"
+}

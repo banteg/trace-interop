@@ -1,0 +1,26 @@
+{
+  "complete": true,
+  "eligible": {
+    "reth_combined": true
+  },
+  "exchange_count": 15,
+  "launches": [
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0xdf99e6ef33b28babbdb93969e3a60851928f4912294c4fc26b5e6aebb4bd2fe5 headBlockHash:0xdf99e6ef33b28babbdb93969e3a60851928f4912294c4fc26b5e6aebb4bd2fe5 safeBlockHash:0xdf99e6ef33b28babbdb93969e3a60851928f4912294c4fc26b5e6aebb4bd2fe5] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:<nil> status:SYNCING validationError:<nil>]]\n",
+      "name": "client launch (reth_combined)",
+      "pass": true
+    }
+  ],
+  "missing": [],
+  "note": "Hive placeholder failure counts are not conformance scores.",
+  "scenario": {
+    "reth_combined": {
+      "detail": "ordinary imported-chain scenario",
+      "verified": true
+    }
+  },
+  "transport_errors": [],
+  "versions": {
+    "reth_combined": "Reth Version: 2.12.1-dev+c563fbe0"
+  }
+}

@@ -35,7 +35,8 @@ Join the [trace working group on Telegram](https://t.me/+2jfwc-YvwkliMzIy) to di
 
 - [Reproduce and review](docs/usage.md): builds, frozen chains, captures, report generation and evidence storage.
 - [Reviewing a proposed rule](docs/review.md): how to separate API decisions from execution defects and record a disagreement.
-- [Boundary checks](evidence/2026-12-11/supplement/README.md) cover signed Amsterdam gas, VM effects, re-inclusion, pruning, withdrawals, fork activation and RPC limits.
+- [Boundary checks](evidence/2026-12-11/supplement/README.md) cover signed Amsterdam gas, VM effects, re-inclusion, pruning, withdrawals, fork activation, RPC limits, pending state and range tags.
+- Local builds check proposed [Besu memory fixes](evidence/2026-12-11/besu-vm/README.md), [Reth pending state](evidence/2026-12-11/reth-pending/README.md) and [Reth fees](evidence/2026-12-11/reth-fees/README.md) against their parents.
 - [Coverage backlog](docs/coverage-backlog.md) lists remaining gaps, excluded runs and what would settle each one.
 
 ## How it works

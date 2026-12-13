@@ -4,7 +4,7 @@ Both builds enforce the signed gas cap. Check the failure label for the BLS prec
 
 [All clients](../README.md) · [Client fixes](../../docs/client-fixes.md) · [Source guide](../sources.md)
 
-**Progress on 2.4.0-preview · 167b641f** (of 33 decisions): ✅ 26 agree · 🛠️ 1 fix submitted · ⚠️ 6 without a complete fix (4 with partial fixes). 1 of these agreements are not yet in 2.3.0 · 8b187c8c. Upstream fix PRs: 52 merged, 2 open ([client fixes](../../docs/client-fixes.md)).
+**Progress on 2.4.0-preview · 167b641f** (of 33 decisions): ✅ 26 agree · 🛠️ 1 fix submitted · ⚠️ 6 without a complete fix (4 with partial fixes). 1 of these agreements are not yet in 2.3.0 · 8b187c8c. Upstream fix PRs: 52 merged, 4 open ([client fixes](../../docs/client-fixes.md)).
 
 ![Nethermind decisions by outcome, with fix PRs](nethermind-work.svg)
 

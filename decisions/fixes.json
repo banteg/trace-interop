@@ -18,7 +18,7 @@
       }
     ]
   },
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-13",
   "repositories": {
     "alloy-rs/alloy": "Alloy",
     "alloy-rs/evm": "Alloy EVM",
@@ -4641,6 +4641,31 @@
       "draft": false,
       "merged_at": null,
       "note": "Proposes the full execution gas budget for unsigned trace_call and trace_callMany after Amsterdam, matching eth_call. The draft permits both budgets."
+    },
+    {
+      "url": "https://github.com/NethermindEth/nethermind/pull/16893",
+      "title": "fix(trace): write null for a streamed vmTrace without a frame",
+      "client": "nethermind",
+      "decisions": [],
+      "state": "open",
+      "draft": false,
+      "merged_at": null,
+      "note": "Completes the JSON value when streaming a transaction that enters no VM frame. The draft requires an object for a selected vmTrace, so writing null earns no agreement credit. The missing replay target in #16870 is a separate case."
+    },
+    {
+      "url": "https://github.com/NethermindEth/nethermind/pull/16937",
+      "title": "fix(rpc): apply trace_call state overrides after block system calls",
+      "client": "nethermind",
+      "decisions": [
+        "H28"
+      ],
+      "partial": [
+        "H28"
+      ],
+      "state": "open",
+      "draft": false,
+      "merged_at": null,
+      "note": "Applies trace_call overrides after the EIP-4788 and EIP-2935 system calls so that those writes cannot replace the requested storage values. The change is specific to trace_call."
     }
   ]
 }

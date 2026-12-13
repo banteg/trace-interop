@@ -27,6 +27,7 @@ A `block-hash` probe (H33) classifies which block a trace_filter blockHash selec
 that runs the same gas at the same price, so the difference isolates one fee, such as the blob fee.
 """
 import json
+import re
 
 from .execution_models import balance_delta
 from .rules import (
@@ -136,6 +137,13 @@ def quantity(value):
         return int(value, 16) if isinstance(value, str) else None
     except ValueError:
         return None
+
+
+def gas_word(value):
+    """The GAS witness returns exactly one 32-byte DATA word."""
+    if isinstance(value, str) and re.fullmatch('0x[0-9a-fA-F]{64}', value):
+        return int(value, 16)
+    return None
 
 
 def witness_values(witness, result):
@@ -636,11 +644,13 @@ def assess(case, observation, peers):
         elif kind == 'gas-output-bound':
             reference = peer_result(probe['reference'])
             output = envelope(probe.get('index')).get('output') if method.startswith('trace_') else result
-            if not isinstance(reference, str) or len(reference) != 66 or quantity(reference) is None:
+            cap = gas_word(reference)
+            if cap is None:
                 checks.append({'topic': topic, 'status': 'blocked', 'requirement': requirement,
                                'detail': 'The cap reference '+probe['reference']+' returned no GAS word.'})
                 continue
-            ok = isinstance(output, str) and len(output) == 66 and quantity(output) is not None and quantity(output) <= quantity(reference)
+            observed = gas_word(output)
+            ok = observed is not None and observed <= cap
             add(topic, ok, requirement, f'Cap GAS word {reference}; got {str(output)[:140]}')
         elif kind == 'same-result':
             # The whole result equals the reference request's, e.g. explicit nulls against omitted members.

@@ -16,7 +16,7 @@ Across the Besu, Erigon, Nethermind, Reth and Anvil development builds, **122 of
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Besu](clients/besu.md) | 26.12-develop · af034515 | 20 | 2 | 11 | 0 | 0 | 0 | 3 | 23 / 4 |
 | [Erigon](clients/erigon.md) | 3.10.0-dev · 6eb5bc7c | 33 (+1) | 0 | 0 | 0 | 0 | 0 | 4 | 31 / 0 |
-| [Nethermind](clients/nethermind.md) | 2.4.0-preview · 167b641f | 26 | 1 | 6 | 0 | 0 | 0 | 1 | 52 / 2 |
+| [Nethermind](clients/nethermind.md) | 2.4.0-preview · 167b641f | 26 | 1 | 6 | 0 | 0 | 0 | 1 | 52 / 4 |
 | [Reth](clients/reth.md) | 2.12.1 · 94cda3c9 | 26 (-1) | 0 | 7 | 0 | 0 | 0 | 1 | 29 / 8 |
 | [Anvil](clients/anvil.md) | 1.10.2-nightly · ebcdcce9 | 17 (-1) | 1 | 1 | 0 | 0 | 14 | 0 | 19 / 4 |
 

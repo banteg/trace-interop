@@ -442,10 +442,13 @@ class FieldProbeTests(Probe):
     def test_gas_cap_probe_requires_a_complete_word(self):
         case = PRAGUE['field-gas-omitted-funded-eth-call']
         peers = {'field-gas-cap-eth-call': result('0x'+f'{50_000_000:064x}')}
-        for output in ['0x', '0x1', '0x'+'z'*64, None]:
-            self.assertDiffers(case, result(output), peers)
-            self.assertEqual(statuses(case, result('0x'+f'{100_000:064x}'),
-                                      {'field-gas-cap-eth-call': result(output)}), ['blocked'])
+        for output in ['0x', '0x1', '0x'+'z'*64, None, '0'*66, '-0x'+'0'*62+'1',
+                       '0x'+'0'*62+'_1', '0x'+'0'*63+' ', '0x'+'0'*63+'１']:
+            with self.subTest(output=output):
+                self.assertDiffers(case, result(output), peers)
+                self.assertEqual(statuses(case, result('0x'+f'{100_000:064x}'),
+                                          {'field-gas-cap-eth-call': result(output)}), ['blocked'])
+        self.assertMatches(case, result('0x'+'0'*60+'aBcD'), peers)
 
     def test_authorization_tuple_recovers_key_one(self):
         import rlp

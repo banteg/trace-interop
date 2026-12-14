@@ -18,7 +18,7 @@
       }
     ]
   },
-  "checked_at": "2026-12-13",
+  "checked_at": "2026-12-14",
   "repositories": {
     "alloy-rs/alloy": "Alloy",
     "alloy-rs/evm": "Alloy EVM",
@@ -4575,14 +4575,20 @@
       "partial": [
         "H14"
       ],
-      "state": "open",
+      "state": "merged",
       "draft": false,
-      "merged_at": null,
-      "note": "Validates trace_filter pagination. The measured build has a transport failure on the count case. Verification requires a fresh client build.",
+      "merged_at": "2026-12-14T04:48:46Z",
+      "note": "The [December 14 check](../evidence/2026-12-14/nimbus/README.md) returned -32602 for a negative count. The December 10 matrix predates this fix.",
       "verified_cases": [
         "a/filter-negative-count"
       ],
-      "verified_error_code": -32602
+      "verified_error_code": -32602,
+      "uptake": {
+        "merge_commit": "db55c4d6975bcfb6455a91f62950225e3a48c18a",
+        "builds": {
+          "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44": false
+        }
+      }
     },
     {
       "url": "https://github.com/NethermindEth/nethermind/pull/16870",
@@ -4666,6 +4672,184 @@
       "draft": false,
       "merged_at": null,
       "note": "Applies trace_call overrides after the EIP-4788 and EIP-2935 system calls so that those writes cannot replace the requested storage values. The change is specific to trace_call."
+    },
+    {
+      "url": "https://github.com/status-im/nimbus-eth1/pull/5315",
+      "title": "Add EEST engine reorg test",
+      "client": "nimbus",
+      "decisions": [],
+      "state": "merged",
+      "draft": false,
+      "merged_at": "2026-12-14T02:49:49Z",
+      "note": "Both reorg scenarios restored the original head in the [December 14 check](../evidence/2026-12-14/nimbus/README.md). Transaction receipts by hash still returned null or identified the displaced branch.",
+      "uptake": {
+        "merge_commit": "a6ebd0b888fa22767126a3b283723f916e34c411",
+        "builds": {
+          "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44": false
+        }
+      }
+    },
+    {
+      "url": "https://github.com/alloy-rs/evm2/pull/1174",
+      "title": "fix(inspectors): report EIP-8037 trace fields",
+      "client": "reth",
+      "decisions": [],
+      "state": "open",
+      "draft": true,
+      "merged_at": null,
+      "note": "Provides the entry reservoir used by evm2 #1259. This prerequisite alone does not add Parity fields."
+    },
+    {
+      "url": "https://github.com/alloy-rs/evm2/pull/1174",
+      "title": "fix(inspectors): report EIP-8037 trace fields",
+      "client": "anvil",
+      "decisions": [],
+      "state": "open",
+      "draft": true,
+      "merged_at": null,
+      "note": "Provides the entry reservoir used by evm2 #1259. This prerequisite alone does not add Parity fields."
+    },
+    {
+      "url": "https://github.com/alloy-rs/alloy/pull/4669",
+      "title": "feat(rpc-types-trace)!: add EIP-8037 state gas fields to parity traces",
+      "client": "reth",
+      "decisions": [
+        "H10",
+        "H20",
+        "H21"
+      ],
+      "partial": [
+        "H10",
+        "H20",
+        "H21"
+      ],
+      "state": "open",
+      "draft": false,
+      "merged_at": null,
+      "note": "Adds Parity types for the entry reservoir, signed frame usage, step cost and remaining reservoir. Emitting these fields requires inspector support.",
+      "verified_cases": [
+        "amsterdam/fork/call-sstore-new",
+        "amsterdam/before/call-sstore-new",
+        "amsterdam/fork/many-sstore-new",
+        "amsterdam/before/many-sstore-new",
+        "amsterdam/fork/call-sstore-clear",
+        "amsterdam/before/call-sstore-clear",
+        "amsterdam/fork/many-sstore-clear",
+        "amsterdam/before/many-sstore-clear",
+        "amsterdam/fork/call-create-revert",
+        "amsterdam/before/call-create-revert",
+        "amsterdam/fork/many-create-revert",
+        "amsterdam/before/many-create-revert",
+        "amsterdam/fork/call-create-deposit",
+        "amsterdam/before/call-create-deposit",
+        "amsterdam/fork/many-create-deposit",
+        "amsterdam/before/many-create-deposit",
+        "amsterdam/fork/call-reservoir",
+        "amsterdam/fork/many-reservoir",
+        "amsterdam/fork/transaction-call",
+        "amsterdam/before/transaction-call",
+        "amsterdam-signed/signed-reservoir",
+        "amsterdam-signed/nested-create",
+        "amsterdam-signed/delegate-refill",
+        "amsterdam-signed/delegate-spill",
+        "amsterdam-signed/value-call",
+        "amsterdam-signed/selfdestruct",
+        "amsterdam-signed/authorization"
+      ]
+    },
+    {
+      "url": "https://github.com/alloy-rs/alloy/pull/4669",
+      "title": "feat(rpc-types-trace)!: add EIP-8037 state gas fields to parity traces",
+      "client": "anvil",
+      "decisions": [
+        "H10",
+        "H20",
+        "H21"
+      ],
+      "partial": [
+        "H10",
+        "H20",
+        "H21"
+      ],
+      "state": "open",
+      "draft": false,
+      "merged_at": null,
+      "note": "Adds Parity types for the entry reservoir, signed frame usage, step cost and remaining reservoir. Emitting these fields requires inspector support. Anvil shares these dependencies through Foundry. Amsterdam coverage is unmeasured."
+    },
+    {
+      "url": "https://github.com/alloy-rs/evm2/pull/1259",
+      "title": "feat(inspectors): report EIP-8037 state gas in parity traces",
+      "client": "reth",
+      "decisions": [
+        "H10",
+        "H20",
+        "H21"
+      ],
+      "partial": [
+        "H10",
+        "H20",
+        "H21"
+      ],
+      "state": "open",
+      "draft": true,
+      "merged_at": null,
+      "note": "Reports EIP-8037 state gas in Parity frames and VM steps. Separates state gas spill from execution gas. The draft uses an Alloy fork pending #4669.",
+      "depends_on": [
+        "https://github.com/alloy-rs/alloy/pull/4669",
+        "https://github.com/alloy-rs/evm2/pull/1174"
+      ],
+      "verified_cases": [
+        "amsterdam/fork/call-sstore-new",
+        "amsterdam/before/call-sstore-new",
+        "amsterdam/fork/many-sstore-new",
+        "amsterdam/before/many-sstore-new",
+        "amsterdam/fork/call-sstore-clear",
+        "amsterdam/before/call-sstore-clear",
+        "amsterdam/fork/many-sstore-clear",
+        "amsterdam/before/many-sstore-clear",
+        "amsterdam/fork/call-create-revert",
+        "amsterdam/before/call-create-revert",
+        "amsterdam/fork/many-create-revert",
+        "amsterdam/before/many-create-revert",
+        "amsterdam/fork/call-create-deposit",
+        "amsterdam/before/call-create-deposit",
+        "amsterdam/fork/many-create-deposit",
+        "amsterdam/before/many-create-deposit",
+        "amsterdam/fork/call-reservoir",
+        "amsterdam/fork/many-reservoir",
+        "amsterdam/fork/transaction-call",
+        "amsterdam/before/transaction-call",
+        "amsterdam-signed/signed-reservoir",
+        "amsterdam-signed/nested-create",
+        "amsterdam-signed/delegate-refill",
+        "amsterdam-signed/delegate-spill",
+        "amsterdam-signed/value-call",
+        "amsterdam-signed/selfdestruct",
+        "amsterdam-signed/authorization"
+      ]
+    },
+    {
+      "url": "https://github.com/alloy-rs/evm2/pull/1259",
+      "title": "feat(inspectors): report EIP-8037 state gas in parity traces",
+      "client": "anvil",
+      "decisions": [
+        "H10",
+        "H20",
+        "H21"
+      ],
+      "partial": [
+        "H10",
+        "H20",
+        "H21"
+      ],
+      "state": "open",
+      "draft": true,
+      "merged_at": null,
+      "note": "Reports EIP-8037 state gas in Parity frames and VM steps. Separates state gas spill from execution gas. The draft uses an Alloy fork pending #4669. Anvil shares these dependencies through Foundry. Amsterdam coverage is unmeasured.",
+      "depends_on": [
+        "https://github.com/alloy-rs/alloy/pull/4669",
+        "https://github.com/alloy-rs/evm2/pull/1174"
+      ]
     }
   ]
 }

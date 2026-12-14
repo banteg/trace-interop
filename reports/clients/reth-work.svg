@@ -58,7 +58,10 @@
 <rect class="b-converged" x="16" y="116" width="44" height="18" rx="4"/>
 <text class="n-converged" x="38" y="129" text-anchor="middle">H10</text>
 <text class="label" x="70" y="129">Creation result field names</text>
-<text class="muted" x="400" y="129">no fix PR</text>
+<rect class="pr edge partial" x="400" y="116" width="89" height="18" rx="4"/>
+<text class="label" x="444.5" y="129" text-anchor="middle">Alloy #4669</text>
+<rect class="pr edge partial" x="495" y="116" width="82" height="18" rx="4"/>
+<text class="label" x="536" y="129" text-anchor="middle">evm2 #1259</text>
 <rect class="b-converged" x="16" y="140" width="44" height="18" rx="4"/>
 <text class="n-converged" x="38" y="153" text-anchor="middle">H13</text>
 <text class="label" x="70" y="153">Signed transaction execution validity</text>
@@ -87,14 +90,21 @@
 <rect class="b-converged" x="16" y="212" width="44" height="18" rx="4"/>
 <text class="n-converged" x="38" y="225" text-anchor="middle">H20</text>
 <text class="label" x="70" y="225">vmTrace step timing and deltas</text>
-<rect class="pr edge partial" x="400" y="212" width="75" height="18" rx="4"/>
-<text class="label" x="437.5" y="225" text-anchor="middle">evm2 #876</text>
-<rect class="b-agree edge partial" x="481" y="212" width="55" height="18" rx="4"/>
-<text class="n-agree" x="508.5" y="225" text-anchor="middle">#27668</text>
+<rect class="pr edge partial" x="400" y="212" width="89" height="18" rx="4"/>
+<text class="label" x="444.5" y="225" text-anchor="middle">Alloy #4669</text>
+<rect class="pr edge partial" x="495" y="212" width="75" height="18" rx="4"/>
+<text class="label" x="532.5" y="225" text-anchor="middle">evm2 #876</text>
+<rect class="pr edge partial" x="576" y="212" width="82" height="18" rx="4"/>
+<text class="label" x="617" y="225" text-anchor="middle">evm2 #1259</text>
+<rect class="b-agree edge partial" x="664" y="212" width="55" height="18" rx="4"/>
+<text class="n-agree" x="691.5" y="225" text-anchor="middle">#27668</text>
 <rect class="b-converged" x="16" y="236" width="44" height="18" rx="4"/>
 <text class="n-converged" x="38" y="249" text-anchor="middle">H21</text>
 <text class="label" x="70" y="249">vmTrace numeric and optional metadata encoding</text>
-<text class="muted" x="400" y="249">no fix PR</text>
+<rect class="pr edge partial" x="400" y="236" width="89" height="18" rx="4"/>
+<text class="label" x="444.5" y="249" text-anchor="middle">Alloy #4669</text>
+<rect class="pr edge partial" x="495" y="236" width="82" height="18" rx="4"/>
+<text class="label" x="536" y="249" text-anchor="middle">evm2 #1259</text>
 <rect class="b-converged" x="16" y="260" width="44" height="18" rx="4"/>
 <text class="n-converged" x="38" y="273" text-anchor="middle">H32</text>
 <text class="label" x="70" y="273">Trace block tags and pending state</text>

@@ -1,6 +1,6 @@
 # Client fixes
 
-Upstream PRs for the measured differences, and how far each has travelled toward a verified build. Status checked **2026-12-13**. Generated from [fixes.json](../decisions/fixes.json); `uv run python scripts/refresh_fixes.py` refreshes its PR states and uptake facts.
+Upstream PRs for the measured differences, and how far each has travelled toward a verified build. Status checked **2026-12-14**. Generated from [fixes.json](../decisions/fixes.json); `uv run python scripts/refresh_fixes.py` refreshes its PR states and uptake facts.
 
 A library PR that reaches several clients is listed under each, with that client’s own stages. A library PR is **released** in the first tag containing it at each library hop, and **in client** from the commit where the client’s default-branch `Cargo.lock` first pins that release. Any PR is **in measured build** once a build the current reports assess contains it (its commit, a listed backport of it, a copy of either in a release history that was rewritten, or its lockfile), and **verified** once that build agrees on every decision the PR fully covers, or on its listed `verified_cases`. An optional `verified_error_code` checks the exact code promised by the patch. A recommended code remains optional in the draft score. For selector fixes, `verified_result` requires an observed result even where rejecting an unavailable selector would meet the draft. A PR that covers only part of its decisions needs `verified_cases` to be confirmed. **1** merged PRs still need cases. A PR with no decision (tests, tooling, refactors) shows **n/a**. A pending PR covering the whole decision earns 🛠️ Fix submitted. Partial fixes keep the measured verdict. A former dependency stays in the history and cannot count as a pending fix. Diagrams show the remaining steps: PRs not yet in any measured build, with the prerequisites and release and bump steps they still wait on; dashed steps are pending, and a client with nothing left has none.
 
@@ -12,15 +12,23 @@ flowchart LR
   Alloy_4588["Alloy #4588"]:::open
   next_Alloy_release(["next Alloy release"]):::pending
   Foundry_takes_next_Alloy_release[["Foundry takes next Alloy release"]]:::pending
+  Alloy_4669["Alloy #4669"]:::open
   evm2_876["evm2 #876"]:::open
   next_evm2_release(["next evm2 release"]):::pending
   Foundry_takes_next_evm2_release[["Foundry takes next evm2 release"]]:::pending
+  evm2_1174["evm2 #1174"]:::open
+  evm2_1259["evm2 #1259"]:::open
   Alloy_4442 -. conflicts .- Alloy_4588
   Alloy_4442 -.-> next_Alloy_release
   next_Alloy_release -.-> Foundry_takes_next_Alloy_release
   Alloy_4588 -.-> next_Alloy_release
+  Alloy_4669 -.-> next_Alloy_release
   evm2_876 -.-> next_evm2_release
   next_evm2_release -.-> Foundry_takes_next_evm2_release
+  evm2_1174 -.-> next_evm2_release
+  Alloy_4669 --> evm2_1259
+  evm2_1174 --> evm2_1259
+  evm2_1259 -.-> next_evm2_release
   classDef open fill:#f6f8fa,stroke:#8c959f,color:#1f2328
   classDef pending fill:#ffffff,stroke:#8c959f,stroke-dasharray:4 3,color:#57606a
 ```
@@ -31,7 +39,10 @@ flowchart LR
 | [Alloy #4274](https://github.com/alloy-rs/alloy/pull/4274) | Add blockHash to TraceFilter; The member Anvil parses; selecting the block it names is foundry#17360 | [H33](../reports/decisions/H33.md) (partial) | 2026-10-01 | [Alloy v2.6.0](https://github.com/alloy-rs/alloy/tree/v2.6.0) | [2026-11-16](https://github.com/foundry-rs/foundry/commit/a83587005b032448230525cc70faa47e9202d80c) | dev, stable | dev, stable |
 | [Alloy #4442](https://github.com/alloy-rs/alloy/pull/4442) | Accept block tags in TraceFilter bounds; Anvil rejects the tags while parsing into this type; its handler is foundry#18753 · conflicts with Alloy #4588 | [H32](../reports/decisions/H32.md) (partial) | — | — | — | — | — |
 | [Alloy #4588](https://github.com/alloy-rs/alloy/pull/4588) | Add TraceFilterRequest for tagged bounds; by mattsse: the non-breaking request type foundry#18753 can build on instead of alloy#4442 · conflicts with Alloy #4442 | [H32](../reports/decisions/H32.md) (partial) | — | — | — | — | — |
+| [Alloy #4669](https://github.com/alloy-rs/alloy/pull/4669) | Add EIP-8037 state gas fields to parity traces; Adds Parity types for the entry reservoir, signed frame usage, step cost and remaining reservoir. Emitting these fields requires inspector support. Anvil shares these dependencies through Foundry. Amsterdam coverage is unmeasured. | [H10](../reports/decisions/H10.md) (partial), [H20](../reports/decisions/H20.md) (partial), [H21](../reports/decisions/H21.md) (partial) | — | — | — | — | — |
 | [evm2 #876](https://github.com/alloy-rs/evm2/pull/876) | Include forwarded gas in parity create step cost; Anvil runs the same evm2 Parity inspector as Reth and differs on the same five cases: its CREATE step costs leave out the forwarded gas | [H20](../reports/decisions/H20.md) | — | — | — | — | — |
+| [evm2 #1174](https://github.com/alloy-rs/evm2/pull/1174) (draft) | Report EIP-8037 trace fields; Provides the entry reservoir used by evm2 #1259. This prerequisite alone does not add Parity fields. | — | — | — | — | — | — |
+| [evm2 #1259](https://github.com/alloy-rs/evm2/pull/1259) (draft) | Report EIP-8037 state gas in parity traces; Reports EIP-8037 state gas in Parity frames and VM steps. Separates state gas spill from execution gas. The draft uses an Alloy fork pending #4669. Anvil shares these dependencies through Foundry. Amsterdam coverage is unmeasured. · after Alloy #4669 · after evm2 #1174 | [H10](../reports/decisions/H10.md) (partial), [H20](../reports/decisions/H20.md) (partial), [H21](../reports/decisions/H21.md) (partial) | — | — | — | — | — |
 | [Foundry #17089](https://github.com/foundry-rs/foundry/pull/17089) | Return null from trace_transaction for an unknown hash; moves [] to the draft's null; the null-versus-error choice for missing transactions is diverging (H06) | [H06](../reports/decisions/H06.md) (partial) | 2026-09-27 | — | — | dev, stable | dev, stable |
 | [Foundry #17106](https://github.com/foundry-rs/foundry/pull/17106) | Mark created accounts as added in trace statediff; absent accounts read as absent for the state-diff builder, fixing born-account markers and temporary-account deaths since revm-inspectors 0.44.0 | [H17](../reports/decisions/H17.md), [H26](../reports/decisions/H26.md) | 2026-10-01 | — | — | dev, stable | — |
 | [Foundry #17301](https://github.com/foundry-rs/foundry/pull/17301) | Include transactionHash in trace_replayTransaction; returns the TraceResultsWithTransactionHash envelope block replays already use, as Reth does since 2.7.0 | [H07](../reports/decisions/H07.md) | 2026-10-04 | — | — | dev, stable | dev, stable |
@@ -207,7 +218,8 @@ flowchart LR
 | [Nimbus #5292](https://github.com/status-im/nimbus-eth1/pull/5292) | Give eth_call and trace calls the whole gas limit after Amsterdam; Lifts the Amsterdam execution gas cap for unsigned calls, one of the two budgets the draft permits | [H10](../reports/decisions/H10.md) (partial) | — | — | — | — | — |
 | [Nimbus #5293](https://github.com/status-im/nimbus-eth1/pull/5293) | Report the EVM gas used of the top frame as go-ethereum does; Measures gas used by the root frame before transaction refunds, accounting for the Amsterdam reservoir | [H10](../reports/decisions/H10.md) (partial) | — | — | — | — | — |
 | [Nimbus #5297](https://github.com/status-im/nimbus-eth1/pull/5297) | Report Amsterdam state gas in parity traces; From Amsterdam, separates execution and state gas in frames and reports nonzero stateGasCost and ex.stateUsed in vmTrace. Also records an explicit final STOP · after Nimbus #5292 · after Nimbus #5293 | [H10](../reports/decisions/H10.md) (partial), [H20](../reports/decisions/H20.md) (partial), [H21](../reports/decisions/H21.md) (partial) | — | — | — | — | — |
-| [Nimbus #5304](https://github.com/status-im/nimbus-eth1/pull/5304) | Reject negative after/count in trace_filter; Validates trace_filter pagination. The measured build has a transport failure on the count case. Verification requires a fresh client build. | [H14](../reports/decisions/H14.md) (partial) | — | — | — | — | — |
+| [Nimbus #5304](https://github.com/status-im/nimbus-eth1/pull/5304) | Reject negative after/count in trace_filter; The [December 14 check](../evidence/2026-12-14/nimbus/README.md) returned -32602 for a negative count. The December 10 matrix predates this fix. | [H14](../reports/decisions/H14.md) (partial) | 2026-12-14 | — | — | — | — |
+| [Nimbus #5315](https://github.com/status-im/nimbus-eth1/pull/5315) | Add EEST engine reorg test; Both reorg scenarios restored the original head in the [December 14 check](../evidence/2026-12-14/nimbus/README.md). Transaction receipts by hash still returned null or identified the displaced branch. | — | 2026-12-14 | — | — | — | n/a |
 
 ## Reth
 
@@ -217,15 +229,23 @@ flowchart LR
   Alloy_4588["Alloy #4588"]:::open
   next_Alloy_release(["next Alloy release"]):::pending
   Reth_takes_next_Alloy_release[["Reth takes next Alloy release"]]:::pending
+  Alloy_4669["Alloy #4669"]:::open
   evm2_876["evm2 #876"]:::open
   next_evm2_release(["next evm2 release"]):::pending
   Reth_takes_next_evm2_release[["Reth takes next evm2 release"]]:::pending
+  evm2_1174["evm2 #1174"]:::open
+  evm2_1259["evm2 #1259"]:::open
   Alloy_4442 -. conflicts .- Alloy_4588
   Alloy_4442 -.-> next_Alloy_release
   next_Alloy_release -.-> Reth_takes_next_Alloy_release
   Alloy_4588 -.-> next_Alloy_release
+  Alloy_4669 -.-> next_Alloy_release
   evm2_876 -.-> next_evm2_release
   next_evm2_release -.-> Reth_takes_next_evm2_release
+  evm2_1174 -.-> next_evm2_release
+  Alloy_4669 --> evm2_1259
+  evm2_1174 --> evm2_1259
+  evm2_1259 -.-> next_evm2_release
   classDef open fill:#f6f8fa,stroke:#8c959f,color:#1f2328
   classDef pending fill:#ffffff,stroke:#8c959f,stroke-dasharray:4 3,color:#57606a
 ```
@@ -238,7 +258,10 @@ flowchart LR
 | [Alloy #4274](https://github.com/alloy-rs/alloy/pull/4274) | Add blockHash to TraceFilter; Adds the blockHash member, its builder and block_option() with the bounds-conflict check to Alloy's TraceFilter. Reth and Anvil still need handler changes; Reth's canonical hash resolution is pushed as banteg/reth feat/trace-filter-block-hash and waits for an Alloy release. | [H33](../reports/decisions/H33.md) (partial) | 2026-10-01 | [Alloy v2.6.0](https://github.com/alloy-rs/alloy/tree/v2.6.0) | [2026-11-18](https://github.com/paradigmxyz/reth/commit/d830c36acc0cf892252474aea07f3fd64f315a6d) | dev, stable | dev, stable |
 | [Alloy #4442](https://github.com/alloy-rs/alloy/pull/4442) | Accept block tags in TraceFilter bounds; TraceFilter fromBlock/toBlock become Option<BlockNumberOrTag>, so earliest, latest, safe and finalized deserialize; block_option() rejects pending. Reth and Anvil both reject tags today because they parse trace_filter params into this type; each then needs a handler that resolves the tags, Anvil included · conflicts with Alloy #4588 | [H32](../reports/decisions/H32.md) (partial) | — | — | — | — | — |
 | [Alloy #4588](https://github.com/alloy-rs/alloy/pull/4588) | Add TraceFilterRequest for tagged bounds; by mattsse: a non-breaking alternative to alloy#4442 that adds a request type with tagged bounds and leaves TraceFilter unchanged · conflicts with Alloy #4442 | [H32](../reports/decisions/H32.md) (partial) | — | — | — | — | — |
+| [Alloy #4669](https://github.com/alloy-rs/alloy/pull/4669) | Add EIP-8037 state gas fields to parity traces; Adds Parity types for the entry reservoir, signed frame usage, step cost and remaining reservoir. Emitting these fields requires inspector support. | [H10](../reports/decisions/H10.md) (partial), [H20](../reports/decisions/H20.md) (partial), [H21](../reports/decisions/H21.md) (partial) | — | — | — | — | — |
 | [evm2 #876](https://github.com/alloy-rs/evm2/pull/876) | Include forwarded gas in parity create step cost; evm2#744 (mattsse, merged 2026-10-29) made the step cost follow geth: CALL costs include the forwarded gas, CREATE costs leave it out in both struct logs and vmTrace; reworked on 2026-11-01 so the parity builder adds the child gas limit to a CREATE/CREATE2 cost (also after a failed precheck) and pairs steps only with children of their kind; Reth 2.10.1's pinned evm2 does not include #744, so its root CALL still costs 9,396 instead of 71,624; the Reth nightly 5efe80f5 takes evm2 past #744 and reports 71,624, while its CREATE still costs 32,002 instead of 480,269; Anvil consumes the same evm2 inspectors through Foundry, so the fix reaches both; it does not add the Amsterdam state gas members, which fail ten of the nightly's fifteen H20 cases (paradigmxyz/reth#28966) | [H20](../reports/decisions/H20.md) (partial) | — | — | — | — | — |
+| [evm2 #1174](https://github.com/alloy-rs/evm2/pull/1174) (draft) | Report EIP-8037 trace fields; Provides the entry reservoir used by evm2 #1259. This prerequisite alone does not add Parity fields. | — | — | — | — | — | — |
+| [evm2 #1259](https://github.com/alloy-rs/evm2/pull/1259) (draft) | Report EIP-8037 state gas in parity traces; Reports EIP-8037 state gas in Parity frames and VM steps. Separates state gas spill from execution gas. The draft uses an Alloy fork pending #4669. · after Alloy #4669 · after evm2 #1174 | [H10](../reports/decisions/H10.md) (partial), [H20](../reports/decisions/H20.md) (partial), [H21](../reports/decisions/H21.md) (partial) | — | — | — | — | — |
 | [Reth #27213](https://github.com/paradigmxyz/reth/pull/27213) | Populate VM bytecode in block replay traces · after revm-inspectors #511 | [H19](../reports/decisions/H19.md) | 2026-09-25 | — | — | dev, stable | dev, stable |
 | [Reth #27217](https://github.com/paradigmxyz/reth/pull/27217) | Correct Otterscan block and transaction responses | — | 2026-09-25 | — | — | dev, stable | n/a |
 | [Reth #27364](https://github.com/paradigmxyz/reth/pull/27364) | Return null for missing transaction replays | [H06](../reports/decisions/H06.md) (partial) | 2026-09-22 | — | — | dev, stable | dev, stable |

@@ -240,8 +240,8 @@ def assess_runs(root, runs, output, decisions, pinned):
                     'blocked' if any(c['status']=='blocked' for c in record['checks']) else
                     'control' if record['checks'] and all(c['status'] in ['control','not_applicable'] for c in record['checks']) else 'unassessed')
                 for check in record['checks']:
-                    if check['topic'] == 'H32' and observation.get('status') == 'rpc_error':
-                        # Preserve the diagnostic for reproducing code-specific fix stages from checks.json.
+                    if observation.get('status') == 'rpc_error':
+                        # A fix can promise a specific code even when the draft only requires rejection.
                         check['rpc_code'] = observation['response']['error']['code']
                     by_client[client][check['topic']].append(dict(check,case=name,run=folder.name,corpus=manifest['corpus'],lock=lock_link,evidence=evidence_link))
                 records.append(record)

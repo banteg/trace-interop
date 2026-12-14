@@ -10,7 +10,7 @@ from trace_interop.chain_model import decode_transaction
 from trace_interop.coverage import supplement
 from trace_interop.probes import assess
 from trace_interop.presentation import fix_verified
-from trace_interop.report import assess_runs, run_context
+from trace_interop.report import assess_runs, result_validator, run_context
 from trace_interop.replica import exchanges
 from trace_interop.rules import evaluate
 from trace_interop.scenarios import verify_setup
@@ -47,6 +47,70 @@ def failed(case, obs, peers, topics=None):
 
 
 class BoundaryTests(unittest.TestCase):
+    def test_nimbus_filter_error_code_and_forkchoice(self):
+        root = ROOT/'evidence/2026-12-14/nimbus'
+        client = 'nimbus-el_development'
+        lock = read(root/'clients.lock.json')
+        revision = lock['clients'][client]['labels']['org.opencontainers.image.revision']
+        self.assertEqual(revision, 'db55c4d6975bcfb6455a91f62950225e3a48c18a')
+        runs = [root/name for name in ('a', 'reorg-safe', 'reinclude', 'pending-state')]
+        for run, count in zip(runs, (94, 65, 21, 15)):
+            verify_evidence(run)
+            manifest = read(run/'manifest.json')
+            self.assertFalse(manifest['source_dirty'])
+            self.assertEqual(manifest['clients'], lock['clients'])
+            summary = read(run/'summary.json')
+            self.assertEqual(summary['exchange_count'], count)
+            self.assertFalse(summary['missing'] or summary['transport_errors'])
+            self.assertIn(revision[:8], summary['versions'][client])
+            valid, detail = verify_setup(manifest, run_context(ROOT, manifest), load_observations(run),
+                                         client, summary['launches'])
+            self.assertEqual(valid, run.name != 'reinclude', detail)
+            self.assertEqual(summary['eligible'][client], valid)
+            if not valid:
+                self.assertIn('restored/receipt', detail)
+
+        methods = {m['name']: m for m in read(ROOT/'spec/trace-openrpc.json')['methods']}
+        pinned = (read(ROOT/'spec.lock.json'), methods,
+                  {n: result_validator(m['result']['schema']) for n, m in methods.items()}, {})
+        decisions = {x['id']: x for x in read(ROOT/'decisions/ledger.json')['items']}
+        _, checks = assess_runs(ROOT, [root/'a'], ROOT/'reports', decisions, pinned)[:2]
+        pr = next(p for p in read(ROOT/'decisions/fixes.json')['prs']
+                  if p['url'] == 'https://github.com/status-im/nimbus-eth1/pull/5304')
+        self.assertTrue(fix_verified(pr, checks[client]))
+        self.assertFalse(fix_verified(dict(pr, verified_error_code=-32000), checks[client]))
+        previous = BASE.parent/'recapture/a'
+        def requests(folder):
+            return {case['name']: case['request'] for case in read(folder/'manifest.json')['selected_cases']}
+
+        self.assertEqual(requests(previous), requests(root/'a'))
+        old, new = (load_observations(folder) for folder in (previous, root/'a'))
+        self.assertEqual(old.keys(), new.keys())
+        self.assertEqual({key for key in new if new[key][client].get('response') != old[key][client].get('response')},
+                         {'_control/version', 'control-version', 'filter-negative-count'})
+
+        for name in ('reorg-safe', 'reinclude'):
+            replies = {key: result(values[client]) for key, values in load_observations(root/name).items()
+                       if values[client]['status'] == 'result'}
+            self.assertEqual(replies['before/head']['hash'], replies['restored/head']['hash'])
+            self.assertNotEqual(replies['after/head']['hash'], replies['restored/head']['hash'])
+            if name == 'reorg-safe':
+                target = replies['before/tail-receipt']['transactionHash']
+                self.assertIn(target, [frame['transactionHash'] for frame in replies['restored/filter-tail']])
+                for lookup in ('tail-receipt', 'transaction-tail', 'get-tail', 'replay-tail'):
+                    self.assertIsNotNone(replies['before/'+lookup])
+                    self.assertIsNone(replies['after/'+lookup])
+                    self.assertIsNone(replies['restored/'+lookup])
+            else:
+                self.assertEqual(replies['restored/receipt']['blockHash'], replies['after/head']['hash'])
+                self.assertEqual(replies['restored/replay']['output'], replies['after/replay']['output'])
+                self.assertNotEqual(replies['restored/replay']['output'], replies['before/replay']['output'])
+
+        pending = load_observations(root/'pending-state')
+        expected = f'0x{48:064x}{0:064x}'
+        self.assertEqual(result(pending['simulate/call'][client])['output'], expected)
+        self.assertEqual(result(pending['simulate/many'][client])[0]['output'], expected)
+
     def test_nethermind_reorg_replay(self):
         root = ROOT/'evidence/2026-12-12/nethermind-reorg'
         builds = read(root/'clients.lock.json')['clients']

@@ -147,15 +147,17 @@
       "dev_only": 1,
       "name": "Reth",
       "partial": [
+        "H10",
         "H13",
         "H14",
         "H15",
         "H20",
+        "H21",
         "H32"
       ],
       "prs": {
         "merged": 29,
-        "open": 8
+        "open": 11
       }
     },
     {
@@ -193,7 +195,7 @@
       ],
       "prs": {
         "merged": 19,
-        "open": 4
+        "open": 7
       }
     }
   ],
@@ -259,8 +261,8 @@
         "H21"
       ],
       "prs": {
-        "merged": 2,
-        "open": 4
+        "merged": 4,
+        "open": 3
       }
     }
   ]

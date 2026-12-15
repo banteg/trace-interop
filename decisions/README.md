@@ -4,7 +4,7 @@
 
 The target is a useful, precise contract. Historical implementations explain compatibility costs, but do not decide the recommendation. Intentional departures need a concrete benefit and an explicit migration cost; observed agreement alone does not establish correctness.
 
-Across the Besu, Erigon, Nethermind, Reth and Anvil development builds, **122 of 165** client decisions agree with the draft (-1 since the previous capture). Submitted fixes cover 4 more. Of the **25 differences without a complete fix**, 14 have partial fixes and 11 have no pending fix tracked. 9 agreements are in development builds but not yet in a stable release. [Progress by client](../reports/README.md#progress).
+Across the Besu, Erigon, Nethermind, Reth and Anvil development builds, **122 of 165** client decisions agree with the draft (-1 since the previous capture). Submitted fixes cover 5 more. Of the **24 differences without a complete fix**, 14 have partial fixes and 10 have no pending fix tracked. 9 agreements are in development builds but not yet in a stable release. [Progress by client](../reports/README.md#progress).
 
 | Decision | Status | Positions | Question | Stable | Dev |
 | --- | --- | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ Across the Besu, Erigon, Nethermind, Reth and Anvil development builds, **122 of
 | [H06](../reports/decisions/H06.md) | 🤝 Converged | ·👍👍👍 | **Missing transactions and paths**<br>When a transaction, block or trace path does not exist, does a method return null, [] or an error? | ⚠️🛠️⚠️⚠️——🟡 | ⚠️✅⚠️✅✅⚠️🟡 |
 | [H07](../reports/decisions/H07.md) | 🤝 Converged | ···🔧 | **Replay transactionHash field**<br>Which replay results carry `transactionHash`? | ✅✅✅✅——✅ | ✅✅✅✅✅✅✅ |
 | [H08](../reports/decisions/H08.md) | 🤝 Converged | ···· | **Empty output and unrequested components**<br>What do `output`, `trace`, `stateDiff` and `vmTrace` hold when they are empty or not requested? | ✅✅✅✅——✅ | ✅✅✅✅✅✅✅ |
-| [H09](../reports/decisions/H09.md) | 🤝 Converged | ·👍🔧🔧 | **Failed frame results and error labels**<br>How does a failed frame report its failure: which `result` fields remain, and which `error` labels are allowed? | ⚠️✅⚠️✅——🟡 | ⚠️✅⚠️✅✅⚠️🟡 |
+| [H09](../reports/decisions/H09.md) | 🤝 Converged | ·👍🔧🔧 | **Failed frame results and error labels**<br>How does a failed frame report its failure: which `result` fields remain, and which `error` labels are allowed? | ⚠️✅🛠️✅——🟡 | ⚠️✅🛠️✅✅⚠️🟡 |
 | [H10](../reports/decisions/H10.md) | 🤝 Converged | ·🔧·· | **Creation result field names**<br>Which fields and values describe a creation result and a call action? | ⚠️🛠️⚠️⚠️——🟡 | ⚠️✅⚠️⚠️✅⚠️🟡 |
 | [H11](../reports/decisions/H11.md) | ✅ Harmonized · stable | ··🔧· | **Empty trace-type selection**<br>What happens when the trace-type list is empty? | ✅✅✅✅——✅ | ✅✅✅✅✅✅✅ |
 | [H12](../reports/decisions/H12.md) | ✅ Harmonized · stable | ···· | **Raw-transaction block argument**<br>Does trace_rawTransaction take a block argument, and which state does it run against? | ✅✅✅✅——✅ | ✅✅✅✅✅✅✅ |

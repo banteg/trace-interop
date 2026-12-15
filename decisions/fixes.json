@@ -18,7 +18,7 @@
       }
     ]
   },
-  "checked_at": "2026-12-14",
+  "checked_at": "2026-12-15",
   "repositories": {
     "alloy-rs/alloy": "Alloy",
     "alloy-rs/evm": "Alloy EVM",
@@ -4850,6 +4850,18 @@
         "https://github.com/alloy-rs/alloy/pull/4669",
         "https://github.com/alloy-rs/evm2/pull/1174"
       ]
+    },
+    {
+      "url": "https://github.com/NethermindEth/nethermind/pull/16991",
+      "title": "fix(tracing): distinguish rejected precompile input from out of gas in Parity traces",
+      "client": "nethermind",
+      "decisions": [
+        "H09"
+      ],
+      "state": "open",
+      "draft": false,
+      "merged_at": null,
+      "note": "Reports Built-in failed when a precompile rejects its input after charging gas. The BLS12_G1ADD test with one nonzero byte still reports Out of gas at 21,390 gas and distinguishes rejected input at 21,391."
     }
   ]
 }

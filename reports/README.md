@@ -8,7 +8,7 @@ For verdicts that changed since the last capture, see [changes since the previou
 
 ## Progress
 
-Across the Besu, Erigon, Nethermind, Reth and Anvil development builds, **122 of 165** client decisions agree with the draft (-1 since the previous capture). Submitted fixes cover 4 more. Of the **25 differences without a complete fix**, 14 have partial fixes and 11 have no pending fix tracked. 9 agreements are in development builds but not yet in a stable release.
+Across the Besu, Erigon, Nethermind, Reth and Anvil development builds, **122 of 165** client decisions agree with the draft (-1 since the previous capture). Submitted fixes cover 5 more. Of the **24 differences without a complete fix**, 14 have partial fixes and 10 have no pending fix tracked. 9 agreements are in development builds but not yet in a stable release.
 
 ![Decision outcomes per client development build](progress.svg)
 
@@ -16,7 +16,7 @@ Across the Besu, Erigon, Nethermind, Reth and Anvil development builds, **122 of
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Besu](clients/besu.md) | 26.12-develop · af034515 | 20 | 2 | 11 | 0 | 0 | 0 | 3 | 23 / 4 |
 | [Erigon](clients/erigon.md) | 3.10.0-dev · 6eb5bc7c | 33 (+1) | 0 | 0 | 0 | 0 | 0 | 4 | 31 / 0 |
-| [Nethermind](clients/nethermind.md) | 2.4.0-preview · 167b641f | 26 | 1 | 6 | 0 | 0 | 0 | 1 | 52 / 4 |
+| [Nethermind](clients/nethermind.md) | 2.4.0-preview · 167b641f | 26 | 2 | 5 | 0 | 0 | 0 | 1 | 52 / 5 |
 | [Reth](clients/reth.md) | 2.12.1 · 94cda3c9 | 26 (-1) | 0 | 7 | 0 | 0 | 0 | 1 | 29 / 11 |
 | [Anvil](clients/anvil.md) | 1.10.2-nightly · ebcdcce9 | 17 (-1) | 1 | 1 | 0 | 0 | 14 | 0 | 19 / 7 |
 

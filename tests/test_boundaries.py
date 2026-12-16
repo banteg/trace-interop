@@ -5,9 +5,10 @@ from functools import lru_cache
 import re
 import unittest
 
-from trace_interop.cli import ROOT, load_observations, log_bytes, read, verify_evidence
+from trace_interop.cli import ROOT, load_observations, log_bytes, read, sha, verify_evidence
 from trace_interop.chain_model import decode_transaction
 from trace_interop.coverage import supplement
+from trace_interop.fixtures import summarize
 from trace_interop.probes import assess
 from trace_interop.presentation import fix_verified
 from trace_interop.report import assess_runs, result_validator, run_context
@@ -152,6 +153,44 @@ class BoundaryTests(unittest.TestCase):
                     replay = result(obs[phase+'/replay'][patch])
                     self.assertEqual(replay['transactionHash'], result(obs[phase+'/receipt'][patch])['transactionHash'])
                     self.assertEqual(replay['output'], f'0x{6:064x}{timestamp:064x}')
+
+    def test_nethermind_development_after_reorg_merge(self):
+        root = ROOT/'evidence/2026-12-16/nethermind'
+        client = 'nethermind_development'
+        corpora = ('reorg-safe', 'reinclude', 'transition')
+        builds, checks = self.source_checks(root, corpora)
+        self.assertEqual(builds[client]['labels']['org.opencontainers.image.revision'],
+                         '4b000b1eb32deb6d9f51c72717e8c0d5d9a3f44c')
+        for corpus in corpora:
+            run = root/corpus
+            verify_evidence(run)
+            if corpus == 'transition':
+                prior, other = BASE/corpus, client
+            else:
+                prior, other = ROOT/'evidence/2026-12-12/nethermind-reorg'/corpus, 'nethermind_patched'
+            self.assertEqual(read(run/'manifest.json')['selected_cases'], read(prior/'manifest.json')['selected_cases'])
+            old, new = load_observations(prior), load_observations(run)
+            self.assertEqual(old.keys(), new.keys())
+            for case, replies in new.items():
+                if case != '_control/version' and not case.startswith('moving/'):
+                    self.assertEqual(replies[client]['response'], old[case][other]['response'], case)
+
+        prs = {p['url'].split('/')[-1]: p for p in read(ROOT/'decisions/fixes.json')['prs']
+               if p['client'] == 'nethermind'}
+        self.assertTrue(fix_verified(prs['16870'], checks[client]))
+        self.assertFalse(fix_verified(prs['16991'], checks[client]))
+        self.assertEqual([c['case'] for c in checks[client]['H09'] if c['status'] == 'change_needed'],
+                         ['builtin-halt'])
+
+        summary = read(root/'fixtures/summary.json')
+        result_file = root/'fixtures'/summary['result']
+        spec = read(root/'transition/manifest.json')['spec']
+        self.assertEqual(summary['spec']['commit'], spec['commit'])
+        self.assertEqual(summary['lock_sha256'], sha(root/'clients.lock.json'))
+        self.assertEqual(summary['result_sha256'], sha(result_file))
+        self.assertEqual(summarize(read(result_file), spec['fixtures'], [client]),
+                         {k: summary[k] for k in ('fixtures', 'builds')})
+        self.assertEqual(summary['builds'][client]['passed'], 23)
 
     def source_checks(self, folder, corpora):
         root = BASE.parent/folder

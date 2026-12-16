@@ -1,6 +1,6 @@
 # Trace API: what would change?
 
-The clients already share much of the `trace_*` API. These reports show where adopting the [draft specification](https://github.com/banteg/execution-apis/tree/ccd22e6df41bfe783f5a72a4159323c738f467c7) would change their behavior. Start with your client, then use the examples and source links to review a proposed change.
+The clients already share much of the `trace_*` API. These reports show where adopting the [draft specification](https://github.com/banteg/execution-apis/tree/6a96c7ce88f23c41b1fa5216060e6e900d11aa9e) would change their behavior. Start with your client, then use the examples and source links to review a proposed change.
 
 Published builds checked at **2026-12-10T14:35:02.208047+00:00**. [Freshness preflight](../evidence/2026-12-10/eval/preflight.json) · [Build lock](../evidence/2026-12-10/eval/clients.lock.json). All corpora use this snapshot; later upstream changes require a new capture.
 
@@ -16,7 +16,7 @@ Across the Besu, Erigon, Nethermind, Reth and Anvil development builds, **122 of
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Besu](clients/besu.md) | 26.12-develop · af034515 | 20 | 2 | 11 | 0 | 0 | 0 | 3 | 23 / 4 |
 | [Erigon](clients/erigon.md) | 3.10.0-dev · 6eb5bc7c | 33 (+1) | 0 | 0 | 0 | 0 | 0 | 4 | 31 / 0 |
-| [Nethermind](clients/nethermind.md) | 2.4.0-preview · 167b641f | 26 | 2 | 5 | 0 | 0 | 0 | 1 | 52 / 5 |
+| [Nethermind](clients/nethermind.md) | 2.4.0-preview · 167b641f | 26 | 2 | 5 | 0 | 0 | 0 | 1 | 54 / 3 |
 | [Reth](clients/reth.md) | 2.12.1 · 94cda3c9 | 26 (-1) | 0 | 7 | 0 | 0 | 0 | 1 | 29 / 11 |
 | [Anvil](clients/anvil.md) | 1.10.2-nightly · ebcdcce9 | 17 (-1) | 1 | 1 | 0 | 0 | 14 | 0 | 19 / 7 |
 
@@ -40,7 +40,7 @@ The project has three finish lines, measured separately. The progress count abov
 | [Besu](clients/besu.md) | The development build fixes repeated calls and root precompile output. Both builds lose the effect of a withdrawal in a range filter, emit synthetic rewards on PoS blocks and disagree on failed frames, VM steps and Amsterdam gas. Compare the withdrawal-funded call in block 3 with the same call in the range 2–3. |
 | [Erigon](clients/erigon.md) | The development build agrees on every measured decision, including the signed Amsterdam transactions. The stable build still differs on noncanonical selectors, an invalid override member and the state gas reservoir on call frames. Keep these cases in the release check. |
 | [Geth](clients/geth.md) | Upstream master agrees on all measured decisions, including the 160-block pruning scenario, and passes the upstream fixtures. This is development evidence. The earlier draft branch and release builds do not contribute to this result. |
-| [Nethermind](clients/nethermind.md) | Both builds enforce the signed gas cap. Check the failure label for the BLS precompile, the incomplete response when replaying an orphaned transaction, and the missing Amsterdam gas fields. The preview also corrects the pre-Cancun deletion case. |
+| [Nethermind](clients/nethermind.md) | Both measured builds enforce the signed gas cap and differ on the BLS failure label, removed transactions and Amsterdam gas. A separate December 16 preview with #16870 returns null for removed transactions. Four canonical selector errors remain. |
 | [Nimbus](clients/nimbus.md) | The December 10 build lost one trace_filter reply and failed to restore the head in both reorg scenarios. A separate December 14 development build returned -32602 for a negative count and restored both heads. Receipts by transaction hash still missed a restored transaction or pointed to the displaced branch. |
 | [Reth](clients/reth.md) | The pinned builds pair a pending header with the latest balance, reject all four permitted filter tags and execute one gas above the configured cap. A separate December 11 nightly with #29128 enforces the cap. Alloy #4669 and evm2 #1259 propose Amsterdam state gas support. The CREATE cost fix in evm2 #876 is separate. |
 

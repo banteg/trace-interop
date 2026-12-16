@@ -69,8 +69,8 @@
 <text class="label" x="70" y="153">Well-formed errors for rejected raw transacti…</text>
 <rect class="b-agree" x="400" y="140" width="55" height="18" rx="4"/>
 <text class="n-agree" x="427.5" y="153" text-anchor="middle">#13666</text>
-<rect class="pr" x="461" y="140" width="55" height="18" rx="4"/>
-<text class="label" x="488.5" y="153" text-anchor="middle">#16870</text>
+<rect class="b-fix" x="461" y="140" width="55" height="18" rx="4"/>
+<text class="n-fix" x="488.5" y="153" text-anchor="middle">#16870</text>
 <text class="label head" x="16" y="185">No fix · converged (5)</text>
 <rect class="b-converged" x="16" y="196" width="44" height="18" rx="4"/>
 <text class="n-converged" x="38" y="209" text-anchor="middle">H06</text>
@@ -87,8 +87,8 @@
 <text class="n-agree" x="671.5" y="209" text-anchor="middle">#14040</text>
 <rect class="b-agree" x="400" y="220" width="55" height="18" rx="4"/>
 <text class="n-agree" x="427.5" y="233" text-anchor="middle">#14888</text>
-<rect class="pr edge partial" x="461" y="220" width="55" height="18" rx="4"/>
-<text class="label" x="488.5" y="233" text-anchor="middle">#16870</text>
+<rect class="b-fix edge partial" x="461" y="220" width="55" height="18" rx="4"/>
+<text class="n-fix" x="488.5" y="233" text-anchor="middle">#16870</text>
 <rect class="b-converged" x="16" y="244" width="44" height="18" rx="4"/>
 <text class="n-converged" x="38" y="257" text-anchor="middle">H10</text>
 <text class="label" x="70" y="257">Creation result field names</text>

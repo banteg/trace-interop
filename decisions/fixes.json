@@ -2,7 +2,7 @@
   "spec_review": {
     "url": "https://github.com/ethereum/execution-apis/pull/895",
     "consensus": null,
-    "head": "ccd22e6df41bfe783f5a72a4159323c738f467c7",
+    "head": "6a96c7ce88f23c41b1fa5216060e6e900d11aa9e",
     "reviews": [
       {
         "author": "lightclient",
@@ -18,7 +18,7 @@
       }
     ]
   },
-  "checked_at": "2026-12-15",
+  "checked_at": "2026-12-16",
   "repositories": {
     "alloy-rs/alloy": "Alloy",
     "alloy-rs/evm": "Alloy EVM",
@@ -4601,16 +4601,23 @@
       "partial": [
         "H06"
       ],
-      "state": "open",
+      "state": "merged",
       "draft": false,
-      "merged_at": null,
-      "note": "Checks the replay target against the resolved block and reuses its index. A removed transaction returns null from trace_replayTransaction and trace_transaction. The separate requireCanonical selector errors remain. See the [paired reorg checks](../evidence/2026-12-12/nethermind-reorg/README.md).",
+      "merged_at": "2026-12-15T12:59:20Z",
+      "note": "The [December 16 development check](../evidence/2026-12-16/nethermind/README.md) confirms the [earlier comparison](../evidence/2026-12-12/nethermind-reorg/README.md). Both replay and transaction lookup return null for a removed transaction. The separate requireCanonical selector errors remain.",
       "verified_cases": [
         "reorg-safe/after/replay-tail",
         "reorg-safe/after/transaction-tail",
         "reinclude/after/replay",
         "reinclude/restored/replay"
-      ]
+      ],
+      "uptake": {
+        "merge_commit": "c81e45b13821aba5a97f705f9d073d2c7fcfd75b",
+        "builds": {
+          "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": false,
+          "167b641fb469d55589d2830b1e15e1a94a9d7e75": false
+        }
+      }
     },
     {
       "url": "https://github.com/status-im/nimbus-eth1/pull/5288",
@@ -4653,10 +4660,17 @@
       "title": "fix(trace): write null for a streamed vmTrace without a frame",
       "client": "nethermind",
       "decisions": [],
-      "state": "open",
+      "state": "merged",
       "draft": false,
-      "merged_at": null,
-      "note": "Completes the JSON value when streaming a transaction that enters no VM frame. The draft requires an object for a selected vmTrace, so writing null earns no agreement credit. The missing replay target in #16870 is a separate case."
+      "merged_at": "2026-12-15T18:41:59Z",
+      "note": "Completes the JSON value when streaming a transaction that enters no VM frame. The draft requires an object for a selected vmTrace, so writing null earns no agreement credit. The missing replay target in #16870 is a separate case.",
+      "uptake": {
+        "merge_commit": "3a7f52ee84d8bc06695a64f611b74504dd304d4d",
+        "builds": {
+          "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": false,
+          "167b641fb469d55589d2830b1e15e1a94a9d7e75": false
+        }
+      }
     },
     {
       "url": "https://github.com/NethermindEth/nethermind/pull/16937",

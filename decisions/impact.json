@@ -10,7 +10,7 @@
     },
     "nethermind": {
       "name": "Nethermind",
-      "summary": "Both builds enforce the signed gas cap. Check the failure label for the BLS precompile, the incomplete response when replaying an orphaned transaction, and the missing Amsterdam gas fields. The preview also corrects the pre-Cancun deletion case."
+      "summary": "Both measured builds enforce the signed gas cap and differ on the BLS failure label, removed transactions and Amsterdam gas. A separate December 16 preview with #16870 returns null for removed transactions. Four canonical selector errors remain."
     },
     "reth": {
       "name": "Reth",
@@ -101,8 +101,8 @@
         "change": "Return -32001 for a required canonical block that cannot be selected."
       },
       "nethermind": {
-        "observed": "A noncanonical hash with requireCanonical returns -32000. A replaced transaction returns [] from trace_transaction.",
-        "change": "Return -32001 for the canonicality failure and null for a transaction absent from the canonical chain."
+        "observed": "Both measured builds return -32000 for a noncanonical hash with requireCanonical and [] for a replaced transaction. Development build 4b000b1e returns null for the transaction but still reports -32000.",
+        "change": "Return -32001 for the canonicality failure and ship the missing-transaction fix in #16870."
       },
       "reth": {
         "observed": "The release reports -32603 for pruned state inside block execution. The nightly contains #27378.",
@@ -424,8 +424,8 @@
     },
     "H25": {
       "nethermind": {
-        "observed": "Both 2.3.0 and the measured preview include #13666. Replaying a transaction removed by a reorg produces malformed JSON with an empty result token.",
-        "change": "Return a complete JSON-RPC response with result null when the transaction is no longer canonical."
+        "observed": "Both measured builds return malformed JSON for a transaction removed by a reorg. Development build 4b000b1e returns a complete response with result null.",
+        "change": "Ship #16870 and verify the release on both branch switches."
       },
       "besu": {
         "observed": "26.9.0 \u00b7 ee9c64c8 nests a complete JSON-RPC error envelope inside a successful trace_callMany result when the bundle is rejected, including the initial zero-fee bundle. 26.10-develop \u00b7 711f8142 includes #11401 and returns a rejected bundle as one top-level JSON-RPC error; with #11404 the zero-fee bundles now execute. The remaining trace_callMany rejections use the generic -32603 Internal error, which H15 owns.",

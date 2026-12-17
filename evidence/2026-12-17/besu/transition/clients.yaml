@@ -1,0 +1,10 @@
+[
+  {
+    "build_args": {
+      "baseimage": "trace-interop/besu",
+      "tag": "fa65d309e85cb071b45fca0c9d0ae7f70b1529f3462a768d31527ef97fa01d82"
+    },
+    "client": "besu",
+    "nametag": "development"
+  }
+]

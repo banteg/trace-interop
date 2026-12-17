@@ -18,7 +18,7 @@
       }
     ]
   },
-  "checked_at": "2026-12-16",
+  "checked_at": "2026-12-17",
   "repositories": {
     "alloy-rs/alloy": "Alloy",
     "alloy-rs/evm": "Alloy EVM",
@@ -124,10 +124,10 @@
       "partial": [
         "H20"
       ],
-      "state": "open",
+      "state": "merged",
       "draft": false,
-      "merged_at": null,
-      "note": "Reports the MCOPY destination. Zero-length copies after a CALL must also leave its write on the CALL alone. The five copy opcodes have upstream tests for empty and one-byte copies",
+      "merged_at": "2026-12-17T05:23:13Z",
+      "note": "Reports the MCOPY destination. Zero-length copies after a CALL must also leave its write on the CALL alone. The five copy opcodes have upstream tests for empty and one-byte copies. The [December 17 development build](../evidence/2026-12-17/README.md) passes all 9 cases.",
       "verified_cases": [
         "a/call-mcopy",
         "coverage/model-mcopy",
@@ -138,7 +138,14 @@
         "vm-edges/zero-codecopy",
         "vm-edges/zero-extcodecopy",
         "vm-edges/zero-returndatacopy"
-      ]
+      ],
+      "uptake": {
+        "merge_commit": "eee0fb72eea7f8e71c76509a0c0b584d3d9553f4",
+        "builds": {
+          "af034515666c69744ad34bdfff7d0adf643ee8b5": false,
+          "88978bb4849f97fc0413636d243bbbe0b90c47f1": false
+        }
+      }
     },
     {
       "url": "https://github.com/besu-eth/besu/pull/11345",
@@ -210,10 +217,10 @@
       "partial": [
         "H20"
       ],
-      "state": "open",
+      "state": "merged",
       "draft": false,
-      "merged_at": null,
-      "note": "Derives each CALL-family write from its output window and the callee or precompile output. Upstream tests cover short and truncated RETURN and REVERT data with an immediate write by the caller",
+      "merged_at": "2026-12-17T05:03:23Z",
+      "note": "Derives each CALL-family write from its output window and the callee or precompile output. Upstream tests cover short and truncated RETURN and REVERT data with an immediate write by the caller. The [December 17 development build](../evidence/2026-12-17/README.md) passes all 14 cases.",
       "verified_cases": [
         "vm-edges/call-window-0",
         "vm-edges/call-window-0-mstore8",
@@ -229,7 +236,14 @@
         "vm-edges/delegatecall-window-4-mstore8",
         "vm-edges/empty-account",
         "vm-edges/funded-eoa"
-      ]
+      ],
+      "uptake": {
+        "merge_commit": "0fd4a05d5311d80d0e68e08e167a6d130716ba69",
+        "builds": {
+          "af034515666c69744ad34bdfff7d0adf643ee8b5": false,
+          "88978bb4849f97fc0413636d243bbbe0b90c47f1": false
+        }
+      }
     },
     {
       "url": "https://github.com/besu-eth/besu/pull/11352",
@@ -2685,7 +2699,7 @@
       "state": "open",
       "draft": false,
       "merged_at": null,
-      "note": "Pairs the pending header with its post-state. The pinned builds see the next block but return the old zero balance for its one-wei recipient. Both trace simulation methods must execute with the new balance to verify this change",
+      "note": "Pairs the pending header with its post-state. The pinned builds see the next block but return the old zero balance for its one-wei recipient. On the [updated PR build](../evidence/2026-12-17/README.md), both trace methods and eth_call return block 49 and a balance of 1 wei.",
       "partial": [
         "H32"
       ],
@@ -4639,6 +4653,21 @@
           "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44": false
         }
       }
+    },
+    {
+      "url": "https://github.com/besu-eth/besu/pull/12250",
+      "title": "Do not apply the EIP-7825 gas cap to eth_call and the trace call methods",
+      "client": "besu",
+      "decisions": [
+        "H10"
+      ],
+      "partial": [
+        "H10"
+      ],
+      "state": "open",
+      "draft": false,
+      "merged_at": null,
+      "note": "An alternative to #12252 for Amsterdam. Uses dedicated call presets to lift the execution gas cap for ordinary calls while retaining it under strict validation. The draft permits both budgets."
     },
     {
       "url": "https://github.com/besu-eth/besu/pull/12252",

@@ -1,0 +1,29 @@
+{
+  "clients": {
+    "besu_development": {
+      "architecture": "amd64",
+      "channel": "development",
+      "client": "besu",
+      "created": "2026-12-17T06:08:36.864886643Z",
+      "digest": "hyperledger/besu@sha256:29fcec242c9674a31e3df3f2c1e36fedbef609ce0ee367f936b70454bf3302f4",
+      "image_id": "sha256:fa65d309e85cb071b45fca0c9d0ae7f70b1529f3462a768d31527ef97fa01d82",
+      "labels": {
+        "org.opencontainers.image.created": "",
+        "org.opencontainers.image.description": "Enterprise Ethereum client",
+        "org.opencontainers.image.licenses": "Apache 2.0",
+        "org.opencontainers.image.revision": "eff175287558d52b46d22735242186e13d2f00d8",
+        "org.opencontainers.image.source": "https://github.com/besu-eth/besu.git",
+        "org.opencontainers.image.title": "Besu",
+        "org.opencontainers.image.url": "https://besu.hyperledger.org/",
+        "org.opencontainers.image.vendor": "Hyperledger",
+        "org.opencontainers.image.version": "develop"
+      },
+      "repository": "https://github.com/besu-eth/besu",
+      "requested": "hyperledger/besu:develop"
+    }
+  },
+  "hive_commit": "43ea47bef5761351e3da7b726050ea80ab362c52",
+  "resolution": "latest-published",
+  "resolution_started_at": "2026-12-17T06:08:55.774396+00:00",
+  "resolved_at": "2026-12-17T06:09:19.518453+00:00"
+}

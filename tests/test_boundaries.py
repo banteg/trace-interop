@@ -224,9 +224,20 @@ class BoundaryTests(unittest.TestCase):
 
     def test_reth_pending_patch_uses_the_included_transfer(self):
         self.check_source_pair('reth-pending', ['pending-state'], 27593, 'a49db921d18184babb5ace8b2ef7a87894759d80')
-        run = BASE.parent/'reth-pending/pending-state'
+        self.check_pending_transfer(BASE.parent/'reth-pending/pending-state', {'reth_baseline': 0, 'reth_patched': 1})
+
+    def test_reth_pending_after_trace_permit_merge(self):
+        root = ROOT/'evidence/2026-12-17/reth'
+        builds, checks = self.source_checks(root, ['pending-state'])
+        self.assertEqual(builds['reth_patched']['source']['commit'], '61deda90c89f314ae82005796436c66097648a77')
+        pr = next(p for p in read(ROOT/'decisions/fixes.json')['prs'] if p['url'].endswith('/27593'))
+        self.assertTrue(fix_verified(pr, checks['reth_patched']))
+        self.check_pending_transfer(root/'pending-state', {'reth_patched': 1})
+
+    def check_pending_transfer(self, run, balances):
+        verify_evidence(run)
         raw, context = load_observations(run), run_context(ROOT, read(run/'manifest.json'))
-        for client, balance in [('reth_baseline', 0), ('reth_patched', 1)]:
+        for client, balance in balances.items():
             for phase in ('before','after'):
                 block = result(raw[phase+'/header'][client])
                 self.assertEqual(block['parentHash'], context['_head']['hash'])
@@ -295,6 +306,39 @@ class BoundaryTests(unittest.TestCase):
                 self.assertEqual(sum(fix_verified(dict(pr,verified_cases=[case]),checks[client])
                                      for case in pr['verified_cases']),count)
                 self.assertEqual(fix_verified(pr,checks[client]),count==len(pr['verified_cases']))
+
+    def test_besu_development_after_memory_merges(self):
+        root = ROOT/'evidence/2026-12-17/besu'
+        client = 'besu_development'
+        corpora = ('a', 'coverage', 'vm-edges', 'transition')
+        builds, checks = self.source_checks(root, corpora)
+        self.assertEqual(builds[client]['labels']['org.opencontainers.image.revision'],
+                         'eff175287558d52b46d22735242186e13d2f00d8')
+        for corpus in corpora:
+            verify_evidence(root/corpus)
+        for number, count in [(11286, 9), (11350, 14)]:
+            pr = next(p for p in read(ROOT/'decisions/fixes.json')['prs']
+                      if p['url']==f'https://github.com/besu-eth/besu/pull/{number}')
+            self.assertEqual(len(pr['verified_cases']), count)
+            self.assertTrue(fix_verified(pr, checks[client]))
+
+        obs = load_observations(root/'a')
+        filters = {c['name']: c['request']['params'][0] for c in read(root/'a/manifest.json')['selected_cases']
+                   if c['request']['method']=='trace_filter'}
+        suicide, = [t for t in result(obs['filter-all'][client]) if t['type']=='suicide']
+        for case, field, key in [('filter-suicide-from', 'fromAddress', 'address'),
+                                 ('filter-suicide-beneficiary', 'toAddress', 'refundAddress')]:
+            self.assertEqual(filters[case], dict(filters['filter-all'], **{field: [suicide['action'][key]]}))
+            self.assertFalse(any(t['type']=='suicide' for t in result(obs[case][client])))
+
+        obs = load_observations(root/'transition')
+        def first_call(name):
+            call, = [t for t in result(obs[name][client]) if t['blockNumber']==3
+                     and t['transactionPosition']==0 and not t['traceAddress']]
+            return call['transactionHash'], int(call['result']['output'], 16)
+        tx, balance = first_call('block-3')
+        self.assertEqual(balance, 10**18)
+        self.assertEqual(first_call('filter-credit'), (tx, 0))
 
     def test_recapture_preserves_requests_answers_and_actual_order(self):
         original, replay = ROOT/'evidence/2026-12-10/eval/a', BASE.parent/'recapture/a'

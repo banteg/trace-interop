@@ -1,0 +1,26 @@
+{
+  "complete": true,
+  "eligible": {
+    "besu_development": true
+  },
+  "exchange_count": 20,
+  "launches": [
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0x24a235f9a6ae3336ed9dbcfa4203469eca76a1150837c9b30a15585af3ace2f6 headBlockHash:0x69908bd6f2034f34408e33d2f3da3258debf31458bb1b9448131e8f4c4e30754 safeBlockHash:0x69908bd6f2034f34408e33d2f3da3258debf31458bb1b9448131e8f4c4e30754] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0x69908bd6f2034f34408e33d2f3da3258debf31458bb1b9448131e8f4c4e30754 status:VALID validationError:<nil>]]\n",
+      "name": "client launch (besu_development)",
+      "pass": true
+    }
+  ],
+  "missing": [],
+  "note": "Hive placeholder failure counts are not conformance scores.",
+  "scenario": {
+    "besu_development": {
+      "detail": "ordinary imported-chain scenario",
+      "verified": true
+    }
+  },
+  "transport_errors": [],
+  "versions": {
+    "besu_development": "besu/v26.12-develop-eff1752/linux-x86_64/openjdk-java-25"
+  }
+}

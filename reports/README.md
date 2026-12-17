@@ -14,7 +14,7 @@ Across the Besu, Erigon, Nethermind, Reth and Anvil development builds, **122 of
 
 | Client | Build | ✅ Agree | 🛠️ Fix submitted | ⚠️ No fix · converged | ⚠️ No fix · under review | ❔ Policy open | ⚪ Not fully measured | In dev, not stable | Fix PRs merged / open |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Besu](clients/besu.md) | 26.12-develop · af034515 | 20 | 2 | 11 | 0 | 0 | 0 | 3 | 23 / 4 |
+| [Besu](clients/besu.md) | 26.12-develop · af034515 | 20 | 2 | 11 | 0 | 0 | 0 | 3 | 25 / 3 |
 | [Erigon](clients/erigon.md) | 3.10.0-dev · 6eb5bc7c | 33 (+1) | 0 | 0 | 0 | 0 | 0 | 4 | 31 / 0 |
 | [Nethermind](clients/nethermind.md) | 2.4.0-preview · 167b641f | 26 | 2 | 5 | 0 | 0 | 0 | 1 | 54 / 3 |
 | [Reth](clients/reth.md) | 2.12.1 · 94cda3c9 | 26 (-1) | 0 | 7 | 0 | 0 | 0 | 1 | 29 / 11 |
@@ -37,7 +37,7 @@ The project has three finish lines, measured separately. The progress count abov
 | Client | Main review areas |
 | --- | --- |
 | [Anvil](clients/anvil.md) | Foundry’s development node replays eligible fixtures outside Hive. The measured builds still differ on CREATE gas and block tags. Missing fork transitions, pruning and reorgs limit coverage. The evm2 work is shared with Reth. |
-| [Besu](clients/besu.md) | The development build fixes repeated calls and root precompile output. Both builds lose the effect of a withdrawal in a range filter, emit synthetic rewards on PoS blocks and disagree on failed frames, VM steps and Amsterdam gas. Compare the withdrawal-funded call in block 3 with the same call in the range 2–3. |
+| [Besu](clients/besu.md) | The measured development build fixes repeated calls and root precompile output. A later build (eff17528) passes the MCOPY and CALL memory cases. It still loses the withdrawal in a range filter and misses SELFDESTRUCT address matches. Other differences include PoS rewards, failed frames and Amsterdam gas. |
 | [Erigon](clients/erigon.md) | The development build agrees on every measured decision, including the signed Amsterdam transactions. The stable build still differs on noncanonical selectors, an invalid override member and the state gas reservoir on call frames. Keep these cases in the release check. |
 | [Geth](clients/geth.md) | Upstream master agrees on all measured decisions, including the 160-block pruning scenario, and passes the upstream fixtures. This is development evidence. The earlier draft branch and release builds do not contribute to this result. |
 | [Nethermind](clients/nethermind.md) | Both measured builds enforce the signed gas cap and differ on the BLS failure label, removed transactions and Amsterdam gas. A separate December 16 preview with #16870 returns null for removed transactions. Four canonical selector errors remain. |

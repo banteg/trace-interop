@@ -2,7 +2,7 @@
   "clients": {
     "besu": {
       "name": "Besu",
-      "summary": "The development build fixes repeated calls and root precompile output. Both builds lose the effect of a withdrawal in a range filter, emit synthetic rewards on PoS blocks and disagree on failed frames, VM steps and Amsterdam gas. Compare the withdrawal-funded call in block 3 with the same call in the range 2\u20133."
+      "summary": "The measured development build fixes repeated calls and root precompile output. A later build (eff17528) passes the MCOPY and CALL memory cases. It still loses the withdrawal in a range filter and misses SELFDESTRUCT address matches. Other differences include PoS rewards, failed frames and Amsterdam gas."
     },
     "erigon": {
       "name": "Erigon",
@@ -234,8 +234,8 @@
     },
     "H20": {
       "besu": {
-        "observed": "The `MCOPY` step omits its memory write, and CALL-family `mem` can copy the calling frame\u2019s final RETURN. A value CALL\u2019s `cost` includes the stipend and a precompile CALL\u2019s the precompile cost; a CALL or CREATE that fails its precheck reports its net cost and a `sub`; a halted operation keeps a bogus `ex`.",
-        "change": "Include the bytes written at offset 32 in the MCOPY step\u2019s memory delta, and stop copying the caller\u2019s final RETURN into CALL-family `mem` (the copied bytes then conform). Exclude the stipend from value-CALL `cost`, include forwarded gas in precompile-call and failed-precheck `cost`, give a failed-precheck operation `sub: null`, and report a halted operation with `ex: null`."
+        "observed": "On the two measured builds, MCOPY omits the memory write and CALL-family memory can include the caller\u2019s final RETURN. Development build eff17528 passes the nine copy and 14 call-memory cases after #11286 and #11350. In the matrix, value CALL cost includes the stipend and precompile CALL cost includes execution. Failed prechecks report net cost and a subtrace. Halted steps retain an ex object.",
+        "change": "Ship both memory fixes. Exclude the stipend from value-CALL `cost`, include forwarded gas in precompile-call and failed-precheck `cost`, give a failed-precheck operation `sub: null`, and report a halted operation with `ex: null`."
       },
       "erigon": {
         "observed": "3.8.0-dev \u00b7 a1ce80fb reports MCOPY and MLOAD memory and the full CALL output window, and gives SELFDESTRUCT and failed-precheck calls `sub: null` (#24291). It keeps `ex` and `store` on an operation halted by an execution error, adds a synthetic STOP at the end of code and keeps undefined opcodes with cost 0.",
@@ -270,7 +270,7 @@
     },
     "H23": {
       "besu": {
-        "observed": "CREATE and SELFDESTRUCT address queries disagree with the corresponding block trace.",
+        "observed": "CREATE and SELFDESTRUCT address queries disagree with the corresponding block trace. Development build eff17528 still omits the SELFDESTRUCT record when filtering by its executing account or refund address.",
         "change": "Match creation by creator/created address, SELFDESTRUCT by executing account/beneficiary, and rewards by `author` on the recipient side."
       },
       "nethermind": {

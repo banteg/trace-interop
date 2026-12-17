@@ -4905,6 +4905,28 @@
       "draft": false,
       "merged_at": null,
       "note": "Reports Built-in failed when a precompile rejects its input after charging gas. The BLS12_G1ADD test with one nonzero byte still reports Out of gas at 21,390 gas and distinguishes rejected input at 21,391."
+    },
+    {
+      "url": "https://github.com/besu-eth/besu/pull/12308",
+      "title": "fix(rpc): match SELFDESTRUCT addresses in trace_filter",
+      "client": "besu",
+      "decisions": [
+        "H23"
+      ],
+      "partial": [
+        "H23"
+      ],
+      "state": "open",
+      "draft": false,
+      "merged_at": null,
+      "note": "Matches SELFDESTRUCT by executing account and refund address. In the [paired replay](../evidence/2026-12-17/README.md#besu-selfdestruct-filters), five queries gain the missing record. CREATE matching is unchanged.",
+      "verified_cases": [
+        "a/filter-suicide-from",
+        "a/filter-suicide-beneficiary",
+        "a/filter-from-empty-to-set",
+        "a/filter-to-only-intersection",
+        "a/filter-to-only-union"
+      ]
     }
   ]
 }

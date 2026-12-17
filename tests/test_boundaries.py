@@ -340,6 +340,33 @@ class BoundaryTests(unittest.TestCase):
         self.assertEqual(balance, 10**18)
         self.assertEqual(first_call('filter-credit'), (tx, 0))
 
+    def test_besu_selfdestruct_filter_patch(self):
+        root = ROOT/'evidence/2026-12-17/besu-filter'
+        verify_evidence(root/'a')
+        builds, checks = self.source_checks(root, ['a'])
+        base, patch = 'besu_development', 'besu_patched'
+        self.assertEqual(builds[base], read(root.parent/'besu/clients.lock.json')['clients'][base])
+        self.assertEqual(builds[patch]['source']['tree'], '9b4586da70838fbb3f328a36668ca12a7c29cd76')
+        pr = next(p for p in read(ROOT/'decisions/fixes.json')['prs']
+                  if p['url']=='https://github.com/besu-eth/besu/pull/12308')
+        self.assertFalse(fix_verified(pr, checks[base]))
+        self.assertTrue(fix_verified(pr, checks[patch]))
+
+        obs = load_observations(root/'a')
+        suicide, = [t for t in result(obs['block-2'][base]) if t['type']=='suicide']
+        self.assertEqual(suicide['traceAddress'], [6, 0])
+        filters = {c['name'] for c in read(root/'a/manifest.json')['selected_cases']
+                   if c['request']['method']=='trace_filter'}
+        self.assertEqual(len(filters), 24)
+        changed = set()
+        for name in filters:
+            before, after = (obs[name][client]['response'] for client in (base, patch))
+            if before != after:
+                self.assertEqual(after, dict(before, result=before['result']+[suicide]), name)
+                changed.add('a/'+name)
+        self.assertEqual(len(changed), 5)
+        self.assertEqual(changed, set(pr['verified_cases']))
+
     def test_recapture_preserves_requests_answers_and_actual_order(self):
         original, replay = ROOT/'evidence/2026-12-10/eval/a', BASE.parent/'recapture/a'
         for folder in original, replay:

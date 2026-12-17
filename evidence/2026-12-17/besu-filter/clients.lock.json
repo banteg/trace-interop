@@ -1,0 +1,44 @@
+{
+  "clients": {
+    "besu_development": {
+      "architecture": "amd64",
+      "channel": "development",
+      "client": "besu",
+      "created": "2026-12-17T06:08:36.864886643Z",
+      "digest": "hyperledger/besu@sha256:29fcec242c9674a31e3df3f2c1e36fedbef609ce0ee367f936b70454bf3302f4",
+      "image_id": "sha256:fa65d309e85cb071b45fca0c9d0ae7f70b1529f3462a768d31527ef97fa01d82",
+      "labels": {
+        "org.opencontainers.image.created": "",
+        "org.opencontainers.image.description": "Enterprise Ethereum client",
+        "org.opencontainers.image.licenses": "Apache 2.0",
+        "org.opencontainers.image.revision": "eff175287558d52b46d22735242186e13d2f00d8",
+        "org.opencontainers.image.source": "https://github.com/besu-eth/besu.git",
+        "org.opencontainers.image.title": "Besu",
+        "org.opencontainers.image.url": "https://besu.hyperledger.org/",
+        "org.opencontainers.image.vendor": "Hyperledger",
+        "org.opencontainers.image.version": "develop"
+      },
+      "repository": "https://github.com/besu-eth/besu",
+      "requested": "hyperledger/besu:develop"
+    },
+    "besu_patched": {
+      "architecture": "amd64",
+      "channel": "patched",
+      "client": "besu",
+      "created": "2026-12-17T10:33:49.886028785+04:00",
+      "image_id": "sha256:2b3f9a6ed6055977f4907c2332768baf6498b1bf1495467f51d3931041e4f59c",
+      "local_image": "trace-interop-local/besu:h23-9b4586da",
+      "repository": "https://github.com/besu-eth/besu",
+      "source": {
+        "base_image": "hyperledger/besu@sha256:29fcec242c9674a31e3df3f2c1e36fedbef609ce0ee367f936b70454bf3302f4",
+        "commit": "2201b87bc6f27fe82c4f01c7bd8b0339f7bc09a2",
+        "gradle_verification_sha256": "3d7c25a1591e8166fc37e574040460ef50bd37ca97d45ec9dc27539d357ac816",
+        "lib_sha256": "74ea73ff621dcb867ec05e759d5de77d351461a065b264721d0fb6cb01cb1899",
+        "tree": "9b4586da70838fbb3f328a36668ca12a7c29cd76",
+        "version": "besu/v26.12-develop-2201b87/linux-x86_64/openjdk-java-25"
+      }
+    }
+  },
+  "hive_commit": "43ea47bef5761351e3da7b726050ea80ab362c52",
+  "resolution": "local-source-comparison"
+}

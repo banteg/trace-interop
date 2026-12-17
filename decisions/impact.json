@@ -271,7 +271,7 @@
     "H23": {
       "besu": {
         "observed": "CREATE and SELFDESTRUCT address queries disagree with the corresponding block trace. Development build eff17528 still omits the SELFDESTRUCT record when filtering by its executing account or refund address.",
-        "change": "Match creation by creator/created address, SELFDESTRUCT by executing account/beneficiary, and rewards by `author` on the recipient side."
+        "change": "Match SELFDESTRUCT by executing account and refund address as proposed in #12308. Separately, match CREATE by creator and created address."
       },
       "nethermind": {
         "observed": "2.0.0 \u00b7 bec830cd never matches rewards by `toAddress`; 2.1.0-preview \u00b7 45912ba3 includes #13800 and matches all eight rewards by author. Both builds match a failed CREATE as a recipient of its attempted address through the internal `action.To`. 2.2.0-preview \u00b7 287f54f0 includes #13981, so the reverted CREATE record no longer shows that address, but `TxTraceFilter` still matches it. Alloy (Reth) and Erigon 3.7.0 show the same policy difference through the failed result address.",

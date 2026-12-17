@@ -1,0 +1,18 @@
+[
+  {
+    "build_args": {
+      "baseimage": "trace-interop/besu",
+      "tag": "fa65d309e85cb071b45fca0c9d0ae7f70b1529f3462a768d31527ef97fa01d82"
+    },
+    "client": "besu",
+    "nametag": "development"
+  },
+  {
+    "build_args": {
+      "baseimage": "trace-interop/besu",
+      "tag": "2b3f9a6ed6055977f4907c2332768baf6498b1bf1495467f51d3931041e4f59c"
+    },
+    "client": "besu",
+    "nametag": "patched"
+  }
+]

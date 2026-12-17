@@ -94,6 +94,7 @@ flowchart LR
 | [Besu #12082](https://github.com/besu-eth/besu/pull/12082) | Finish open flat-trace contexts from tx result; by shubham5080, fixes besu#11941: when --rpc-max-trace-steps cuts a trace inside a CREATE, the open frames are closed from the transaction result; the response is still a truncated trace returned as a success, which the draft does not allow | — | 2026-12-06 | — | — | dev | n/a |
 | [Besu #12250](https://github.com/besu-eth/besu/pull/12250) | Do not apply the EIP-7825 gas cap to eth_call and the trace call methods; An alternative to #12252 for Amsterdam. Uses dedicated call presets to lift the execution gas cap for ordinary calls while retaining it under strict validation. The draft permits both budgets. | [H10](../reports/decisions/H10.md) (partial) | — | — | — | — | — |
 | [Besu #12252](https://github.com/besu-eth/besu/pull/12252) | Lift the execution gas cap in eth_call, debug_traceCall and trace_call; Proposes the full execution gas budget for unsigned trace_call and trace_callMany after Amsterdam, matching eth_call. The draft permits both budgets. | [H10](../reports/decisions/H10.md) (partial) | — | — | — | — | — |
+| [Besu #12308](https://github.com/besu-eth/besu/pull/12308) | Match SELFDESTRUCT addresses in trace_filter; Matches SELFDESTRUCT by executing account and refund address. In the [paired replay](../evidence/2026-12-17/README.md#besu-selfdestruct-filters), five queries gain the missing record. CREATE matching is unchanged. | [H23](../reports/decisions/H23.md) (partial) | — | — | — | — | — |
 
 ## Erigon
 

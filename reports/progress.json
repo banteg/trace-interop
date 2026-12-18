@@ -32,12 +32,13 @@
       "name": "Besu",
       "partial": [
         "H10",
+        "H16",
         "H20",
         "H23"
       ],
       "prs": {
         "merged": 25,
-        "open": 4
+        "open": 5
       }
     },
     {

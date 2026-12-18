@@ -18,7 +18,7 @@
       }
     ]
   },
-  "checked_at": "2026-12-17",
+  "checked_at": "2026-12-18",
   "repositories": {
     "alloy-rs/alloy": "Alloy",
     "alloy-rs/evm": "Alloy EVM",
@@ -4927,6 +4927,21 @@
         "a/filter-to-only-intersection",
         "a/filter-to-only-union"
       ]
+    },
+    {
+      "url": "https://github.com/besu-eth/besu/pull/12341",
+      "title": "Report stateDiff for transactions halted before the top frame starts",
+      "client": "besu",
+      "decisions": [
+        "H16"
+      ],
+      "partial": [
+        "H16"
+      ],
+      "state": "open",
+      "draft": false,
+      "merged_at": null,
+      "note": "The Amsterdam regression checks the sender nonce, fee debit and miner tip when execution halts before the first frame. No captured matrix case isolates this halt. The mined replay differences remain separate."
     }
   ]
 }

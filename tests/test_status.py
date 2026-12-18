@@ -1,5 +1,7 @@
 import copy
+import json
 from pathlib import Path
+import re
 import unittest
 
 from trace_interop.presentation import check_fixes, family, merged_fixes
@@ -69,6 +71,20 @@ class DecisionStatusTests(unittest.TestCase):
     def test_policy_conclusions_require_provenance(self):
         for position in [{'policy': 'converged'}, {'policy': 'diverging'}, {'policy': 'typo'}]:
             with self.assertRaises(ValueError): self.label(position=position)
+
+    def test_policy_source_labels_match_tracked_pr_states(self):
+        root = Path(__file__).resolve().parents[1] / 'decisions'
+        fixes = json.loads((root / 'fixes.json').read_text())
+        states = {pr['url']: pr['state'] for pr in fixes['prs']}
+        for topic, decision in json.loads((root / 'status.json').read_text()).items():
+            for entry in [decision, *decision.get('positions', {}).values()]:
+                for source in entry.get('sources', []):
+                    state = states.get(source.get('url'))
+                    label = source['label']
+                    match = re.search(r'\((open|merged|closed)(?:, partial)?\)$', label)
+                    if state and match:
+                        with self.subTest(topic=topic, label=label):
+                            self.assertEqual(match[1], state)
 
     def test_published_status_is_consistent_across_views(self):
         root = Path(__file__).resolve().parents[1]

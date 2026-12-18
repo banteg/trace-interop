@@ -27,11 +27,15 @@
   },
   "H02": {
     "policy": "converged",
-    "note": "Converged on a single traceAddress path returning one object or null. Besu and Erigon development builds already select by tree path, and Reth merged the path lookup in #27366 (2026-09-22). Nethermind still returns a collection and has not stated a position. This records direction from implementations, not unanimous formal approval.",
+    "note": "The draft treats traceAddress as one path through the call tree. An empty path selects the root. A lookup returns one object or null. Reth #27366 and Nethermind #13858 adopted path lookup.",
     "sources": [
       {
         "label": "Reth #27366: select trace_get results by tree path",
         "url": "https://github.com/paradigmxyz/reth/pull/27366"
+      },
+      {
+        "label": "Nethermind #13858",
+        "url": "https://github.com/NethermindEth/nethermind/pull/13858"
       }
     ]
   },
@@ -63,7 +67,7 @@
   },
   "H04": {
     "policy": "converged",
-    "note": "Every development build treats an omitted, null or empty address list as no restriction: Besu and the Geth draft already did, and Erigon (#24255) and Nethermind (#13857) merged the change. Reth takes it through Alloy #4257, merged but not yet in an Alloy release that Reth ships. This records direction from implementations, not unanimous formal approval.",
+    "note": "An omitted, null or empty address list leaves that side unrestricted. A nonempty list restricts only its own side. Erigon #24255, Nethermind #13857 and Alloy #4257 adopted this rule.",
     "sources": [
       {
         "label": "erigontech/erigon#24255 (merged)",
@@ -81,7 +85,7 @@
   },
   "H05": {
     "policy": "converged",
-    "note": "Erigon, Nethermind, Reth and the Geth draft emit no synthetic reward on a PoS block and no records for genesis, after merged fixes in each (Erigon #24295, Nethermind #13783/#13801/#13938, Reth #27423 with Alloy #4218). Besu still differs, with no submitted fix. This records direction from implementations, not unanimous formal approval.",
+    "note": "Genesis contributes no records. Proof-of-stake blocks have no synthetic mining reward. Historical proof-of-work rewards follow the transactions, with the block reward first and uncle rewards in ommer order.",
     "sources": [
       {
         "label": "erigontech/erigon#24295 (merged)",
@@ -161,7 +165,7 @@
   },
   "H07": {
     "policy": "converged",
-    "note": "Converged on carrying transactionHash in individual and block replay envelopes. Erigon and Nethermind development builds already include it, and Reth merged #27365 (2026-09-22). Besu is partial. This records direction from implementations, not unanimous formal approval.",
+    "note": "Both individual replay and each transaction in block replay include transactionHash. The hash identifies the transaction even when the caller requests only stateDiff or vmTrace.",
     "sources": [
       {
         "label": "Reth #27365: include transaction hash in individual replays",
@@ -171,7 +175,7 @@
   },
   "H08": {
     "policy": "converged",
-    "note": "Erigon, Nethermind (#13667), Reth and the Geth draft keep the stable envelope: output is the return bytes, trace is [] and stateDiff/vmTrace are null when not requested, and the tracer selection never changes the output. Besu is only partially assessed. This records direction from implementations, not unanimous formal approval.",
+    "note": "The tracer selection controls which details appear. The envelope always carries the execution return bytes in output. Unrequested trace is [], and unrequested stateDiff and vmTrace are null.",
     "sources": [
       {
         "label": "NethermindEth/nethermind#13667 (merged)",
@@ -207,11 +211,15 @@
   },
   "H10": {
     "policy": "converged",
-    "note": "Erigon, Nethermind and Reth agree on creation results and call actions in both builds. Besu reports deployed bytecode under `output` and omits `creationMethod` from most create frames; its open #11362 covers the self-destructing creation case only. This records direction from implementations, not unanimous formal approval.",
+    "note": "Successful creation reports the deployed runtime bytes in result.code, including \"0x\" for empty code. Each create action identifies its creationMethod. Besu #11362 covered self-destructing creations and #11435 addressed the method field.",
     "sources": [
       {
         "label": "Besu #11362: report empty code for self-destructing creations",
         "url": "https://github.com/besu-eth/besu/pull/11362"
+      },
+      {
+        "label": "Besu #11435",
+        "url": "https://github.com/besu-eth/besu/pull/11435"
       }
     ]
   },
@@ -227,7 +235,7 @@
   },
   "H12": {
     "policy": "converged",
-    "note": "Every build runs two-argument trace_rawTransaction against latest state in the head block environment, so the baseline is settled. The optional third block selector is an extension: Reth and Anvil honor it (the selected block\u2019s post-state and header; pending uses the next-block environment over latest), and Erigon, Nethermind, Besu and the Geth draft reject it with -32602. No client ignores it. This records direction from implementations, not unanimous formal approval.",
+    "note": "The two-argument trace_rawTransaction runs against latest state in the head block environment. A third block selector is an extension. The baseline score is independent of whether the client accepts it. Checking which state an accepted request uses requires a separate probe.",
     "sources": [
       {
         "label": "H12 raw-selector capture (2026-09-29)",
@@ -237,7 +245,7 @@
   },
   "H13": {
     "policy": "converged",
-    "note": "Converged on strict execution validation, including nonce, balance and sender-code checks. Error codes are recommended, not required (2026-09-29): the eth_sendRawTransaction groups with the -32003 fallback, so a rejection agrees when it names its own violation. Erigon\u2019s development build and Reth agree; Besu differs in behavior, and compatibility migration remains open. Nethermind explicitly supports block-inclusion validation for trace_rawTransaction and permissive eth_call-like trace_call (2026-09-30), and its development build implements it (#14091, captured 2026-10-01).",
+    "note": "The draft checks signed transactions for block inclusion, including the nonce, balance and sender code. A rejection must identify the violation. The eth_sendRawTransaction error groups and the -32003 fallback are recommendations. Nethermind explicitly supported this distinction between signed transactions and permissive unsigned simulations on 2026-09-30.",
     "sources": [
       {
         "label": "Erigon\u2019s trace API review",
@@ -317,7 +325,7 @@
   },
   "H15": {
     "policy": "converged",
-    "note": "Converged: ordinary execution fees follow eth_call (omitted fees are 0; a zero effective price runs with GASPRICE and BASEFEE 0 and no fee effects; priced calls are validated and charged), blob calls without a positive maxFeePerBlobGas run with BLOBBASEFEE 0 (Erigon\u2019s rule), and an explicit gas of 0 is a zero limit. Erigon agreed on execution-apis#890 and shipped it; Nethermind merged its alignment (#14045, #14046, #14092), which counts as agreement. Besu merged #11404 (2026-10-02), which runs unsigned trace calls like eth_call. Remaining gaps are implementation: Reth\u2019s disable_fee_charge question (paradigmxyz/reth#27476), and Besu\u2019s trace_callMany rejections, which return an internal error instead of the violation, and blob calls at the head\u2019s BLOBBASEFEE. This records direction from implementations and client teams, not unanimous formal approval.",
+    "note": "Unsigned simulations follow eth_call. Omitted execution fees default to zero. At zero effective price, GASPRICE and BASEFEE are zero and execution fees have no balance effects. Priced calls validate and charge fees. Blob calls without a positive maxFeePerBlobGas run with BLOBBASEFEE zero, as Erigon proposed. An explicit gas limit of zero stays zero.",
     "sources": [
       {
         "label": "Erigon on execution-apis#890",
@@ -373,14 +381,14 @@
   },
   "H16": {
     "policy": "converged",
-    "note": "Converged on implementation evidence: a transaction\u2019s stateDiff reports its fee payments, block-level balance changes stay out of transaction diffs, and each trace_callMany item is a separate transaction that starts fresh per-transaction scopes (original storage, access sets, transient storage, refunds) from the preceding item\u2019s post-state in one shared block environment; a failing item returns one error, with error.data.index recommended. Reth\u2019s development build agrees on every case and Nethermind, Erigon (after merged #24328) and the Geth draft agree on every assessable case; Besu\u2019s development build runs every bundle since #11404 and shows the missing per-call boundary as original storage values carried across calls (5,600 gas less in `initial/call-many`), which #11365, open, fixes. This records direction from implementations and client teams, not unanimous formal approval.",
+    "note": "Each stateDiff includes the transaction\u2019s fees and excludes block-level balance changes. Within trace_callMany, each item inherits the preceding post-state in the same block environment. Original storage, access sets, transient storage and refunds reset at each transaction boundary. Besu #11365 fixed this boundary. A failing item returns one error for the bundle, preferably with error.data.index.",
     "sources": [
       {
         "label": "erigontech/erigon#24328 (merged)",
         "url": "https://github.com/erigontech/erigon/pull/24328"
       },
       {
-        "label": "besu-eth/besu#11365 (open)",
+        "label": "Besu #11365 (merged)",
         "url": "https://github.com/besu-eth/besu/pull/11365"
       }
     ],
@@ -399,7 +407,7 @@
   },
   "H17": {
     "policy": "converged",
-    "note": "Erigon, Nethermind and Reth development builds agree on created and deleted account markers (Nethermind #13668, revm-inspectors #526, shipped in Reth 2.7.0). Besu is only partially assessed: some state-diff requests return errors, and no checked case differs. This records direction from implementations, not unanimous formal approval.",
+    "note": "The + and - markers describe account creation and deletion. An account present at both endpoints uses = for unchanged fields and * for changes, even when a storage word crosses zero.",
     "sources": [
       {
         "label": "Nethermind #13668: serialize deleted account fields with deletion markers",
@@ -413,7 +421,7 @@
   },
   "H18": {
     "policy": "converged",
-    "note": "Converged on reporting net EIP-7702 code changes in stateDiff. Erigon and Nethermind development builds already do, and revm-inspectors merged #509 (2026-09-15); Reth 2.7.0 ships it with revm-inspectors 0.44.0. Besu is partial, and multi-authorization cases remain untested. This records direction from implementations, not unanimous formal approval.",
+    "note": "stateDiff reports the net EIP-7702 delegation code change across the transaction, including setting, replacing or clearing a delegation. Account creation and code changes are separate questions.",
     "sources": [
       {
         "label": "revm-inspectors #509: report EIP-7702 code changes in state diffs",
@@ -423,7 +431,7 @@
   },
   "H19": {
     "policy": "converged",
-    "note": "Erigon, Nethermind and Reth development builds agree that a vmTrace frame holds the executed bytecode (Reth #27213 with revm-inspectors #511, shipped in 2.7.0). Besu is only partially assessed: some vmTrace requests return errors, and no checked case differs. This records direction from implementations, not unanimous formal approval.",
+    "note": "Each vmTrace frame carries the bytecode it executed. For example, creation runs initcode and delegation runs the resolved implementation code.",
     "sources": [
       {
         "label": "revm-inspectors #511: record executed bytecode in VM traces",
@@ -437,7 +445,7 @@
   },
   "H20": {
     "policy": "converged",
-    "note": "Converged on the vmTrace step rules as revised by the divergent-decisions review: operand-range mem (the full CALL output window preferred, the copied bytes accepted), no synthetic operations, halted operations kept with ex: null. Erigon confirmed its own behavior already matches except what erigontech/erigon#24344 fixes; Nethermind\u2019s development build agrees since #13940 and #13958, and revm-inspectors #532, released in 0.44.1, brings Foundry 1.8.4 and the Anvil nightly into agreement on the checked cases; the Reth nightly agrees since it pins 0.44.1 (#27668). This records direction from implementations and client teams, not unanimous formal approval.",
+    "note": "The draft keeps halted operations with ex set to null and omits synthetic operations. The operands determine the memory range. For CALL output, the full window is preferred and the bytes actually copied are also accepted. Consumers cannot infer RETURNDATASIZE from this range.",
     "sources": [
       {
         "label": "Erigon on execution-apis#890",
@@ -471,7 +479,7 @@
   },
   "H21": {
     "policy": "converged",
-    "note": "Nethermind and Reth development builds agree on vmTrace number encoding (Nethermind #13750 and #13780). Besu and Erigon are only partially assessed: some vmTrace requests return errors, and no checked case differs. This records direction from implementations, not unanimous formal approval.",
+    "note": "vmTrace encodes stack words as minimal hex quantities and memory and code as even-length byte strings. Program counters, costs, gas used and traceAddress components are JSON integers.",
     "sources": [
       {
         "label": "Nethermind #13750: serialize Parity VM stack values as quantities",
@@ -485,7 +493,7 @@
   },
   "H22": {
     "policy": "converged",
-    "note": "Erigon, Nethermind and Reth report a successful precompile frame's output in both builds. Besu drops it; #11346 is open. This records direction from implementations, not unanimous formal approval.",
+    "note": "A successful precompile call reports the bytes it returned in the frame result, even when no EVM bytecode ran. Besu #11346 preserved those bytes.",
     "sources": [
       {
         "label": "Besu #11346: retain precompile output in Parity call frames",
@@ -495,7 +503,7 @@
   },
   "H23": {
     "policy": "converged",
-    "note": "Converged on matching a record only by the addresses it reports: a failed CREATE has no created-address match because its result carries no address (H09). Erigon agrees and its development build implements it (#24355); revm-inspectors #533 implements it for Reth and Anvil, released in 0.44.1. Nethermind\u2019s development build drops the address from the reverted CREATE result (#13981), but its trace_filter still matches the would-be address through the internal `action.To`. This records direction from implementations and client teams, not unanimous formal approval.",
+    "note": "Match only addresses visible in the record. A successful CREATE can match the created address in its result. A failed CREATE can match only its creator, as in Nethermind #14039. SELFDESTRUCT reports the executing account and the beneficiary. Rewards report only a recipient.",
     "sources": [
       {
         "label": "Reverted-CREATE heads-up on execution-apis#890",
@@ -504,6 +512,10 @@
       {
         "label": "Erigon on execution-apis#890",
         "url": "https://github.com/ethereum/execution-apis/issues/890#issuecomment-5857580711"
+      },
+      {
+        "label": "Nethermind #14039",
+        "url": "https://github.com/NethermindEth/nethermind/pull/14039"
       }
     ],
     "positions": {
@@ -521,7 +533,7 @@
   },
   "H24": {
     "policy": "converged",
-    "note": "Erigon, Nethermind and Reth keep a failure local to its own frame in both builds. Besu can mark other frames failed; #11345 is open. This records direction from implementations, not unanimous formal approval.",
+    "note": "Each frame reports its own outcome. A failed sibling or a later revert in a parent leaves a successful child\u2019s local result intact. Besu #11345 addressed failure propagation between frames.",
     "sources": [
       {
         "label": "Besu #11345: keep Parity trace failures local to their call frame",
@@ -531,7 +543,7 @@
   },
   "H25": {
     "policy": "converged",
-    "note": "Erigon and Reth report a failure found before output as one complete JSON-RPC error. Nethermind can leave truncated JSON on the wire for a rejected signed transaction; #13666, merged, fixes it in the development build. Besu\u2019s development build agrees since #11401 (merged 2026-10-02) and returns a rejected trace_callMany bundle as one error; Besu 26.9.0 still nests a complete error envelope inside the result. Nethermind 2.1.0 was cut without #13666 and still truncates. This records direction from implementations, not unanimous formal approval.",
+    "note": "A validation or setup failure detected before output starts must produce one complete JSON-RPC error. This includes a rejected signed transaction (Nethermind #13666) and a rejected trace_callMany bundle (Besu #11401).",
     "sources": [
       {
         "label": "Nethermind #13666: preserve error responses for streamed traces",
@@ -545,7 +557,7 @@
   },
   "H26": {
     "policy": "converged",
-    "note": "Converged on fork-correct deletion markers: pre-Cancun SELFDESTRUCT deletes the account, post-Cancun it deletes only accounts created in the same transaction. Besu and Erigon development builds agree; Nethermind merged #13668 (2026-09-24, in the captured development build) and revm-inspectors merged #510 (2026-09-15), which Reth 2.7.0 ships with revm-inspectors 0.44.0. The storage of a deleted account is {} under the revised recommendation. This records direction from implementations, not unanimous formal approval.",
+    "note": "Before Cancun, SELFDESTRUCT deletes the account. From Cancun onward it deletes only accounts created in the same transaction. A deleted account reports an empty storage object.",
     "sources": [
       {
         "label": "Nethermind #13668: serialize deleted account fields with deletion markers",
@@ -559,7 +571,7 @@
   },
   "H27": {
     "policy": "converged",
-    "note": "Erigon and Nethermind return the same records for a range filter across a fork boundary as for the concatenated per-block traces. Besu's range filter differs, and its block replay skips pre-block system calls; #10953 is open. Reth is only partially assessed because one per-block reference request returns an error. This records direction from implementations, not unanimous formal approval.",
+    "note": "Range filtering must agree with concatenating the per-block records before filtering and pagination. At each block boundary, use that block\u2019s fork rules and apply its pre-transaction system operations to the parent\u2019s post-state.",
     "sources": [
       {
         "label": "Besu #10953: replay block pre-execution before tracing transactions",
@@ -569,7 +581,7 @@
   },
   "H28": {
     "policy": "converged",
-    "note": "Historical trace_call agrees on every captured native build, including Erigon 3.7.0, which ships the end-of-block history boundary from #24056 (merged 2026-09-18). Two differences remain outside trace_call, both captured and both with an open fix. Besu block replay skips the block\u2019s pre-block system calls, so the mined beacon-root and history reads see the parent\u2019s values (Besu #10953). Erigon\u2019s historical trace_callMany read the next block\u2019s system writes at block 55; #24293 fixed it on main and the development build now agrees. The stricter Harmonized milestone is also blocked by schema-invalid beacon-call-55 responses from Besu and Nethermind 2.0.0: the beacon-roots contract REVERTs and both omit the REVERT frame result that H09 requires; Nethermind\u2019s development build keeps it since #13981. This records agreement on the checked block boundary, not complete system-operation coverage or unanimous formal approval.",
+    "note": "Historical trace_call and the first trace_callMany item at block N use the end of block N. Erigon #24293 corrected a bundle read that included the next block\u2019s system writes. Mined replay starts earlier, from the parent\u2019s post-state, and must apply the current block\u2019s system operations before its transactions. Besu #10953 addresses that separate replay step.",
     "sources": [
       {
         "label": "Erigon #24056: read account state at the end of the requested block",
@@ -582,6 +594,10 @@
       {
         "label": "Besu #10953: replay block pre-execution before tracing transactions",
         "url": "https://github.com/besu-eth/besu/pull/10953"
+      },
+      {
+        "label": "Erigon #24293",
+        "url": "https://github.com/erigontech/erigon/pull/24293"
       }
     ]
   },
@@ -619,11 +635,15 @@
   },
   "H31": {
     "policy": "converged",
-    "note": "Erigon, Nethermind and Reth accept an omitted trace_callMany block and use latest, matching trace_call; Reth 2.7.0 is the first release to do so (#27410). Besu requires the block argument, with no submitted fix. This records direction from implementations, not unanimous formal approval.",
+    "note": "Omitting the trace_callMany block selects latest, just as it does for trace_call. An explicit selector takes precedence. Reth #27410 and Besu #11440 adopted this default.",
     "sources": [
       {
         "label": "Reth #27410: default trace_callMany to latest",
         "url": "https://github.com/paradigmxyz/reth/pull/27410"
+      },
+      {
+        "label": "Besu #11440",
+        "url": "https://github.com/besu-eth/besu/pull/11440"
       }
     ]
   },

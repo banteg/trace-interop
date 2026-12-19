@@ -73,7 +73,7 @@
       "name": "Erigon",
       "partial": [],
       "prs": {
-        "merged": 31,
+        "merged": 32,
         "open": 0
       }
     },
@@ -197,7 +197,7 @@
       ],
       "prs": {
         "merged": 19,
-        "open": 7
+        "open": 6
       }
     }
   ],

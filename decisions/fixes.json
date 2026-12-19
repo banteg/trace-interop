@@ -18,7 +18,7 @@
       }
     ]
   },
-  "checked_at": "2026-12-18",
+  "checked_at": "2026-12-19",
   "repositories": {
     "alloy-rs/alloy": "Alloy",
     "alloy-rs/evm": "Alloy EVM",
@@ -3896,7 +3896,7 @@
       "state": "open",
       "draft": false,
       "merged_at": null,
-      "note": "Anvil rejects the tags while parsing into this type; its handler is foundry#18753",
+      "note": "Anvil also needs a handler to resolve the parsed tags. The draft handler in Foundry #18753 closed without merging.",
       "conflicts_with": [
         "https://github.com/alloy-rs/alloy/pull/4588"
       ],
@@ -4234,7 +4234,7 @@
       "state": "open",
       "draft": false,
       "merged_at": null,
-      "note": "by mattsse: the non-breaking request type foundry#18753 can build on instead of alloy#4442",
+      "note": "An alternative to Alloy #4442 that keeps TraceFilter unchanged. Anvil would need to adopt the new request type and resolve its bounds.",
       "conflicts_with": [
         "https://github.com/alloy-rs/alloy/pull/4442"
       ],
@@ -4278,10 +4278,10 @@
       "partial": [
         "H32"
       ],
-      "state": "open",
+      "state": "closed",
       "draft": true,
       "merged_at": null,
-      "note": "by mattsse: does not compile until a tagged-bounds type ships in Alloy (alloy#4442 or alloy#4588)",
+      "note": "The stale bot closed this draft on 2026-12-19. It required a release of Alloy #4442 and a dependency update in Foundry. The Anvil handler remains outstanding.",
       "verified_cases": [
         "filter-tags/filter-earliest",
         "filter-tags/filter-latest",
@@ -4904,7 +4904,7 @@
       "state": "open",
       "draft": false,
       "merged_at": null,
-      "note": "Reports Built-in failed when a precompile rejects its input after charging gas. The BLS12_G1ADD test with one nonzero byte still reports Out of gas at 21,390 gas and distinguishes rejected input at 21,391."
+      "note": "Reports Built-in failed when a precompile rejects its input after charging gas. The BLS12_G1ADD test with one nonzero byte still reports Out of gas at 21,390 gas and distinguishes rejected input at 21,391. The nested call regression checks that the caller succeeds, and the INVALID control retains Bad instruction."
     },
     {
       "url": "https://github.com/besu-eth/besu/pull/12308",
@@ -4942,6 +4942,28 @@
       "draft": false,
       "merged_at": null,
       "note": "The Amsterdam regression checks the sender nonce, fee debit and miner tip when execution halts before the first frame. No captured matrix case isolates this halt. The mined replay differences remain separate."
+    },
+    {
+      "url": "https://github.com/erigontech/erigon/pull/27517",
+      "title": "rpc: resolve the earliest tag to the lowest available block",
+      "client": "erigon",
+      "decisions": [
+        "H32"
+      ],
+      "partial": [
+        "H32"
+      ],
+      "state": "merged",
+      "draft": false,
+      "merged_at": "2026-12-18T04:45:50Z",
+      "uptake": {
+        "merge_commit": "881d88cef2c5bfe66c72455463cbbb4410218ed3",
+        "builds": {
+          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": false,
+          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": false
+        }
+      },
+      "note": "With block bodies 1 through 8 removed, the upstream test starts trace_filter at block 9 for earliest. An explicit 0x0 still names genesis. No captured case isolates this pruning boundary."
     }
   ]
 }

@@ -1136,8 +1136,9 @@ def reorg_selectors(corpus, blocks, alternate, tail):
                                   'or is an error when the client no longer holds that block (-32001) or its state (4444 recommended); never on the canonical branch.',
                                   other, or_unavailable=4444, or_dropped=f'{phase}/block-{other}-held', **fields)])
             case(cases, name(other, '-canonical'), method, params({'blockHash': digest[other], 'requireCanonical': True}),
-                 probes=[probe('H06', 'error', f'requireCanonical true with the hash of branch {other.upper()}’s noncanonical block {tail} is an error (-32001), '
-                               'never an execution.', required=-32001)])
+                 probes=[probe('H06', 'error', f'requireCanonical true rejects branch {other.upper()}’s noncanonical block {tail}. '
+                               'Accept -32001, or -32000 if eth_getBlockByHash still returns that block.',
+                               required=-32001, noncanonical_if_held=f'{phase}/block-{other}-held')])
         if phase != 'before':
             # Read after the simulations: a client that has dropped the abandoned block by now may have reported it unknown above.
             case(cases, f'{phase}/block-{other}-held', 'eth_getBlockByHash', [digest[other], False])

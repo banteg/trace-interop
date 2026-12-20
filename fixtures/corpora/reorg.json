@@ -1210,8 +1210,9 @@
         {
           "topic": "H06",
           "kind": "error",
-          "requirement": "requireCanonical true with the hash of branch A\u2019s noncanonical block 0x2d is an error (-32001), never an execution.",
-          "required": -32001
+          "requirement": "requireCanonical true rejects branch A\u2019s noncanonical block 0x2d. Accept -32001, or -32000 if eth_getBlockByHash still returns that block.",
+          "required": -32001,
+          "noncanonical_if_held": "after/block-a-held"
         }
       ]
     },
@@ -1618,8 +1619,9 @@
         {
           "topic": "H06",
           "kind": "error",
-          "requirement": "requireCanonical true with the hash of branch A\u2019s noncanonical block 0x2d is an error (-32001), never an execution.",
-          "required": -32001
+          "requirement": "requireCanonical true rejects branch A\u2019s noncanonical block 0x2d. Accept -32001, or -32000 if eth_getBlockByHash still returns that block.",
+          "required": -32001,
+          "noncanonical_if_held": "after/block-a-held"
         }
       ]
     },
@@ -2088,8 +2090,9 @@
         {
           "topic": "H06",
           "kind": "error",
-          "requirement": "requireCanonical true with the hash of branch B\u2019s noncanonical block 0x2d is an error (-32001), never an execution.",
-          "required": -32001
+          "requirement": "requireCanonical true rejects branch B\u2019s noncanonical block 0x2d. Accept -32001, or -32000 if eth_getBlockByHash still returns that block.",
+          "required": -32001,
+          "noncanonical_if_held": "restored/block-b-held"
         }
       ]
     },
@@ -2496,8 +2499,9 @@
         {
           "topic": "H06",
           "kind": "error",
-          "requirement": "requireCanonical true with the hash of branch B\u2019s noncanonical block 0x2d is an error (-32001), never an execution.",
-          "required": -32001
+          "requirement": "requireCanonical true rejects branch B\u2019s noncanonical block 0x2d. Accept -32001, or -32000 if eth_getBlockByHash still returns that block.",
+          "required": -32001,
+          "noncanonical_if_held": "restored/block-b-held"
         }
       ]
     },

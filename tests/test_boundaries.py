@@ -192,6 +192,49 @@ class BoundaryTests(unittest.TestCase):
                          {k: summary[k] for k in ('fixtures', 'builds')})
         self.assertEqual(summary['builds'][client]['passed'], 23)
 
+    def test_nethermind_development_after_precompile_merge(self):
+        root = ROOT/'evidence/2026-12-20/nethermind'
+        previous = ROOT/'evidence/2026-12-16/nethermind'
+        client = 'nethermind_development'
+        corpora = ('reorg-safe', 'reinclude', 'transition')
+        builds, checks = self.source_checks(root, corpora)
+        self.assertEqual(builds[client]['labels']['org.opencontainers.image.revision'],
+                         '47f39a2ca48646ba0f48de8ab87f15a76b6ee627')
+        for corpus in corpora:
+            verify_evidence(root/corpus)
+            old, new = (load_observations(folder/corpus) for folder in (previous, root))
+            self.assertEqual(old.keys(), new.keys())
+            self.assertEqual(read(previous/corpus/'manifest.json')['selected_cases'],
+                             read(root/corpus/'manifest.json')['selected_cases'])
+            for name, replies in new.items():
+                if name == '_control/version':
+                    continue
+                expected = deepcopy(old[name][client]['response'])
+                if name == 'builtin-halt':
+                    frame, = expected['result']['trace']
+                    self.assertEqual(frame['error'], 'Out of gas')
+                    self.assertIsNone(frame['result'])
+                    frame['error'] = 'Built-in failed'
+                self.assertEqual(replies[client]['response'], expected, name)
+
+        for number in (16870, 16991):
+            pr = next(p for p in read(ROOT/'decisions/fixes.json')['prs']
+                      if p['url'] == f'https://github.com/NethermindEth/nethermind/pull/{number}')
+            self.assertTrue(fix_verified(pr, checks[client]))
+        canonical = [c for c in checks[client]['H06'] if c['case'].endswith('-canonical')]
+        self.assertEqual(len(canonical), 4)
+        for check in canonical:
+            self.assertEqual((check['status'], check['rpc_code']), ('matches', -32000))
+
+        summary = read(root/'fixtures/summary.json')
+        result_file = root/'fixtures'/summary['result']
+        self.assertEqual(summary['spec']['commit'], 'fafca6049da399233f45ffbc2aa77358394a28ce')
+        self.assertEqual(summary['fixtures'], read(root/'transition/manifest.json')['spec']['fixtures'])
+        self.assertEqual(summary['lock_sha256'], sha(root/'clients.lock.json'))
+        self.assertEqual(summary['result_sha256'], sha(result_file))
+        self.assertEqual(summarize(read(result_file), summary['fixtures'], [client]),
+                         {k: summary[k] for k in ('fixtures', 'builds')})
+
     def source_checks(self, folder, corpora):
         root = BASE.parent/folder
         builds = read(root/'clients.lock.json')['clients']

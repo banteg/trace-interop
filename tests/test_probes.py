@@ -830,7 +830,8 @@ class RawSelectorTests(Probe):
 
 class SimulationSelectorTests(Probe):
     """H32 and H06: trace_call and trace_callMany run on the block a number, hash or EIP-1898 object selects,
-    canonical or not; an unknown hash, or a noncanonical one with requireCanonical, is the -32001 error."""
+    canonical or not. An unknown hash requires -32001. A known noncanonical hash can also return
+    -32000 with requireCanonical."""
     @staticmethod
     def ran(case, state, environment):
         """The response of the witness creation under one state and environment candidate."""
@@ -887,6 +888,27 @@ class SimulationSelectorTests(Probe):
         self.assertMatches(accepted, self.ran(accepted, **accepted['probes'][0]['expected']))
         self.assertDiffers(accepted, error(-32001))
         self.assertMatches(REORG['before/many-hash-b'], error(-32001))
+
+    def test_canonicality_error_needs_evidence_of_the_same_block(self):
+        for phase, branch in [('after', 'a'), ('restored', 'b')]:
+            for method in ['call', 'many']:
+                case = REORG[f'{phase}/{method}-hash-{branch}-canonical']
+                lookup = f'{phase}/block-{branch}-held'
+                block_hash = case['request']['params'][-1]['blockHash']
+                self.assertEqual(REORG[lookup]['request']['params'], [block_hash, False])
+                held = {lookup: result({'hash': block_hash})}
+                with self.subTest(case=case['name']):
+                    self.assertMatches(case, error(-32000), held)
+                    self.assertMatches(case, error(-32001), held)
+                    for code in [-32602, -32603, 4444]:
+                        self.assertDiffers(case, error(code), held)
+                    for peers in [{}, {lookup: result(None)}, {lookup: error(-32001)},
+                                  {lookup: result({'hash': '0x' + 'ff' * 32})}]:
+                        self.assertDiffers(case, error(-32000), peers)
+                        self.assertMatches(case, error(-32001), peers)
+                    unknown = REORG[f'before/{method}-hash-b']
+                    self.assertDiffers(unknown, error(-32000), held)
+                    self.assertMatches(unknown, error(-32001), held)
 
     def test_a_replaced_transaction_is_not_found_until_its_block_is_restored(self):
         traces = [{'type': 'call', 'blockNumber': 42, 'traceAddress': []}]

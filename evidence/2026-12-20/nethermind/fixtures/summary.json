@@ -1,0 +1,52 @@
+{
+  "builds": {
+    "nethermind_development": {
+      "failed": [
+        "trace_call/trace-call-amsterdam-create-state-gas",
+        "trace_call/trace-call-amsterdam-state-gas",
+        "trace_rawTransaction/trace-raw-transfer"
+      ],
+      "passed": 23,
+      "version": "2.4.0-preview+47f39a2c"
+    }
+  },
+  "fixtures": [
+    "trace_block/trace-block-call-tree",
+    "trace_block/trace-block-rewards",
+    "trace_block/trace-block-unknown",
+    "trace_call/trace-call-amsterdam-create-state-gas",
+    "trace_call/trace-call-amsterdam-state-gas",
+    "trace_call/trace-call-call-tree",
+    "trace_call/trace-call-create",
+    "trace_call/trace-call-create-vm-trace",
+    "trace_call/trace-call-state-diff",
+    "trace_callMany/trace-call-many-selfdestruct-storage",
+    "trace_callMany/trace-call-many-sequence",
+    "trace_filter/trace-filter-block-hash",
+    "trace_filter/trace-filter-page",
+    "trace_filter/trace-filter-range",
+    "trace_filter/trace-filter-to-address",
+    "trace_get/trace-get-child",
+    "trace_get/trace-get-missing-path",
+    "trace_get/trace-get-root",
+    "trace_rawTransaction/trace-raw-transfer",
+    "trace_replayBlockTransactions/trace-replay-block",
+    "trace_replayTransaction/trace-replay-call-tree",
+    "trace_replayTransaction/trace-replay-unknown",
+    "trace_replayTransaction/trace-replay-vm-trace",
+    "trace_transaction/trace-transaction-call-tree",
+    "trace_transaction/trace-transaction-revert",
+    "trace_transaction/trace-transaction-unknown"
+  ],
+  "hive": "3d79c09493e2d22b771bfc5e321d64e652a1a3f4",
+  "limit": "/(testing_|trace_)",
+  "lock_sha256": "e70b03372a5651e01deab6b451e0f467f249b1917b292036b91ed808d604d869",
+  "result": "hive/1797747392-c972979775b05a68dd89225cd2a9cdbf.json",
+  "result_sha256": "95a6e7cce90fd4349c4133dc7559a6ede430a35c355558fd990d1bbb154ba8b2",
+  "runner_exit_code": 1,
+  "spec": {
+    "commit": "fafca6049da399233f45ffbc2aa77358394a28ce",
+    "repository": "https://github.com/ethereum/execution-apis"
+  },
+  "suite": "ethereum/rpc-compat"
+}

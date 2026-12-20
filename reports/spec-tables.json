@@ -374,7 +374,7 @@
       },
       {
         "id": "call-noncanonical",
-        "quote": "A block hash, as a string or an object, selects that block even when it is not canonical, as in eth_call; with requireCanonical true a noncanonical hash returns an error (-32001)."
+        "quote": "A block hash, as a string or an object, selects that block even when it is not canonical, as in eth_call. With requireCanonical true, a known noncanonical block returns an error with code -32000 or -32001."
       },
       {
         "id": "many-resolution",

@@ -292,15 +292,15 @@ def blocks(spec):
                    lambda c: c['method'] == 'trace_call' and names(c, ('number', 'hash', 'number beyond head', 'unknown hash', 'unresolvable safe'))
                    and (c['selector'] not in ('number', 'hash') or c['history'] == 'pruned'),
                    lambda c: {'response': 'error (4444 recommended)' if c['history'] == 'pruned' else 'error (-32001)'}),
-            Clause('call-noncanonical', 'A block hash, as a string or an object, selects that block even when it is not canonical, as in eth_call; with requireCanonical true a noncanonical hash returns an error (-32001).',
+            Clause('call-noncanonical', 'A block hash, as a string or an object, selects that block even when it is not canonical, as in eth_call. With requireCanonical true, a known noncanonical block returns an error with code -32000 or -32001.',
                    lambda c: c['method'] == 'trace_call' and names(c, ('non-canonical hash',)) and c['history'] == 'available',
-                   lambda c: {'response': 'selected state, or an error (-32001) with requireCanonical'}),
+                   lambda c: {'response': 'selected state, or an error (-32000 or -32001) with requireCanonical'}),
             Clause('many-resolution', 'Execution runs against the state at the end of the selected block, under its fork rules and block environment; in trace_callMany the first item runs against that state.',
                    lambda c: c['method'] == 'trace_callMany' and names(c, ('number beyond head', 'unknown hash', 'unresolvable safe', 'non-canonical hash', 'pending', 'number', 'hash'))
                    and (c['selector'] not in ('number', 'hash') or c['history'] == 'pruned'),
                    lambda c: {'response': 'error (4444 recommended)' if c['history'] == 'pruned'
                               else 'pending state, or an error (-32602 recommended) without one' if c['selector'] == 'pending'
-                              else 'selected state, or an error (-32001) with requireCanonical' if c['selector'] == 'non-canonical hash'
+                              else 'selected state, or an error (-32000 or -32001) with requireCanonical' if c['selector'] == 'non-canonical hash'
                               else 'error (-32001)'}),
             Clause('call-pending', 'is accepted only when the client has such a pending environment; a client without one rejects it (-32602 recommended) rather than substitute another block',
                    lambda c: c['method'] == 'trace_call' and c['selector'] == 'pending', lambda c: {'response': 'pending state, or an error (-32602 recommended) without one'}),

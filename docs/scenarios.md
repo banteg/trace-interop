@@ -29,8 +29,9 @@ Each phase runs the same requests against both branches:
   stop serving an abandoned block: the phase's `block-a-held` or `block-b-held` control asks
   `eth_getBlockByHash` for it, and an unknown-block error (-32001) agrees only when that control
   returned null.
-- the same hash with `requireCanonical: true`, which is an error (-32001) while the block is not
-  canonical.
+- the same hash with `requireCanonical: true`. Both simulation methods must reject the
+  noncanonical block. The probe accepts -32001 and also accepts -32000 when the phase's
+  `eth_getBlockByHash` control returns that exact hash. An unknown block requires -32001.
 - `trace_transaction`, `trace_get` and `trace_replayTransaction` for a transaction of branch A's
   replaced tail: its traces while A is canonical, null while B is.
 

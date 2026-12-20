@@ -1,0 +1,10 @@
+[
+  {
+    "build_args": {
+      "baseimage": "trace-interop/nethermind",
+      "tag": "655aeeaec32e7778ad68b89d664226741ecaad8cfdae040ccd73da51ea31bf33"
+    },
+    "client": "nethermind",
+    "nametag": "development"
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "clients": {
+    "nethermind_development": {
+      "architecture": "amd64",
+      "channel": "development",
+      "client": "nethermind",
+      "created": "2026-12-20T00:48:27Z",
+      "digest": "nethermindeth/nethermind@sha256:0633853edc8caa9eeb70c7f819377ba56e6a6e41d5d965ed57c5b767bb7f5819",
+      "image_id": "sha256:655aeeaec32e7778ad68b89d664226741ecaad8cfdae040ccd73da51ea31bf33",
+      "labels": {
+        "org.opencontainers.image.created": "2026-12-20T00:48:27Z",
+        "org.opencontainers.image.description": "A robust execution client for Ethereum node operators.",
+        "org.opencontainers.image.documentation": "https://docs.nethermind.io",
+        "org.opencontainers.image.licenses": "LGPL-3.0-only",
+        "org.opencontainers.image.revision": "47f39a2ca48646ba0f48de8ab87f15a76b6ee627",
+        "org.opencontainers.image.source": "https://github.com/NethermindEth/nethermind",
+        "org.opencontainers.image.title": "Nethermind",
+        "org.opencontainers.image.url": "https://nethermind.io/nethermind-client",
+        "org.opencontainers.image.vendor": "Demerzel Solutions Limited",
+        "org.opencontainers.image.version": "2.4.0-preview"
+      },
+      "repository": "https://github.com/NethermindEth/nethermind",
+      "requested": "nethermindeth/nethermind:master"
+    }
+  },
+  "hive_commit": "43ea47bef5761351e3da7b726050ea80ab362c52",
+  "resolution": "latest-published",
+  "resolution_started_at": "2026-12-20T06:04:32.175596+00:00",
+  "resolved_at": "2026-12-20T06:04:49.969641+00:00"
+}

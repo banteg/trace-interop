@@ -2,7 +2,7 @@
 
 [Back to the maintainer overview](README.md) · [Consistency laws](laws.md)
 
-Each table encodes the clauses of the [pinned draft](https://github.com/banteg/execution-apis/tree/6a96c7ce88f23c41b1fa5216060e6e900d11aa9e) that decide one question, quoted verbatim, and enumerates every combination of the inputs they govern. A **conflict** is a cell whose clauses require different outcomes; a **gap** is a cell no clause decides. An **overlap** is a cell decided by several clauses that agree, where a sentence is implied by others. The encoding is a reading of the text, reviewed like any other assertion; its notes state the readings that shape the dimensions. Report generation fails when a quote no longer occurs in the pinned draft. [spec-tables.json](spec-tables.json) lists every clause and finding.
+Each table encodes the clauses of the [pinned draft](https://github.com/banteg/execution-apis/tree/fafca6049da399233f45ffbc2aa77358394a28ce) that decide one question, quoted verbatim, and enumerates every combination of the inputs they govern. A **conflict** is a cell whose clauses require different outcomes; a **gap** is a cell no clause decides. An **overlap** is a cell decided by several clauses that agree, where a sentence is implied by others. The encoding is a reading of the text, reviewed like any other assertion; its notes state the readings that shape the dimensions. Report generation fails when a quote no longer occurs in the pinned draft. [spec-tables.json](spec-tables.json) lists every clause and finding.
 
 | Table | Topics | Cells | Conflicts | Gaps | Overlaps |
 | --- | --- | --- | --- | --- | --- |
@@ -99,7 +99,7 @@ Every cell is decided by exactly one clause.
 | call-state | “Execution runs against the state at the end of the selected block, under its fork rules and block environment” |
 | many-state | “The first item runs against the same state and environment as `trace_call` at the selected block” |
 | call-unknown | “an unknown selected block returns an error (-32001, Resource not found), and a known block whose required state is pruned returns an error (4444 recommended)” |
-| call-noncanonical | “A block hash, as a string or an object, selects that block even when it is not canonical, as in eth_call; with requireCanonical true a noncanonical hash returns an error (-32001).” |
+| call-noncanonical | “A block hash, as a string or an object, selects that block even when it is not canonical, as in eth_call. With requireCanonical true, a known noncanonical block returns an error with code -32000 or -32001.” |
 | many-resolution | “Execution runs against the state at the end of the selected block, under its fork rules and block environment; in trace_callMany the first item runs against that state.” |
 | call-pending | “is accepted only when the client has such a pending environment; a client without one rejects it (-32602 recommended) rather than substitute another block” |
 | block-state | “Each block is traced from its parent's post-block state with its own pre-transaction system operations applied, under its own fork rules” |

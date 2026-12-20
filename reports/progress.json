@@ -99,8 +99,8 @@
       "client": "nethermind",
       "counts": {
         "agree": 26,
-        "converged": 5,
-        "fix": 2,
+        "converged": 4,
+        "fix": 3,
         "policy": 0,
         "review": 0,
         "unmeasured": 0
@@ -108,14 +108,13 @@
       "dev_only": 1,
       "name": "Nethermind",
       "partial": [
-        "H06",
         "H10",
         "H20",
         "H21"
       ],
       "prs": {
-        "merged": 54,
-        "open": 3
+        "merged": 55,
+        "open": 2
       }
     },
     {

@@ -10,7 +10,7 @@
     },
     "nethermind": {
       "name": "Nethermind",
-      "summary": "Both measured builds enforce the signed gas cap and differ on the BLS failure label, removed transactions and Amsterdam gas. A separate December 16 preview with #16870 returns null for removed transactions. Four canonical selector errors remain."
+      "summary": "Both measured builds enforce the signed gas cap and differ on the BLS failure label, removed transactions and Amsterdam gas. A separate December 20 preview reports Built-in failed for invalid BLS input and returns null for removed transactions."
     },
     "reth": {
       "name": "Reth",
@@ -98,11 +98,11 @@
       },
       "erigon": {
         "observed": "The stable build returns -32603 for a noncanonical block hash with requireCanonical. The development build agrees.",
-        "change": "Return -32001 for a required canonical block that cannot be selected."
+        "change": "Reject a known noncanonical hash with requireCanonical using -32000 or -32001. An unknown block requires -32001."
       },
       "nethermind": {
-        "observed": "Both measured builds return -32000 for a noncanonical hash with requireCanonical and [] for a replaced transaction. Development build 4b000b1e returns null for the transaction but still reports -32000.",
-        "change": "Return -32001 for the canonicality failure and ship the missing-transaction fix in #16870."
+        "observed": "Both measured builds return [] for a replaced transaction. Their -32000 for a known noncanonical hash agrees with the draft. Preview 47f39a2c returns null for the removed transaction.",
+        "change": "Ship the removed-transaction fix in #16870."
       },
       "reth": {
         "observed": "The release reports -32603 for pruned state inside block execution. The nightly contains #27378.",
@@ -127,8 +127,8 @@
         "change": "Preserve the revert output and gas used. Emit an explicit null result for exceptional halts and keep the error on the failing frame."
       },
       "nethermind": {
-        "observed": "The root BLS12_G1ADD call at 0x0b with one byte of input is labelled \u201cOut of gas\u201d on both builds.",
-        "change": "When the supplied gas covers the precompile but the input is invalid, report \u201cBuilt-in failed\u201d with a null result."
+        "observed": "Both measured builds label the failed BLS12_G1ADD call with one byte of input \u201cOut of gas\u201d. Preview 47f39a2c reports \u201cBuilt-in failed\u201d and a null result.",
+        "change": "Ship the precompile error fix in #16991."
       },
       "erigon": {
         "observed": "In 3.7.0 \u00b7 bdc78cc4 a reverted CREATE reports `{address, code, gasUsed}` with the would-be address; exceptional halts use Go error text such as \"out of gas: write protection\", and a failed precheck is labelled \"insufficient balance for transfer\". 3.8.0-dev \u00b7 a2a19253 includes #24355 and #24356: a reverted CREATE reports `{gasUsed, output}` and failures use the listed labels.",

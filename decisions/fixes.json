@@ -2,7 +2,7 @@
   "spec_review": {
     "url": "https://github.com/ethereum/execution-apis/pull/895",
     "consensus": null,
-    "head": "6a96c7ce88f23c41b1fa5216060e6e900d11aa9e",
+    "head": "fafca6049da399233f45ffbc2aa77358394a28ce",
     "reviews": [
       {
         "author": "lightclient",
@@ -18,7 +18,7 @@
       }
     ]
   },
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-20",
   "repositories": {
     "alloy-rs/alloy": "Alloy",
     "alloy-rs/evm": "Alloy EVM",
@@ -4612,13 +4612,10 @@
         "H06",
         "H25"
       ],
-      "partial": [
-        "H06"
-      ],
       "state": "merged",
       "draft": false,
       "merged_at": "2026-12-15T12:59:20Z",
-      "note": "The [December 16 development check](../evidence/2026-12-16/nethermind/README.md) confirms the [earlier comparison](../evidence/2026-12-12/nethermind-reorg/README.md). Both replay and transaction lookup return null for a removed transaction. The separate requireCanonical selector errors remain.",
+      "note": "The [December 16 development check](../evidence/2026-12-16/nethermind/README.md) confirms the [earlier comparison](../evidence/2026-12-12/nethermind-reorg/README.md). Both replay and transaction lookup return null for a removed transaction.",
       "verified_cases": [
         "reorg-safe/after/replay-tail",
         "reorg-safe/after/transaction-tail",
@@ -4901,10 +4898,17 @@
       "decisions": [
         "H09"
       ],
-      "state": "open",
+      "state": "merged",
       "draft": false,
-      "merged_at": null,
-      "note": "Reports Built-in failed when a precompile rejects its input after charging gas. The BLS12_G1ADD test with one nonzero byte still reports Out of gas at 21,390 gas and distinguishes rejected input at 21,391. The nested call regression checks that the caller succeeds, and the INVALID control retains Bad instruction."
+      "merged_at": "2026-12-19T07:05:05Z",
+      "note": "The [December 20 preview](../evidence/2026-12-20/nethermind/README.md) reports Built-in failed for invalid BLS12_G1ADD input. The BLS12_G1ADD test with one nonzero byte still reports Out of gas at 21,390 gas and distinguishes rejected input at 21,391. The nested call regression checks that the caller succeeds, and the INVALID control retains Bad instruction.",
+      "uptake": {
+        "merge_commit": "07b33ae9cc3e3cc981e1ddd8a3e7b30e626a6013",
+        "builds": {
+          "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": false,
+          "167b641fb469d55589d2830b1e15e1a94a9d7e75": false
+        }
+      }
     },
     {
       "url": "https://github.com/besu-eth/besu/pull/12308",

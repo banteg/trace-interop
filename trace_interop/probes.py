@@ -6,6 +6,8 @@ model. Each kind checks one property, so a verdict names the property that diffe
 An `error` probe requires an error response; its optional `recommended` code is reported, not required,
 its optional `required` code must match (the draft requires -32001 for an unknown block),
 and its optional `names` (a rules.violation kind) requires the message to report that violation.
+For `requireCanonical`, `noncanonical_if_held` names the block lookup that permits -32000
+alongside -32001 when the client still serves the requested hash.
 A probe with `or_rejected` (a recommended code) is also met by an error response, for a request the
 draft lets a server either honor or reject, such as a member name in another letter case (H14).
 A probe may declare `depends` ({topic, reason}): an error response then blocks it, since
@@ -514,13 +516,19 @@ def assess(case, observation, peers):
             # a `recommended` code is reported, never required.
             error = mapping(response.get('error'))
             named = 'names' not in probe or violation(error.get('message')) == probe['names']
-            coded = 'required' not in probe or error.get('code') == probe['required']
+            codes = [probe['required']] if 'required' in probe else []
+            if 'noncanonical_if_held' in probe:
+                selector = case['request']['params'][-1]
+                held = mapping(peer_result(probe['noncanonical_if_held']))
+                if selector.get('requireCanonical') is True and same(held, {'hash': selector['blockHash']}):
+                    codes.append(-32000)
+            coded = not codes or error.get('code') in codes
             add(topic, rejection(status, response) and named and coded, requirement,
                 f'Observed {status}' + (f' {error.get("code")}: {str(error.get("message"))[:120]}'
                                         + recommended_note(error.get('code'), probe.get('recommended')) if status == 'rpc_error'
                                         else f' with output {str(mapping(result).get("output", result))[:140]}')
                 + ('' if named or status != 'rpc_error' else '; the rejection does not report the defect the requirement names.')
-                + ('' if coded or status != 'rpc_error' else f'; the code must be {probe["required"]}.'),
+                + ('' if coded or status != 'rpc_error' else '; the code must be ' + ' or '.join(map(str, codes)) + '.'),
                 role='rejection')
             continue
         if status != 'result' or embedded_error(response):

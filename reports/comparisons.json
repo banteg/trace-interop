@@ -172503,6 +172503,295 @@
     ]
   },
   {
+    "case": "vm-push2-short",
+    "corpus": "probes-prague",
+    "groups": [
+      {
+        "observations": [
+          {
+            "client": "anvil_development",
+            "eligible": true,
+            "status": "result",
+            "version": "anvil Version: 1.10.2-nightly+ebcdcce9"
+          },
+          {
+            "client": "anvil_release",
+            "eligible": true,
+            "status": "result",
+            "version": "anvil Version: 1.10.1+7c15a1dd"
+          },
+          {
+            "client": "erigon_development",
+            "eligible": true,
+            "status": "result",
+            "version": "3.10.0-dev-6eb5bc7c"
+          },
+          {
+            "client": "erigon_release",
+            "eligible": true,
+            "status": "result",
+            "version": "3.8.3-0c8ba465"
+          },
+          {
+            "client": "go-ethereum_trace",
+            "eligible": true,
+            "status": "result",
+            "version": "Geth/v1.17.12-unstable-a136837b-2026-12-10/linux-amd64/go1.26.1"
+          },
+          {
+            "client": "nethermind_development",
+            "eligible": true,
+            "status": "result",
+            "version": "2.4.0-preview+167b641f"
+          },
+          {
+            "client": "nethermind_release",
+            "eligible": true,
+            "status": "result",
+            "version": "2.3.0+8b187c8c"
+          }
+        ],
+        "sha256": "acc24f23c44f51a0077502d45012c134183cf9b3bb51360ea59d16c253f8411f"
+      },
+      {
+        "observations": [
+          {
+            "client": "besu_development",
+            "eligible": true,
+            "status": "result",
+            "version": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25"
+          },
+          {
+            "client": "besu_release",
+            "eligible": true,
+            "status": "result",
+            "version": "besu/v26.11.3/linux-x86_64/openjdk-java-25"
+          }
+        ],
+        "sha256": "213510af6d2f4457ea99ce255f5e3b4f082eaf45d2d4ca37feb2c834a2e37958"
+      },
+      {
+        "observations": [
+          {
+            "client": "nimbus-el_development",
+            "eligible": true,
+            "status": "result",
+            "version": "Nimbus/v0.4.5-e2f4acfe/linux-amd64/Nim-2.2.14"
+          }
+        ],
+        "sha256": "ca0c79b9d502518709b53ed1b464bf3ecb8b48503fefb999af39fc9fc72043df"
+      },
+      {
+        "observations": [
+          {
+            "client": "reth_development",
+            "eligible": true,
+            "status": "result",
+            "version": "Reth Version: 2.12.1+94cda3c9"
+          },
+          {
+            "client": "reth_release",
+            "eligible": true,
+            "status": "result",
+            "version": "Reth Version: 2.12.1+749867fe"
+          }
+        ],
+        "sha256": "c10dade7ea656172528c9c1a293d4d554a359dfef965f4220c373f6d70be0686"
+      }
+    ]
+  },
+  {
+    "case": "vm-push32-empty",
+    "corpus": "probes-prague",
+    "groups": [
+      {
+        "observations": [
+          {
+            "client": "anvil_development",
+            "eligible": true,
+            "status": "result",
+            "version": "anvil Version: 1.10.2-nightly+ebcdcce9"
+          },
+          {
+            "client": "anvil_release",
+            "eligible": true,
+            "status": "result",
+            "version": "anvil Version: 1.10.1+7c15a1dd"
+          },
+          {
+            "client": "erigon_development",
+            "eligible": true,
+            "status": "result",
+            "version": "3.10.0-dev-6eb5bc7c"
+          },
+          {
+            "client": "erigon_release",
+            "eligible": true,
+            "status": "result",
+            "version": "3.8.3-0c8ba465"
+          },
+          {
+            "client": "go-ethereum_trace",
+            "eligible": true,
+            "status": "result",
+            "version": "Geth/v1.17.12-unstable-a136837b-2026-12-10/linux-amd64/go1.26.1"
+          },
+          {
+            "client": "nethermind_development",
+            "eligible": true,
+            "status": "result",
+            "version": "2.4.0-preview+167b641f"
+          },
+          {
+            "client": "nethermind_release",
+            "eligible": true,
+            "status": "result",
+            "version": "2.3.0+8b187c8c"
+          },
+          {
+            "client": "nimbus-el_development",
+            "eligible": true,
+            "status": "result",
+            "version": "Nimbus/v0.4.5-e2f4acfe/linux-amd64/Nim-2.2.14"
+          }
+        ],
+        "sha256": "3399351d32bfd51371516838e90eb9bd37483a495fcbc7cf9015c25bd45d4f43"
+      },
+      {
+        "observations": [
+          {
+            "client": "besu_development",
+            "eligible": true,
+            "status": "result",
+            "version": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25"
+          },
+          {
+            "client": "besu_release",
+            "eligible": true,
+            "status": "result",
+            "version": "besu/v26.11.3/linux-x86_64/openjdk-java-25"
+          }
+        ],
+        "sha256": "0611d3b5c957046d248453c6e1de69e453d43a168137bf2a23add4edcb2afa42"
+      },
+      {
+        "observations": [
+          {
+            "client": "reth_development",
+            "eligible": true,
+            "status": "result",
+            "version": "Reth Version: 2.12.1+94cda3c9"
+          },
+          {
+            "client": "reth_release",
+            "eligible": true,
+            "status": "result",
+            "version": "Reth Version: 2.12.1+749867fe"
+          }
+        ],
+        "sha256": "246e50d837c695a0c305fa26d52beb3fb1b15fde4881417c6681fe007463abcc"
+      }
+    ]
+  },
+  {
+    "case": "vm-push32-short",
+    "corpus": "probes-prague",
+    "groups": [
+      {
+        "observations": [
+          {
+            "client": "anvil_development",
+            "eligible": true,
+            "status": "result",
+            "version": "anvil Version: 1.10.2-nightly+ebcdcce9"
+          },
+          {
+            "client": "anvil_release",
+            "eligible": true,
+            "status": "result",
+            "version": "anvil Version: 1.10.1+7c15a1dd"
+          },
+          {
+            "client": "erigon_development",
+            "eligible": true,
+            "status": "result",
+            "version": "3.10.0-dev-6eb5bc7c"
+          },
+          {
+            "client": "erigon_release",
+            "eligible": true,
+            "status": "result",
+            "version": "3.8.3-0c8ba465"
+          },
+          {
+            "client": "go-ethereum_trace",
+            "eligible": true,
+            "status": "result",
+            "version": "Geth/v1.17.12-unstable-a136837b-2026-12-10/linux-amd64/go1.26.1"
+          },
+          {
+            "client": "nethermind_development",
+            "eligible": true,
+            "status": "result",
+            "version": "2.4.0-preview+167b641f"
+          },
+          {
+            "client": "nethermind_release",
+            "eligible": true,
+            "status": "result",
+            "version": "2.3.0+8b187c8c"
+          }
+        ],
+        "sha256": "84cf48ff6cee2892da4623b9511beaa8c5b4a60c3d6354f1106221be835723ce"
+      },
+      {
+        "observations": [
+          {
+            "client": "besu_development",
+            "eligible": true,
+            "status": "result",
+            "version": "besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25"
+          },
+          {
+            "client": "besu_release",
+            "eligible": true,
+            "status": "result",
+            "version": "besu/v26.11.3/linux-x86_64/openjdk-java-25"
+          }
+        ],
+        "sha256": "793f26786c8b4ed63f7ca1427e6f00045c42eabe45b4cdf19f86ec1e99a7d465"
+      },
+      {
+        "observations": [
+          {
+            "client": "nimbus-el_development",
+            "eligible": true,
+            "status": "result",
+            "version": "Nimbus/v0.4.5-e2f4acfe/linux-amd64/Nim-2.2.14"
+          }
+        ],
+        "sha256": "b473f638951e05bf214d1d53dcf7e5d1159753989e62bf21265a583924357338"
+      },
+      {
+        "observations": [
+          {
+            "client": "reth_development",
+            "eligible": true,
+            "status": "result",
+            "version": "Reth Version: 2.12.1+94cda3c9"
+          },
+          {
+            "client": "reth_release",
+            "eligible": true,
+            "status": "result",
+            "version": "Reth Version: 2.12.1+749867fe"
+          }
+        ],
+        "sha256": "d98c81ac5d118b641fb6d5f93559f90f3bfd10f6f5fb8b2c4bf5752697e81fd8"
+      }
+    ]
+  },
+  {
     "case": "vm-return-deposit-oog",
     "corpus": "probes-prague",
     "groups": [

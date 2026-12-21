@@ -22,7 +22,7 @@
     "precompile-values.json": "b0145180908faf82d8e107c8e11de3224c8ea078c909742d6a9a4b33b850b558",
     "precompiles.json": "4c8d691c887cdae641b9484f19dcdd582d69db91b67c8590ee0c06dd6d0cf838",
     "probes-forks.json": "00e9b6ba7a6261bacb064709d684720863a34f76884f17e454bc27ad70278c6b",
-    "probes-prague.json": "6de17f482fc0f59647bbc6c5553dde3308d7939123ea4e3cc0c9fd49ce1bf7b5",
+    "probes-prague.json": "bbd421fd0adf94c890f18ab6eb3f1e5561940e29a1afb1db36680ab2589ae902",
     "pruned-long.json": "2e4b6bd0e5bef2f6cfc3d85b6f6153a8609406824df9114604ac032b176d10e2",
     "pruned.json": "0a9a7d6f68ee37886f3cd61072a776499f600294c2517bee68e23e048cb54626",
     "raw-selector.json": "7f07771abe4ad49bf8a23af69379ec8fa17b5d5b4c9538d5b6a84ba9148bcd53",
@@ -36,7 +36,7 @@
     "vm-edges.json": "b8da5a894a27e4935bd780b5a53e3ae04b2980189ca2de9a887f4a945ec1b6c9"
   },
   "coverage": {
-    "assessed": 19933,
+    "assessed": 19969,
     "blocked": 59,
     "control": 32,
     "partial": 31,
@@ -57,7 +57,6 @@
     "../evidence/2026-12-10/eval/precompile-values/manifest.json": "682b8f0511cc1890ed5c35b423b976a238708e3d6c1288661aa682791ba1bcce",
     "../evidence/2026-12-10/eval/precompiles/manifest.json": "f613c3b5b7952b75bc76fa43ad94347a2d3efa5817aad04269d003bbbdbf4a04",
     "../evidence/2026-12-10/eval/probes-forks/manifest.json": "47d6b715604929975c558e983a657a71002553447ecab1c52762cf9c8f6def49",
-    "../evidence/2026-12-10/eval/probes-prague/manifest.json": "d8f59dddf9d58c2930a4aaa9252efe26df6a9d4aba55d3904a224f6dc8354e45",
     "../evidence/2026-12-10/eval/pruned/manifest.json": "8d35acb408cecb9e29a074080e111f692d4d3d29e7835bed7370b6bf3df8be4c",
     "../evidence/2026-12-10/eval/raw-selector/manifest.json": "d0d687044d8a83f98b0ba476267cb8988c5b6216c895967d11275a4ddc7dd440",
     "../evidence/2026-12-10/eval/raw-validation/manifest.json": "455ad41359d7b3bf419ff9696121191131202d5b0fd5b4bc406d8b5bfed71ed9",
@@ -73,7 +72,8 @@
     "../evidence/2026-12-11/supplement/reinclude/manifest.json": "d3e86474413aaaba8141d9c068a167bb1ad14bf538209dd2a7b7b17b853a20e9",
     "../evidence/2026-12-11/supplement/rpc-limits/manifest.json": "529c355db064208d09b6d81e131dd80c209a01bc166a4411d3a78fd6e7c6ab16",
     "../evidence/2026-12-11/supplement/transition/manifest.json": "603a0dd060428184815789a6d7ac5712a6963248181d3d19d634ff4e2c51a85d",
-    "../evidence/2026-12-11/supplement/vm-edges/manifest.json": "12826c344dd39c6dfa38b18fc2777cd7b327412abddc32c2304d90a5aa049abc"
+    "../evidence/2026-12-11/supplement/vm-edges/manifest.json": "12826c344dd39c6dfa38b18fc2777cd7b327412abddc32c2304d90a5aa049abc",
+    "../evidence/2026-12-21/recapture/probes-prague/manifest.json": "57e86ed8d4a23c94eead6d87e8b3dbc0684781f62d3f50bbe8fccd5eaf7e6eb1"
   },
   "matrix": {
     "../evidence/2026-12-10/eval/clients.lock.json": "2e36e0b36607d8a8776dc9cf54612ce44a08847d5f7b0ccaea7e3398c39602aa",
@@ -86,16 +86,16 @@
     "../evidence/2026-12-05/eval/preflight.json": "cba2bf31f876d138d1b7029691cc955ca5489e58d1bcfb46254893dce40a4176"
   },
   "sources": {
-    "decisions/fixes.json": "5f93b8dc838519391e89164d0bc42096c6f4e47444e8cb67c2a591daea92a360",
-    "decisions/impact.json": "6f0f6f2f6ed230aadf7c186abeb5295abfdad215208c0f9c98448446d8dcc687",
+    "decisions/fixes.json": "18687413a5fc23b6774a0dc1f821935b9e728259df3ebb2a9d5220d09bf7192d",
+    "decisions/impact.json": "4d85da09ff6e367f3b43689712cc9907fd162b76aa3e5550cf61205e4eb6116b",
     "decisions/laws.json": "c79e14e5b6df5261788461f231f8e8a66f803356a8b76026b8df52c89ee016ff",
-    "decisions/ledger.json": "ce831ef288a2ef77ef89e7adfab41cf846f7f8398c360295184d03dc674ea72d",
+    "decisions/ledger.json": "fbcb617b9d556dbd05752e329317da9988b72b00c717366a11c5b2678cc28183",
     "decisions/sources.json": "c22103b5598741d31984dcbde79a32842c0c8873683ab242a75425972e7612f8",
     "decisions/status.json": "350c1416797f3fb6b30a861cd64f1fb7eca60a06089858abcbddecb0b1765c2e",
-    "fixtures/checksums.json": "c14deaee7c466749ecbc8e4032e43c21e64ec7fa1fb967c9502f8bd52385a14b",
+    "fixtures/checksums.json": "071bc14d1fcd80a02b0ea2454caaa558640842c213471d3bfab64c080584c26e",
     "locks/source-revisions.json": "fb1d189e27d19c8eb396d4de4f0bd13b9382dcd1c1a4f8539aa2953f4cd45a93",
     "pyproject.toml": "43fa1750f8f9920be91a4599e200b3d282c7b13f357c250cf40dd7c5624cb49b",
-    "reports.lock.json": "b50740f37f31639315a4369798b7bbb4b2709ec9646588653ef7d5d303274b9b",
+    "reports.lock.json": "6f61009782409636219a20f6484182d3d7ceff2f1018da6035fc06c6c62cd059",
     "scripts/run_matrix.py": "ea47bc626b1d44bbd87df0ac0d0a0d7805614d98418fbd1b9e755d1c337dfcbe",
     "spec.lock.json": "2862a767934c91310567de74b1f80ff646916c1474783028399721fc6175f3e7",
     "trace_interop/chain_model.py": "1a7e63616e5ab0d63269ecad668d1e279d2397485f84e0e85f22fc0a3d5cad08",
@@ -110,7 +110,7 @@
     "trace_interop/mined_probes.py": "db84258dba01db4b114703eaef8953e0bd6d0c46c60ca7d5c6ffa268c176568b",
     "trace_interop/oracles.py": "807436d605622ba7e480941d76d8840dc7803cdd8a4dc46f326130a12874523a",
     "trace_interop/presentation.py": "5bf5a8b91b19245f9a3e9af6c173567301adff7c609586e867b1d365fb3d0c8b",
-    "trace_interop/probes.py": "5b2660da47dbdfe49aa4f37bbe10fac4d8f0dd17268791fbe038cccfc46ce35a",
+    "trace_interop/probes.py": "bdd4750aa88c10956292758fc631778ad0f76537d2ac397aacd2c865ec5cf259",
     "trace_interop/progress.py": "dc86aedc5c82203625cb9eb2a1a768f08ab80d6334d3879a483766500eba3fd3",
     "trace_interop/replica.py": "2bee51bb825cf7cac318e4fa25afbf3000af43b5f5c027bb11e62bb4912d4e96",
     "trace_interop/report.py": "642595185cc70a20382058f5cc5db14a19a606dc2556eca8b5b40848330bcc19",
@@ -121,7 +121,7 @@
     "trace_interop/tables.py": "5d2b27b691dd508e52679afdc0d9d9562518e7dc3062038ddd55410efb10f6b0",
     "trace_interop/validation.py": "be76c9d2115be457ac77ecb89d4b5947f55cb017688a8ffb6086e434232fc02a",
     "trace_interop/versions.py": "f365a942624e31c5590927608f810821bbc9b641fd09308bdf7eb2b7f994286f",
-    "trace_interop/vm_model.py": "38a3272bc59ed3821734d1ae1d1b00fcdc0cade5a4b5a033b988c52d5ecf71c9",
+    "trace_interop/vm_model.py": "b30f613cba7d5eb3d8801b50dab844448c730877413a46259d9284c90cce27a9",
     "uv.lock": "5a37a577fcd2c3cf5bb7f113fe4bf8b1ebce6703d152b31af21d5944e0f5e3af"
   },
   "spec_commit": "fafca6049da399233f45ffbc2aa77358394a28ce"

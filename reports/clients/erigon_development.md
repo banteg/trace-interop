@@ -6,7 +6,7 @@ The development build agrees on every measured decision, including the signed Am
 
 | Tested version | Commit | Commit date (UTC) | Tested (UTC) |
 | --- | --- | --- | --- |
-| `3.10.0-dev` | [`6eb5bc7c`](https://github.com/erigontech/erigon/commit/6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8) | 2026-12-10 | [2026-12-10](../../evidence/2026-12-10/eval/initial/manifest.json)<br>[2026-12-11](../../evidence/2026-12-11/recapture/a/manifest.json) |
+| `3.10.0-dev` | [`6eb5bc7c`](https://github.com/erigontech/erigon/commit/6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8) | 2026-12-10 | [2026-12-10](../../evidence/2026-12-10/eval/initial/manifest.json)<br>[2026-12-11](../../evidence/2026-12-11/recapture/a/manifest.json)<br>[2026-12-21](../../evidence/2026-12-21/recapture/probes-prague/manifest.json) |
 
 Code links use the tested development sources (master for Geth and Nimbus). These are proposed changes for the tested builds. “Checked cases agree” refers to the linked examples, not every behavior of a method. [Test status key](../technical.md#test-status-key).
 

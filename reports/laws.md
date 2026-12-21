@@ -10,8 +10,8 @@ Violations are reported here and are not decision verdicts: most repeat a differ
 
 | Law | Statement | Pairs checked | Builds with violations |
 | --- | --- | --- | --- |
-| **L01** Tree shape | Every frame list is a preorder tree: one root, unique dense paths, subtraces equal to the number of children, and no frame using more gas than it was given. | 10942 | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
-| **L02** Changed values | A stateDiff `*` entry changes its value: `from` differs from `to`. | 17083 | — |
+| **L01** Tree shape | Every frame list is a preorder tree: one root, unique dense paths, subtraces equal to the number of children, and no frame using more gas than it was given. | 10978 | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
+| **L02** Changed values | A stateDiff `*` entry changes its value: `from` differs from `to`. | 17149 | — |
 | **L03** Root output | A successful root call frame reports the envelope output. | 1866 | Besu 26.11.3 · 88978bb4 |
 | **L04** Selection is a projection | Requests that differ only in their trace types return the same output and the same value for every component both select. | 31247 | — |
 | **L05** trace_get selects from trace_transaction | A record trace_get returns is one of the trace_transaction records, unchanged; under the trace profile it is the requested traceAddress, or null for an absent path. | 96 | — |

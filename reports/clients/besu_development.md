@@ -6,7 +6,7 @@ The measured development build fixes repeated calls and root precompile output. 
 
 | Tested version | Commit | Commit date (UTC) | Tested (UTC) |
 | --- | --- | --- | --- |
-| `26.12-develop` | [`af034515`](https://github.com/besu-eth/besu/commit/af034515666c69744ad34bdfff7d0adf643ee8b5) | 2026-12-10 | [2026-12-10](../../evidence/2026-12-10/eval/initial/manifest.json)<br>[2026-12-11](../../evidence/2026-12-11/recapture/a/manifest.json) |
+| `26.12-develop` | [`af034515`](https://github.com/besu-eth/besu/commit/af034515666c69744ad34bdfff7d0adf643ee8b5) | 2026-12-10 | [2026-12-10](../../evidence/2026-12-10/eval/initial/manifest.json)<br>[2026-12-11](../../evidence/2026-12-11/recapture/a/manifest.json)<br>[2026-12-21](../../evidence/2026-12-21/recapture/probes-prague/manifest.json) |
 
 Code links use the tested development sources (master for Geth and Nimbus). These are proposed changes for the tested builds. “Checked cases agree” refers to the linked examples, not every behavior of a method. [Test status key](../technical.md#test-status-key).
 

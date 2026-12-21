@@ -18,7 +18,7 @@
       }
     ]
   },
-  "checked_at": "2026-12-20",
+  "checked_at": "2026-12-21",
   "repositories": {
     "alloy-rs/alloy": "Alloy",
     "alloy-rs/evm": "Alloy EVM",
@@ -4968,6 +4968,32 @@
         }
       },
       "note": "With block bodies 1 through 8 removed, the upstream test starts trace_filter at block 9 for earliest. An explicit 0x0 still names genesis. No captured case isolates this pruning boundary."
+    },
+    {
+      "url": "https://github.com/status-im/nimbus-eth1/pull/5364",
+      "title": "evm: pad a truncated PUSH immediate with zeros",
+      "client": "nimbus",
+      "decisions": [
+        "H20"
+      ],
+      "partial": [
+        "H20"
+      ],
+      "state": "merged",
+      "draft": false,
+      "merged_at": "2026-12-21T02:55:25Z",
+      "note": "On the [December 21 development build](../evidence/2026-12-21/README.md), a final PUSH2 with one byte of input (0x12) pushes 0x1200. The measured build pushes 0x12. PUSH32 with 31 bytes shows the same difference.",
+      "verified_cases": [
+        "probes-prague/vm-push2-short",
+        "probes-prague/vm-push32-short",
+        "probes-prague/vm-push32-empty"
+      ],
+      "uptake": {
+        "merge_commit": "06173bae50d5c1eb9aed6e735fb32e1c52e7ae72",
+        "builds": {
+          "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44": false
+        }
+      }
     }
   ]
 }

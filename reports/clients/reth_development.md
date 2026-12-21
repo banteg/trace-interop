@@ -6,7 +6,7 @@ The pinned builds pair a pending header with the latest balance, reject all four
 
 | Tested version | Commit | Commit date (UTC) | Tested (UTC) |
 | --- | --- | --- | --- |
-| `2.12.1` | [`94cda3c9`](https://github.com/paradigmxyz/reth/commit/94cda3c9c353696cee0f924874681818088a494b) | 2026-12-09 | [2026-12-10](../../evidence/2026-12-10/eval/initial/manifest.json)<br>[2026-12-11](../../evidence/2026-12-11/recapture/a/manifest.json) |
+| `2.12.1` | [`94cda3c9`](https://github.com/paradigmxyz/reth/commit/94cda3c9c353696cee0f924874681818088a494b) | 2026-12-09 | [2026-12-10](../../evidence/2026-12-10/eval/initial/manifest.json)<br>[2026-12-11](../../evidence/2026-12-11/recapture/a/manifest.json)<br>[2026-12-21](../../evidence/2026-12-21/recapture/probes-prague/manifest.json) |
 
 Code links use the tested development sources (master for Geth and Nimbus). These are proposed changes for the tested builds. “Checked cases agree” refers to the linked examples, not every behavior of a method. [Test status key](../technical.md#test-status-key).
 

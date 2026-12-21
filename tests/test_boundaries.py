@@ -48,6 +48,40 @@ def failed(case, obs, peers, topics=None):
 
 
 class BoundaryTests(unittest.TestCase):
+    def test_nimbus_truncated_push_words(self):
+        root = ROOT/'evidence/2026-12-21'
+        client = 'nimbus-el_development'
+        corpus = 'probes-prague'
+        pinned = root/'recapture'/corpus
+        updated = root/'nimbus'/corpus
+        builds, checks = self.source_checks(root/'nimbus', [corpus])
+        pr = next(p for p in read(ROOT/'decisions/fixes.json')['prs']
+                  if p['url'] == 'https://github.com/status-im/nimbus-eth1/pull/5364')
+        self.assertEqual(builds[client]['labels']['org.opencontainers.image.revision'], pr['uptake']['merge_commit'])
+        self.assertTrue(fix_verified(pr, checks[client]))
+
+        def requests(folder):
+            return {case['name']: case['request'] for case in read(folder/'manifest.json')['selected_cases']}
+
+        verify_evidence(pinned)
+        original = requests(ROOT/'evidence/2026-12-10/eval'/corpus)
+        sent = requests(pinned)
+        self.assertEqual({k: sent[k] for k in original}, original)
+        focused = requests(updated)
+        self.assertEqual({k: sent[k] for k in focused}, focused)
+        cases = {
+            'vm-push2-short': ('0x12', '0x1200'),
+            'vm-push32-short': ('0x'+'aa'*31, '0x'+'aa'*31+'00'),
+            'vm-push32-empty': ('0x0', '0x0'),
+        }
+        self.assertEqual(sent.keys()-original.keys(), cases.keys())
+        self.assertEqual(set(pr['verified_cases']), {f'{corpus}/{name}' for name in cases})
+        for run, column in [(pinned, 0), (updated, 1)]:
+            observations = load_observations(run)
+            for name, pair in cases.items():
+                steps = result(observations[name][client])['vmTrace']['ops']
+                self.assertEqual(steps[-1]['ex']['push'], [pair[column]])
+
     def test_nimbus_filter_error_code_and_forkchoice(self):
         root = ROOT/'evidence/2026-12-14/nimbus'
         client = 'nimbus-el_development'

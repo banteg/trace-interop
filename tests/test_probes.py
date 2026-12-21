@@ -98,6 +98,32 @@ class VMProbeTests(Probe):
                 mutate(wrong['vmTrace']['ops'])
                 self.assertDiffers(case, result(wrong))
 
+    def test_truncated_push_pads_on_the_right(self):
+        for name, expected, wrong in [
+            ('vm-push2-short', ['0x0', '0x1234', '0x1200'], '0x12'),
+            ('vm-push32-short', ['0x'+'aa'*31+'00'], '0x'+'aa'*31),
+            ('vm-push32-empty', ['0x0'], '0x1'),
+        ]:
+            with self.subTest(name=name):
+                case, envelope = self.vm(name)
+                vm = envelope['vmTrace']
+                self.assertEqual([op['ex']['push'] for op in vm['ops']], [[word] for word in expected])
+                self.assertMatches(case, result(envelope))
+                self.assertFalse(local_invariants(vm))
+                for push in [[wrong], [], [expected[-1], '0x0']]:
+                    vm['ops'][-1]['ex']['push'] = push
+                    self.assertDiffers(case, result(envelope))
+                    self.assertTrue(local_invariants(vm))
+                vm['ops'][-1]['ex'] = None
+                self.assertDiffers(case, result(envelope))
+
+    def test_push0_always_pushes_zero(self):
+        case, envelope = self.vm('vm-push2-short')
+        vm = envelope['vmTrace']
+        vm['ops'][0]['ex']['push'] = ['0x1']
+        self.assertTrue(local_invariants(vm))
+        self.assertDiffers(case, result(envelope))
+
     def test_no_synthetic_stop_past_the_code_end(self):
         case, envelope = self.vm('vm-off-end')
         self.assertMatches(case, result(envelope))

@@ -797,7 +797,7 @@ def assess(case, observation, peers):
             bad = []
             for got, want in zip(ops, model):
                 ex = mapping(mapping(got).get('ex'))
-                if kind == 'push' and want['op'].startswith(('DUP', 'SWAP')) and words(ex.get('push')) != words(want['ex']['push']):
+                if kind == 'push' and want['op'].startswith(('PUSH', 'DUP', 'SWAP')) and words(ex.get('push')) != words(want['ex']['push']):
                     bad.append(f'{want["op"]} at pc {want["pc"]}: expected {want["ex"]["push"]}, got {ex.get("push")}')
                 if kind == 'store' and (store_words(ex.get('store')) != store_words(want['ex']['store'])
                                         or ex.get('store') is not None and store_words(ex['store']) is None):

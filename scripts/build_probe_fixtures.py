@@ -126,11 +126,17 @@ def prague():
     def creation(code, gas=gas, **fields):
         return dict({'from': sender, 'gas': gas, 'gasPrice': price, 'data': '0x'+code}, **fields)
 
-    # vmTrace push arity/order, store and implicit STOP (H20, H21): straight-line programs
+    # vmTrace push values and order, store and implicit STOP (H20, H21): straight-line programs
     # the bounded VM model executes, including the creation's own fresh storage.
     vm_programs = {
         'vm-push-order': ('600160026003829190805050505050600080f3', 'push',
                           'DUPn and SWAPn push the top n+1 stack words after execution, deepest first.'),
+        'vm-push2-short': ('5f6112346112', 'push',
+                           'PUSH0 and a complete PUSH2 push 0 and 0x1234. The final PUSH2 pads 0x12 on the right to 0x1200.'),
+        'vm-push32-short': ('7f'+'aa'*31, 'push',
+                            'PUSH32 with 31 immediate bytes pushes those bytes followed by one zero byte.'),
+        'vm-push32-empty': ('7f', 'push',
+                            'PUSH32 at the end of the code with no immediate bytes pushes zero.'),
         'vm-store': ('602a600155602a600155600254600760035d60035c600080f3', 'store',
                      'store is set by each completed SSTORE with its key and value, including an unchanged warm write; SLOAD, TSTORE and TLOAD never set it.'),
         'vm-off-end': ('600160020150', 'end',

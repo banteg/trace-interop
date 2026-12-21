@@ -510,7 +510,7 @@ effects independently of recorded values.
                         errors.append(f'operation {i} entered no child frame, but its cost does not include the gas it forwarded')
             elif previous is not None and used+reservoir != previous+held-cost-state:
                 errors.append(f'operation {i} post-step gas does not deduct this operation cost')
-            if 0x60 <= opcode <= 0x7f:
+            if 0x5f <= opcode <= 0x7f:
                 size = opcode-0x5f
                 want = int.from_bytes(code[pc+1:pc+1+size].ljust(size, b'\0'), 'big')
                 if pushed is None or len(pushed) != 1 or pushed[0] != want:

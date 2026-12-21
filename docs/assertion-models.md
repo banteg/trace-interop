@@ -52,6 +52,11 @@ missing or invalid witnesses cannot establish agreement.
 | Storage refunds | SSTORE follows EIP-2200, EIP-2929 and EIP-3529 for slots a corpus anchors at transaction start. For nested executions the traced refund requires a matching VM tree, well-formed stores and final writes consistent with the state diff. Missing witnesses leave a refund bound. |
 | Mined probes | [Mined-probes](mined-probes.md) transactions carry hand-derived frames, account diffs, balance deltas, receipt gas and SSTORE effects for each replay and block trace. Filters over them pin exact frame identities. Accounting subtracts the wei that a same-transaction SELFDESTRUCT to self destroys. |
 
+The Prague probes check the pushed words directly. `vm-push2-short` compares PUSH0, a
+complete PUSH2 and a PUSH2 missing its last byte. `vm-push32-short` and `vm-push32-empty`
+check right padding with one and all 32 bytes missing. Each program ends at the short
+instruction, so the pushed value is visible only in the VM trace.
+
 `local_invariants` additionally checks nested VM bytecode/PUSH consistency, DUP/SWAP push windows reconstructed from earlier pushes,
 post-step gas arithmetic outside CALL/CREATE, and the absence of write deltas on
 memory reads and returns. A CALL or CREATE that entered a child frame receives the

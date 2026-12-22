@@ -4,6 +4,8 @@ from collections import defaultdict
 from functools import lru_cache
 import json
 import re
+import subprocess
+import sys
 import unittest
 
 from trace_interop.cli import ROOT, load_observations, log_bytes, read, sha, verify_evidence
@@ -49,6 +51,13 @@ def failed(case, obs, peers, topics=None):
 
 
 class BoundaryTests(unittest.TestCase):
+    def test_besu_range_benchmark(self):
+        root = ROOT/'evidence/2026-12-22/besu-10953'
+        # Recompute from individual requests, including the digest and range checks.
+        summary = subprocess.check_output(
+            [sys.executable, 'analyze.py', 'timings.jsonl'], cwd=root, text=True)
+        self.assertEqual(summary, (root/'results.txt').read_text())
+
     def test_nimbus_hive_namespaces(self):
         root = ROOT/'evidence/2026-12-22/nimbus-hive/replays'
         verify_evidence(root)

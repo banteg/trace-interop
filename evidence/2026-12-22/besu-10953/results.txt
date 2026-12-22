@@ -1,0 +1,38 @@
+near 68e07b677cad1f9d85c2b1f95baecc99641a7479093eebb7cb0812c0c2b62f38
+Rounds 1 to 12
+main median 1.1797 min 1.1663 max 1.2129
+base median 1.183 min 1.1673 max 2.171
+pr median 1.7891 min 0.7217 max 5.3212
+PR vs main 1.517
+PR vs base 1.512
+Rounds 1 to 6
+main median 1.1915 min 1.173 max 1.2106
+base median 1.189 min 1.1767 max 2.171
+pr median 2.8014 min 0.7217 max 5.3212
+PR vs main 2.351
+PR vs base 2.356
+Rounds 7 to 12
+main median 1.1743 min 1.1663 max 1.2129
+base median 1.1749 min 1.1673 max 1.2053
+pr median 1.2698 min 0.7319 max 2.8671
+PR vs main 1.081
+PR vs base 1.081
+far 473b4fa555df80327ec9cbb53245d2e870c34f1ce2a8d06038a2695f83d5e6a0
+Rounds 1 to 12
+main median 1.121 min 1.1081 max 2.1184
+base median 1.1162 min 1.1109 max 2.1184
+pr median 1.9305 min 0.8985 max 9.9005
+PR vs main 1.722
+PR vs base 1.73
+Rounds 1 to 6
+main median 1.1302 min 1.1111 max 2.1184
+base median 1.1224 min 1.1132 max 2.1184
+pr median 2.683 min 1.0591 max 9.9005
+PR vs main 2.374
+PR vs base 2.391
+Rounds 7 to 12
+main median 1.1145 min 1.1081 max 1.122
+base median 1.1129 min 1.1109 max 1.1347
+pr median 1.4931 min 0.8985 max 4.9518
+PR vs main 1.34
+PR vs base 1.342

@@ -112,7 +112,8 @@
       ],
       "state": "open",
       "draft": false,
-      "merged_at": null
+      "merged_at": null,
+      "note": "The [1,000-block Bonsai benchmark](../evidence/2026-12-22/besu-10953/README.md) compares 3045e762 with main and its merge base on a synthetic Prague chain."
     },
     {
       "url": "https://github.com/besu-eth/besu/pull/11286",

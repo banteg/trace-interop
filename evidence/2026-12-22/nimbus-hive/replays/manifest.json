@@ -1,0 +1,42 @@
+{
+  "adapter": "1669c0606e281167b432d2496c2fa604c30e3265",
+  "hive": "28abc34dfd2a8199560f0faee3a847a411b88ab4",
+  "runs": {
+    "baseline": {
+      "adapter_applied": false,
+      "image": "statusim/nimbus-eth1@sha256:a13c6cf7ba8b9c1c1ec955b1c7734481dbbdcf7f8b59d7183db0b3e22420f983",
+      "image_id": "sha256:65e9d7ebd37222057c17729a1e9e54b1dd7b7c9c3b6a62a0f21c4f7ae42e652b",
+      "result_sha256": "fd69078fc1c1fb14f7f2581422162afe272e6db5c9a1b53c9f697800e1d56744",
+      "version": "Nimbus/v0.4.5-102bfcd8/linux-amd64/Nim-2.4.4"
+    },
+    "latest": {
+      "adapter_applied": true,
+      "image": "statusim/nimbus-eth1@sha256:889ceede759d6d9cd103d3cd77632d9f2c2b09ea687de3bae4736b1b9bb49b27",
+      "image_id": "sha256:33c64ba243350610b5ca424d376a1786a1f2811b66d7e020465a5ad28b2b5c89",
+      "result_sha256": "eaa469992e47cb58055e51b520db0a337be43d57722fecf7b70473c8b35f11cc",
+      "version": "Nimbus/v0.4.5-5d74d210/linux-amd64/Nim-2.4.4"
+    },
+    "patched": {
+      "adapter_applied": true,
+      "image": "statusim/nimbus-eth1@sha256:a13c6cf7ba8b9c1c1ec955b1c7734481dbbdcf7f8b59d7183db0b3e22420f983",
+      "image_id": "sha256:65e9d7ebd37222057c17729a1e9e54b1dd7b7c9c3b6a62a0f21c4f7ae42e652b",
+      "result_sha256": "07e9cad789ab352b8502828149d27e6ddf0025e33ce7b852ac8cdb70f9386ad2",
+      "version": "Nimbus/v0.4.5-102bfcd8/linux-amd64/Nim-2.4.4"
+    },
+    "release": {
+      "adapter_applied": true,
+      "image": "statusim/nimbus-eth1@sha256:e5a7681c76c4c5d41cea911f9405ea63a59cc189a512d3af18c1aa483a526778",
+      "image_id": "sha256:c96152ded5f2faec43495cf30cf776773e34bf78ff382b612ff77bee789ccd18",
+      "result_sha256": "cdd450bf8003b6f4e7c0245f0a42ac40bdcc4e4fbff57e68893796aa3d7ef6f9",
+      "version": "Nimbus/v0.4.5-13599af3/linux-amd64/Nim-2.2.14"
+    },
+    "traceonly": {
+      "adapter_applied": true,
+      "image": "statusim/nimbus-eth1@sha256:a13c6cf7ba8b9c1c1ec955b1c7734481dbbdcf7f8b59d7183db0b3e22420f983",
+      "image_id": "sha256:65e9d7ebd37222057c17729a1e9e54b1dd7b7c9c3b6a62a0f21c4f7ae42e652b",
+      "result_sha256": "a00f11d5cae109cb518712f9b9b17f5c633021a8b1e76409709cf06543e82b4f",
+      "version": "Nimbus/v0.4.5-102bfcd8/linux-amd64/Nim-2.4.4"
+    }
+  },
+  "spec": "fafca6049da399233f45ffbc2aa77358394a28ce"
+}

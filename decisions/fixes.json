@@ -18,7 +18,7 @@
       }
     ]
   },
-  "checked_at": "2026-12-21",
+  "checked_at": "2026-12-22",
   "repositories": {
     "alloy-rs/alloy": "Alloy",
     "alloy-rs/evm": "Alloy EVM",
@@ -4994,6 +4994,16 @@
           "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44": false
         }
       }
+    },
+    {
+      "url": "https://github.com/ethereum/hive/pull/1686",
+      "title": "fix(nimbus-el): enable trace and testing RPCs when available",
+      "client": null,
+      "decisions": [],
+      "state": "open",
+      "draft": false,
+      "merged_at": null,
+      "note": "In a [separate rpc-compat replay](../evidence/2026-12-22/nimbus-hive/README.md), Nimbus 102bfcd8 went from 26 method-not-found errors to 22 of 26 trace fixtures passing. The pinned fixture matrix still uses unmodified Hive."
     }
   ]
 }

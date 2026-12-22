@@ -1,0 +1,247 @@
+{
+  "testing_buildBlockV1/build-block-empty-transactions": {
+    "log": {
+      "begin": 67,
+      "end": 2520
+    },
+    "pass": true
+  },
+  "testing_buildBlockV1/build-block-from-mempool": {
+    "log": {
+      "begin": 2583,
+      "end": 5924
+    },
+    "pass": true
+  },
+  "testing_buildBlockV1/build-block-invalid-transaction": {
+    "log": {
+      "begin": 5994,
+      "end": 7340
+    },
+    "pass": false
+  },
+  "testing_buildBlockV1/build-block-with-transactions": {
+    "log": {
+      "begin": 7408,
+      "end": 10601
+    },
+    "pass": true
+  },
+  "testing_commitBlockV1/commit-block-empty-transactions": {
+    "log": {
+      "begin": 10672,
+      "end": 20415
+    },
+    "pass": false
+  },
+  "testing_commitBlockV1/commit-block-invalid-transaction": {
+    "log": {
+      "begin": 20487,
+      "end": 31148
+    },
+    "pass": false
+  },
+  "testing_commitBlockV1/commit-block-with-extra-data": {
+    "log": {
+      "begin": 31216,
+      "end": 41877
+    },
+    "pass": false
+  },
+  "testing_commitBlockV1/commit-block-with-transactions": {
+    "log": {
+      "begin": 41947,
+      "end": 52647
+    },
+    "pass": false
+  },
+  "testing_commitBlockV1/commit-block-z-from-mempool": {
+    "log": {
+      "begin": 52714,
+      "end": 57567
+    },
+    "pass": false
+  },
+  "trace_block/trace-block-call-tree": {
+    "log": {
+      "begin": 57618,
+      "end": 66721
+    },
+    "pass": false
+  },
+  "trace_block/trace-block-rewards": {
+    "log": {
+      "begin": 66770,
+      "end": 70984
+    },
+    "pass": false
+  },
+  "trace_block/trace-block-unknown": {
+    "log": {
+      "begin": 71033,
+      "end": 71396
+    },
+    "pass": false
+  },
+  "trace_call/trace-call-amsterdam-create-state-gas": {
+    "log": {
+      "begin": 71462,
+      "end": 78909
+    },
+    "pass": false
+  },
+  "trace_call/trace-call-amsterdam-state-gas": {
+    "log": {
+      "begin": 78968,
+      "end": 88297
+    },
+    "pass": false
+  },
+  "trace_call/trace-call-call-tree": {
+    "log": {
+      "begin": 88346,
+      "end": 94311
+    },
+    "pass": false
+  },
+  "trace_call/trace-call-create": {
+    "log": {
+      "begin": 100606,
+      "end": 101762
+    },
+    "pass": false
+  },
+  "trace_call/trace-call-create-vm-trace": {
+    "log": {
+      "begin": 94366,
+      "end": 100560
+    },
+    "pass": false
+  },
+  "trace_call/trace-call-state-diff": {
+    "log": {
+      "begin": 101812,
+      "end": 103709
+    },
+    "pass": false
+  },
+  "trace_callMany/trace-call-many-selfdestruct-storage": {
+    "log": {
+      "begin": 103778,
+      "end": 107997
+    },
+    "pass": false
+  },
+  "trace_callMany/trace-call-many-sequence": {
+    "log": {
+      "begin": 108054,
+      "end": 116008
+    },
+    "pass": false
+  },
+  "trace_filter/trace-filter-block-hash": {
+    "log": {
+      "begin": 116062,
+      "end": 125244
+    },
+    "pass": false
+  },
+  "trace_filter/trace-filter-page": {
+    "log": {
+      "begin": 125292,
+      "end": 127873
+    },
+    "pass": false
+  },
+  "trace_filter/trace-filter-range": {
+    "log": {
+      "begin": 127922,
+      "end": 139459
+    },
+    "pass": false
+  },
+  "trace_filter/trace-filter-to-address": {
+    "log": {
+      "begin": 139513,
+      "end": 142683
+    },
+    "pass": false
+  },
+  "trace_get/trace-get-child": {
+    "log": {
+      "begin": 142726,
+      "end": 143875
+    },
+    "pass": false
+  },
+  "trace_get/trace-get-missing-path": {
+    "log": {
+      "begin": 143925,
+      "end": 144391
+    },
+    "pass": false
+  },
+  "trace_get/trace-get-root": {
+    "log": {
+      "begin": 144433,
+      "end": 145558
+    },
+    "pass": false
+  },
+  "trace_rawTransaction/trace-raw-transfer": {
+    "log": {
+      "begin": 145615,
+      "end": 146965
+    },
+    "pass": false
+  },
+  "trace_replayBlockTransactions/trace-replay-block": {
+    "log": {
+      "begin": 147031,
+      "end": 160052
+    },
+    "pass": false
+  },
+  "trace_replayTransaction/trace-replay-call-tree": {
+    "log": {
+      "begin": 160116,
+      "end": 168217
+    },
+    "pass": false
+  },
+  "trace_replayTransaction/trace-replay-unknown": {
+    "log": {
+      "begin": 168279,
+      "end": 168787
+    },
+    "pass": false
+  },
+  "trace_replayTransaction/trace-replay-vm-trace": {
+    "log": {
+      "begin": 168850,
+      "end": 177611
+    },
+    "pass": false
+  },
+  "trace_transaction/trace-transaction-call-tree": {
+    "log": {
+      "begin": 177674,
+      "end": 185412
+    },
+    "pass": false
+  },
+  "trace_transaction/trace-transaction-revert": {
+    "log": {
+      "begin": 185472,
+      "end": 186856
+    },
+    "pass": false
+  },
+  "trace_transaction/trace-transaction-unknown": {
+    "log": {
+      "begin": 186917,
+      "end": 187397
+    },
+    "pass": false
+  }
+}

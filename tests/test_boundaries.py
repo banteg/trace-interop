@@ -2,6 +2,7 @@
 from copy import deepcopy
 from collections import defaultdict
 from functools import lru_cache
+import json
 import re
 import unittest
 
@@ -48,6 +49,39 @@ def failed(case, obs, peers, topics=None):
 
 
 class BoundaryTests(unittest.TestCase):
+    def test_nimbus_hive_namespaces(self):
+        root = ROOT/'evidence/2026-12-22/nimbus-hive/replays'
+        verify_evidence(root)
+        manifest = read(root/'manifest.json')
+        runs = manifest['runs']
+        self.assertEqual(runs['baseline']['image_id'], runs['patched']['image_id'])
+        self.assertEqual(runs['patched']['image_id'], runs['traceonly']['image_id'])
+        spec = read(ROOT/'evidence/2026-12-20/fixtures/summary.json')
+        self.assertEqual(manifest['spec'], spec['spec']['commit'])
+        mismatches = {
+            'trace_call/trace-call-amsterdam-create-state-gas',
+            'trace_call/trace-call-amsterdam-state-gas',
+            'trace_call/trace-call-create-vm-trace',
+            'trace_rawTransaction/trace-raw-transfer',
+        }
+        for name in ('baseline', 'patched', 'traceonly', 'latest', 'release'):
+            with self.subTest(run=name):
+                self.assertEqual(runs[name]['adapter_applied'], name != 'baseline')
+                cases = read(root/f'{name}.json')
+                log = log_bytes(root/f'{name}.log')
+                trace = {k for k in cases if k.startswith('trace_')}
+                self.assertEqual(trace, set(spec['fixtures']))
+                unavailable = name in ('baseline', 'release')
+                self.assertEqual({k for k in trace if not cases[k]['pass']}, trace if unavailable else mismatches)
+                for case in trace:
+                    span = cases[case]['log']
+                    lines = log[span['begin']:span['end']].splitlines()
+                    reply, = [json.loads(line[2:]) for line in lines if line.startswith(b'<<')]
+                    self.assertEqual(reply.get('error', {}).get('code') == -32601, unavailable)
+                testing = [v['pass'] for k, v in cases.items() if k.startswith('testing_')]
+                self.assertEqual(len(testing), 0 if name == 'traceonly' else 9)
+                self.assertEqual(sum(testing), 0 if name in ('baseline', 'traceonly') else 3)
+
     def test_nimbus_truncated_push_words(self):
         root = ROOT/'evidence/2026-12-21'
         client = 'nimbus-el_development'

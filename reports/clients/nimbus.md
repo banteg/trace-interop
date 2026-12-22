@@ -1,6 +1,6 @@
 # Nimbus: changes to review
 
-The December 10 build lost one trace_filter reply and failed to restore the head in both reorg scenarios. A separate December 14 development build returned -32602 for a negative count and restored both heads. Receipts by transaction hash still missed a restored transaction or pointed to the displaced branch. A December 21 build fixes the stack values for truncated PUSH instructions.
+The December 10 build lost one trace_filter reply and failed to restore the head in both reorg scenarios. A December 14 build returned -32602 for a negative count and restored both heads, but receipt lookups by hash still disagreed. A December 21 build fixes truncated PUSH values. Two later development images passed 22 of 26 trace fixtures with the proposed Hive adapter.
 
 [All clients](../README.md) · [Client fixes](../../docs/client-fixes.md) · [Source guide](../sources.md)
 

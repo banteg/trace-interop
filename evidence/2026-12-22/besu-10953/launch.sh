@@ -3,9 +3,9 @@
 set -euo pipefail
 case "${1:-}" in
   main) id=1 ;;
-  base) id=2 ;;
+  base|rolling) id=2 ;;
   pr)   id=3 ;;
-  *) echo "usage: bash launch.sh main|base|pr /path/to/besu-checkout" >&2; exit 2 ;;
+  *) echo "usage: bash launch.sh main|base|rolling|pr /path/to/besu-checkout" >&2; exit 2 ;;
 esac
 bin="${2:?provide a built Besu checkout}/build/install/besu/bin/besu"
 export BESU_OPTS="-Xms2g -Xmx8g -XX:ActiveProcessorCount=6"

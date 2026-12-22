@@ -1,0 +1,345 @@
+diff --git a/ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/methods/RollingTraceStep.java b/ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/methods/RollingTraceStep.java
+new file mode 100644
+index 0000000000..b83838c99c
+--- /dev/null
++++ b/ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/methods/RollingTraceStep.java
+@@ -0,0 +1,146 @@
++/*
++ * Copyright contributors to Hyperledger Besu.
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with
++ * the License. You may obtain a copy of the License at
++ *
++ * http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on
++ * an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the
++ * specific language governing permissions and limitations under the License.
++ *
++ * SPDX-License-Identifier: Apache-2.0
++ */
++package org.hyperledger.besu.ethereum.api.jsonrpc.internal.methods;
++
++import static org.hyperledger.besu.ethereum.mainnet.feemarket.ExcessBlobGasCalculator.calculateExcessBlobGasForParent;
++
++import org.hyperledger.besu.datatypes.BlobGas;
++import org.hyperledger.besu.datatypes.Wei;
++import org.hyperledger.besu.ethereum.api.jsonrpc.internal.processor.Tracer;
++import org.hyperledger.besu.ethereum.api.jsonrpc.internal.processor.TransactionTrace;
++import org.hyperledger.besu.ethereum.api.query.BlockchainQueries;
++import org.hyperledger.besu.ethereum.core.Block;
++import org.hyperledger.besu.ethereum.core.TransactionReceipt;
++import org.hyperledger.besu.ethereum.mainnet.BlockGasAccountingStrategy;
++import org.hyperledger.besu.ethereum.mainnet.TransactionValidationParams;
++import org.hyperledger.besu.ethereum.mainnet.requests.RequestProcessingContext;
++import org.hyperledger.besu.ethereum.mainnet.systemcall.BlockProcessingContext;
++import org.hyperledger.besu.ethereum.vm.DebugOperationTracer;
++import org.hyperledger.besu.plugin.services.worldstate.MutableWorldState;
++
++import java.util.ArrayList;
++import java.util.List;
++import java.util.Optional;
++import java.util.function.Function;
++
++/** The ordered execution stage owns the range's disposable state. No block is persisted. */
++final class RollingTraceStep implements Function<TransactionTrace, TransactionTrace> {
++  private final BlockchainQueries queries;
++  private final MutableWorldState state;
++  private final DebugOperationTracer tracer;
++  private final Block last;
++  private final List<TransactionReceipt> receipts = new ArrayList<>();
++  private BlockProcessingContext context;
++  private long gasUsed;
++  private Wei blobPrice;
++
++  RollingTraceStep(
++      final BlockchainQueries queries,
++      final MutableWorldState state,
++      final DebugOperationTracer tracer,
++      final Block last) {
++    this.queries = queries;
++    this.state = state;
++    this.tracer = tracer;
++    this.last = last;
++  }
++
++  @Override
++  public TransactionTrace apply(final TransactionTrace item) {
++    final Block block = item.getBlock().orElseThrow();
++    final var header = block.getHeader();
++    if (context == null) {
++      context = Tracer.processPreExecution(queries, header, state);
++    }
++    // TraceFilterSource emits a reward marker after every block, even an empty one.
++    if (item.getTransaction() == null) {
++      if (!block.equals(last)) {
++        finishBlock(block);
++      }
++      context = null;
++      blobPrice = null;
++      gasUsed = 0;
++      receipts.clear();
++      return item;
++    }
++    final var spec = context.getProtocolSpec();
++    if (blobPrice == null) {
++      blobPrice =
++          spec.getFeeMarket()
++              .blobGasPricePerGas(
++                  queries
++                      .getBlockchain()
++                      .getBlockHeader(header.getParentHash())
++                      .map(parent -> calculateExcessBlobGasForParent(spec, parent))
++                      .orElse(BlobGas.ZERO));
++    }
++    final var tx = item.getTransaction();
++    final var blockUpdater = state.updater();
++    final var updater = blockUpdater.updater();
++    final var result =
++        spec.getTransactionProcessor()
++            .processTransaction(
++                updater,
++                header,
++                tx,
++                spec.getMiningBeneficiaryCalculator().calculateBeneficiary(header),
++                tracer,
++                context.getBlockHashLookup(),
++                TransactionValidationParams.blockReplay(),
++                blobPrice,
++                Optional.empty());
++    final var frames = tracer.copyTraceFrames();
++    tracer.reset();
++    if (result.isInvalid()) {
++      throw new IllegalStateException("Invalid transaction in range replay: " + tx.getHash());
++    }
++    updater.commit();
++    blockUpdater.commit();
++    blockUpdater.markTransactionBoundary();
++    if (!block.equals(last) && spec.getRequestProcessorCoordinator().isPresent()) {
++      gasUsed += BlockGasAccountingStrategy.calculateReceiptGas(tx, result);
++      receipts.add(
++          spec.getTransactionReceiptFactory().create(tx.getType(), result, state, gasUsed));
++    }
++    return new TransactionTrace(tx, result, frames, item.getBlock(), item.getTransactionIndex());
++  }
++
++  private void finishBlock(final Block block) {
++    final var spec = context.getProtocolSpec();
++    final var header = block.getHeader();
++    final var body = block.getBody();
++    spec.getWithdrawalsProcessor()
++        .ifPresent(
++            processor ->
++                body.getWithdrawals()
++                    .ifPresent(
++                        withdrawals ->
++                            processor.processWithdrawals(
++                                withdrawals, state.updater(), Optional.empty(), Optional.empty())));
++    spec.getRequestProcessorCoordinator()
++        .ifPresent(
++            processor ->
++                processor.process(
++                    new RequestProcessingContext(context, receipts), Optional.empty()));
++    if (!spec.getBlockRewardProcessor()
++        .rewardBeneficiaries(
++            state,
++            header,
++            body.getOmmers(),
++            spec.getMiningBeneficiaryCalculator().calculateBeneficiary(header))) {
++      throw new IllegalStateException("Invalid rewards in range replay");
++    }
++  }
++}
+diff --git a/ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/methods/TraceFilter.java b/ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/methods/TraceFilter.java
+index 06db61f077..914a564489 100644
+--- a/ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/methods/TraceFilter.java
++++ b/ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/methods/TraceFilter.java
+@@ -24,7 +24,6 @@ import org.hyperledger.besu.ethereum.api.jsonrpc.internal.exception.InvalidJsonR
+ import org.hyperledger.besu.ethereum.api.jsonrpc.internal.parameters.BlockParameter;
+ import org.hyperledger.besu.ethereum.api.jsonrpc.internal.parameters.FilterParameter;
+ import org.hyperledger.besu.ethereum.api.jsonrpc.internal.parameters.JsonRpcParameter.JsonRpcParameterException;
+-import org.hyperledger.besu.ethereum.api.jsonrpc.internal.processor.Tracer;
+ import org.hyperledger.besu.ethereum.api.jsonrpc.internal.processor.TransactionTrace;
+ import org.hyperledger.besu.ethereum.api.jsonrpc.internal.response.JsonRpcErrorResponse;
+ import org.hyperledger.besu.ethereum.api.jsonrpc.internal.response.JsonRpcResponse;
+@@ -40,9 +39,7 @@ import org.hyperledger.besu.ethereum.core.BlockBody;
+ import org.hyperledger.besu.ethereum.core.BlockHeader;
+ import org.hyperledger.besu.ethereum.core.Transaction;
+ import org.hyperledger.besu.ethereum.eth.manager.EthScheduler;
+-import org.hyperledger.besu.ethereum.mainnet.MainnetTransactionProcessor;
+ import org.hyperledger.besu.ethereum.mainnet.ProtocolSchedule;
+-import org.hyperledger.besu.ethereum.mainnet.ProtocolSpec;
+ import org.hyperledger.besu.ethereum.vm.DebugOperationTracer;
+ import org.hyperledger.besu.evm.tracing.OpCodeTracerConfigBuilder;
+ import org.hyperledger.besu.evm.tracing.OpCodeTracerConfigBuilder.OpCodeTracerConfig;
+@@ -174,7 +171,7 @@ public class TraceFilter extends TraceBlock {
+       // Nothing to trace for the genesis block, as for a numeric range
+       return new JsonRpcSuccessResponse(requestId, resultArrayNode.getArrayNode());
+     }
+-    return traceBlockWithPipeline(filterParameter, block, resultArrayNode)
++    return traceBlocksWithPipeline(filterParameter, List.of(block), resultArrayNode)
+         ? new JsonRpcSuccessResponse(requestId, resultArrayNode.getArrayNode())
+         : new JsonRpcErrorResponse(requestId, RpcErrorType.WORLD_STATE_UNAVAILABLE);
+   }
+@@ -198,35 +195,30 @@ public class TraceFilter extends TraceBlock {
+           requestContext.getRequest().getId(), resultArrayNode.getArrayNode());
+     }
+     final List<Block> blockList = getBlockList(currentBlockNumber, toBlock, block);
+-    for (final Block blockToTrace : blockList) {
+-      if (resultArrayNode.isFull()) {
+-        break;
+-      }
+-      if (!traceBlockWithPipeline(filterParameter, blockToTrace, resultArrayNode)) {
++    for (int i = 1; i < blockList.size(); i++) {
++      if (!blockList.get(i).getHeader().getParentHash().equals(blockList.get(i - 1).getHash())) {
+         return new JsonRpcErrorResponse(
+             requestContext.getRequest().getId(), RpcErrorType.WORLD_STATE_UNAVAILABLE);
+       }
+     }
+-
+-    return new JsonRpcSuccessResponse(
+-        requestContext.getRequest().getId(), resultArrayNode.getArrayNode());
++    return traceBlocksWithPipeline(filterParameter, blockList, resultArrayNode)
++        ? new JsonRpcSuccessResponse(
++            requestContext.getRequest().getId(), resultArrayNode.getArrayNode())
++        : new JsonRpcErrorResponse(
++            requestContext.getRequest().getId(), RpcErrorType.WORLD_STATE_UNAVAILABLE);
+   }
+
+-  private boolean traceBlockWithPipeline(
++  private boolean traceBlocksWithPipeline(
+       final FilterParameter filterParameter,
+-      final Block block,
++      final List<Block> blocks,
+       final ArrayNodeWrapper resultArrayNode) {
+-    final BlockHeader header = block.getHeader();
+-    return Tracer.processTracing(
+-            getBlockchainQueries(),
+-            Optional.of(header),
+-            traceableState -> {
++    final BlockchainQueries queries = getBlockchainQueries();
++    return queries
++        .getAndMapWorldState(
++            blocks.getFirst().getHeader().getParentHash(),
++            state -> {
+               final TraceFilterSource traceFilterSource =
+-                  new TraceFilterSource(List.of(block), resultArrayNode);
+-              final ProtocolSpec protocolSpec = protocolSchedule.getByBlockHeader(header);
+-              final MainnetTransactionProcessor transactionProcessor =
+-                  protocolSpec.getTransactionProcessor();
+-              final ChainUpdater chainUpdater = new ChainUpdater(traceableState);
++                  new TraceFilterSource(blocks, resultArrayNode);
+               final DebugOperationTracer debugOperationTracer =
+                   new DebugOperationTracer(
+                       OpCodeTracerConfigBuilder.createFrom(OpCodeTracerConfig.DEFAULT)
+@@ -235,19 +227,13 @@ public class TraceFilter extends TraceBlock {
+                           .traceStack(true)
+                           .build(),
+                       false);
+-              final ExecuteTransactionStep executeTransactionStep =
+-                  new ExecuteTransactionStep(
+-                      chainUpdater,
+-                      transactionProcessor,
+-                      getBlockchainQueries().getBlockchain(),
+-                      debugOperationTracer,
+-                      protocolSpec,
+-                      block);
++              final RollingTraceStep executeTransactionStep =
++                  new RollingTraceStep(queries, state, debugOperationTracer, blocks.getLast());
+
+               final Function<TransactionTrace, CompletableFuture<Stream<FlatTrace>>>
+                   traceFlatTransactionStep =
+                       new TraceFlatTransactionStep(
+-                          protocolSchedule, block, Optional.of(filterParameter));
++                          protocolSchedule, null, Optional.of(filterParameter));
+
+               final BuildArrayNodeCompleterStep buildArrayNodeStep =
+                   new BuildArrayNodeCompleterStep(resultArrayNode);
+diff --git a/ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/processor/Tracer.java b/ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/processor/Tracer.java
+index 677bbf4e1e..4da662236f 100644
+--- a/ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/processor/Tracer.java
++++ b/ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/processor/Tracer.java
+@@ -57,7 +57,7 @@ public class Tracer {
+                 }));
+   }
+
+-  private static void processPreExecution(
++  public static BlockProcessingContext processPreExecution(
+       final BlockchainQueries blockchainQueries,
+       final BlockHeader blockHeader,
+       final MutableWorldState mutableWorldState) {
+@@ -75,6 +75,7 @@ public class Tracer {
+             OperationTracer.NO_TRACING,
+             Optional.empty());
+     protocolSpec.getPreExecutionProcessor().process(blockProcessingContext, Optional.empty());
++    return blockProcessingContext;
+   }
+
+   /**
+diff --git a/ethereum/api/src/test/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/methods/TraceFilterTest.java b/ethereum/api/src/test/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/methods/TraceFilterTest.java
+index cf38bdec36..af16ed6683 100644
+--- a/ethereum/api/src/test/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/methods/TraceFilterTest.java
++++ b/ethereum/api/src/test/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/methods/TraceFilterTest.java
+@@ -111,7 +111,6 @@ public class TraceFilterTest {
+     final BlockHashLookup firstBlockHashLookup = mock(BlockHashLookup.class);
+     final BlockHashLookup secondBlockHashLookup = mock(BlockHashLookup.class);
+     final MutableWorldState firstWorldState = mock(MutableWorldState.class);
+-    final MutableWorldState secondWorldState = mock(MutableWorldState.class);
+
+     when(blockchainQueries.headBlockNumber()).thenReturn(2L);
+     when(blockchainQueries.getBlockchain()).thenReturn(blockchain);
+@@ -133,10 +132,7 @@ public class TraceFilterTest {
+     doAnswer(
+             invocation -> {
+               final Function<MutableWorldState, ?> mapper = invocation.getArgument(1);
+-              return mapper.apply(
+-                  invocation.getArgument(0).equals(firstBlock.getHeader().getParentHash())
+-                      ? firstWorldState
+-                      : secondWorldState);
++              return mapper.apply(firstWorldState);
+             })
+         .when(blockchainQueries)
+         .getAndMapWorldState(any(), any());
+@@ -168,10 +164,10 @@ public class TraceFilterTest {
+           secondBlock,
+           secondProtocolSpec,
+           secondBlockHashLookup,
+-          secondWorldState);
++          firstWorldState);
+       verify(blockchainQueries)
+           .getAndMapWorldState(eq(firstBlock.getHeader().getParentHash()), any());
+-      verify(blockchainQueries)
++      verify(blockchainQueries, never())
+           .getAndMapWorldState(eq(secondBlock.getHeader().getParentHash()), any());
+     } finally {
+       ethScheduler.stop();
+@@ -374,10 +370,12 @@ public class TraceFilterTest {
+
+   @ParameterizedTest
+   @ValueSource(ints = {0, 1})
+-  public void shouldRejectPartialRangeWhenLaterParentStateIsUnavailable(final int after)
++  public void shouldReplayCompleteRangeFromFirstParent(final int after)
+       throws InterruptedException {
+-    assertError(traceRangeWithMissingSecondState(after, 2), RpcErrorType.WORLD_STATE_UNAVAILABLE);
+-    verify(blockchainQueries).getAndMapWorldState(eq(BLOCK_HEADER.getHash()), any());
++    final var response = traceRangeWithMissingSecondState(after, 2);
++    assertThat(response).isInstanceOf(JsonRpcSuccessResponse.class);
++    assertThat((ArrayNode) ((JsonRpcSuccessResponse) response).getResult()).hasSize(2 - after);
++    verify(blockchainQueries, never()).getAndMapWorldState(eq(BLOCK_HEADER.getHash()), any());
+   }
+
+   @Test
+@@ -409,6 +407,13 @@ public class TraceFilterTest {
+     when(blockchain.getBlockByNumber(secondBlock.getHeader().getNumber()))
+         .thenReturn(Optional.of(secondBlock));
+     setupProtocolSpec(blockchain, firstBlock, protocolSpec, preExecutionProcessor, blockHashLookup);
++    final var secondPreExecution = mock(PreExecutionProcessor.class);
++    setupProtocolSpec(
++        blockchain,
++        secondBlock,
++        mock(ProtocolSpec.class),
++        secondPreExecution,
++        mock(BlockHashLookup.class));
+     doAnswer(
+             invocation -> {
+               final Function<MutableWorldState, ?> mapper = invocation.getArgument(1);

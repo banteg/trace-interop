@@ -58,6 +58,19 @@ class BoundaryTests(unittest.TestCase):
             [sys.executable, 'analyze.py', 'timings.jsonl'], cwd=root, text=True)
         self.assertEqual(summary, (root/'results.txt').read_text())
 
+    def test_besu_rolling_replay(self):
+        root = ROOT/'evidence/2026-12-22/besu-10953/rolling'
+        subprocess.run([sys.executable, 'check.py'], cwd=root, check=True, capture_output=True)
+        summary = subprocess.check_output(
+            [sys.executable, 'analyze.py', 'timings.jsonl'], cwd=root, text=True)
+        self.assertEqual(summary, (root/'results.txt').read_text())
+        original = {r['window']: r['full_sha256'] for line in
+                    (root.parent/'timings.jsonl').read_text().splitlines()
+                    if 'window' in (r := json.loads(line))}
+        for line in (root/'timings.jsonl').read_text().splitlines()[1:]:
+            row = json.loads(line)
+            self.assertEqual(row['full_sha256'], original[row['window']])
+
     def test_nimbus_hive_namespaces(self):
         root = ROOT/'evidence/2026-12-22/nimbus-hive/replays'
         verify_evidence(root)

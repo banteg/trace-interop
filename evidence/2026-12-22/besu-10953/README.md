@@ -1,5 +1,8 @@
 # Besu #10953 · 1,000-block `trace_filter` on Bonsai
 
+The [follow-up experiment](rolling/README.md) compares the same PR and main with a
+[rolling-state patch](rolling/rolling.patch) using fresh databases and the same two ranges.
+
 On 22 December 2026 we tested the [range replay change](https://github.com/besu-eth/besu/pull/10953#issuecomment-6763134386)
 on a 4,096-block synthetic Prague chain. All three builds returned the same traces for each range.
 The PR took longer at the median and its timings varied more between requests.

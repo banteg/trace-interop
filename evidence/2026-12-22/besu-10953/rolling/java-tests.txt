@@ -1,0 +1,13 @@
+org.hyperledger.besu.ethereum.api.jsonrpc.bonsai.DebugGethTraceJsonRpcHttpBySpecTest 377 0 0 0
+org.hyperledger.besu.ethereum.api.jsonrpc.bonsai.DebugTraceJsonRpcHttpBySpecTest 20 0 0 0
+org.hyperledger.besu.ethereum.api.jsonrpc.bonsai.TraceJsonRpcHttpBySpecTest 856 0 0 0
+org.hyperledger.besu.ethereum.api.jsonrpc.forest.DebugTraceJsonRpcHttpBySpecTest 20 0 0 0
+org.hyperledger.besu.ethereum.api.jsonrpc.forest.TraceJsonRpcHttpBySpecTest 1 1 0 0
+org.hyperledger.besu.ethereum.api.jsonrpc.internal.methods.TraceFilterTest 19 0 0 0
+org.hyperledger.besu.ethereum.api.jsonrpc.internal.processor.TracerTest 1 0 0 0
+org.hyperledger.besu.ethereum.api.jsonrpc.internal.processor.TransactionTracerTest 8 0 0 0
+org.hyperledger.besu.ethereum.api.jsonrpc.internal.results.FourByteTracerTest 4 0 0 0
+CallTracer 13 0 0 0
+FlatCallTracer 3 0 0 0
+org.hyperledger.besu.ethereum.api.jsonrpc.internal.results.prestate.PrestateTracerTest 13 0 0 0
+total, skipped, failed, errors 1335 1 0 0

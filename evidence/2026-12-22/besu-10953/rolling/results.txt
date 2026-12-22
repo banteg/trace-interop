@@ -1,0 +1,33 @@
+{'main': 'besu/v26.12-develop-46a1f59/linux-x86_64/openjdk-java-25', 'rolling': 'besu/v26.12-develop-3045e76/linux-x86_64/openjdk-java-25', 'pr': 'besu/v26.12-develop-3045e76/linux-x86_64/openjdk-java-25'}
+near 68e07b677cad1f9d85c2b1f95baecc99641a7479093eebb7cb0812c0c2b62f38
+1-12 main: 1.1584 (1.1481 - 2.1533)
+1-12 pr: 0.8805 (0.7720 - 7.8994)
+1-12 rolling: 1.1223 (1.1086 - 2.1117)
+rolling vs main -3.12%
+rolling vs pr +27.45%
+1-6 main: 1.1782 (1.1582 - 2.1533)
+1-6 pr: 1.8663 (0.8472 - 7.8994)
+1-6 rolling: 1.1315 (1.1146 - 2.1117)
+rolling vs main -3.97%
+rolling vs pr -39.38%
+7-12 main: 1.1525 (1.1481 - 1.1781)
+7-12 pr: 0.8023 (0.7720 - 0.9139)
+7-12 rolling: 1.1156 (1.1086 - 1.1619)
+rolling vs main -3.20%
+rolling vs pr +39.05%
+far 473b4fa555df80327ec9cbb53245d2e870c34f1ce2a8d06038a2695f83d5e6a0
+1-12 main: 1.1160 (0.1750 - 2.1102)
+1-12 pr: 1.9711 (0.9326 - 27.4690)
+1-12 rolling: 1.1301 (1.1120 - 1.1687)
+rolling vs main +1.26%
+rolling vs pr -42.67%
+1-6 main: 1.1370 (0.1750 - 2.1102)
+1-6 pr: 5.2957 (0.9607 - 27.4690)
+1-6 rolling: 1.1314 (1.1175 - 1.1687)
+rolling vs main -0.49%
+rolling vs pr -78.64%
+7-12 main: 1.1098 (1.1049 - 1.1210)
+7-12 pr: 1.4714 (0.9326 - 1.9878)
+7-12 rolling: 1.1170 (1.1120 - 1.1451)
+rolling vs main +0.65%
+rolling vs pr -24.09%

@@ -1,7 +1,7 @@
+import argparse
 import hashlib
 import http.client
 import json
-import sys
 import time
 from pathlib import Path
 
@@ -81,9 +81,16 @@ def measure(build, start, n):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("last", type=int)
+    parser.add_argument("first", type=int, nargs="?", default=0)
+    parser.add_argument("--rolling", action="store_true", help="use rolling instead of base on port 18902")
+    args = parser.parse_args()
+    if args.rolling:
+        ports = {"main": 18901, "rolling": 18902, "pr": 18903}
     versions = {b: check(b) for b in ports}
     print(json.dumps(versions), flush=True)
-    for i in range(int(sys.argv[2]) if len(sys.argv) > 2 else 0, int(sys.argv[1]) + 1):
+    for i in range(args.first, args.last + 1):
         order = list(ports)
         for b in order[i % 3 :] + order[: i % 3]:
             for w in ["near", "far"] if i % 2 == 0 else ["far", "near"]:

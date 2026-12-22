@@ -1,0 +1,181 @@
+{
+  "H27": {
+    "cases": [
+      "forks/filter-across-36",
+      "forks/filter-across-56",
+      "forks/filter-across-60",
+      "transition/block-2",
+      "transition/block-3",
+      "transition/filter-credit"
+    ],
+    "results": {
+      "a/filter-two-blocks": {
+        "matches": 1
+      },
+      "forks/block-35": {
+        "control": 1
+      },
+      "forks/block-36": {
+        "control": 1
+      },
+      "forks/filter-35": {
+        "matches": 1
+      },
+      "forks/filter-36": {
+        "matches": 1
+      },
+      "forks/filter-47": {
+        "matches": 1
+      },
+      "forks/filter-48": {
+        "matches": 1
+      },
+      "forks/filter-51": {
+        "matches": 1
+      },
+      "forks/filter-52": {
+        "matches": 1
+      },
+      "forks/filter-55": {
+        "matches": 1
+      },
+      "forks/filter-56": {
+        "matches": 1
+      },
+      "forks/filter-59": {
+        "matches": 1
+      },
+      "forks/filter-60": {
+        "matches": 1
+      },
+      "forks/filter-across-36": {
+        "matches": 1
+      },
+      "forks/filter-across-48": {
+        "matches": 1
+      },
+      "forks/filter-across-52": {
+        "matches": 1
+      },
+      "forks/filter-across-56": {
+        "matches": 1
+      },
+      "forks/filter-across-60": {
+        "matches": 1
+      },
+      "reorg-safe/after/filter-tail": {
+        "matches": 1
+      },
+      "reorg-safe/before/filter-tail": {
+        "matches": 1
+      },
+      "reorg-safe/restored/filter-tail": {
+        "matches": 1
+      },
+      "transition/block-2": {
+        "matches": 1
+      },
+      "transition/block-3": {
+        "matches": 1
+      },
+      "transition/filter-credit": {
+        "matches": 1
+      }
+    }
+  },
+  "H28": {
+    "cases": [
+      "fork-followup/beacon-call-55",
+      "fork-followup/beacon-call-56",
+      "probes-forks/beacon-trace-55",
+      "probes-forks/beacon-many-55",
+      "probes-forks/beacon-trace-56",
+      "probes-forks/beacon-many-56",
+      "mined-probes/replay-beacon-root-read",
+      "mined-probes/transaction-beacon-root-read",
+      "mined-probes/replay-history-read",
+      "mined-probes/transaction-history-read",
+      "mined-probes/replay-block-2",
+      "mined-probes/block-2",
+      "probes-forks/_control/beacon-timestamp-55",
+      "probes-forks/_control/beacon-root-55"
+    ],
+    "results": {
+      "fork-followup/beacon-call-55": {
+        "matches": 1
+      },
+      "fork-followup/beacon-call-56": {
+        "matches": 1
+      },
+      "fork-followup/system-beacon-55-560": {
+        "control": 1,
+        "matches": 1
+      },
+      "fork-followup/system-beacon-55-8751": {
+        "control": 1,
+        "matches": 1
+      },
+      "fork-followup/system-beacon-56-560": {
+        "control": 1,
+        "matches": 1
+      },
+      "fork-followup/system-beacon-56-8751": {
+        "matches": 1
+      },
+      "forks/system-beacon-55-560": {
+        "matches": 1
+      },
+      "forks/system-beacon-55-8751": {
+        "matches": 1
+      },
+      "forks/system-beacon-56-560": {
+        "matches": 1
+      },
+      "forks/system-beacon-56-8751": {
+        "matches": 1
+      },
+      "forks/system-beacon-57-560": {
+        "matches": 1
+      },
+      "forks/system-beacon-57-8751": {
+        "matches": 1
+      },
+      "mined-probes/block-2": {
+        "matches": 6
+      },
+      "mined-probes/replay-beacon-root-read": {
+        "matches": 8
+      },
+      "mined-probes/replay-block-2": {
+        "matches": 14
+      },
+      "mined-probes/replay-history-read": {
+        "matches": 8
+      },
+      "mined-probes/transaction-beacon-root-read": {
+        "matches": 3
+      },
+      "mined-probes/transaction-history-read": {
+        "matches": 3
+      },
+      "probes-forks/_control/beacon-root-55": {
+        "matches": 1
+      },
+      "probes-forks/_control/beacon-timestamp-55": {
+        "matches": 1
+      },
+      "probes-forks/beacon-many-55": {
+        "matches": 2
+      },
+      "probes-forks/beacon-many-56": {
+        "matches": 2
+      },
+      "probes-forks/beacon-trace-55": {
+        "matches": 1
+      },
+      "probes-forks/beacon-trace-56": {
+        "matches": 1
+      }
+    }
+  }
+}

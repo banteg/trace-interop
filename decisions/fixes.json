@@ -113,7 +113,7 @@
       "state": "open",
       "draft": false,
       "merged_at": null,
-      "note": "The [1,000-block Bonsai benchmark](../evidence/2026-12-22/besu-10953/README.md) compares 3045e762 with main and its merge base on a synthetic Prague chain."
+      "note": "The [1,000-block Bonsai benchmark](../evidence/2026-12-22/besu-10953/README.md) compares 3045e762 with main and its merge base. A [rolling-state patch and follow-up benchmark](../evidence/2026-12-22/besu-10953/rolling/README.md) cover the same ranges and all H27 and H28 cases."
     },
     {
       "url": "https://github.com/besu-eth/besu/pull/11286",

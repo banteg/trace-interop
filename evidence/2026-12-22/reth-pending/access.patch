@@ -1,0 +1,50 @@
+--- a/fixtures/corpora/pending-state.json
++++ b/fixtures/corpora/pending-state.json
+@@ -178,4 +178,38 @@
+             ]
+           ],
++          "pending"
++        ]
++      }
++    },
++    {
++      "name": "simulate/access-latest",
++      "request": {
++        "id": 1,
++        "jsonrpc": "2.0",
++        "method": "eth_createAccessList",
++        "params": [
++          {
++            "data": "0x43603114730000000000000000000000000000000000000931316001141660265760006000fd5b73abababababababababababababababababababab315000",
++            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
++            "gas": "0x927c0",
++            "gasPrice": "0x77359400"
++          },
++          "latest"
++        ]
++      }
++    },
++    {
++      "name": "simulate/access-pending",
++      "request": {
++        "id": 1,
++        "jsonrpc": "2.0",
++        "method": "eth_createAccessList",
++        "params": [
++          {
++            "data": "0x43603114730000000000000000000000000000000000000931316001141660265760006000fd5b73abababababababababababababababababababab315000",
++            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
++            "gas": "0x927c0",
++            "gasPrice": "0x77359400"
++          },
+           "pending"
+         ]
+--- a/fixtures/checksums.json
++++ b/fixtures/checksums.json
+@@ -92,5 +92,5 @@
+   "corpora/initial.json": "7ec4d206bf39f410368743759a97d468ffee8c98c691a79f638eb3853ac58465",
+   "corpora/mined-probes.json": "0f2664db21aaac9b343d57437f4acef7d2505ee8924a1bb1326eef9fd33fecbb",
+-  "corpora/pending-state.json": "188a1f87133a4e602707a172b8c057bde4c6df62fb75c689ee590d440c82c18d",
++  "corpora/pending-state.json": "f52c462fb80c180bbb605a4971ff29ffa39d5c24aa07f22c79bce1148b2d6f79",
+   "corpora/pending.json": "2419c0eef4fddd1a0ee81c1a2b87f9eac18ab39d6f6f4e325b038341606473cf",
+   "corpora/precompile-values.json": "b0145180908faf82d8e107c8e11de3224c8ea078c909742d6a9a4b33b850b558",

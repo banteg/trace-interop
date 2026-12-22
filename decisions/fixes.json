@@ -2700,7 +2700,7 @@
       "state": "open",
       "draft": false,
       "merged_at": null,
-      "note": "Pairs the pending header with its post-state. The pinned builds see the next block but return the old zero balance for its one-wei recipient. On the [updated PR build](../evidence/2026-12-17/README.md), both trace methods and eth_call return block 49 and a balance of 1 wei.",
+      "note": "Pairs the pending header with its post-state. The pinned builds see the next block but return the old zero balance for its one-wei recipient. On [824543a8](../evidence/2026-12-22/reth-pending/README.md), trace_call, trace_callMany and eth_call return block 49 and a balance of 1 wei. A separate eth_createAccessList probe observes the same pending state.",
       "partial": [
         "H32"
       ],

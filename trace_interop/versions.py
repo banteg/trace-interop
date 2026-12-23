@@ -7,6 +7,8 @@ import re
 import urllib.request
 
 CLIENTS = {
+    # Geth master is built from source below. Releases ship in the official client-go image.
+    'go-ethereum': dict(repository='ethereum/go-ethereum', release_image='ethereum/client-go', prefix='v'),
     'reth': dict(repository='paradigmxyz/reth', release_image='ghcr.io/paradigmxyz/reth',
                  development='ghcr.io/paradigmxyz/reth:nightly', prefix='v'),
     'erigon': dict(repository='erigontech/erigon', release_image='erigontech/erigon',
@@ -22,7 +24,7 @@ CLIENTS = {
     'nimbus-el': dict(repository='status-im/nimbus-eth1', development='statusim/nimbus-eth1:master'),
 }
 NAMES = [f'{client}_{channel}' for client, config in CLIENTS.items() for channel in ['release','development']
-         if channel == 'development' or 'release_image' in config]
+         if ('release_image' if channel == 'release' else channel) in config]
 
 
 def github_json(path):
@@ -84,7 +86,7 @@ GETH = dict(repository='https://github.com/ethereum/go-ethereum', ref='refs/head
 
 
 def resolve_geth(output):
-    """Build the head of upstream Geth, which has no release with the namespace yet, in a harness-owned isolated cache."""
+    """Build upstream Geth master independently of the stable image."""
     from .cli import ROOT, run, read
     import sys
     source = ROOT/'.cache/geth-current'
@@ -109,7 +111,9 @@ def matrix_lock(output, reproduce=None):
         raise ValueError('use a new lock filename; existing locks are immutable')
     if reproduce:
         lock = read(reproduce)
-        if set(lock['clients']) != set(NAMES)|{'go-ethereum_trace'}:
+        expected = set(NAMES) | {'go-ethereum_trace'}
+        # Historical locks before v1.17.12 only measured Geth master.
+        if set(lock['clients']) not in (expected, expected - {'go-ethereum_release'}):
             raise ValueError('reproduction requires a lock with every native build and Geth')
     else:
         lock = resolve_native(output.parent/'native.lock.json')

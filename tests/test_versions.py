@@ -17,6 +17,8 @@ class VersionTests(unittest.TestCase):
 
     def test_discovers_stable_tags_and_moving_development_references(self):
         refs = current_references(NAMES, self.release)
+        self.assertEqual(refs['go-ethereum_release']['requested'], 'ethereum/client-go:v2.0.0')
+        self.assertNotIn('go-ethereum_development', refs)
         self.assertEqual(refs['nethermind_release']['requested'], 'nethermind/nethermind:2.0.0')
         self.assertEqual(refs['reth_release']['requested'], 'ghcr.io/paradigmxyz/reth:v2.0.0')
         self.assertEqual(refs['erigon_development']['requested'], 'erigontech/erigon:main-latest')
@@ -123,6 +125,11 @@ class VersionTests(unittest.TestCase):
             native.reset_mock(); geth.reset_mock()
             second = Path(folder)/'reproduction.json'
             self.assertEqual(matrix_lock(second, first), lock)
+            old = copy.deepcopy(lock)
+            del old['clients']['go-ethereum_release']
+            legacy = Path(folder)/'legacy.json'
+            legacy.write_text(json.dumps(old))
+            self.assertEqual(matrix_lock(Path(folder)/'legacy-copy.json', legacy), old)
             native.assert_not_called(); geth.assert_not_called()
             with self.assertRaisesRegex(ValueError, 'immutable'):
                 matrix_lock(second, first)

@@ -251,14 +251,27 @@ class ProgressTests(unittest.TestCase):
         self.assertEqual(dict(counts), {'agree': 1, 'converged': 1, 'review': 1, 'policy': 1})
 
     def test_chart_is_deterministic_and_names_every_count(self):
-        from collections import Counter
+        from trace_interop.progress import overview_counts, svg
+        # Equal release and development scores can include different decisions.
+        besu = dict(name='Besu', dev_only=2, builds={'development': {'agree': 20, 'differs': 10},
+                                                   'release': {'agree': 20}})
+        nimbus = dict(name='Nimbus', dev_only=None, builds={'development': {'agree': 18, 'differs': 15}})
+        self.assertEqual(overview_counts(besu, 33), (18, 2, 10, 3))
+        self.assertEqual(overview_counts(nimbus, 33), (0, 18, 15, 0))
+        rows = [besu, nimbus]
+        chart = svg(rows, 33)
+        self.assertEqual(chart, svg(rows, 33))
+        self.assertIn('Besu stable 20, dev 20, 18 stable &amp; dev, 2 dev only, 10 differs in dev, 3 unmeasured', chart)
+        self.assertIn('Nimbus stable —, dev 18, 18 dev only, 15 differs in dev', chart)
+        self.assertIn('>—</text>', chart)
 
+    def test_geth_regressions_are_visible_even_when_net_change_is_zero(self):
         from trace_interop.progress import svg
-        rows = [('Besu', Counter(agree=2, review=30)), ('Reth', Counter(agree=15, fix=3, converged=14))]
-        chart = svg(rows, 32)
-        self.assertEqual(chart, svg(rows, 32))
-        self.assertIn('Besu 2 agree, 30 no fix · under review', chart)
-        self.assertIn('Reth 15 agree, 3 fix submitted, 14 no fix · converged', chart)
+        builds = {'development': {'agree': 33, 'differs': 0, 'gained': 1, 'lost': 0},
+                  'release': {'agree': 31, 'gained': 2, 'lost': 2}}
+        chart = svg([dict(name='Geth', dev_only=2, builds=builds)], 33)
+        self.assertIn('Geth stable 31 (+2 −2), dev 33 (+1)', chart)
+        self.assertIn('>31 (+2 −2)</text>', chart)
 
     def test_work_map_groups_decisions_and_styles_fix_prs_by_stage(self):
         from trace_interop.progress import work_svg
@@ -301,14 +314,13 @@ class ProgressTests(unittest.TestCase):
                 self.assertIn(f']({f}-work.svg)', (root/f'reports/clients/{f}.md').read_text())
                 self.assertTrue((root/f'reports/clients/{f}-work.svg').is_file())
         progress = json.loads((root/'reports/progress.json').read_text())
-        reference_rows = [line for line in references.splitlines() if line.startswith('| [')]
-        self.assertEqual([(family(row), row.split('|')[2].strip()) for row in reference_rows],
-                         [('geth', 'Stable'), ('geth', 'Master'), ('nimbus', 'Master')])
-        for client in progress['separate']:
-            for channel, score in client['builds'].items():
-                label = 'Stable' if channel == 'release' else 'Master'
-                self.assertIn(f'| [{client["name"]}](clients/{client["client"]}.md) | {label} | '
-                              f'{score["build"][0]} | {score["agree"]}/{decisions} |', reference_rows)
+        self.assertFalse(progress['separate'])
+        chart = (root/'reports/progress.svg').read_text()
+        for name, channels in [('Geth', {'development', 'release'}), ('Nimbus', {'development'})]:
+            row, = [c for c in progress['clients'] if c['name'] == name]
+            self.assertEqual(set(row['builds']), channels)
+            self.assertEqual(chart.count(f'>{name}</text>'), 1)
+            self.assertIn(f'[{name}]', references)
         self.assertEqual(progress['decisions'], decisions)
         self.assertEqual(sum(c['builds']['development']['agree'] for c in progress['clients']), agree)
         for c in progress['clients']:

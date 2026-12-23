@@ -1355,7 +1355,7 @@ function renderChrome() {
   foot.append(document.createTextNode('Built from trace-interop '), commit,
     document.createTextNode(`. Matrix captured ${captured}.`
       + (DATA.supplemented ? ` Additional cases captured through ${fmtDate(DATA.supplemented)} on the same builds.` : '')
-      + ` PR states checked ${fmtDate(DATA.fixes_checked)}. Agreement counts the ${T.clients.join(', ')} dev builds. Geth and Nimbus are shown separately. PR totals include libraries and tooling. Select a node for details. `), coverage);
+      + ` PR states checked ${fmtDate(DATA.fixes_checked)}. Agreement counts the ${T.clients.join(', ')} dev builds. Geth and Nimbus count toward progress and stay outside the policy vote. PR totals include libraries and tooling. Select a node for details. `), coverage);
 }
 
 function applyFit() {

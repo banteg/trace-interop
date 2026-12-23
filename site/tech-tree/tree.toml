@@ -236,7 +236,7 @@ requires = ["harness"]
 client = "nimbus"
 build = "development"
 url = "https://github.com/banteg/trace-interop/blob/main/reports/clients/nimbus.md"
-text = "Nimbus merged the trace namespace in #4993. The matrix measures master separately from the five scored clients. The pinned upstream Hive replay does not include Nimbus."
+text = "Nimbus merged the trace namespace in #4993. Master counts toward progress. The latest release predates tracing. The pinned upstream Hive replay does not include Nimbus."
 
 # ---------- critical path ----------
 

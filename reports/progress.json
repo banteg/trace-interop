@@ -7,6 +7,7 @@
           "build": [
             "26.12-develop \u00b7 7c0b3058"
           ],
+          "differs": 13,
           "gained": 0,
           "lost": 0
         },
@@ -15,6 +16,7 @@
           "build": [
             "26.12.1 \u00b7 fd5c6b04"
           ],
+          "differs": 13,
           "gained": 3,
           "lost": 0
         }
@@ -47,6 +49,7 @@
           "build": [
             "3.10.0-dev \u00b7 06e6448f"
           ],
+          "differs": 0,
           "gained": 0,
           "lost": 0
         },
@@ -55,6 +58,7 @@
           "build": [
             "3.9.0 \u00b7 f18cfaa3"
           ],
+          "differs": 0,
           "gained": 4,
           "lost": 0
         }
@@ -83,6 +87,7 @@
           "build": [
             "2.4.0-preview \u00b7 e891d126"
           ],
+          "differs": 4,
           "gained": 3,
           "lost": 0
         },
@@ -91,6 +96,7 @@
           "build": [
             "2.3.0 \u00b7 8b187c8c"
           ],
+          "differs": 8,
           "gained": 0,
           "lost": 0
         }
@@ -123,6 +129,7 @@
           "build": [
             "2.12.1 \u00b7 9932dde7"
           ],
+          "differs": 6,
           "gained": 1,
           "lost": 0
         },
@@ -131,6 +138,7 @@
           "build": [
             "2.12.1 \u00b7 749867fe"
           ],
+          "differs": 9,
           "gained": 0,
           "lost": 1
         }
@@ -166,6 +174,7 @@
           "build": [
             "1.11.0-nightly \u00b7 e0d6316a"
           ],
+          "differs": 3,
           "gained": 0,
           "lost": 1
         },
@@ -174,6 +183,7 @@
           "build": [
             "1.11.0 \u00b7 a8548715"
           ],
+          "differs": 3,
           "gained": 0,
           "lost": 1
         }
@@ -196,14 +206,7 @@
         "merged": 20,
         "open": 5
       }
-    }
-  ],
-  "decisions": 33,
-  "harmonized": {
-    "development": 5,
-    "release": 5
-  },
-  "separate": [
+    },
     {
       "builds": {
         "development": {
@@ -211,6 +214,7 @@
           "build": [
             "1.17.13-unstable \u00b7 9c1288ed"
           ],
+          "differs": 0,
           "gained": 0,
           "lost": 0
         },
@@ -218,7 +222,8 @@
           "agree": 33,
           "build": [
             "1.17.12-stable \u00b7 d3ba1c85"
-          ]
+          ],
+          "differs": 0
         }
       },
       "client": "geth",
@@ -245,6 +250,7 @@
           "build": [
             "0.4.5 \u00b7 0ccd0218"
           ],
+          "differs": 15,
           "gained": 0,
           "lost": 1
         }
@@ -270,5 +276,11 @@
         "open": 3
       }
     }
-  ]
+  ],
+  "decisions": 33,
+  "harmonized": {
+    "development": 5,
+    "release": 5
+  },
+  "separate": []
 }

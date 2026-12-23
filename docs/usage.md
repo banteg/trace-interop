@@ -41,9 +41,9 @@ hook explicit. Report regeneration is left to `scripts/check.sh`.
 
 When a push to `main` points `reports.lock.json` at a new matrix, the `Announce eval` workflow
 posts the committed `reports/progress.svg`, rendered to PNG, to the working group's Telegram chat.
-The caption comes from `scripts/announce_eval.py`: the development and stable agreement scores
+The caption from `scripts/announce_eval.py` gives the development and stable agreement scores
 per client from `reports/progress.json`, each with its gains and losses since the previous matrix,
-any stable reference score outside the total, and links to the reports at that commit. Running the workflow by hand
+and links to the reports at that commit. Running the workflow by hand
 reposts the current matrix. It needs a bot in the group and the repository secrets
 `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. Preview the caption with
 `uv run python scripts/announce_eval.py --url https://github.com/banteg/trace-interop/blob/main`.
@@ -54,8 +54,8 @@ The [live tech tree](https://trace.banteg.xyz/) draws the merge order toward a m
 in the style of Civilization II. [`site/tech-tree/tree.toml`](../site/tech-tree/tree.toml)
 holds its layout and wording only. [`scripts/build_tech_tree.py`](../scripts/build_tech_tree.py)
 reads builds and harmonization from `reports/progress.json`, PRs and named reviews from
-`decisions/fixes.json`, and policy from `decisions/status.json`. Geth and Nimbus appear separately
-from the five-client total. The pins date comes from the matrix preflight and the date of any
+`decisions/fixes.json`, and policy from `decisions/status.json`. Geth and Nimbus master each count once in
+the seven-client development total. The pins date comes from the matrix preflight and the date of any
 additional runs comes from their manifests. A named review records the commit reviewed.
 Consensus needs a linked conclusion for the current PR head.
 
@@ -383,11 +383,13 @@ Report generation renders [client fixes](client-fixes.md) from it, one section p
 its stages and a Mermaid diagram of release steps and PR order, and shows 🛠️ Fix submitted for a
 differing or partially assessed build while a non-partial tagged PR is open or merged but not yet
 in that build; partial PRs are linked without replacing ⚠️ or 🟡. Captured checks and
-harmonization milestones are unchanged. The same markers feed
-[progress by client](../reports/README.md#progress) and its chart, `reports/progress.svg`:
-one outcome per decision on each native development build, with differences that have no
-submitted fix split by the decision's policy status, and the change in agreements since the
-previous matrix. `reports/progress.json` holds the same outcomes, plus each development and stable
+harmonization milestones are unchanged. The [progress table](../reports/README.md#progress)
+groups results by PR and policy status. The chart in `reports/progress.svg` counts agreements shared
+with stable, agreements on dev only, differences on dev and unmeasured decisions. Each bar covers
+one development build. With no measured release, all agreements count as dev only and stable shows a dash.
+The two score columns compare like channels and show gains and losses separately so an equal
+number of gains cannot hide a regression. The first capture of a channel establishes its
+baseline. `reports/progress.json` holds the same outcomes, plus each development and stable
 build's agreements and the decisions it gained and lost since the previous matrix. Refresh PR states and uptake facts from GitHub after each new capture, then regenerate:
 
 ```sh

@@ -4,7 +4,7 @@ The [freshness check](preflight.json) matched all 13 builds at 14:46:59 UTC on D
 
 ## What shipped
 
-- **[Geth v1.17.12](https://github.com/ethereum/go-ethereum/releases/tag/v1.17.12)** at `d3ba1c85` is the first stable release with [#35791](https://github.com/ethereum/go-ethereum/pull/35791). The official release image and upstream master at `9c1288ed` answered all nine methods. All 60 trace responses in [the initial corpus](initial/observations.json.gz) matched between them, including three validation errors. The [Geth report](../../../reports/clients/geth.md) keeps both reference builds outside the five-client score and the four-client policy vote.
+- **[Geth v1.17.12](https://github.com/ethereum/go-ethereum/releases/tag/v1.17.12)** at `d3ba1c85` is the first stable release with [#35791](https://github.com/ethereum/go-ethereum/pull/35791). The official release image and upstream master at `9c1288ed` answered all nine methods. All 60 trace responses in [the initial corpus](initial/observations.json.gz) matched between them, including three validation errors. The [Geth report](../../../reports/clients/geth.md) tracks both builds. Master counts toward development progress. The release establishes the stable baseline. Neither counts in the four-client policy vote.
 - **[Erigon v3.9.0](https://github.com/erigontech/erigon/releases/tag/v3.9.0)** at `f18cfaa3` includes [#25030](https://github.com/erigontech/erigon/pull/25030) on reward fields, VM operations and unknown blocks. Its [selector](https://github.com/erigontech/erigon/pull/27759) and [Amsterdam reservoir](https://github.com/erigontech/erigon/pull/27656) backports bring #26090 and #27346 to the release branch.
 - **[Besu 26.12.1](https://github.com/besu-eth/besu/releases/tag/26.12.1)** at `fd5c6b04` includes #11347, #11352, #11353, #12048 and #12082. Only the development build includes the MCOPY and CALL memory fixes (#11286 and #11350).
 - **[Foundry v1.11.0](https://github.com/foundry-rs/foundry/releases/tag/v1.11.0)** at `a8548715` and the other three measured Anvil and Reth builds use evm2-inspectors 1.0.0. [evm2 #876](https://github.com/alloy-rs/evm2/pull/876) merged on December 23. The measured lockfiles all predate its CREATE step cost fix.
@@ -13,7 +13,7 @@ The [client fixes tracker](../../../docs/client-fixes.md) distinguishes inclusio
 
 ## Score changes
 
-The five development builds agree on **125 of 165** decisions, up from 122. Nethermind gained H06, H09 and H25. Reth gained H13. Besu stable gained H14, H15 and H19. Erigon stable gained H06, H10, H14 and H32.
+The original announcement counted five development builds and reported 125 of 165 agreements, up from 122. Including Geth and Nimbus master in both captures gives **176 of 231**, up from 174. Nethermind gained H06, H09 and H25. Reth gained H13. Besu stable gained H14, H15 and H19. Erigon stable gained H06, H10, H14 and H32.
 
 Both Anvil builds lost H15 on 24 tip-only simulations. [Foundry #19166](https://github.com/foundry-rs/foundry/pull/19166) intentionally prices these calls at the base fee plus the tip to support callers that omit the fee cap. Its merge commit `ef838bd7` is in both new builds and neither previous build. The draft defaults the cap to zero, so this is a policy difference.
 

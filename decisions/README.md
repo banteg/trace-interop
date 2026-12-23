@@ -4,7 +4,7 @@
 
 The target is a useful, precise contract. Historical implementations explain compatibility costs, but do not decide the recommendation. Intentional departures need a concrete benefit and an explicit migration cost; observed agreement alone does not establish correctness.
 
-Across the Besu, Erigon, Nethermind, Reth and Anvil development builds, **125 of 165** client decisions agree with the draft (+3 since the previous capture). Submitted fixes cover 3 more. Of the **23 differences without a complete fix**, 13 have partial fixes and 10 have no pending fix tracked. 7 agreements are in development builds but not yet in a stable release. [Progress by client](../reports/README.md#progress).
+Across the Besu, Erigon, Nethermind, Reth, Anvil, Geth and Nimbus development builds, **176 of 231** client decisions agree with the draft (+2 since the previous capture). Submitted fixes cover 3 more. Of the **38 differences without a complete fix**, 16 have partial fixes and 22 have no pending fix tracked. 7 agreements are in development builds but not yet in a stable release. [Progress by client](../reports/README.md#progress).
 
 | Decision | Status | Positions | Question | Stable | Dev |
 | --- | --- | --- | --- | --- | --- |

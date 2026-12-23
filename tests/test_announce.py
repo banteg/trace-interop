@@ -18,16 +18,22 @@ class AnnounceTests(unittest.TestCase):
         self.assertTrue(text.startswith(f'<b>Eval {Path(matrix).parent.name}</b>'))
         dev = text.split('\nDev: ', 1)[1].split('\n', 1)[0]
         self.assertEqual([part.split()[0] for part in dev.split(' · ')], [c['name'] for c in progress['clients']])
-        reference = next(c for c in progress['separate'] if c['client'] == 'geth')['builds']['release']
-        self.assertIn(f'Reference (outside totals): Geth {reference["build"][0].split(" · ")[0]} {announce.score(**reference)}', text)
-        self.assertNotIn('Geth', text.split('\nStable: ', 1)[1].split('\n', 1)[0])
+        stable = text.split('\nStable: ', 1)[1].split('\n', 1)[0]
+        geth, = [c for c in progress['clients'] if c['client'] == 'geth']
+        for line, channel in [(dev, 'development'), (stable, 'release')]:
+            self.assertEqual(line.count('Geth '), 1)
+            self.assertIn(f'Geth {announce.score_label(geth["builds"][channel])}', line.split(' · '))
+        self.assertIn('Nimbus —', stable.split(' · '))
+        self.assertNotIn('outside totals', text)
+        total = sum(c['builds']['development']['agree'] for c in progress['clients'])
+        self.assertIn(f'{total} of {7 * progress["decisions"]} agree', text)
         self.assertIn(f'href="https://example.test/blob/abc/{matrix}/README.md"', text)
 
     def test_scores_show_gains_and_losses(self):
-        self.assertEqual(announce.score(20), '20')
-        self.assertEqual(announce.score(20, gained=0, lost=0, build=['2.7.0']), '20')
-        self.assertEqual(announce.score(23, gained=7), '23 (+7)')
-        self.assertEqual(announce.score(9, gained=2, lost=1), '9 (+2 −1)')
+        self.assertEqual(announce.score_label(dict(agree=20)), '20')
+        self.assertEqual(announce.score_label(dict(agree=20, gained=0, lost=0, build=['2.7.0'])), '20')
+        self.assertEqual(announce.score_label(dict(agree=23, gained=7)), '23 (+7)')
+        self.assertEqual(announce.score_label(dict(agree=9, gained=2, lost=1)), '9 (+2 −1)')
 
 
 if __name__ == '__main__':

@@ -10,7 +10,7 @@ from .cli import write
 from .fixtures import SPEC, standing
 from .progress import BUCKETS, bucket, pr_counts, svg, work_svg
 from .versions import lagging_development
-from .status import decision_status, harmonization_blockers, BLOCKERS, LEGEND, NATIVE_CLIENTS, REPORTED_CLIENTS, SEPARATE_BUILDS, RELEASE_BUILDS, POSITIONS, NO_POSITION, POSITION_LEGEND, check_positions, client_positions, position_source
+from .status import decision_status, harmonization_blockers, BLOCKERS, LEGEND, NATIVE_CLIENTS, REPORTED_CLIENTS, REFERENCE_BUILDS, RELEASE_BUILDS, POSITIONS, NO_POSITION, POSITION_LEGEND, check_positions, client_positions, position_source
 
 
 SOURCE_GROUPS = {
@@ -64,7 +64,7 @@ def save(path, text):
 
 
 def family(client):
-    return next((f for builds in (SEPARATE_BUILDS, RELEASE_BUILDS)
+    return next((f for builds in (REFERENCE_BUILDS, RELEASE_BUILDS)
                  for f, build in builds.items() if build == client), client.split('_')[0])
 
 
@@ -754,7 +754,7 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
 
     # Progress uses each client's development build. Stable scores are independent.
     converged = {t for t in decisions if positions.get(t, {}).get('policy') == 'converged'}
-    progress_build = lambda f: SEPARATE_BUILDS.get(f, f + '_development')
+    progress_build = lambda f: REFERENCE_BUILDS.get(f, f + '_development')
     agreed = lambda checks: {t for t in decisions if verdict(checks.get(t, [])) == 'Checked cases agree'}
     progress = {}
     for f in families:
@@ -786,7 +786,8 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
     def scores(client):
         """A build's agreements, and the decisions it gained and lost since the previous capture."""
         now = agreed(by_client[client])
-        score = dict(build=[build_label(client, v, revisions) for v in sorted(captured[client])], agree=len(now))
+        differs = sum(verdict(by_client[client].get(t, [])) in ('Differs', 'Method unavailable') for t in decisions)
+        score = dict(build=[build_label(client, v, revisions) for v in sorted(captured[client])], agree=len(now), differs=differs)
         if previous and client in previous['by_client']:
             before = agreed(previous['by_client'][client])
             score.update(gained=len(now - before), lost=len(before - now))
@@ -1008,7 +1009,6 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
     if previous:
         text += 'For verdicts that changed since the last capture, see [changes since the previous matrix](changes.md).\n\n'
     if native:
-        save(output/'progress.svg', svg([(editorial['clients'][f]['name'], progress[f]['counts']) for f in shown], len(decisions)))
         def client_progress(f):
             p = progress[f]
             return dict(client=f, name=editorial['clients'][f]['name'],
@@ -1016,27 +1016,28 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
                         partial=p['partial'], prs=dict(zip(('merged', 'open'), p['prs'])),
                         builds={channel: scores(c) for channel, c in (('development', p['build']), ('release', release_build(f))) if c in by_client})
 
-        write(output/'progress.json', dict(decisions=len(decisions), clients=[client_progress(f) for f in shown],
-              separate=[client_progress(f) for f in SEPARATE_BUILDS if f in progress],
+        charted = [client_progress(f) for f in shown]
+        save(output/'progress.svg', svg(charted, len(decisions)))
+        write(output/'progress.json', dict(decisions=len(decisions), clients=charted,
+              separate=[],
               harmonized=dict(development=sum('Harmonized' in s for s in statuses.values()),
                               release=sum(s.endswith('stable') for s in statuses.values()))))
-        text += '## Progress\n\n' + headline + '\n\n![Decision outcomes per client development build](progress.svg)\n\n'
+        text += '## Progress\n\n' + headline + '\n\n![Development outcomes and stable agreement by client](progress.svg)\n\n'
         text += table(['Client', 'Build', *[f'{symbol} {label}' for _, symbol, label in BUCKETS], 'In dev, not stable', 'Fix PRs merged / open'], [
             [f'[{editorial["clients"][f]["name"]}](clients/{f}.md)', label(progress[f]['build']),
              *[str(progress[f]['counts'][key]) + (signed(progress[f]['gained']).replace(' since the previous capture', '') if key == 'agree' and progress[f]['gained'] else '')
                for key, *_ in BUCKETS],
              '—' if progress[f]['dev_only'] is None else str(progress[f]['dev_only']), '{} / {}'.format(*progress[f]['prs'])]
             for f in shown])
-        text += ('Each client has one outcome per decision on its development build. “No fix” includes partial fixes. '
+        text += ('The chart splits development agreements into those shared with stable and those seen only in development. '
+                 'Differences include unavailable methods. Unmeasured covers the remaining decisions. A dash marks an absent release. '
+                 'Each score shows gains and losses since the previous capture of that channel. The table groups development results by fix status. “No fix” includes partial fixes. '
                  '“Converged” and “under review” refer to the decision’s policy status. “In dev, not stable” counts agreements that the stable release does not share yet. '
                  'Fix PRs include upstream changes in client libraries and exclude closed PRs. Anvil replays compatible fixture chains, so its fork-transition and reorg scenarios stay unmeasured. '
                  '[Status key](technical.md#test-status-key) · [Policy status](../decisions/README.md#status-key)\n\n')
-        references = [f for f in SEPARATE_BUILDS if f in progress]
-        if references:
-            text += '### Reference implementations\n\nGeth and Nimbus follow the draft. Their scores stay separate from the totals above.\n\n'
-            text += table(['Client', 'Channel', 'Build', 'Decisions in agreement'], [
-                [f'[{editorial["clients"][f]["name"]}](clients/{f}.md)', channel, label(c), f'{len(agreed(by_client[c]))}/{len(decisions)}']
-                for f in references for channel, c in [('Stable', release_build(f)), ('Master', progress[f]['build'])] if c in by_client])
+        text += ('### Reference implementations\n\n'
+                 '[Geth](clients/geth.md) and [Nimbus](clients/nimbus.md) follow the draft. Both master builds count toward progress. '
+                 'Their agreement does not add independent policy votes. Nimbus has no trace-enabled stable release in this matrix.\n\n')
     else:
         (output/'progress.svg').unlink(missing_ok=True)
         (output/'progress.json').unlink(missing_ok=True)
@@ -1152,7 +1153,7 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
     save(output/'technical.md', text)
     if output == (root/'reports').resolve():
         text = '# Trace API decisions\n\n[Client reports](../reports/README.md) · [Tested builds and coverage](../reports/technical.md) · [Source guide](../reports/sources.md)\n\n'
-        index_families = [*NATIVE_CLIENTS, *SEPARATE_BUILDS, *REPORTED_CLIENTS]
+        index_families = dict.fromkeys([*NATIVE_CLIENTS, *REFERENCE_BUILDS, *REPORTED_CLIENTS])
         text += ('The target is a useful, precise contract. Historical implementations explain compatibility costs, '
                  'but do not decide the recommendation. Intentional departures need a concrete benefit and an '
                  'explicit migration cost; observed agreement alone does not establish correctness.\n\n')

@@ -122,7 +122,7 @@ def build(tree, progress, fixes, status, captured, fixtures, draft=None, supplem
             if 'reference' in spec:
                 ref = clients[spec['reference']]['builds']['development']
                 node['progress'] = [ref['agree'], decisions, 'reference checks agree']
-                node['summary'] = f'{ref["build"][0]} agrees on {ref["agree"]} of {decisions} decisions. Counted separately.'
+                node['summary'] = f'{ref["build"][0]} agrees on {ref["agree"]} of {decisions} decisions.'
         elif spec.get('reviews'):
             review = fixes['spec_review']
             latest = {entry['author']: entry for entry in review['reviews']}

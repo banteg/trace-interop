@@ -69,34 +69,64 @@ def pr_counts(fixes, client):
     return states['merged'], states['open']
 
 
-def svg(rows, total):
-    """Deterministic stacked bars: rows are (name, Counter) with `total` decisions each."""
-    left, width, top, height, gap, spacer = 96, 512, 12, 20, 10, 2
+# The overview uses the palette of the detailed work maps, without grouping by PR status.
+OVERVIEW = [('agree', 'Stable & dev'), ('fix', 'Dev only'), ('converged', 'Differs in dev'), ('unmeasured', 'Unmeasured')]
+
+
+def overview_counts(client, total):
+    """Use the actual intersection, since equal scores can cover different decisions."""
+    dev = client['builds']['development']
+    only = client['dev_only'] if 'release' in client['builds'] else dev['agree']
+    return (dev['agree'] - only, only, dev['differs'], total - dev['agree'] - dev['differs'])
+
+
+def score_label(build):
+    """Show both gains and losses even when they cancel out."""
+    if build is None:
+        return '—'
+    delta = ' '.join(f'{sign}{build[key]}' for sign, key in (('+', 'gained'), ('−', 'lost')) if build.get(key))
+    return str(build['agree']) + (f' ({delta})' if delta else '')
+
+
+def svg(clients, total):
+    """Development outcomes with independent release and development agreement scores."""
+    left, width, top, height, gap, spacer = 96, 528, 32, 20, 10, 2
     step = height + gap
-    legend_top = top + len(rows) * step + 8
-    per_line = 3
-    legend_height = ((len(BUCKETS) + per_line - 1) // per_line) * 20
-    canvas = (left + width + 16, legend_top + legend_height + 4)
-    summary = '; '.join(f'{name} ' + ', '.join(f'{counts[key]} {label.lower()}' for key, _, label in BUCKETS if counts[key])
-                        for name, counts in rows)
-    out = header(*canvas, f'Decision outcomes per client: {summary}')
-    for i, (name, counts) in enumerate(rows):
+    legend_top = top + len(clients) * step + 8
+    columns = [('release', 'Stable', left + width + 54), ('development', 'Dev', left + width + 148)]
+    summaries, body = [], []
+    body.append(f'<text class="label head" x="{left}" y="19">Decision outcomes · {total} per client</text>')
+    for _, title, x in columns:
+        body.append(f'<text class="label head" x="{x}" y="19" text-anchor="middle">{title}</text>')
+    for i, client in enumerate(clients):
+        name = client['name']
+        counts = overview_counts(client, total)
         y = top + i * step
-        out.append(f'<text class="label" x="{left - 8}" y="{y + height / 2 + 4:g}" text-anchor="end">{escape(name)}</text>')
+        baseline = y + height // 2 + 4
+        body.append(f'<text class="label" x="{left - 8}" y="{baseline}" text-anchor="end">{escape(name)}</text>')
+        summary = []
+        for channel, title, x in columns:
+            value = score_label(client['builds'].get(channel))
+            summary.append(f'{title.lower()} {value}')
+            body.append(f'<text class="label" x="{x}" y="{baseline}" text-anchor="middle">{value}</text>')
         x = 0
-        for key, *_ in BUCKETS:
-            if not counts[key]:
+        for count, (key, label) in zip(counts, OVERVIEW, strict=True):
+            if not count:
                 continue
-            start, x = x, x + counts[key]
-            # a transparent gap separates touching segments on either page background
-            x0, w = left + round(start * width / total), round(x * width / total) - round(start * width / total) - (spacer if x < total else 0)
-            out.append(f'<rect class="b-{key}" x="{x0}" y="{y}" width="{w}" height="{height}"/>')
+            summary.append(f'{count} {label.lower()}')
+            start, x = x, x + count
+            # A transparent gap separates touching segments on either page background.
+            x0 = left + round(start * width / total)
+            w = left + round(x * width / total) - x0 - (spacer if x < total else 0)
+            body.append(f'<rect class="b-{key}" x="{x0}" y="{y}" width="{w}" height="{height}"/>')
             if w >= 14:
-                out.append(f'<text class="n-{key}" x="{x0 + w / 2:g}" y="{y + height / 2 + 4:g}" text-anchor="middle">{counts[key]}</text>')
-    for i, (key, _, label) in enumerate(BUCKETS):
-        x, y = left + (i % per_line) * (width // per_line), legend_top + (i // per_line) * 20
-        out.append(f'<rect class="b-{key}" x="{x}" y="{y}" width="12" height="12" rx="2"/>')
-        out.append(f'<text class="label" x="{x + 18}" y="{y + 10}">{escape(label)}</text>')
+                body.append(f'<text class="n-{key}" x="{x0 + w / 2:g}" y="{baseline}" text-anchor="middle">{count}</text>')
+        summaries.append(name + ' ' + ', '.join(summary))
+    out = header(left + width + 196, legend_top + 24, 'Decision outcomes per client: ' + '; '.join(summaries)) + body
+    for i, (key, label) in enumerate(OVERVIEW):
+        x = left + i * (width // len(OVERVIEW))
+        out.append(f'<rect class="b-{key}" x="{x}" y="{legend_top}" width="12" height="12" rx="2"/>')
+        out.append(f'<text class="label" x="{x + 18}" y="{legend_top + 10}">{escape(label)}</text>')
     return '\n'.join(out) + '\n</svg>\n'
 
 

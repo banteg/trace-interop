@@ -11,21 +11,14 @@ import json
 from pathlib import Path
 import re
 
+from trace_interop.progress import score_label
+
 ROOT = Path(__file__).resolve().parents[1]
 CAPTION_LIMIT = 1024
 
 
-def delta(gained=0, lost=0):
-    return ' '.join(f'{sign}{n}' for sign, n in (('+', gained), ('−', lost)) if n)
-
-
-def score(agree, gained=0, lost=0, **_):
-    change = delta(gained, lost)
-    return f'{agree} ({change})' if change else str(agree)
-
-
 def channel(clients, name):
-    return ' · '.join(f'{escape(c["name"])} {score(**c["builds"][name])}' for c in clients if name in c['builds'])
+    return ' · '.join(f'{escape(c["name"])} {score_label(c["builds"].get(name))}' for c in clients)
 
 
 def caption(root, url):
@@ -33,22 +26,16 @@ def caption(root, url):
     progress = json.loads((root/'reports/progress.json').read_text())
     clients = progress['clients']
     total = {key: sum(c['builds']['development'].get(key, 0) for c in clients) for key in ('agree', 'gained', 'lost')}
-    change = delta(total['gained'], total['lost'])
+    total['agree'] = f'{total["agree"]} of {len(clients) * progress["decisions"]} agree'
     links = [('Progress', 'reports/README.md#progress')]
     if (root/'reports/changes.md').exists():
         links.append(('Changes', 'reports/changes.md'))
     links.append(('Eval notes', (matrix/'README.md').as_posix()))
-    references = []
-    for client in progress.get('separate', []):
-        if release := client['builds'].get('release'):
-            version = ', '.join(build.split(' · ')[0] for build in release['build'])
-            references.append(f'Reference (outside totals): {escape(client["name"])} {escape(version)} {score(**release)}')
     text = '\n'.join([
-        f'<b>Eval {escape(matrix.parent.name)}</b> · {total["agree"]} of {len(clients) * progress["decisions"]} agree' + (f' ({change})' if change else ''),
+        f'<b>Eval {escape(matrix.parent.name)}</b> · {score_label(total)}',
         '',
-        f'Dev: {channel(progress["clients"], "development")}',
-        f'Stable: {channel(progress["clients"], "release")}',
-        *references,
+        f'Dev: {channel(clients, "development")}',
+        f'Stable: {channel(clients, "release")}',
         '',
         f'Scores count decisions that agree with the draft, of {progress["decisions"]}.',
         ' · '.join(f'<a href="{escape(f"{url}/{path}")}">{name}</a>' for name, path in links),

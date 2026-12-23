@@ -2,9 +2,9 @@
 
 Reproducible evidence for a proposed Ethereum `trace_*` specification, with per-client change reports.
 
-[![Decision outcomes per client development build](reports/progress.svg)](reports/README.md#progress)
+[![Development outcomes and stable agreement by client](reports/progress.svg)](reports/README.md#progress)
 
-Each bar is one client's development build across every decision in the ledger, regenerated with each capture. See [progress by client](reports/README.md#progress) for the counts, trend and definitions.
+Each bar shows the decisions a development build agrees on with stable, those it agrees on alone, where it differs and what remains unmeasured. Scores show gains and losses since the previous capture of the same channel. A dash means there is no measured release. See [progress by client](reports/README.md#progress) and [which decisions changed](reports/changes.md).
 
 **[December 23 release check](evidence/2026-12-23/eval/README.md)** · Geth v1.17.12 and Erigon v3.9.0 each agree on all 33 measured decisions and pass all 26 [upstream fixtures](reports/fixtures.md). Geth is the first stable reference build in the tracker. The [draft](https://github.com/ethereum/execution-apis/pull/895) remains under review.
 
@@ -31,7 +31,7 @@ Join the [trace working group on Telegram](https://t.me/+2jfwc-YvwkliMzIy) to di
 - [Decision ledger](decisions/README.md): every open question, its policy status and per-client verdicts.
 - [Source review](docs/source-review/README.md): the draft compared with Parity, current client source and the sibling `eth_*` methods; its recommendations are adopted in the ledger and draft.
 - [Upstream acceptance](docs/upstream-acceptance.md): what execution-apis requires to accept the proposal, and lessons from recent reviews.
-- [Geth implementation](docs/geth.md): the implementation written against the draft and merged upstream, evaluated separately from the native clients.
+- [Geth implementation](docs/geth.md) covers the reference client, its upstream merge and the first stable release.
 
 **Contributors**
 
@@ -72,7 +72,7 @@ All nine traditional methods are covered: `trace_call`, `trace_callMany`, `trace
 
 Geth shipped all nine methods in [v1.17.12](https://github.com/ethereum/go-ethereum/releases/tag/v1.17.12) after merging [#35791](https://github.com/ethereum/go-ethereum/pull/35791). The [Geth report](reports/clients/geth.md) compares the official stable image (`go-ethereum_release`) with a source build of master (`go-ethereum_trace`). Hive counts the release in its [fixture results](reports/fixtures.md). Geth follows the draft and stays outside the policy vote. Matrices before 2026-12-05 measured [the draft branch](https://github.com/banteg/go-ethereum/tree/feat/trace).
 
-Nimbus merged the namespace in [#4993](https://github.com/status-im/nimbus-eth1/pull/4993), behind `--rpc-api:trace`. Its latest stable release predates that merge. Since 2026-12-10 the tracker measures its published master image as `nimbus-el_development`. Both Nimbus and Geth appear [separately](reports/README.md#reference-implementations) from the progress totals, harmonization and positions.
+Nimbus merged the namespace in [#4993](https://github.com/status-im/nimbus-eth1/pull/4993), behind `--rpc-api:trace`. The chart includes [Nimbus master](reports/clients/nimbus.md) in development progress. Its stable column stays blank (—) until a measured release includes tracing. Both Nimbus and Geth follow the draft and stay outside the policy vote.
 
 This is not a public testnet, performance benchmark, general EVM fuzzer or client ranking. Tests use disposable generated chains, and no mainnet synchronization is required.
 

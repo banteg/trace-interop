@@ -4,10 +4,9 @@ from datetime import date, datetime
 
 NATIVE_CLIENTS = ('besu', 'erigon', 'nethermind', 'reth')
 # Implementations counted in the progress totals with the native clients, but outside harmonization and positions.
-REPORTED_CLIENTS = ('anvil',)
-# These development builds follow the draft. Their families stay outside the
-# progress totals, harmonization and positions even when a release is available.
-SEPARATE_BUILDS = {'geth': 'go-ethereum_trace', 'nimbus': 'nimbus-el_development'}
+REPORTED_CLIENTS = ('anvil', 'geth', 'nimbus')
+# Reference implementations use Hive names that differ from the report family.
+REFERENCE_BUILDS = {'geth': 'go-ethereum_trace', 'nimbus': 'nimbus-el_development'}
 RELEASE_BUILDS = {'geth': 'go-ethereum_release'}
 POLICY_LABELS = {'review': '⚪ Under review', 'diverging': '🔀 Diverging', 'converged': '🤝 Converged'}
 LEGEND = (

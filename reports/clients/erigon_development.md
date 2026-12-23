@@ -1,12 +1,12 @@
 # Erigon: changes to review
 
-The development build agrees on every measured decision, including the signed Amsterdam transactions. The stable build still differs on noncanonical selectors, an invalid override member and the state gas reservoir on call frames. Keep these cases in the release check.
+Version 3.9.0 joins development at 33 of 33 measured decisions. The release closes the gaps on noncanonical selectors, override validation and the Amsterdam state gas reservoir.
 
 [All clients](../README.md) · [Client fixes](../../docs/client-fixes.md) · [Source guide](../sources.md)
 
 | Tested version | Commit | Commit date (UTC) | Tested (UTC) |
 | --- | --- | --- | --- |
-| `3.10.0-dev` | [`6eb5bc7c`](https://github.com/erigontech/erigon/commit/6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8) | 2026-12-10 | [2026-12-10](../../evidence/2026-12-10/eval/initial/manifest.json)<br>[2026-12-11](../../evidence/2026-12-11/recapture/a/manifest.json)<br>[2026-12-21](../../evidence/2026-12-21/recapture/probes-prague/manifest.json) |
+| `3.10.0-dev` | [`06e6448f`](https://github.com/erigontech/erigon/commit/06e6448f24f3aa898f85eec2988dad53c73fa5ac) | 2026-12-23 | [2026-12-23](../../evidence/2026-12-23/eval/initial/manifest.json) |
 
 Code links use the tested development sources (master for Geth and Nimbus). These are proposed changes for the tested builds. “Checked cases agree” refers to the linked examples, not every behavior of a method. [Test status key](../technical.md#test-status-key).
 
@@ -20,7 +20,7 @@ These results record behavior whose policy is unresolved. Passing a checked part
 
 | Build | Decision | Observed | Example |
 | --- | --- | --- | --- |
-| 3.10.0-dev · 6eb5bc7c | [Raw-transaction block argument](../decisions/H12.md) | 6 extension cases. Selector block 0x0 by number: rejected as invalid params (-32602: too many arguments, want at most 2). Selector latest: rejected as invalid params (-32602: too many arguments, want at most 2). Selector block 0x19 by number: rejected as invalid params (-32602: too many arguments, want at most 2). Selector block 0x19 by hash: rejected as invalid params (-32602: too many arguments, want at most 2). Selector block 0x19 as an EIP-1898 object: rejected as invalid params (-32602: too many arguments, want at most 2). Selector pending: rejected as invalid params (-32602: too many arguments, want at most 2). | [Raw valid](../cases/initial/raw-valid.md) · [Raw state hash](../cases/raw-selector/raw-state-hash.md) |
+| 3.10.0-dev · 06e6448f | [Raw-transaction block argument](../decisions/H12.md) | 6 extension cases. Selector block 0x0 by number: rejected as invalid params (-32602: too many arguments, want at most 2). Selector latest: rejected as invalid params (-32602: too many arguments, want at most 2). Selector block 0x19 by number: rejected as invalid params (-32602: too many arguments, want at most 2). Selector block 0x19 by hash: rejected as invalid params (-32602: too many arguments, want at most 2). Selector block 0x19 as an EIP-1898 object: rejected as invalid params (-32602: too many arguments, want at most 2). Selector pending: rejected as invalid params (-32602: too many arguments, want at most 2). | [Raw valid](../cases/initial/raw-valid.md) · [Raw state hash](../cases/raw-selector/raw-state-hash.md) |
 
 <details><summary>✅ Behaviors with no difference in the checked cases</summary>
 

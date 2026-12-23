@@ -103,8 +103,8 @@ TRACE_H13_OUTPUT=/fresh/output GOTOOLCHAIN=go1.26.1 \
 The output directory must not already exist. Frozen artifacts and checksums are the
 reproduction inputs. This corpus does not exhaust typed-transaction fee relationships,
 blob rules, every signature constraint, fork transitions or local pool policies. The
-current matrix also captures the experimental Geth fork; its results remain separate
-from upstream Geth support.
+current matrix captures [upstream Geth](geth.md) on stable and master. The historical
+fork results remain separate.
 
 ## Client agreement
 

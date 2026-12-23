@@ -1,9 +1,8 @@
 # Geth implementation
 
-> **Since 2026-12-05** the matrix builds upstream Geth `master`, which carries this implementation as
-> [#35791](https://github.com/ethereum/go-ethereum/pull/35791) (merged 2026-12-03, in no release yet). The text below
-> describes the draft branch as measured in September 2026 and is kept for the history of the design. For current
-> verdicts see the [Geth report](../reports/clients/geth.md).
+Geth shipped the nine Parity trace methods in [v1.17.12](https://github.com/ethereum/go-ethereum/releases/tag/v1.17.12) on December 23, 2026. The release commit [d3ba1c85](https://github.com/ethereum/go-ethereum/commit/d3ba1c855165511672968a391c4b51dbfc8db3a0) includes [#35791](https://github.com/ethereum/go-ethereum/pull/35791), merged December 3. The tracker began measuring upstream master on December 5 and added the stable image on December 23. See [both builds](../reports/clients/geth.md) and their [upstream fixture results](../reports/fixtures.md).
+
+## September prototype
 
 The experimental [Geth fork](https://github.com/banteg/go-ethereum/tree/feat/trace)
 implements all nine `trace_*` methods and the `trace`, `stateDiff` and `vmTrace`
@@ -11,20 +10,20 @@ output families. It is a candidate implementation of this project's proposal,
 not upstream Geth support or an independent vote for the draft.
 
 The evaluated source is [bb5c4682](https://github.com/banteg/go-ethereum/commit/bb5c4682a5e0765159edefe779f9606db8115483),
-reporting version `1.17.7-unstable`. The current matrix resolves this draft branch
-head alongside the latest native client images. Its
+reporting version `1.17.7-unstable`. The September matrix measured this draft branch
+alongside the native client images. Its
 [build lock](../evidence/2026-09-24/adopted-stances/geth.lock.json) pins the source,
 toolchain, base image, binary hash and local image identity.
 
 ## Measured coverage
 
-The [client report](../reports/clients/go-ethereum_trace.md) includes **1,559 eligible
+The September assessment included **1,559 eligible
 RPC observations across fourteen corpora**: `initial`, `a`, `repeat`, `forks`,
 `fork-followup`, `reorg-safe`, `precompiles`, `precompile-values`,
 `callmany-isolation`, `raw-validation`, `h30`, `coverage`, `fee-policy` and `fee-compat`.
 These include 1,322 `trace_*` requests and 237 setup, isolation and comparison queries.
 
-The current checks record 5,588 semantic matches and no differences. Twelve checks
+The checks recorded 5,588 semantic matches and no differences. Twelve checks
 are blocked, where a refund or witness cannot be derived independently, and three
 are policy observations: the raw-transaction third argument and the two simulation
 `pending` requests. All 861 schema-checked results are valid. Error totals include
@@ -104,7 +103,7 @@ ran in an isolated network namespace to avoid fixed test-port collisions. The cu
 builds it and runs the full interop matrix. It does not repeat the fork’s entire
 internal test suite.
 
-For reproduction, follow the [source-build instructions](usage.md#evaluate-the-geth-fork)
+For reproduction, follow the [source-build instructions](usage.md#evaluate-geth)
 and the exact requests linked from the client report. The fork's
 [usage documentation](https://github.com/banteg/go-ethereum/blob/feat/trace/docs/trace.md)
 explains namespace enabling, method contracts and resource limits.

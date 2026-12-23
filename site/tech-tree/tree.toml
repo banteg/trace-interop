@@ -46,7 +46,7 @@ cols = [7, 7]
 text = "VII · Wonder"
 
 [advisor]
-text = "Sire, Geth now generates the fixtures. Client reviews and implementation work can proceed in parallel. Watch the stable releases to see when applications can rely on the contract."
+text = "Sire, Geth 1.17.12 and Erigon 3.9.0 passed every draft fixture in Hive. The council still needs to agree on the draft."
 
 # ---------- foundations ----------
 
@@ -134,7 +134,7 @@ actor = "mattsse"
 repos = ["alloy-rs/evm2"]
 url = "https://github.com/alloy-rs/evm2"
 requires = ["harness"]
-text = "Reth since 2.9.0 and Anvil since 1.10.0 use evm2, including ports of the Parity tracer fixes. The client lockfiles determine which changes each build contains."
+text = "evm2 merged #876 to include forwarded gas in CREATE and CREATE2 step costs. Reth and Anvil pick it up when their lockfiles select a version containing that change."
 
 [[node]]
 id = "rpctests"
@@ -268,7 +268,7 @@ pr = "https://github.com/ethereum/go-ethereum/pull/35791"
 reference = "geth"
 url = "https://github.com/ethereum/go-ethereum/pull/35791"
 requires = ["spec"]
-text = "Geth master contains the trace namespace. The execution-apis fixture generator uses it as the reference implementation. Its master build is reported separately."
+text = "Geth merged all nine methods in #35791. The execution-apis fixture generator uses Geth as its reference. Master and stable have separate captures."
 
 [[node]]
 id = "fixtures"
@@ -310,7 +310,7 @@ cell = [7, 2]
 span = 3
 category = "wonder"
 critical = true
-requires = ["specmerge", "reth-st", "erigon-st", "nethermind-st", "besu-st"]
+requires = ["specmerge", "reth-st", "erigon-st", "nethermind-st", "besu-st", "geth-st"]
 actor = "lightclient"
 status = "active"
 locked_until = ["specmerge"]
@@ -358,7 +358,7 @@ requires = ["erigon"]
 client = "erigon"
 build = "release"
 url = "https://github.com/erigontech/erigon/releases"
-text = "Erigon’s latest release, the build Hive runs."
+text = "Erigon 3.9.0 shipped the reward and VM changes, selector errors and Amsterdam gas reservoir. It caught up with development on the measured decisions."
 
 [[node]]
 id = "nethermind-st"
@@ -385,6 +385,19 @@ client = "besu"
 build = "release"
 url = "https://github.com/besu-eth/besu/releases"
 text = "Besu’s latest release, the build Hive runs."
+
+[[node]]
+id = "geth-st"
+title = "Geth"
+sub = "{version}"
+icon = "crown"
+cell = [6, 6]
+category = "stable"
+requires = ["geth"]
+client = "geth"
+build = "release"
+url = "https://github.com/ethereum/go-ethereum/releases/tag/v1.17.12"
+text = "Version 1.17.12 first shipped the Parity trace namespace. Hive counts Geth in the stable fixture results. Its reference implementation stays outside the policy vote."
 
 # ---------- people ----------
 
@@ -583,10 +596,10 @@ title = "Merge execution-apis #895"
 text = "Spec, speccheck, fixtures and reviews in one PR. The trace namespace becomes canonical."
 
 [[step]]
-nodes = ["reth-st", "erigon-st", "nethermind-st", "besu-st"]
+nodes = ["reth-st", "erigon-st", "nethermind-st", "besu-st", "geth-st"]
 parallel = "alongside 3–5"
 title = "Stable releases catch up"
-text = "Each client ships its dev fixes on its own schedule. Nothing to merge here, just releases to wait for."
+text = "Geth shipped the namespace in 1.17.12. Compare each release with its development build to see which fixes have reached users."
 
 [[step]]
 nodes = ["hive"]

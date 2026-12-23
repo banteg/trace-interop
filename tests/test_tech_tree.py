@@ -74,6 +74,10 @@ class TechTreeTests(unittest.TestCase):
         self.assertIn('nimbus', nodes)
         ref = next(c for c in files['progress']['separate'] if c['client'] == 'geth')
         self.assertEqual(nodes['geth']['progress'][0], ref['builds']['development']['agree'])
+        self.assertEqual(nodes['geth-st']['progress'][0], ref['builds']['release']['agree'])
+        self.assertIn('geth-st', nodes['hive']['requires'])
+        self.assertIn('Geth ', nodes['hive']['summary'])
+        self.assertIn('Hive passed', nodes['geth-st']['summary'])
         self.assertNotIn('Geth', data['totals']['clients'])
         self.assertNotIn('Nimbus', data['totals']['clients'])
         self.assertNotIn('consensus', nodes['geth']['requires'])
@@ -89,7 +93,7 @@ class TechTreeTests(unittest.TestCase):
             build.update(passed=len(replay['fixtures']), failed=[])
         del replay['builds']['besu_release']
         data = tech_tree.build(**files)
-        self.assertEqual(data['milestones']['stable'][:2], [3, 4])
+        self.assertEqual(data['milestones']['stable'][:2], [4, 5])
         self.assertIn('Besu has no replay', next(n for n in data['nodes'] if n['id']=='hive')['summary'])
         replay['lock_sha256'] = 'old'
         data = tech_tree.build(**files)

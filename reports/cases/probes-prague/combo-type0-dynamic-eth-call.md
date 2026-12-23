@@ -6,18 +6,19 @@
 
 | Build | Returned | Compared with draft | Evidence |
 | --- | --- | --- | --- |
-| [Anvil · 1.10.1 · 7c15a1dd](../../clients/anvil_release.md) | `0x00000000000000000000000000000000000000000000000000000000b2d05e00` | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-21/recapture/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-21/recapture/probes-prague/manifest.json) |
-| [Anvil · 1.10.2-nightly · ebcdcce9](../../clients/anvil_development.md) | `0x00000000000000000000000000000000000000000000000000000000b2d05e00` | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-21/recapture/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-21/recapture/probes-prague/manifest.json) |
-| [Besu · 26.11.3 · 88978bb4](../../clients/besu_release.md) | `0x00000000000000000000000000000000000000000000000000000000b2d05e00` | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-21/recapture/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-21/recapture/probes-prague/manifest.json) |
-| [Besu · 26.12-develop · af034515](../../clients/besu_development.md) | `0x00000000000000000000000000000000000000000000000000000000b2d05e00` | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-21/recapture/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-21/recapture/probes-prague/manifest.json) |
-| [Erigon · 3.8.3 · 0c8ba465](../../clients/erigon_release.md) | `0x00000000000000000000000000000000000000000000000000000000b2d05e00` | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-21/recapture/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-21/recapture/probes-prague/manifest.json) |
-| [Erigon · 3.10.0-dev · 6eb5bc7c](../../clients/erigon_development.md) | `0x00000000000000000000000000000000000000000000000000000000b2d05e00` | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-21/recapture/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-21/recapture/probes-prague/manifest.json) |
-| [Geth · 1.17.12-unstable · a136837b](../../clients/go-ethereum_trace.md) | `0x00000000000000000000000000000000000000000000000000000000b2d05e00` | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-21/recapture/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-21/recapture/probes-prague/manifest.json) |
-| [Nethermind · 2.3.0 · 8b187c8c](../../clients/nethermind_release.md) | `0x00000000000000000000000000000000000000000000000000000000b2d05e00` | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-21/recapture/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-21/recapture/probes-prague/manifest.json) |
-| [Nethermind · 2.4.0-preview · 167b641f](../../clients/nethermind_development.md) | `0x00000000000000000000000000000000000000000000000000000000b2d05e00` | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-21/recapture/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-21/recapture/probes-prague/manifest.json) |
-| [Nimbus · 0.4.5 · e2f4acfe](../../clients/nimbus-el_development.md) | `0x00000000000000000000000000000000000000000000000000000000b2d05e00` | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-21/recapture/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-21/recapture/probes-prague/manifest.json) |
-| [Reth · 2.12.1 · 749867fe](../../clients/reth_release.md) | `0x00000000000000000000000000000000000000000000000000000000b2d05e00` | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-21/recapture/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-21/recapture/probes-prague/manifest.json) |
-| [Reth · 2.12.1 · 94cda3c9](../../clients/reth_development.md) | `0x00000000000000000000000000000000000000000000000000000000b2d05e00` | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-21/recapture/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-21/recapture/probes-prague/manifest.json) |
+| [Anvil · 1.11.0 · a8548715](../../clients/anvil_release.md) | `0x00000000000000000000000000000000000000000000000000000000b2d05e00` | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-23/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/probes-prague/manifest.json) |
+| [Anvil · 1.11.0-nightly · e0d6316a](../../clients/anvil_development.md) | `0x00000000000000000000000000000000000000000000000000000000b2d05e00` | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-23/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/probes-prague/manifest.json) |
+| [Besu · 26.12.1 · fd5c6b04](../../clients/besu_release.md) | `0x00000000000000000000000000000000000000000000000000000000b2d05e00` | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-23/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/probes-prague/manifest.json) |
+| [Besu · 26.12-develop · 7c0b3058](../../clients/besu_development.md) | `0x00000000000000000000000000000000000000000000000000000000b2d05e00` | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-23/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/probes-prague/manifest.json) |
+| [Erigon · 3.9.0 · f18cfaa3](../../clients/erigon_release.md) | `0x00000000000000000000000000000000000000000000000000000000b2d05e00` | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-23/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/probes-prague/manifest.json) |
+| [Erigon · 3.10.0-dev · 06e6448f](../../clients/erigon_development.md) | `0x00000000000000000000000000000000000000000000000000000000b2d05e00` | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-23/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/probes-prague/manifest.json) |
+| [Geth · 1.17.12-stable · d3ba1c85](../../clients/go-ethereum_release.md) | `0x00000000000000000000000000000000000000000000000000000000b2d05e00` | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-23/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/probes-prague/manifest.json) |
+| [Geth · 1.17.13-unstable · 9c1288ed](../../clients/go-ethereum_trace.md) | `0x00000000000000000000000000000000000000000000000000000000b2d05e00` | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-23/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/probes-prague/manifest.json) |
+| [Nethermind · 2.3.0 · 8b187c8c](../../clients/nethermind_release.md) | `0x00000000000000000000000000000000000000000000000000000000b2d05e00` | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-23/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/probes-prague/manifest.json) |
+| [Nethermind · 2.4.0-preview · e891d126](../../clients/nethermind_development.md) | `0x00000000000000000000000000000000000000000000000000000000b2d05e00` | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-23/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/probes-prague/manifest.json) |
+| [Nimbus · 0.4.5 · 0ccd0218](../../clients/nimbus-el_development.md) | `0x00000000000000000000000000000000000000000000000000000000b2d05e00` | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-23/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/probes-prague/manifest.json) |
+| [Reth · 2.12.1 · 749867fe](../../clients/reth_release.md) | `0x00000000000000000000000000000000000000000000000000000000b2d05e00` | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-23/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/probes-prague/manifest.json) |
+| [Reth · 2.12.1 · 9932dde7](../../clients/reth_development.md) | `0x00000000000000000000000000000000000000000000000000000000b2d05e00` | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-23/eval/probes-prague/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/probes-prague/manifest.json) |
 
 <details><summary>Request and assertion details</summary>
 
@@ -40,35 +41,39 @@
 }
 ```
 
-**Anvil · 1.10.2-nightly · ebcdcce9** (`anvil Version: 1.10.2-nightly+ebcdcce9`)
+**Anvil · 1.11.0-nightly · e0d6316a** (`anvil Version: 1.11.0-nightly+e0d6316a`)
 
 - [H14](../../decisions/H14.md): The call runs with type 0, which does not change execution, at GASPRICE 3000000000, from its dynamic fee caps. eth_call parity control for combo-type0-dynamic. Observed: Expected ['0x00000000000000000000000000000000000000000000000000000000b2d05e00']; got ['0x00000000000000000000000000000000000000000000000000000000b2d05e00']
 
-**Anvil · 1.10.1 · 7c15a1dd** (`anvil Version: 1.10.1+7c15a1dd`)
+**Anvil · 1.11.0 · a8548715** (`anvil Version: 1.11.0+a8548715`)
 
 - [H14](../../decisions/H14.md): The call runs with type 0, which does not change execution, at GASPRICE 3000000000, from its dynamic fee caps. eth_call parity control for combo-type0-dynamic. Observed: Expected ['0x00000000000000000000000000000000000000000000000000000000b2d05e00']; got ['0x00000000000000000000000000000000000000000000000000000000b2d05e00']
 
-**Besu · 26.12-develop · af034515** (`besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25`)
+**Besu · 26.12-develop · 7c0b3058** (`besu/v26.12-develop-7c0b305/linux-x86_64/openjdk-java-25`)
 
 - [H14](../../decisions/H14.md): The call runs with type 0, which does not change execution, at GASPRICE 3000000000, from its dynamic fee caps. eth_call parity control for combo-type0-dynamic. Observed: Expected ['0x00000000000000000000000000000000000000000000000000000000b2d05e00']; got ['0x00000000000000000000000000000000000000000000000000000000b2d05e00']
 
-**Besu · 26.11.3 · 88978bb4** (`besu/v26.11.3/linux-x86_64/openjdk-java-25`)
+**Besu · 26.12.1 · fd5c6b04** (`besu/v26.12.1/linux-x86_64/openjdk-java-25`)
 
 - [H14](../../decisions/H14.md): The call runs with type 0, which does not change execution, at GASPRICE 3000000000, from its dynamic fee caps. eth_call parity control for combo-type0-dynamic. Observed: Expected ['0x00000000000000000000000000000000000000000000000000000000b2d05e00']; got ['0x00000000000000000000000000000000000000000000000000000000b2d05e00']
 
-**Erigon · 3.10.0-dev · 6eb5bc7c** (`3.10.0-dev-6eb5bc7c`)
+**Erigon · 3.10.0-dev · 06e6448f** (`3.10.0-dev-06e6448f`)
 
 - [H14](../../decisions/H14.md): The call runs with type 0, which does not change execution, at GASPRICE 3000000000, from its dynamic fee caps. eth_call parity control for combo-type0-dynamic. Observed: Expected ['0x00000000000000000000000000000000000000000000000000000000b2d05e00']; got ['0x00000000000000000000000000000000000000000000000000000000b2d05e00']
 
-**Erigon · 3.8.3 · 0c8ba465** (`3.8.3-0c8ba465`)
+**Erigon · 3.9.0 · f18cfaa3** (`3.9.0-f18cfaa3`)
 
 - [H14](../../decisions/H14.md): The call runs with type 0, which does not change execution, at GASPRICE 3000000000, from its dynamic fee caps. eth_call parity control for combo-type0-dynamic. Observed: Expected ['0x00000000000000000000000000000000000000000000000000000000b2d05e00']; got ['0x00000000000000000000000000000000000000000000000000000000b2d05e00']
 
-**Geth · 1.17.12-unstable · a136837b** (`Geth/v1.17.12-unstable-a136837b-2026-12-10/linux-amd64/go1.26.1`)
+**Geth · 1.17.12-stable · d3ba1c85** (`Geth/v1.17.12-stable-d3ba1c85/linux-amd64/go1.27.5`)
 
 - [H14](../../decisions/H14.md): The call runs with type 0, which does not change execution, at GASPRICE 3000000000, from its dynamic fee caps. eth_call parity control for combo-type0-dynamic. Observed: Expected ['0x00000000000000000000000000000000000000000000000000000000b2d05e00']; got ['0x00000000000000000000000000000000000000000000000000000000b2d05e00']
 
-**Nethermind · 2.4.0-preview · 167b641f** (`2.4.0-preview+167b641f`)
+**Geth · 1.17.13-unstable · 9c1288ed** (`Geth/v1.17.13-unstable-9c1288ed-2026-12-23/linux-amd64/go1.26.1`)
+
+- [H14](../../decisions/H14.md): The call runs with type 0, which does not change execution, at GASPRICE 3000000000, from its dynamic fee caps. eth_call parity control for combo-type0-dynamic. Observed: Expected ['0x00000000000000000000000000000000000000000000000000000000b2d05e00']; got ['0x00000000000000000000000000000000000000000000000000000000b2d05e00']
+
+**Nethermind · 2.4.0-preview · e891d126** (`2.4.0-preview+e891d126`)
 
 - [H14](../../decisions/H14.md): The call runs with type 0, which does not change execution, at GASPRICE 3000000000, from its dynamic fee caps. eth_call parity control for combo-type0-dynamic. Observed: Expected ['0x00000000000000000000000000000000000000000000000000000000b2d05e00']; got ['0x00000000000000000000000000000000000000000000000000000000b2d05e00']
 
@@ -76,11 +81,11 @@
 
 - [H14](../../decisions/H14.md): The call runs with type 0, which does not change execution, at GASPRICE 3000000000, from its dynamic fee caps. eth_call parity control for combo-type0-dynamic. Observed: Expected ['0x00000000000000000000000000000000000000000000000000000000b2d05e00']; got ['0x00000000000000000000000000000000000000000000000000000000b2d05e00']
 
-**Nimbus · 0.4.5 · e2f4acfe** (`Nimbus/v0.4.5-e2f4acfe/linux-amd64/Nim-2.2.14`)
+**Nimbus · 0.4.5 · 0ccd0218** (`Nimbus/v0.4.5-0ccd0218/linux-amd64/Nim-2.4.4`)
 
 - [H14](../../decisions/H14.md): The call runs with type 0, which does not change execution, at GASPRICE 3000000000, from its dynamic fee caps. eth_call parity control for combo-type0-dynamic. Observed: Expected ['0x00000000000000000000000000000000000000000000000000000000b2d05e00']; got ['0x00000000000000000000000000000000000000000000000000000000b2d05e00']
 
-**Reth · 2.12.1 · 94cda3c9** (`Reth Version: 2.12.1+94cda3c9`)
+**Reth · 2.12.1 · 9932dde7** (`Reth Version: 2.12.1+9932dde7`)
 
 - [H14](../../decisions/H14.md): The call runs with type 0, which does not change execution, at GASPRICE 3000000000, from its dynamic fee caps. eth_call parity control for combo-type0-dynamic. Observed: Expected ['0x00000000000000000000000000000000000000000000000000000000b2d05e00']; got ['0x00000000000000000000000000000000000000000000000000000000b2d05e00']
 

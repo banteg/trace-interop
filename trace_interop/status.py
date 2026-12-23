@@ -5,9 +5,10 @@ from datetime import date, datetime
 NATIVE_CLIENTS = ('besu', 'erigon', 'nethermind', 'reth')
 # Implementations counted in the progress totals with the native clients, but outside harmonization and positions.
 REPORTED_CLIENTS = ('anvil',)
-# Implementations that follow the draft, each with one captured build because no release has the namespace yet.
-# They are reported separately: outside the progress totals, harmonization and positions.
+# These development builds follow the draft. Their families stay outside the
+# progress totals, harmonization and positions even when a release is available.
 SEPARATE_BUILDS = {'geth': 'go-ethereum_trace', 'nimbus': 'nimbus-el_development'}
+RELEASE_BUILDS = {'geth': 'go-ethereum_release'}
 POLICY_LABELS = {'review': '⚪ Under review', 'diverging': '🔀 Diverging', 'converged': '🤝 Converged'}
 LEGEND = (
     '- ⚪ **Under review:** no recorded policy conclusion. '
@@ -18,7 +19,7 @@ LEGEND = (
     '\n\nMissing cases, ineligible runs, unsupported methods, unchecked assertions and invalid result schemas prevent harmonization. '
     'A declared case that another decision’s rule governs for that request is not applicable: it neither blocks nor counts as evidence. Each decision page lists what still blocks it. '
     'Each client/channel uses its most recently captured immutable build; evidence from different builds is never combined. These are milestones for the declared cases at the linked revisions, not full conformance or a claim about the latest builds. '
-    'Geth and Nimbus, captured from their master branches because no release has the namespace yet, and Foundry’s Anvil development node are reported separately and are not policy votes.'
+    'Geth stable and master, Nimbus master and Foundry’s Anvil are reported separately from the four policy participants.'
 )
 
 

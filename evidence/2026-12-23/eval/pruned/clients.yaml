@@ -1,0 +1,66 @@
+[
+  {
+    "build_args": {
+      "baseimage": "trace-interop/besu",
+      "tag": "6103d189628793adf5277839dcd63f6e721e45c205b5fb76e0cdb2b03f02b114"
+    },
+    "client": "besu",
+    "nametag": "development"
+  },
+  {
+    "build_args": {
+      "baseimage": "trace-interop/besu",
+      "tag": "232a2b985f79da014a9222c383436668a3ffa327c297a24d91735c5648d987a3"
+    },
+    "client": "besu",
+    "nametag": "release"
+  },
+  {
+    "build_args": {
+      "baseimage": "trace-interop/erigon",
+      "tag": "ff755dfa7563ad36f986ed099f3662df613b102ed7e4739389f9d1ad7514c42a"
+    },
+    "client": "erigon",
+    "nametag": "development"
+  },
+  {
+    "build_args": {
+      "baseimage": "trace-interop/erigon",
+      "tag": "53f0ae874961e9ca30e94cf3b6ef9a110a16a392ebaa1aba0210c38404c80bb4"
+    },
+    "client": "erigon",
+    "nametag": "release"
+  },
+  {
+    "build_args": {
+      "baseimage": "trace-interop/nethermind",
+      "tag": "effa7f49ed272d7fa8b0e91a4b0dacd76e67c3eddcd15a1f6d5a184b1477df2c"
+    },
+    "client": "nethermind",
+    "nametag": "development"
+  },
+  {
+    "build_args": {
+      "baseimage": "trace-interop/nethermind",
+      "tag": "5f6dd5d051292ee23a6d427e9a9a5a2af707a2e67549241269141bd1b3ce3377"
+    },
+    "client": "nethermind",
+    "nametag": "release"
+  },
+  {
+    "build_args": {
+      "baseimage": "trace-interop/reth",
+      "tag": "a372255999b4289108c75501f8f87078f0465ad73c3307e921894b8077b2efb9"
+    },
+    "client": "reth",
+    "nametag": "development"
+  },
+  {
+    "build_args": {
+      "baseimage": "trace-interop/reth",
+      "tag": "1c6d4ab3b1922afbdaabdb19333ed78bad9aef17ee1b03b19b33be667dceb60f"
+    },
+    "client": "reth",
+    "nametag": "release"
+  }
+]

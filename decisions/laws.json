@@ -3,9 +3,6 @@
     "besu_development": "Found by this law. At the call depth limit (`probes-forks/depth-limit`) the successful CREATE at depth 1 reports gasUsed 2^64 − 25357 and the phantom CREATE at depth 1025 reports 2^64 − 22239: negative gas wrapped to unsigned. H09 asserts the bound on these probes since 2026-12-05.",
     "besu_release": "The same wrapped gasUsed as the development build."
   },
-  "L03": {
-    "besu_release": "H22: a root call to a precompile reports empty frame output while the envelope carries the precompile’s return bytes."
-  },
   "L10": {
     "besu_development": "H27: range filters across a fork boundary (blocks 35–36, 55–56 and 59–60, and 2–5 across the Homestead transition at block 4) differ from the same blocks’ traces.",
     "besu_release": "H27, as in the development build."

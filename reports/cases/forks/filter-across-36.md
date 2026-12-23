@@ -6,16 +6,17 @@
 
 | Build | Returned | Compared with draft | Evidence |
 | --- | --- | --- | --- |
-| [Besu · 26.11.3 · 88978bb4](../../clients/besu_release.md) | 8 records | ⚠️ Differs; ⚠️ result shape differs | [Response](../../../evidence/2026-12-10/eval/forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/forks/manifest.json) |
-| [Besu · 26.12-develop · af034515](../../clients/besu_development.md) | 8 records | ⚠️ Differs; ⚠️ result shape differs | [Response](../../../evidence/2026-12-10/eval/forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/forks/manifest.json) |
-| [Erigon · 3.8.3 · 0c8ba465](../../clients/erigon_release.md) | 16 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-10/eval/forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/forks/manifest.json) |
-| [Erigon · 3.10.0-dev · 6eb5bc7c](../../clients/erigon_development.md) | 16 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-10/eval/forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/forks/manifest.json) |
-| [Geth · 1.17.12-unstable · a136837b](../../clients/go-ethereum_trace.md) | 16 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-10/eval/forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/forks/manifest.json) |
-| [Nethermind · 2.3.0 · 8b187c8c](../../clients/nethermind_release.md) | 16 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-10/eval/forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/forks/manifest.json) |
-| [Nethermind · 2.4.0-preview · 167b641f](../../clients/nethermind_development.md) | 16 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-10/eval/forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/forks/manifest.json) |
-| [Nimbus · 0.4.5 · e2f4acfe](../../clients/nimbus-el_development.md) | 16 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-10/eval/forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/forks/manifest.json) |
-| [Reth · 2.12.1 · 749867fe](../../clients/reth_release.md) | 16 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-10/eval/forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/forks/manifest.json) |
-| [Reth · 2.12.1 · 94cda3c9](../../clients/reth_development.md) | 16 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-10/eval/forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/forks/manifest.json) |
+| [Besu · 26.12.1 · fd5c6b04](../../clients/besu_release.md) | 8 records | ⚠️ Differs; ⚠️ result shape differs | [Response](../../../evidence/2026-12-23/eval/forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/forks/manifest.json) |
+| [Besu · 26.12-develop · 7c0b3058](../../clients/besu_development.md) | 8 records | ⚠️ Differs; ⚠️ result shape differs | [Response](../../../evidence/2026-12-23/eval/forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/forks/manifest.json) |
+| [Erigon · 3.9.0 · f18cfaa3](../../clients/erigon_release.md) | 16 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-23/eval/forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/forks/manifest.json) |
+| [Erigon · 3.10.0-dev · 06e6448f](../../clients/erigon_development.md) | 16 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-23/eval/forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/forks/manifest.json) |
+| [Geth · 1.17.12-stable · d3ba1c85](../../clients/go-ethereum_release.md) | 16 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-23/eval/forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/forks/manifest.json) |
+| [Geth · 1.17.13-unstable · 9c1288ed](../../clients/go-ethereum_trace.md) | 16 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-23/eval/forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/forks/manifest.json) |
+| [Nethermind · 2.3.0 · 8b187c8c](../../clients/nethermind_release.md) | 16 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-23/eval/forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/forks/manifest.json) |
+| [Nethermind · 2.4.0-preview · e891d126](../../clients/nethermind_development.md) | 16 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-23/eval/forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/forks/manifest.json) |
+| [Nimbus · 0.4.5 · 0ccd0218](../../clients/nimbus-el_development.md) | 16 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-23/eval/forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/forks/manifest.json) |
+| [Reth · 2.12.1 · 749867fe](../../clients/reth_release.md) | 16 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-23/eval/forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/forks/manifest.json) |
+| [Reth · 2.12.1 · 9932dde7](../../clients/reth_development.md) | 16 records | ✅ Checked cases agree | [Response](../../../evidence/2026-12-23/eval/forks/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/forks/manifest.json) |
 
 <details><summary>Request and assertion details</summary>
 
@@ -33,14 +34,14 @@
 }
 ```
 
-**Besu · 26.12-develop · af034515** (`besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25`)
+**Besu · 26.12-develop · 7c0b3058** (`besu/v26.12-develop-7c0b305/linux-x86_64/openjdk-java-25`)
 
 - [H27](../../decisions/H27.md): A fork-crossing range equals the corresponding per-block traces.
 - Result shape at `4`: {'action': {'callType': 'call', 'from': '0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f', 'input': '0x01', 'to': '0x9dcd17433742f4c0ca53122ab541d0ba67fc27d3', 'value': '0x0'}, 'blockHash': '0x6e5b6369d615c8e0c46837766f513bb31e33ce819e637cd70f66871abed86eed', 'blockNumber': 36, 'result': {'gasUsed': '0x0
 - Result shape at `5`: {'action': {'callType': 'call', 'from': '0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f', 'input': '0x', 'to': '0x9dcd17433742f4c0ca53122ab541d0ba67fc27d0', 'value': '0x0'}, 'blockHash': '0x6e5b6369d615c8e0c46837766f513bb31e33ce819e637cd70f66871abed86eed', 'blockNumber': 36, 'result': {'gasUsed': '0x0',
 - Result shape at `6`: {'action': {'callType': 'call', 'from': '0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f', 'input': '0x48b7c57589928d75656d6974', 'to': '0x7dcd17433742f4c0ca53122ab541d0ba67fc27df', 'value': '0x2'}, 'blockHash': '0x6e5b6369d615c8e0c46837766f513bb31e33ce819e637cd70f66871abed86eed', 'blockNumber': 36, 'res
 
-**Besu · 26.11.3 · 88978bb4** (`besu/v26.11.3/linux-x86_64/openjdk-java-25`)
+**Besu · 26.12.1 · fd5c6b04** (`besu/v26.12.1/linux-x86_64/openjdk-java-25`)
 
 - [H27](../../decisions/H27.md): A fork-crossing range equals the corresponding per-block traces.
 - Result shape at `4`: {'action': {'callType': 'call', 'from': '0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f', 'input': '0x01', 'to': '0x9dcd17433742f4c0ca53122ab541d0ba67fc27d3', 'value': '0x0'}, 'blockHash': '0x6e5b6369d615c8e0c46837766f513bb31e33ce819e637cd70f66871abed86eed', 'blockNumber': 36, 'result': {'gasUsed': '0x0

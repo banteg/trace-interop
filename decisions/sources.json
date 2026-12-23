@@ -3,162 +3,162 @@
     "lookup": {
       "label": "Trace lookup",
       "repository": "https://github.com/erigontech/erigon",
-      "commit": "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8",
+      "commit": "06e6448f24f3aa898f85eec2988dad53c73fa5ac",
       "path": "rpc/jsonrpc/trace_filtering.go",
       "line": 134,
       "anchor": "func (api *TraceAPIImpl) Get(ctx context.Context, txHash common.Hash, traceAddress []hexutil.Uint64, traceConfig *config.TraceConfig) (*ParityTrace, error) {",
-      "sha256": "a1e786806a8cbe68d2dcb45cad872ef18ac0e2e7232f546e7d537ee5a28fe980"
+      "sha256": "b1d4d5a434b5f6457f85218e1055d76dc08938855588042ac82b7e4c8b8210e9"
     },
     "filter": {
       "label": "Address filtering",
       "repository": "https://github.com/erigontech/erigon",
-      "commit": "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8",
+      "commit": "06e6448f24f3aa898f85eec2988dad53c73fa5ac",
       "path": "rpc/jsonrpc/trace_filtering.go",
       "line": 303,
       "anchor": "func (api *TraceAPIImpl) Filter(ctx context.Context, req TraceFilterRequest, traceConfig *config.TraceConfig, stream *jsonstream.Stream) (err error) {",
-      "sha256": "a1e786806a8cbe68d2dcb45cad872ef18ac0e2e7232f546e7d537ee5a28fe980"
+      "sha256": "b1d4d5a434b5f6457f85218e1055d76dc08938855588042ac82b7e4c8b8210e9"
     },
     "call": {
       "label": "Call simulation",
       "repository": "https://github.com/erigontech/erigon",
-      "commit": "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8",
+      "commit": "06e6448f24f3aa898f85eec2988dad53c73fa5ac",
       "path": "rpc/jsonrpc/trace_adhoc.go",
       "line": 1341,
       "anchor": "func (api *TraceAPIImpl) Call(ctx context.Context, args TraceCallParam, traceTypes []string, blockNrOrHash *rpc.BlockNumberOrHash, callConfig *TraceCallConfig, blockOverrides *ethapi.BlockOverrides) (_ *TraceCallResult, err error) {",
-      "sha256": "d98decacc5e4744e5fa8b564cc6a4f6089ff80a7e6eced3962c2615628307ff4"
+      "sha256": "87599eeaaf07f3ebfd40171dad610dd6648780e6c2afe17ce5c7bff177bebf0b"
     },
     "raw": {
       "label": "Signed transaction replay",
       "repository": "https://github.com/erigontech/erigon",
-      "commit": "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8",
+      "commit": "06e6448f24f3aa898f85eec2988dad53c73fa5ac",
       "path": "rpc/jsonrpc/trace_adhoc.go",
       "line": 2003,
       "anchor": "func (api *TraceAPIImpl) RawTransaction(ctx context.Context, encodedTx hexutil.Bytes, traceTypes []string) (*TraceCallResult, error) {",
-      "sha256": "d98decacc5e4744e5fa8b564cc6a4f6089ff80a7e6eced3962c2615628307ff4"
+      "sha256": "87599eeaaf07f3ebfd40171dad610dd6648780e6c2afe17ce5c7bff177bebf0b"
     },
     "replay": {
       "label": "Replay results",
       "repository": "https://github.com/erigontech/erigon",
-      "commit": "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8",
+      "commit": "06e6448f24f3aa898f85eec2988dad53c73fa5ac",
       "path": "rpc/jsonrpc/trace_adhoc.go",
       "line": 1178,
       "anchor": "func (api *TraceAPIImpl) ReplayTransaction(ctx context.Context, txHash common.Hash, traceTypes []string, traceConfig *config.TraceConfig) (_ *TraceCallResult, err error) {",
-      "sha256": "d98decacc5e4744e5fa8b564cc6a4f6089ff80a7e6eced3962c2615628307ff4"
+      "sha256": "87599eeaaf07f3ebfd40171dad610dd6648780e6c2afe17ce5c7bff177bebf0b"
     },
     "frames": {
       "label": "Call frames and precompiles",
       "repository": "https://github.com/erigontech/erigon",
-      "commit": "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8",
+      "commit": "06e6448f24f3aa898f85eec2988dad53c73fa5ac",
       "path": "rpc/jsonrpc/trace_adhoc.go",
       "line": 536,
       "anchor": "func (ot *OeTracer) captureStartOrEnter(deep bool, typ vm.OpCode, from accounts.Address, to accounts.Address, precompile bool, create bool, input []byte, gas mdgas.MdGas, value *uint256.Int, code []byte) {",
-      "sha256": "d98decacc5e4744e5fa8b564cc6a4f6089ff80a7e6eced3962c2615628307ff4"
+      "sha256": "87599eeaaf07f3ebfd40171dad610dd6648780e6c2afe17ce5c7bff177bebf0b"
     },
     "vm": {
       "label": "VM execution deltas",
       "repository": "https://github.com/erigontech/erigon",
-      "commit": "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8",
+      "commit": "06e6448f24f3aa898f85eec2988dad53c73fa5ac",
       "path": "rpc/jsonrpc/trace_adhoc.go",
       "line": 799,
       "anchor": "func (ot *OeTracer) OnOpcodeV2(pc uint64, op byte, gas mdgas.MdGas, cost mdgas.MdGasCost, scope tracing.OpContext, rData []byte, depth int, err error) {",
-      "sha256": "d98decacc5e4744e5fa8b564cc6a4f6089ff80a7e6eced3962c2615628307ff4"
+      "sha256": "87599eeaaf07f3ebfd40171dad610dd6648780e6c2afe17ce5c7bff177bebf0b"
     },
     "state": {
       "label": "State differences",
       "repository": "https://github.com/erigontech/erigon",
-      "commit": "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8",
+      "commit": "06e6448f24f3aa898f85eec2988dad53c73fa5ac",
       "path": "rpc/jsonrpc/trace_adhoc.go",
       "line": 1020,
       "anchor": "func (sd *StateDiff) CompareStates(initialTs, ts *state.TransactionState) error {",
-      "sha256": "d98decacc5e4744e5fa8b564cc6a4f6089ff80a7e6eced3962c2615628307ff4"
+      "sha256": "87599eeaaf07f3ebfd40171dad610dd6648780e6c2afe17ce5c7bff177bebf0b"
     },
     "bounds": {
       "label": "Filter range defaults",
       "repository": "https://github.com/erigontech/erigon",
-      "commit": "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8",
+      "commit": "06e6448f24f3aa898f85eec2988dad53c73fa5ac",
       "path": "rpc/jsonrpc/trace_filtering.go",
       "line": 329,
       "anchor": "fromBlock, toBlock := latest, latest",
-      "sha256": "a1e786806a8cbe68d2dcb45cad872ef18ac0e2e7232f546e7d537ee5a28fe980"
+      "sha256": "b1d4d5a434b5f6457f85218e1055d76dc08938855588042ac82b7e4c8b8210e9"
     },
     "many": {
       "label": "Batched call block default",
       "repository": "https://github.com/erigontech/erigon",
-      "commit": "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8",
+      "commit": "06e6448f24f3aa898f85eec2988dad53c73fa5ac",
       "path": "rpc/jsonrpc/trace_adhoc.go",
       "line": 1567,
       "anchor": "if parentNrOrHash == nil {",
-      "sha256": "d98decacc5e4744e5fa8b564cc6a4f6089ff80a7e6eced3962c2615628307ff4"
+      "sha256": "87599eeaaf07f3ebfd40171dad610dd6648780e6c2afe17ce5c7bff177bebf0b"
     },
     "tags": {
       "label": "Filter pending-tag check",
       "repository": "https://github.com/erigontech/erigon",
-      "commit": "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8",
+      "commit": "06e6448f24f3aa898f85eec2988dad53c73fa5ac",
       "path": "rpc/jsonrpc/trace_filtering.go",
       "line": 309,
       "anchor": "if err := rejectPendingNumber(*req.FromBlock); err != nil {",
-      "sha256": "a1e786806a8cbe68d2dcb45cad872ef18ac0e2e7232f546e7d537ee5a28fe980"
+      "sha256": "b1d4d5a434b5f6457f85218e1055d76dc08938855588042ac82b7e4c8b8210e9"
     }
   },
   "nethermind": {
     "lookup": {
       "label": "Trace lookup",
       "repository": "https://github.com/NethermindEth/nethermind",
-      "commit": "167b641fb469d55589d2830b1e15e1a94a9d7e75",
+      "commit": "e891d126e684668df222d3873bac92aa2c85d198",
       "path": "src/Nethermind/Nethermind.JsonRpc/Modules/Trace/TraceRpcModule.cs",
-      "line": 683,
+      "line": 772,
       "anchor": "public ResultWrapper<ParityTxTraceFromStore?> trace_get(Hash256 txHash, long[] traceAddress) =>",
-      "sha256": "bafc5b0df618eada6d1d52a2e063a8716b1795bd217c870904df75215311e0de"
+      "sha256": "6a7c3d17bed0fae739ae67777378c20bfa38cdcbb9f608f58a7146c1920b9046"
     },
     "filter": {
       "label": "Address matching",
       "repository": "https://github.com/NethermindEth/nethermind",
-      "commit": "167b641fb469d55589d2830b1e15e1a94a9d7e75",
+      "commit": "e891d126e684668df222d3873bac92aa2c85d198",
       "path": "src/Nethermind/Nethermind.JsonRpc/Modules/Trace/TxTraceFilter.cs",
       "line": 67,
       "anchor": "private bool MatchAddresses(Address? fromAddress, Address? toAddress)",
-      "sha256": "d95ad12fef9cc96d80b4a1991a93ae9dc9fa1e90391fc2091a2902023eab06ab"
+      "sha256": "053549ef0a60188a981d26c284e909723e4f077aa1400b375764e6b435b1db9c"
     },
     "call": {
       "label": "Call simulation",
       "repository": "https://github.com/NethermindEth/nethermind",
-      "commit": "167b641fb469d55589d2830b1e15e1a94a9d7e75",
+      "commit": "e891d126e684668df222d3873bac92aa2c85d198",
       "path": "src/Nethermind/Nethermind.JsonRpc/Modules/Trace/TraceRpcModule.cs",
-      "line": 113,
+      "line": 141,
       "anchor": "public ResultWrapper<ParityTxTraceFromReplay> trace_call(TransactionForRpc call, string[] traceTypes, BlockParameter? blockParameter = null, Dictionary<Address, AccountOverride>? stateOverride = null)",
-      "sha256": "bafc5b0df618eada6d1d52a2e063a8716b1795bd217c870904df75215311e0de"
+      "sha256": "6a7c3d17bed0fae739ae67777378c20bfa38cdcbb9f608f58a7146c1920b9046"
     },
     "raw": {
       "label": "Signed transaction replay",
       "repository": "https://github.com/NethermindEth/nethermind",
-      "commit": "167b641fb469d55589d2830b1e15e1a94a9d7e75",
+      "commit": "e891d126e684668df222d3873bac92aa2c85d198",
       "path": "src/Nethermind/Nethermind.JsonRpc/Modules/Trace/TraceRpcModule.cs",
-      "line": 298,
+      "line": 330,
       "anchor": "public ResultWrapper<ParityTxTraceFromReplay> trace_rawTransaction(byte[] data, string[] traceTypes)",
-      "sha256": "bafc5b0df618eada6d1d52a2e063a8716b1795bd217c870904df75215311e0de"
+      "sha256": "6a7c3d17bed0fae739ae67777378c20bfa38cdcbb9f608f58a7146c1920b9046"
     },
     "replay": {
       "label": "Replay serialization",
       "repository": "https://github.com/NethermindEth/nethermind",
-      "commit": "167b641fb469d55589d2830b1e15e1a94a9d7e75",
+      "commit": "e891d126e684668df222d3873bac92aa2c85d198",
       "path": "src/Nethermind/Nethermind.JsonRpc/Modules/Trace/ParityReplayEnvelopeWriter.cs",
-      "line": 27,
+      "line": 31,
       "anchor": "public static void WriteTail(Utf8JsonWriter writer, ParityLikeTxTrace trace, bool includeTxHash, JsonSerializerOptions options)",
-      "sha256": "7ad329a7fa0ff5fec5ae7763e008b121420f6774674da59138cfdb3e74a234a2"
+      "sha256": "778e01bc30054be4c93ff721ff16dafa8df8f973635f9e763a80af56895ee309"
     },
     "frames": {
       "label": "Call frames and precompiles",
       "repository": "https://github.com/NethermindEth/nethermind",
-      "commit": "167b641fb469d55589d2830b1e15e1a94a9d7e75",
+      "commit": "e891d126e684668df222d3873bac92aa2c85d198",
       "path": "src/Nethermind/Nethermind.Blockchain/Tracing/ParityStyle/ParityLikeTxTracer.cs",
-      "line": 513,
+      "line": 666,
       "anchor": "public override void ReportAction(ulong gas, UInt256 value, Address from, Address to, ReadOnlyMemory<byte> input,",
-      "sha256": "5833916f5af122fa1d94c9d715ce74945bdcb7e3f6a771e25644d491a4607ecd"
+      "sha256": "7006907217a911266182fdb2f551b28df4e923d396a8b2189dea9808dba8b1d7"
     },
     "vm": {
       "label": "VM step serialization",
       "repository": "https://github.com/NethermindEth/nethermind",
-      "commit": "167b641fb469d55589d2830b1e15e1a94a9d7e75",
+      "commit": "e891d126e684668df222d3873bac92aa2c85d198",
       "path": "src/Nethermind/Nethermind.Blockchain/Tracing/ParityStyle/ParityVmOperationTraceConverter.cs",
       "line": 181,
       "anchor": "public override void Write(",
@@ -167,16 +167,16 @@
     "state": {
       "label": "Code and nonce state changes",
       "repository": "https://github.com/NethermindEth/nethermind",
-      "commit": "167b641fb469d55589d2830b1e15e1a94a9d7e75",
+      "commit": "e891d126e684668df222d3873bac92aa2c85d198",
       "path": "src/Nethermind/Nethermind.Blockchain/Tracing/ParityStyle/ParityLikeTxTracer.cs",
-      "line": 455,
+      "line": 597,
       "anchor": "public override void ReportCodeChange(Address address, ReadOnlyMemory<byte> before, ReadOnlyMemory<byte> after)",
-      "sha256": "5833916f5af122fa1d94c9d715ce74945bdcb7e3f6a771e25644d491a4607ecd"
+      "sha256": "7006907217a911266182fdb2f551b28df4e923d396a8b2189dea9808dba8b1d7"
     },
     "bounds": {
       "label": "Filter range defaults",
       "repository": "https://github.com/NethermindEth/nethermind",
-      "commit": "167b641fb469d55589d2830b1e15e1a94a9d7e75",
+      "commit": "e891d126e684668df222d3873bac92aa2c85d198",
       "path": "src/Nethermind/Nethermind.JsonRpc/Modules/Trace/TraceFilterForRpc.cs",
       "line": 47,
       "anchor": "public (BlockParameter FromBlock, BlockParameter ToBlock) GetBlockRange()",
@@ -185,27 +185,27 @@
     "many": {
       "label": "Batched call block default",
       "repository": "https://github.com/NethermindEth/nethermind",
-      "commit": "167b641fb469d55589d2830b1e15e1a94a9d7e75",
+      "commit": "e891d126e684668df222d3873bac92aa2c85d198",
       "path": "src/Nethermind/Nethermind.JsonRpc/Modules/Trace/TraceRpcModule.cs",
-      "line": 139,
+      "line": 167,
       "anchor": "public ResultWrapper<IEnumerable<ParityTxTraceFromReplay>> trace_callMany(TraceCallManyRequest request, BlockParameter? blockParameter = null)",
-      "sha256": "bafc5b0df618eada6d1d52a2e063a8716b1795bd217c870904df75215311e0de"
+      "sha256": "6a7c3d17bed0fae739ae67777378c20bfa38cdcbb9f608f58a7146c1920b9046"
     },
     "tags": {
       "label": "Filter tag lookup",
       "repository": "https://github.com/NethermindEth/nethermind",
-      "commit": "167b641fb469d55589d2830b1e15e1a94a9d7e75",
+      "commit": "e891d126e684668df222d3873bac92aa2c85d198",
       "path": "src/Nethermind/Nethermind.JsonRpc/Modules/Trace/TraceRpcModule.cs",
-      "line": 472,
+      "line": 523,
       "anchor": "public ResultWrapper<IEnumerable<ParityTxTraceFromStore>> trace_filter(TraceFilterForRpc traceFilterForRpc)",
-      "sha256": "bafc5b0df618eada6d1d52a2e063a8716b1795bd217c870904df75215311e0de"
+      "sha256": "6a7c3d17bed0fae739ae67777378c20bfa38cdcbb9f608f58a7146c1920b9046"
     }
   },
   "besu": {
     "lookup": {
       "label": "Trace lookup",
       "repository": "https://github.com/besu-eth/besu",
-      "commit": "af034515666c69744ad34bdfff7d0adf643ee8b5",
+      "commit": "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4",
       "path": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/methods/TraceGet.java",
       "line": 37,
       "anchor": "public class TraceGet extends AbstractTraceByHash implements JsonRpcMethod {",
@@ -214,7 +214,7 @@
     "filter": {
       "label": "Filter execution pipeline",
       "repository": "https://github.com/besu-eth/besu",
-      "commit": "af034515666c69744ad34bdfff7d0adf643ee8b5",
+      "commit": "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4",
       "path": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/methods/TraceFilter.java",
       "line": 209,
       "anchor": "private JsonRpcResponse traceFilterWithPipeline(",
@@ -223,7 +223,7 @@
     "call": {
       "label": "Call simulation",
       "repository": "https://github.com/besu-eth/besu",
-      "commit": "af034515666c69744ad34bdfff7d0adf643ee8b5",
+      "commit": "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4",
       "path": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/methods/AbstractTraceCall.java",
       "line": 42,
       "anchor": "public abstract class AbstractTraceCall extends AbstractTraceByBlock {",
@@ -232,7 +232,7 @@
     "raw": {
       "label": "Signed transaction replay",
       "repository": "https://github.com/besu-eth/besu",
-      "commit": "af034515666c69744ad34bdfff7d0adf643ee8b5",
+      "commit": "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4",
       "path": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/methods/TraceRawTransaction.java",
       "line": 48,
       "anchor": "public class TraceRawTransaction extends AbstractTraceByBlock implements JsonRpcMethod {",
@@ -241,7 +241,7 @@
     "replay": {
       "label": "Block replay",
       "repository": "https://github.com/besu-eth/besu",
-      "commit": "af034515666c69744ad34bdfff7d0adf643ee8b5",
+      "commit": "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4",
       "path": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/methods/TraceReplayBlockTransactions.java",
       "line": 59,
       "anchor": "public class TraceReplayBlockTransactions extends AbstractBlockParameterMethod {",
@@ -250,7 +250,7 @@
     "frames": {
       "label": "Call-frame inclusion",
       "repository": "https://github.com/besu-eth/besu",
-      "commit": "af034515666c69744ad34bdfff7d0adf643ee8b5",
+      "commit": "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4",
       "path": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/results/tracing/flat/FlatTraceGenerator.java",
       "line": 365,
       "anchor": "// don't log calls to calls that don't execute, such as insufficient value and precompiles",
@@ -259,16 +259,16 @@
     "vm": {
       "label": "VM memory deltas",
       "repository": "https://github.com/besu-eth/besu",
-      "commit": "af034515666c69744ad34bdfff7d0adf643ee8b5",
+      "commit": "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4",
       "path": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/results/tracing/vm/VmTraceGenerator.java",
-      "line": 268,
+      "line": 265,
       "anchor": "private void generateTracingMemory(final VmOperationExecutionReport report) {",
-      "sha256": "0a8540d4353ea39ee87a859e98d4210d32b90071c5438365a037c8c2ef722ed0"
+      "sha256": "4076c7a1638aef42b633de05835577b4bd7eb0f03e012aaa9b833236b02ce947"
     },
     "bounds": {
       "label": "Filter range defaults",
       "repository": "https://github.com/besu-eth/besu",
-      "commit": "af034515666c69744ad34bdfff7d0adf643ee8b5",
+      "commit": "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4",
       "path": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/parameters/FilterParameter.java",
       "line": 106,
       "anchor": "this.fromBlock = fromBlock != null ? fromBlock : BlockParameter.LATEST;",
@@ -277,7 +277,7 @@
     "many": {
       "label": "Batched call argument count",
       "repository": "https://github.com/besu-eth/besu",
-      "commit": "af034515666c69744ad34bdfff7d0adf643ee8b5",
+      "commit": "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4",
       "path": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/methods/TraceCallMany.java",
       "line": 98,
       "anchor": "if (paramLength < 1 || paramLength > 2) {",
@@ -286,7 +286,7 @@
     "tags": {
       "label": "Filter block-tag resolver",
       "repository": "https://github.com/besu-eth/besu",
-      "commit": "af034515666c69744ad34bdfff7d0adf643ee8b5",
+      "commit": "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4",
       "path": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/methods/TraceFilter.java",
       "line": 359,
       "anchor": "private long resolveBlockNumber(final BlockParameter param) {",
@@ -295,7 +295,7 @@
     "state": {
       "label": "State differences",
       "repository": "https://github.com/besu-eth/besu",
-      "commit": "af034515666c69744ad34bdfff7d0adf643ee8b5",
+      "commit": "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4",
       "path": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/internal/results/tracing/diff/StateTraceGenerator.java",
       "line": 148,
       "anchor": "private AccountDiff createAccountDiff(",
@@ -306,50 +306,50 @@
     "lookup": {
       "label": "Trace lookup",
       "repository": "https://github.com/paradigmxyz/reth",
-      "commit": "94cda3c9c353696cee0f924874681818088a494b",
+      "commit": "9932dde7fa99edac61055d81ce446c76cb5ef99a",
       "path": "crates/rpc/rpc/src/trace.rs",
-      "line": 246,
+      "line": 267,
       "anchor": "pub async fn trace_get(",
-      "sha256": "c7b618ec66e5003a6c800bb2c106c20c2ad4fc9606bb21f20cd17b8d0ee8d059"
+      "sha256": "066dc65f4fb41c51e0738e0ff2975e3b29aca0271de4f755523c94cf82026765"
     },
     "filter": {
       "label": "Address filtering",
       "repository": "https://github.com/paradigmxyz/reth",
-      "commit": "94cda3c9c353696cee0f924874681818088a494b",
+      "commit": "9932dde7fa99edac61055d81ce446c76cb5ef99a",
       "path": "crates/rpc/rpc/src/trace.rs",
-      "line": 393,
+      "line": 420,
       "anchor": "pub async fn trace_filter(",
-      "sha256": "c7b618ec66e5003a6c800bb2c106c20c2ad4fc9606bb21f20cd17b8d0ee8d059"
+      "sha256": "066dc65f4fb41c51e0738e0ff2975e3b29aca0271de4f755523c94cf82026765"
     },
     "call": {
       "label": "Call simulation",
       "repository": "https://github.com/paradigmxyz/reth",
-      "commit": "94cda3c9c353696cee0f924874681818088a494b",
+      "commit": "9932dde7fa99edac61055d81ce446c76cb5ef99a",
       "path": "crates/rpc/rpc/src/trace.rs",
-      "line": 98,
+      "line": 101,
       "anchor": "pub async fn trace_call(",
-      "sha256": "c7b618ec66e5003a6c800bb2c106c20c2ad4fc9606bb21f20cd17b8d0ee8d059"
+      "sha256": "066dc65f4fb41c51e0738e0ff2975e3b29aca0271de4f755523c94cf82026765"
     },
     "raw": {
       "label": "Signed transaction replay",
       "repository": "https://github.com/paradigmxyz/reth",
-      "commit": "94cda3c9c353696cee0f924874681818088a494b",
+      "commit": "9932dde7fa99edac61055d81ce446c76cb5ef99a",
       "path": "crates/rpc/rpc/src/trace.rs",
-      "line": 123,
+      "line": 128,
       "anchor": "pub async fn trace_raw_transaction(",
-      "sha256": "c7b618ec66e5003a6c800bb2c106c20c2ad4fc9606bb21f20cd17b8d0ee8d059"
+      "sha256": "066dc65f4fb41c51e0738e0ff2975e3b29aca0271de4f755523c94cf82026765"
     },
     "replay": {
       "label": "Replay results",
       "repository": "https://github.com/paradigmxyz/reth",
-      "commit": "94cda3c9c353696cee0f924874681818088a494b",
+      "commit": "9932dde7fa99edac61055d81ce446c76cb5ef99a",
       "path": "crates/rpc/rpc/src/trace.rs",
-      "line": 223,
+      "line": 242,
       "anchor": "pub async fn replay_transaction(",
-      "sha256": "c7b618ec66e5003a6c800bb2c106c20c2ad4fc9606bb21f20cd17b8d0ee8d059"
+      "sha256": "066dc65f4fb41c51e0738e0ff2975e3b29aca0271de4f755523c94cf82026765"
     },
     "vm": {
-      "label": "VM trace builder (evm2-inspectors 0.1.0 at 0a8a935c)",
+      "label": "VM trace builder (evm2-inspectors 1.0.0 at 6ebb4344)",
       "repository": "https://github.com/alloy-rs/evm2",
       "commit": "6ebb43443d0c93853dd94d1b9cfd6a5ee6a97e69",
       "path": "crates/inspectors/src/tracing/builder/parity.rs",
@@ -358,7 +358,7 @@
       "sha256": "345389273f36150ccaeb0902ba8819b5f3e75bd82c56b34b381307b57a4915e3"
     },
     "state": {
-      "label": "State-diff builder (evm2-inspectors 0.1.0 at 0a8a935c)",
+      "label": "State-diff builder (evm2-inspectors 1.0.0 at 6ebb4344)",
       "repository": "https://github.com/alloy-rs/evm2",
       "commit": "6ebb43443d0c93853dd94d1b9cfd6a5ee6a97e69",
       "path": "crates/inspectors/src/tracing/builder/parity.rs",
@@ -367,7 +367,7 @@
       "sha256": "345389273f36150ccaeb0902ba8819b5f3e75bd82c56b34b381307b57a4915e3"
     },
     "frames": {
-      "label": "Precompile frame selection (evm2-inspectors 0.1.0 at 0a8a935c)",
+      "label": "Precompile frame selection (evm2-inspectors 1.0.0 at 6ebb4344)",
       "repository": "https://github.com/alloy-rs/evm2",
       "commit": "6ebb43443d0c93853dd94d1b9cfd6a5ee6a97e69",
       "path": "crates/inspectors/src/tracing/builder/parity.rs",
@@ -378,36 +378,36 @@
     "bounds": {
       "label": "Filter range defaults",
       "repository": "https://github.com/paradigmxyz/reth",
-      "commit": "94cda3c9c353696cee0f924874681818088a494b",
+      "commit": "9932dde7fa99edac61055d81ce446c76cb5ef99a",
       "path": "crates/rpc/rpc/src/trace.rs",
-      "line": 416,
+      "line": 443,
       "anchor": "let start = from_block.unwrap_or(latest_block);",
-      "sha256": "c7b618ec66e5003a6c800bb2c106c20c2ad4fc9606bb21f20cd17b8d0ee8d059"
+      "sha256": "066dc65f4fb41c51e0738e0ff2975e3b29aca0271de4f755523c94cf82026765"
     },
     "many": {
       "label": "Batched call block default",
       "repository": "https://github.com/paradigmxyz/reth",
-      "commit": "94cda3c9c353696cee0f924874681818088a494b",
+      "commit": "9932dde7fa99edac61055d81ce446c76cb5ef99a",
       "path": "crates/rpc/rpc/src/trace.rs",
-      "line": 165,
+      "line": 183,
       "anchor": "let at = block_id.unwrap_or_default();",
-      "sha256": "c7b618ec66e5003a6c800bb2c106c20c2ad4fc9606bb21f20cd17b8d0ee8d059"
+      "sha256": "066dc65f4fb41c51e0738e0ff2975e3b29aca0271de4f755523c94cf82026765"
     },
     "tags": {
       "label": "Filter block-selector type",
       "repository": "https://github.com/paradigmxyz/reth",
-      "commit": "94cda3c9c353696cee0f924874681818088a494b",
+      "commit": "9932dde7fa99edac61055d81ce446c76cb5ef99a",
       "path": "crates/rpc/rpc/src/trace.rs",
-      "line": 395,
+      "line": 422,
       "anchor": "filter: TraceFilter,",
-      "sha256": "c7b618ec66e5003a6c800bb2c106c20c2ad4fc9606bb21f20cd17b8d0ee8d059"
+      "sha256": "066dc65f4fb41c51e0738e0ff2975e3b29aca0271de4f755523c94cf82026765"
     }
   },
   "geth": {
     "lookup": {
       "label": "Trace lookup",
       "repository": "https://github.com/ethereum/go-ethereum",
-      "commit": "a136837b399c6a120d2c36a6d486a33603493ead",
+      "commit": "9c1288ed3d5ef8ae622091d23e121b2de9d70295",
       "path": "internal/traceapi/api.go",
       "line": 232,
       "anchor": "func (api *API) Get(ctx context.Context, hash common.Hash, position Path) (*parity.Frame, error) {",
@@ -416,7 +416,7 @@
     "filter": {
       "label": "Address filtering",
       "repository": "https://github.com/ethereum/go-ethereum",
-      "commit": "a136837b399c6a120d2c36a6d486a33603493ead",
+      "commit": "9c1288ed3d5ef8ae622091d23e121b2de9d70295",
       "path": "internal/traceapi/api.go",
       "line": 265,
       "anchor": "func (api *API) Filter(ctx context.Context, filter FilterArgs) ([]*parity.Frame, error) {",
@@ -425,7 +425,7 @@
     "call": {
       "label": "Call simulation",
       "repository": "https://github.com/ethereum/go-ethereum",
-      "commit": "a136837b399c6a120d2c36a6d486a33603493ead",
+      "commit": "9c1288ed3d5ef8ae622091d23e121b2de9d70295",
       "path": "internal/traceapi/api.go",
       "line": 119,
       "anchor": "func (api *API) Call(ctx context.Context, args CallArgs, kinds Outputs, block *rpc.BlockNumberOrHash, stateOverrides *override.StateOverride, blockOverrides *override.BlockOverrides) (*Execution, error) {",
@@ -434,7 +434,7 @@
     "raw": {
       "label": "Signed transaction replay",
       "repository": "https://github.com/ethereum/go-ethereum",
-      "commit": "a136837b399c6a120d2c36a6d486a33603493ead",
+      "commit": "9c1288ed3d5ef8ae622091d23e121b2de9d70295",
       "path": "internal/traceapi/api.go",
       "line": 172,
       "anchor": "func (api *API) RawTransaction(ctx context.Context, input hexutil.Bytes, kinds Outputs) (*Execution, error) {",
@@ -443,7 +443,7 @@
     "replay": {
       "label": "Replay results",
       "repository": "https://github.com/ethereum/go-ethereum",
-      "commit": "a136837b399c6a120d2c36a6d486a33603493ead",
+      "commit": "9c1288ed3d5ef8ae622091d23e121b2de9d70295",
       "path": "internal/traceapi/api.go",
       "line": 201,
       "anchor": "func (api *API) ReplayTransaction(ctx context.Context, hash common.Hash, kinds Outputs) (*Execution, error) {",
@@ -452,7 +452,7 @@
     "frames": {
       "label": "Call frames and precompiles",
       "repository": "https://github.com/ethereum/go-ethereum",
-      "commit": "a136837b399c6a120d2c36a6d486a33603493ead",
+      "commit": "9c1288ed3d5ef8ae622091d23e121b2de9d70295",
       "path": "eth/tracers/parity/tracer.go",
       "line": 244,
       "anchor": "func (t *Tracer) enter(depth int, typ byte, from, to common.Address, input []byte, gas tracing.Gas, value *big.Int) {",
@@ -461,7 +461,7 @@
     "vm": {
       "label": "VM execution deltas",
       "repository": "https://github.com/ethereum/go-ethereum",
-      "commit": "a136837b399c6a120d2c36a6d486a33603493ead",
+      "commit": "9c1288ed3d5ef8ae622091d23e121b2de9d70295",
       "path": "eth/tracers/parity/tracer.go",
       "line": 484,
       "anchor": "func (t *Tracer) opcode(pc uint64, op byte, gas tracing.Gas, cost tracing.OpCost, context tracing.OpContext, returnData []byte, depth int, err error) {",
@@ -470,7 +470,7 @@
     "state": {
       "label": "State differences",
       "repository": "https://github.com/ethereum/go-ethereum",
-      "commit": "a136837b399c6a120d2c36a6d486a33603493ead",
+      "commit": "9c1288ed3d5ef8ae622091d23e121b2de9d70295",
       "path": "eth/tracers/parity/tracer.go",
       "line": 447,
       "anchor": "func (t *Tracer) stateDiff() map[common.Address]*AccountDiff {",
@@ -481,52 +481,52 @@
     "lookup": {
       "label": "Trace lookup",
       "repository": "https://github.com/status-im/nimbus-eth1",
-      "commit": "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44",
+      "commit": "0ccd02188885d94329db3469631ce79ac66600d8",
       "path": "execution_chain/rpc/trace.nim",
-      "line": 487,
+      "line": 490,
       "anchor": "proc trace_get(txHash: Hash32, positions: seq[string]): JsonNode {.raises: [RpcResponseError].} =",
-      "sha256": "e8f63b0d74e35a04ce1fac1e85868b6f00c43cb24d908c4eff3a813db03e82a1"
+      "sha256": "28a405c8448956cee8c38728b04f7426fe3bf40e88c4e062f10b525f5b93daab"
     },
     "filter": {
       "label": "Address filtering",
       "repository": "https://github.com/status-im/nimbus-eth1",
-      "commit": "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44",
+      "commit": "0ccd02188885d94329db3469631ce79ac66600d8",
       "path": "execution_chain/rpc/trace.nim",
-      "line": 96,
+      "line": 97,
       "anchor": "func matchesFilter(t: TraceObject, f: TraceFilterRequest): bool =",
-      "sha256": "e8f63b0d74e35a04ce1fac1e85868b6f00c43cb24d908c4eff3a813db03e82a1"
+      "sha256": "28a405c8448956cee8c38728b04f7426fe3bf40e88c4e062f10b525f5b93daab"
     },
     "call": {
       "label": "Call simulation",
       "repository": "https://github.com/status-im/nimbus-eth1",
-      "commit": "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44",
+      "commit": "0ccd02188885d94329db3469631ce79ac66600d8",
       "path": "execution_chain/rpc/trace.nim",
-      "line": 382,
+      "line": 385,
       "anchor": "proc trace_call(args: TransactionArgs, traceTypes: seq[string],",
-      "sha256": "e8f63b0d74e35a04ce1fac1e85868b6f00c43cb24d908c4eff3a813db03e82a1"
+      "sha256": "28a405c8448956cee8c38728b04f7426fe3bf40e88c4e062f10b525f5b93daab"
     },
     "raw": {
       "label": "Signed transaction replay",
       "repository": "https://github.com/status-im/nimbus-eth1",
-      "commit": "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44",
+      "commit": "0ccd02188885d94329db3469631ce79ac66600d8",
       "path": "execution_chain/rpc/trace.nim",
-      "line": 575,
+      "line": 578,
       "anchor": "proc trace_rawTransaction(txData: seq[byte],",
-      "sha256": "e8f63b0d74e35a04ce1fac1e85868b6f00c43cb24d908c4eff3a813db03e82a1"
+      "sha256": "28a405c8448956cee8c38728b04f7426fe3bf40e88c4e062f10b525f5b93daab"
     },
     "replay": {
       "label": "Replay results",
       "repository": "https://github.com/status-im/nimbus-eth1",
-      "commit": "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44",
+      "commit": "0ccd02188885d94329db3469631ce79ac66600d8",
       "path": "execution_chain/rpc/trace.nim",
-      "line": 304,
+      "line": 305,
       "anchor": "proc replayTx(com: CommonRef, chain: ForkedChainRef, blk: Block,",
-      "sha256": "e8f63b0d74e35a04ce1fac1e85868b6f00c43cb24d908c4eff3a813db03e82a1"
+      "sha256": "28a405c8448956cee8c38728b04f7426fe3bf40e88c4e062f10b525f5b93daab"
     },
     "frames": {
       "label": "Call frames and precompiles",
       "repository": "https://github.com/status-im/nimbus-eth1",
-      "commit": "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44",
+      "commit": "0ccd02188885d94329db3469631ce79ac66600d8",
       "path": "execution_chain/evm/tracer/parity_tracer.nim",
       "line": 272,
       "anchor": "method captureEnter*(ctx: ParityTracer, comp: Computation, op: Op,",
@@ -535,7 +535,7 @@
     "vm": {
       "label": "VM execution deltas",
       "repository": "https://github.com/status-im/nimbus-eth1",
-      "commit": "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44",
+      "commit": "0ccd02188885d94329db3469631ce79ac66600d8",
       "path": "execution_chain/evm/tracer/parity_tracer.nim",
       "line": 332,
       "anchor": "method captureOpStart*(ctx: ParityTracer, comp: Computation,",
@@ -544,7 +544,7 @@
     "state": {
       "label": "State differences",
       "repository": "https://github.com/status-im/nimbus-eth1",
-      "commit": "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44",
+      "commit": "0ccd02188885d94329db3469631ce79ac66600d8",
       "path": "execution_chain/evm/tracer/parity_tracer.nim",
       "line": 531,
       "anchor": "proc finalizeStateDiff*(ctx: ParityTracer, ledger: LedgerRef) =",
@@ -555,59 +555,59 @@
     "lookup": {
       "label": "Trace lookup",
       "repository": "https://github.com/foundry-rs/foundry",
-      "commit": "ebcdcce9ad70e8d9aa62ec99847d4d4d4cb2fd77",
-      "path": "crates/anvil/src/eth/backend/mem/mod.rs",
-      "line": 4454,
+      "commit": "e0d6316aac2da0abe0b29af502138629b30172f9",
+      "path": "crates/anvil/src/eth/backend/mem/traces.rs",
+      "line": 109,
       "anchor": "pub async fn trace_get(",
-      "sha256": "1e400237b3acf9caa6aa6055e81dd221f51cca01cd8dfcfa915175f9c6876412"
+      "sha256": "d5aeabff309029066e15f4a6800867e2b450f50d02dd9c1fb9a230f59e31bea2"
     },
     "filter": {
       "label": "Address filtering",
       "repository": "https://github.com/foundry-rs/foundry",
-      "commit": "ebcdcce9ad70e8d9aa62ec99847d4d4d4cb2fd77",
-      "path": "crates/anvil/src/eth/backend/mem/mod.rs",
-      "line": 4870,
+      "commit": "e0d6316aac2da0abe0b29af502138629b30172f9",
+      "path": "crates/anvil/src/eth/backend/mem/traces.rs",
+      "line": 514,
       "anchor": "pub async fn trace_filter(",
-      "sha256": "1e400237b3acf9caa6aa6055e81dd221f51cca01cd8dfcfa915175f9c6876412"
+      "sha256": "d5aeabff309029066e15f4a6800867e2b450f50d02dd9c1fb9a230f59e31bea2"
     },
     "call": {
       "label": "Call simulation and trace types",
       "repository": "https://github.com/foundry-rs/foundry",
-      "commit": "ebcdcce9ad70e8d9aa62ec99847d4d4d4cb2fd77",
+      "commit": "e0d6316aac2da0abe0b29af502138629b30172f9",
       "path": "crates/anvil/src/eth/api.rs",
-      "line": 1669,
+      "line": 1679,
       "anchor": "pub async fn trace_call(",
-      "sha256": "32bd2720792bc2d0951d44059311d388dad7062085d801e118539e8c3e84b6f0"
+      "sha256": "e56557bf4acc1375963376fd48755c338a824f4a3bac8a0d09ff9eae8b5c51d5"
     },
     "raw": {
       "label": "Signed transaction replay",
       "repository": "https://github.com/foundry-rs/foundry",
-      "commit": "ebcdcce9ad70e8d9aa62ec99847d4d4d4cb2fd77",
-      "path": "crates/anvil/src/eth/backend/mem/mod.rs",
-      "line": 4607,
+      "commit": "e0d6316aac2da0abe0b29af502138629b30172f9",
+      "path": "crates/anvil/src/eth/backend/mem/traces.rs",
+      "line": 262,
       "anchor": "pub async fn trace_raw_transaction(",
-      "sha256": "1e400237b3acf9caa6aa6055e81dd221f51cca01cd8dfcfa915175f9c6876412"
+      "sha256": "d5aeabff309029066e15f4a6800867e2b450f50d02dd9c1fb9a230f59e31bea2"
     },
     "replay": {
       "label": "Replay results",
       "repository": "https://github.com/foundry-rs/foundry",
-      "commit": "ebcdcce9ad70e8d9aa62ec99847d4d4d4cb2fd77",
-      "path": "crates/anvil/src/eth/backend/mem/mod.rs",
-      "line": 4565,
+      "commit": "e0d6316aac2da0abe0b29af502138629b30172f9",
+      "path": "crates/anvil/src/eth/backend/mem/traces.rs",
+      "line": 220,
       "anchor": "pub async fn trace_replay_transaction(",
-      "sha256": "1e400237b3acf9caa6aa6055e81dd221f51cca01cd8dfcfa915175f9c6876412"
+      "sha256": "d5aeabff309029066e15f4a6800867e2b450f50d02dd9c1fb9a230f59e31bea2"
     },
     "frames": {
       "label": "Mined-trace frame builder",
       "repository": "https://github.com/foundry-rs/foundry",
-      "commit": "ebcdcce9ad70e8d9aa62ec99847d4d4d4cb2fd77",
+      "commit": "e0d6316aac2da0abe0b29af502138629b30172f9",
       "path": "crates/anvil/src/eth/backend/mem/storage.rs",
-      "line": 687,
+      "line": 705,
       "anchor": "pub fn parity_traces(&self, traces: Vec<CallTraceNode>) -> Vec<LocalizedTransactionTrace> {",
-      "sha256": "b48363eb3c494938d8eb243dd7a12559ca23cb593474e00a25bb14b9eb80f011"
+      "sha256": "7181826366cb7bd9d646d5f17b4a2b91da0c78c52a14c15c98f12107e6992c5b"
     },
     "vm": {
-      "label": "VM trace builder (evm2-inspectors 0.1.0 at 35aa3280)",
+      "label": "VM trace builder (evm2-inspectors 1.0.0 at 6ebb4344)",
       "repository": "https://github.com/alloy-rs/evm2",
       "commit": "6ebb43443d0c93853dd94d1b9cfd6a5ee6a97e69",
       "path": "crates/inspectors/src/tracing/builder/parity.rs",
@@ -616,7 +616,7 @@
       "sha256": "345389273f36150ccaeb0902ba8819b5f3e75bd82c56b34b381307b57a4915e3"
     },
     "state": {
-      "label": "State-diff builder (evm2-inspectors 0.1.0 at 35aa3280)",
+      "label": "State-diff builder (evm2-inspectors 1.0.0 at 6ebb4344)",
       "repository": "https://github.com/alloy-rs/evm2",
       "commit": "6ebb43443d0c93853dd94d1b9cfd6a5ee6a97e69",
       "path": "crates/inspectors/src/tracing/builder/parity.rs",
@@ -627,20 +627,20 @@
     "bounds": {
       "label": "Filter range defaults",
       "repository": "https://github.com/foundry-rs/foundry",
-      "commit": "ebcdcce9ad70e8d9aa62ec99847d4d4d4cb2fd77",
-      "path": "crates/anvil/src/eth/backend/mem/mod.rs",
-      "line": 4919,
+      "commit": "e0d6316aac2da0abe0b29af502138629b30172f9",
+      "path": "crates/anvil/src/eth/backend/mem/traces.rs",
+      "line": 563,
       "anchor": "let start = from_block.unwrap_or(best_number);",
-      "sha256": "1e400237b3acf9caa6aa6055e81dd221f51cca01cd8dfcfa915175f9c6876412"
+      "sha256": "d5aeabff309029066e15f4a6800867e2b450f50d02dd9c1fb9a230f59e31bea2"
     },
     "many": {
       "label": "Batched call block default",
       "repository": "https://github.com/foundry-rs/foundry",
-      "commit": "ebcdcce9ad70e8d9aa62ec99847d4d4d4cb2fd77",
+      "commit": "e0d6316aac2da0abe0b29af502138629b30172f9",
       "path": "crates/anvil/src/eth/api.rs",
-      "line": 4540,
+      "line": 4566,
       "anchor": "pub async fn trace_call_many(",
-      "sha256": "32bd2720792bc2d0951d44059311d388dad7062085d801e118539e8c3e84b6f0"
+      "sha256": "e56557bf4acc1375963376fd48755c338a824f4a3bac8a0d09ff9eae8b5c51d5"
     }
   }
 }

@@ -196,7 +196,7 @@ class ChangesPageTests(unittest.TestCase):
         self.assertIn('### [Besu](clients/besu.md)', text)
         self.assertNotIn('### [Reth]', text)
         for row in ['| Besu stable | — | s · commit not recorded | New |', '| Besu dev | a · commit not recorded | b · commit not recorded | Updated |',
-                    '| Geth | g · commit not recorded | — | Removed |', '| Reth stable | r · commit not recorded | r · commit not recorded | Unchanged |']:
+                    '| Geth master | g · commit not recorded | — | Removed |', '| Reth stable | r · commit not recorded | r · commit not recorded | Unchanged |']:
             self.assertIn(row, text)
         self.assertIn('1 verdict changed for 1 client: 1 by client build.', text)
 
@@ -281,7 +281,8 @@ class ProgressTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         page = (root/'reports/README.md').read_text()
         decisions = len(json.loads((root/'decisions/ledger.json').read_text())['items'])
-        rows = [line for line in page.split('## Progress', 1)[1].split('\n## ', 1)[0].splitlines() if line.startswith('| [')]
+        headline, references = page.split('## Progress', 1)[1].split('\n## ', 1)[0].split('### Reference implementations')
+        rows = [line for line in headline.splitlines() if line.startswith('| [')]
         self.assertTrue(rows)
         for row in rows:
             cells = [c.strip() for c in row.strip('|').split('|')]
@@ -300,6 +301,14 @@ class ProgressTests(unittest.TestCase):
                 self.assertIn(f']({f}-work.svg)', (root/f'reports/clients/{f}.md').read_text())
                 self.assertTrue((root/f'reports/clients/{f}-work.svg').is_file())
         progress = json.loads((root/'reports/progress.json').read_text())
+        reference_rows = [line for line in references.splitlines() if line.startswith('| [')]
+        self.assertEqual([(family(row), row.split('|')[2].strip()) for row in reference_rows],
+                         [('geth', 'Stable'), ('geth', 'Master'), ('nimbus', 'Master')])
+        for client in progress['separate']:
+            for channel, score in client['builds'].items():
+                label = 'Stable' if channel == 'release' else 'Master'
+                self.assertIn(f'| [{client["name"]}](clients/{client["client"]}.md) | {label} | '
+                              f'{score["build"][0]} | {score["agree"]}/{decisions} |', reference_rows)
         self.assertEqual(progress['decisions'], decisions)
         self.assertEqual(sum(c['builds']['development']['agree'] for c in progress['clients']), agree)
         for c in progress['clients']:

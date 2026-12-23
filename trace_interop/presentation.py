@@ -10,7 +10,7 @@ from .cli import write
 from .fixtures import SPEC, standing
 from .progress import BUCKETS, bucket, pr_counts, svg, work_svg
 from .versions import lagging_development
-from .status import decision_status, harmonization_blockers, BLOCKERS, LEGEND, NATIVE_CLIENTS, REPORTED_CLIENTS, SEPARATE_BUILDS, POSITIONS, NO_POSITION, POSITION_LEGEND, check_positions, client_positions, position_source
+from .status import decision_status, harmonization_blockers, BLOCKERS, LEGEND, NATIVE_CLIENTS, REPORTED_CLIENTS, SEPARATE_BUILDS, RELEASE_BUILDS, POSITIONS, NO_POSITION, POSITION_LEGEND, check_positions, client_positions, position_source
 
 
 SOURCE_GROUPS = {
@@ -30,7 +30,7 @@ BAD = {'change_needed', 'unsupported'}
 PR_FIELDS = {'url', 'title', 'client', 'decisions', 'partial', 'state', 'draft', 'merged_at', 'note',
              'depends_on', 'conflicts_with', 'verified_cases', 'verified_error_code', 'verified_result', 'backports', 'uptake'}
 STAGES = ['open', 'merged', 'released', 'in client', 'in measured build', 'verified']
-CHANNELS = {'release': 'stable', 'development': 'dev', 'trace': 'fork'}
+CHANNELS = {'release': 'stable', 'development': 'dev', 'trace': 'master'}
 STAGE_STYLES = {
     'open': 'fill:#f6f8fa,stroke:#8c959f,color:#1f2328',
     'merged': 'fill:#ddf4ff,stroke:#0969da,color:#1f2328',
@@ -64,7 +64,12 @@ def save(path, text):
 
 
 def family(client):
-    return next((f for f, build in SEPARATE_BUILDS.items() if build == client), client.split('_')[0])
+    return next((f for builds in (SEPARATE_BUILDS, RELEASE_BUILDS)
+                 for f, build in builds.items() if build == client), client.split('_')[0])
+
+
+def release_build(f):
+    return RELEASE_BUILDS.get(f, f + '_release')
 
 
 def source_revision(client, version, revisions):
@@ -576,8 +581,8 @@ def laws_page(laws, notes, name):
 
 def fixtures_page(summary, folder, editorial, revisions, output):
     """The draft's fixtures replayed by upstream Hive: per build totals, then every fixture a build fails."""
-    name = lambda c: editorial['clients'][family(c)]['name'] + {'release': ' stable', 'development': ' dev'}.get(c.rsplit('_', 1)[1], '')
-    builds = sorted(summary['builds'], key=lambda c: (family(c), c.endswith('_development')))
+    name = lambda c: f'{editorial["clients"][family(c)]["name"]} {CHANNELS[c.rsplit("_", 1)[1]]}'
+    builds = sorted(summary['builds'], key=lambda c: (family(c), not c.endswith('_release')))
     spec, total = summary['spec'], len(summary['fixtures'])
     text = '# Upstream fixtures\n\n[All reports](README.md) · [Decision matrix](../decisions/README.md)\n\n'
     text += (f'The draft\'s own `trace_*` fixtures ([execution-apis {spec["commit"][:8]}]({spec["repository"]}/tree/{spec["commit"]}/tests)) replayed by unmodified '
@@ -655,8 +660,8 @@ def changes_page(previous, records, by_client, decisions, editorial, revisions, 
     for side, rows in [('previous', previous['records']), ('current', records)]:
         for r in rows:
             builds[side][r['client']].add(r['version'])
-    clients = sorted(set(builds['previous']) | set(builds['current']), key=lambda c: (family(c), c.endswith('_development')))
-    name = lambda c: editorial['clients'][family(c)]['name'] + {'release': ' stable', 'development': ' dev'}.get(c.rsplit('_', 1)[1], '')
+    clients = sorted(set(builds['previous']) | set(builds['current']), key=lambda c: (family(c), not c.endswith('_release')))
+    name = lambda c: f'{editorial["clients"][family(c)]["name"]} {CHANNELS[c.rsplit("_", 1)[1]]}'
     labels = {side: {c: '<br>'.join(build_label(c, v, revisions) for v in sorted(versions)) for c, versions in b.items()} for side, b in builds.items()}
     checked = {side: json.loads((m/'preflight.json').read_text())['checked_at'] for side, m in [('previous', previous['matrix']), ('current', matrix)]}
     text = '# Changes since the previous matrix\n\n[All reports](README.md) · [Test status key](technical.md#test-status-key)\n\n'
@@ -747,7 +752,7 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
     families = sorted({family(c) for c in clients})
     names = {c: editorial['clients'][family(c)]['name'] for c in clients}
 
-    # Progress is measured on each client's development build (master for Geth and Nimbus, their only builds).
+    # Progress uses each client's development build. Stable scores are independent.
     converged = {t for t in decisions if positions.get(t, {}).get('policy') == 'converged'}
     progress_build = lambda f: SEPARATE_BUILDS.get(f, f + '_development')
     agreed = lambda checks: {t for t in decisions if verdict(checks.get(t, [])) == 'Checked cases agree'}
@@ -756,7 +761,7 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
         c = progress_build(f)
         if c not in by_client:
             continue
-        stable = f + '_release'
+        stable = release_build(f)
         buckets = {t: bucket(build_verdict(c, t).split(' ', 1)[0], t in converged) for t in decisions}
         progress[f] = dict(
             build=c, buckets=buckets, counts=Counter(buckets.values()),
@@ -797,12 +802,12 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
         parts += [f'⚪ {counts["unmeasured"]} not fully measured'] * bool(counts['unmeasured'])
         text = f'**Progress on {label(p["build"])}** (of {len(decisions)} decisions): ' + ' · '.join(parts) + '.'
         if p['dev_only']:
-            text += f' {p["dev_only"]} of these agreements are not yet in {label(f + "_release")}.'
+            text += f' {p["dev_only"]} of these agreements are not yet in {label(release_build(f))}.'
         merged, opened = p['prs']
         if merged or opened:
             text += f' Upstream fix PRs: {merged} merged, {opened} open ([client fixes](../../docs/client-fixes.md)).'
         return text + '\n\n'
-    by_family = {f: sorted((c for c in clients if family(c) == f), key=lambda c: c.endswith('_development')) for f in families}
+    by_family = {f: sorted((c for c in clients if family(c) == f), key=lambda c: not c.endswith('_release')) for f in families}
 
     # Case pages are the drill-down, keeping the overview free of wire dumps.
     for (corpus, name), entries in sorted(case_pages.items()):
@@ -813,7 +818,7 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
         if requirements:
             text += '**What this checks:** ' + ' '.join(requirements) + '\n\n'
         rows = []
-        for e in sorted(entries, key=lambda e: (family(e['record']['client']), e['record']['client'].endswith('_development'), e['record']['run'])):
+        for e in sorted(entries, key=lambda e: (family(e['record']['client']), not e['record']['client'].endswith('_release'), e['record']['run'])):
             r = e['record']; client = r['client']
             assessment = display_verdict(r['checks'] if r['eligible'] else [])
             if r.get('schema', {}).get('status') == 'invalid':
@@ -1009,7 +1014,7 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
             return dict(client=f, name=editorial['clients'][f]['name'],
                         counts={key: p['counts'][key] for key, *_ in BUCKETS}, dev_only=p['dev_only'],
                         partial=p['partial'], prs=dict(zip(('merged', 'open'), p['prs'])),
-                        builds={channel: scores(c) for channel, c in (('development', p['build']), ('release', f + '_release')) if c in by_client})
+                        builds={channel: scores(c) for channel, c in (('development', p['build']), ('release', release_build(f))) if c in by_client})
 
         write(output/'progress.json', dict(decisions=len(decisions), clients=[client_progress(f) for f in shown],
               separate=[client_progress(f) for f in SEPARATE_BUILDS if f in progress],
@@ -1024,8 +1029,14 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
             for f in shown])
         text += ('Each client has one outcome per decision on its development build. “No fix” includes partial fixes. '
                  '“Converged” and “under review” refer to the decision’s policy status. “In dev, not stable” counts agreements that the stable release does not share yet. '
-                 'Fix PRs are upstream PRs attributed to the client, including its libraries; closed PRs are excluded. Geth and Nimbus are captured from master, where the namespace is merged and unreleased; both follow the draft and are not counted. Anvil, Foundry’s development node, is captured by replaying the fixture chains, so its fork-transition and reorg scenarios stay unmeasured. '
+                 'Fix PRs include upstream changes in client libraries and exclude closed PRs. Anvil replays compatible fixture chains, so its fork-transition and reorg scenarios stay unmeasured. '
                  '[Status key](technical.md#test-status-key) · [Policy status](../decisions/README.md#status-key)\n\n')
+        references = [f for f in SEPARATE_BUILDS if f in progress]
+        if references:
+            text += '### Reference implementations\n\nGeth and Nimbus follow the draft. Their scores stay separate from the totals above.\n\n'
+            text += table(['Client', 'Channel', 'Build', 'Decisions in agreement'], [
+                [f'[{editorial["clients"][f]["name"]}](clients/{f}.md)', channel, label(c), f'{len(agreed(by_client[c]))}/{len(decisions)}']
+                for f in references for channel, c in [('Stable', release_build(f)), ('Master', progress[f]['build'])] if c in by_client])
     else:
         (output/'progress.svg').unlink(missing_ok=True)
         (output/'progress.json').unlink(missing_ok=True)
@@ -1150,8 +1161,8 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
         def channel_symbols(topic, channel):
             symbols = []
             for f in index_families:
-                client = SEPARATE_BUILDS.get(f, f'{f}_{channel}')
-                symbols.append('—' if f in SEPARATE_BUILDS and channel == 'release' else build_verdict(client, topic).split(' ', 1)[0])
+                client = release_build(f) if channel == 'release' else progress_build(f)
+                symbols.append(build_verdict(client, topic).split(' ', 1)[0] if client in by_client else '—')
             return ''.join(symbols)
         text += table(['Decision', 'Status', 'Positions', 'Question', 'Stable', 'Dev'], [
             [f'[{t}](../reports/decisions/{t}.md)', statuses[t],
@@ -1159,7 +1170,7 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
              f'**{d["title"]}**<br>{d["question"]}', channel_symbols(t, 'release'), channel_symbols(t, 'development')]
             for t,d in decisions.items()])
         text += '## Status key\n\n### Client checks\n\n'
-        text += '**Client order:** ' + ' → '.join(f'[{editorial["clients"][f]["name"]}](../reports/clients/{f}.md)' for f in index_families) + '. Geth and Nimbus are captured from master, where the namespace is merged and unreleased; — marks their absent stable builds. Anvil is Foundry’s development node, reported alongside but outside harmonization and positions.\n\n'
+        text += '**Client order:** ' + ' → '.join(f'[{editorial["clients"][f]["name"]}](../reports/clients/{f}.md)' for f in index_families) + '. Geth has separate stable and master captures. A dash marks a missing build, including Nimbus stable. Geth, Nimbus and Anvil stay outside harmonization and positions.\n\n'
         text += ('Stable/dev symbols describe captured checks: ✅ agree · ⚠️ differ · 🛠️ fix submitted · ⛔ unavailable · '
                  '🟡 partial · ⚪ unassessed · 🚧 blocked · ❔ policy open · 🔎 control/N/A. '
                  '🛠️ replaces ⚠️, ⛔ or 🟡 while [related PRs](../docs/client-fixes.md) for that client and decision cover the measured difference '

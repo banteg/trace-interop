@@ -1,0 +1,17 @@
+{
+  "assessment_source": "This release matrix update, with source hashes in reports/assessment.json",
+  "capture_host": "Fedora x86_64",
+  "capture_source": "84b32db500014ef429abe54126079e4cfbe58727",
+  "check": {
+    "command": "bash scripts/check.sh",
+    "exit_code": 0,
+    "generated_reports_stable": true,
+    "schemas": 9,
+    "tests": 552
+  },
+  "files": {
+    "check.log.gz": "c1b363557b025677f3e6656432d46c7c5d258af1bc3c1a660e71201edabf1c42"
+  },
+  "host": "Darwin arm64",
+  "report_assessment_sha256": "5695bfba44353249c3004a3bee47eb9a46e6c946bb9dc5b54c119c482933a3d7"
+}

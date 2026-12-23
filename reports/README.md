@@ -2,25 +2,35 @@
 
 The clients already share much of the `trace_*` API. These reports show where adopting the [draft specification](https://github.com/banteg/execution-apis/tree/fafca6049da399233f45ffbc2aa77358394a28ce) would change their behavior. Start with your client, then use the examples and source links to review a proposed change.
 
-Published builds checked at **2026-12-10T14:35:02.208047+00:00**. [Freshness preflight](../evidence/2026-12-10/eval/preflight.json) · [Build lock](../evidence/2026-12-10/eval/clients.lock.json). All corpora use this snapshot; later upstream changes require a new capture.
+Published builds checked at **2026-12-23T14:46:59.056295+00:00**. [Freshness preflight](../evidence/2026-12-23/eval/preflight.json) · [Build lock](../evidence/2026-12-23/eval/clients.lock.json). All corpora use this snapshot; later upstream changes require a new capture.
 
 For verdicts that changed since the last capture, see [changes since the previous matrix](changes.md).
 
 ## Progress
 
-Across the Besu, Erigon, Nethermind, Reth and Anvil development builds, **122 of 165** client decisions agree with the draft (-1 since the previous capture). Submitted fixes cover 6 more. Of the **23 differences without a complete fix**, 15 have partial fixes and 8 have no pending fix tracked. 9 agreements are in development builds but not yet in a stable release.
+Across the Besu, Erigon, Nethermind, Reth and Anvil development builds, **125 of 165** client decisions agree with the draft (+3 since the previous capture). Submitted fixes cover 3 more. Of the **23 differences without a complete fix**, 13 have partial fixes and 10 have no pending fix tracked. 7 agreements are in development builds but not yet in a stable release.
 
 ![Decision outcomes per client development build](progress.svg)
 
 | Client | Build | ✅ Agree | 🛠️ Fix submitted | ⚠️ No fix · converged | ⚠️ No fix · under review | ❔ Policy open | ⚪ Not fully measured | In dev, not stable | Fix PRs merged / open |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Besu](clients/besu.md) | 26.12-develop · af034515 | 20 | 2 | 11 | 0 | 0 | 0 | 3 | 25 / 5 |
-| [Erigon](clients/erigon.md) | 3.10.0-dev · 6eb5bc7c | 33 (+1) | 0 | 0 | 0 | 0 | 0 | 4 | 32 / 0 |
-| [Nethermind](clients/nethermind.md) | 2.4.0-preview · 167b641f | 26 | 3 | 4 | 0 | 0 | 0 | 1 | 55 / 2 |
-| [Reth](clients/reth.md) | 2.12.1 · 94cda3c9 | 26 (-1) | 0 | 7 | 0 | 0 | 0 | 1 | 29 / 11 |
-| [Anvil](clients/anvil.md) | 1.10.2-nightly · ebcdcce9 | 17 (-1) | 1 | 1 | 0 | 0 | 14 | 0 | 19 / 6 |
+| [Besu](clients/besu.md) | 26.12-develop · 7c0b3058 | 20 | 2 | 11 | 0 | 0 | 0 | 0 | 25 / 5 |
+| [Erigon](clients/erigon.md) | 3.10.0-dev · 06e6448f | 33 | 0 | 0 | 0 | 0 | 0 | 0 | 32 / 0 |
+| [Nethermind](clients/nethermind.md) | 2.4.0-preview · e891d126 | 29 (+3) | 0 | 4 | 0 | 0 | 0 | 4 | 55 / 2 |
+| [Reth](clients/reth.md) | 2.12.1 · 9932dde7 | 27 (+1) | 0 | 6 | 0 | 0 | 0 | 3 | 30 / 10 |
+| [Anvil](clients/anvil.md) | 1.11.0-nightly · e0d6316a | 16 (-1) | 1 | 2 | 0 | 0 | 14 | 0 | 20 / 5 |
 
-Each client has one outcome per decision on its development build. “No fix” includes partial fixes. “Converged” and “under review” refer to the decision’s policy status. “In dev, not stable” counts agreements that the stable release does not share yet. Fix PRs are upstream PRs attributed to the client, including its libraries; closed PRs are excluded. Geth and Nimbus are captured from master, where the namespace is merged and unreleased; both follow the draft and are not counted. Anvil, Foundry’s development node, is captured by replaying the fixture chains, so its fork-transition and reorg scenarios stay unmeasured. [Status key](technical.md#test-status-key) · [Policy status](../decisions/README.md#status-key)
+Each client has one outcome per decision on its development build. “No fix” includes partial fixes. “Converged” and “under review” refer to the decision’s policy status. “In dev, not stable” counts agreements that the stable release does not share yet. Fix PRs include upstream changes in client libraries and exclude closed PRs. Anvil replays compatible fixture chains, so its fork-transition and reorg scenarios stay unmeasured. [Status key](technical.md#test-status-key) · [Policy status](../decisions/README.md#status-key)
+
+### Reference implementations
+
+Geth and Nimbus follow the draft. Their scores stay separate from the totals above.
+
+| Client | Channel | Build | Decisions in agreement |
+| --- | --- | --- | --- |
+| [Geth](clients/geth.md) | Stable | 1.17.12-stable · d3ba1c85 | 33/33 |
+| [Geth](clients/geth.md) | Master | 1.17.13-unstable · 9c1288ed | 33/33 |
+| [Nimbus](clients/nimbus.md) | Master | 0.4.5 · 0ccd0218 | 18/33 |
 
 ## Finish lines
 
@@ -30,19 +40,19 @@ The project has three finish lines, measured separately. The progress count abov
 | --- | --- | --- |
 | **Standardized** | The specification is accepted, with a reviewed contract and upstream fixtures anyone can regenerate. | 33 of 33 decisions have a converged policy; [execution-apis #895](https://github.com/ethereum/execution-apis/pull/895) is open. |
 | **Implemented** | Every mandatory rule has an executable check, and the development builds of Besu, Erigon, Nethermind and Reth pass it. | 5 of 33 decisions are [harmonized](../decisions/README.md#status-key) on the development builds. The [coverage backlog](../docs/coverage-backlog.md) identifies remaining gaps and excluded runs. |
-| **Shipped** | Stable releases pass the contract and the upstream Hive suite, with their remaining limits documented. | 5 of 33 decisions are harmonized on the stable releases. 0 of 4 replayed stable releases pass all 26 [upstream fixtures](fixtures.md). |
+| **Shipped** | Stable releases pass the contract and the upstream Hive suite, with their remaining limits documented. | 5 of 33 decisions are harmonized on the stable releases. 2 of 5 replayed stable releases pass all 26 [upstream fixtures](fixtures.md). |
 
 ## Start with your client
 
 | Client | Main review areas |
 | --- | --- |
-| [Anvil](clients/anvil.md) | Foundry’s development node replays eligible fixtures outside Hive. The measured builds still differ on CREATE gas and block tags. Missing fork transitions, pruning and reorgs limit coverage. The evm2 work is shared with Reth. |
-| [Besu](clients/besu.md) | The measured development build fixes repeated calls and root precompile output. A later build (eff17528) passes the MCOPY and CALL memory cases. It still loses the withdrawal in a range filter and misses SELFDESTRUCT address matches. Other differences include PoS rewards, failed frames and Amsterdam gas. |
-| [Erigon](clients/erigon.md) | The development build agrees on every measured decision, including the signed Amsterdam transactions. The stable build still differs on noncanonical selectors, an invalid override member and the state gas reservoir on call frames. Keep these cases in the release check. |
-| [Geth](clients/geth.md) | Upstream master agrees on all measured decisions, including the 160-block pruning scenario, and passes the upstream fixtures. This is development evidence. The earlier draft branch and release builds do not contribute to this result. |
-| [Nethermind](clients/nethermind.md) | Both measured builds enforce the signed gas cap and differ on the BLS failure label, removed transactions and Amsterdam gas. A separate December 20 preview reports Built-in failed for invalid BLS input and returns null for removed transactions. |
-| [Nimbus](clients/nimbus.md) | The December 10 build lost one trace_filter reply and failed to restore the head in both reorg scenarios. A December 14 build returned -32602 for a negative count and restored both heads, but receipt lookups by hash still disagreed. A December 21 build fixes truncated PUSH values. Two later development images passed 22 of 26 trace fixtures with the proposed Hive adapter. |
-| [Reth](clients/reth.md) | The pinned builds pair a pending header with the latest balance, reject all four permitted filter tags and execute one gas above the configured cap. A separate December 11 nightly with #29128 enforces the cap. Alloy #4669 and evm2 #1259 propose Amsterdam state gas support. The CREATE cost fix in evm2 #876 is separate. |
+| [Anvil](clients/anvil.md) | Both builds execute tip-only simulations that the draft rejects. CREATE step costs and filter tags still differ. Anvil replays compatible chains outside Hive, leaving fork transitions, pruning and reorgs unmeasured. |
+| [Besu](clients/besu.md) | Version 26.12.1 catches up with development on override handling and one-hop delegation. The development build also passes all 23 targeted MCOPY and CALL memory checks. Other VM costs and block-start system operations still differ. |
+| [Erigon](clients/erigon.md) | Version 3.9.0 joins development at 33 of 33 measured decisions. The release closes the gaps on noncanonical selectors, override validation and the Amsterdam state gas reservoir. |
+| [Geth](clients/geth.md) | Version 1.17.12 is the first stable release with the nine trace methods. Stable and master agree on all 33 measured decisions, including the 160-block history scenario. Both are reference builds. |
+| [Nethermind](clients/nethermind.md) | Development fixes invalid BLS input, removed transactions and the corresponding malformed replay response. It agrees on 29 decisions. Conflicting data and input fields and Amsterdam frame and VM gas accounting still differ. |
+| [Nimbus](clients/nimbus.md) | Master restores the head on both reorgs, but transaction lookup after restoration still fails. A displaced receipt excludes the re-inclusion run. Negative counts now return -32602 and truncated PUSH instructions pad on the right. |
+| [Reth](clients/reth.md) | The nightly enforces the signed transaction gas cap. Both builds still pair a pending header with the latest balance and reject the four permitted filter tags. The unchanged 2.12.1 release gave different responses across captures for a displaced block hash. |
 
 ## Decisions to review
 

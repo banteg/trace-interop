@@ -6,14 +6,14 @@
 
 | Build | Returned | Compared with draft | Evidence |
 | --- | --- | --- | --- |
-| [Besu · 26.11.3 · 88978bb4](../../clients/besu_release.md) | Object returned | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-10/eval/pruned/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/pruned/manifest.json) |
-| [Besu · 26.12-develop · af034515](../../clients/besu_development.md) | Object returned | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-10/eval/pruned/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/pruned/manifest.json) |
-| [Erigon · 3.8.3 · 0c8ba465](../../clients/erigon_release.md) | Object returned | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-10/eval/pruned/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/pruned/manifest.json) |
-| [Erigon · 3.10.0-dev · 6eb5bc7c](../../clients/erigon_development.md) | Object returned | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-10/eval/pruned/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/pruned/manifest.json) |
-| [Nethermind · 2.3.0 · 8b187c8c](../../clients/nethermind_release.md) | Object returned | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-10/eval/pruned/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/pruned/manifest.json) |
-| [Nethermind · 2.4.0-preview · 167b641f](../../clients/nethermind_development.md) | Object returned | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-10/eval/pruned/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/pruned/manifest.json) |
-| [Reth · 2.12.1 · 749867fe](../../clients/reth_release.md) | Object returned | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-10/eval/pruned/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/pruned/manifest.json) |
-| [Reth · 2.12.1 · 94cda3c9](../../clients/reth_development.md) | Object returned | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-10/eval/pruned/observations.json.gz) · [Build/run](../../../evidence/2026-12-10/eval/pruned/manifest.json) |
+| [Besu · 26.12.1 · fd5c6b04](../../clients/besu_release.md) | Object returned | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-23/eval/pruned/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/pruned/manifest.json) |
+| [Besu · 26.12-develop · 7c0b3058](../../clients/besu_development.md) | Object returned | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-23/eval/pruned/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/pruned/manifest.json) |
+| [Erigon · 3.9.0 · f18cfaa3](../../clients/erigon_release.md) | Object returned | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-23/eval/pruned/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/pruned/manifest.json) |
+| [Erigon · 3.10.0-dev · 06e6448f](../../clients/erigon_development.md) | Object returned | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-23/eval/pruned/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/pruned/manifest.json) |
+| [Nethermind · 2.3.0 · 8b187c8c](../../clients/nethermind_release.md) | Object returned | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-23/eval/pruned/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/pruned/manifest.json) |
+| [Nethermind · 2.4.0-preview · e891d126](../../clients/nethermind_development.md) | Object returned | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-23/eval/pruned/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/pruned/manifest.json) |
+| [Reth · 2.12.1 · 749867fe](../../clients/reth_release.md) | Object returned | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-23/eval/pruned/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/pruned/manifest.json) |
+| [Reth · 2.12.1 · 9932dde7](../../clients/reth_development.md) | Object returned | 🔎 Control / not applicable | [Response](../../../evidence/2026-12-23/eval/pruned/observations.json.gz) · [Build/run](../../../evidence/2026-12-23/eval/pruned/manifest.json) |
 
 <details><summary>Request and assertion details</summary>
 
@@ -28,23 +28,23 @@
 }
 ```
 
-**Besu · 26.12-develop · af034515** (`besu/v26.12-develop-af03451/linux-x86_64/openjdk-java-25`)
+**Besu · 26.12-develop · 7c0b3058** (`besu/v26.12-develop-7c0b305/linux-x86_64/openjdk-java-25`)
 
 - [H06](../../decisions/H06.md): Retain supporting reference evidence. Ledger reference; executable requirements are assessed by the linked topic cases.
 
-**Besu · 26.11.3 · 88978bb4** (`besu/v26.11.3/linux-x86_64/openjdk-java-25`)
+**Besu · 26.12.1 · fd5c6b04** (`besu/v26.12.1/linux-x86_64/openjdk-java-25`)
 
 - [H06](../../decisions/H06.md): Retain supporting reference evidence. Ledger reference; executable requirements are assessed by the linked topic cases.
 
-**Erigon · 3.10.0-dev · 6eb5bc7c** (`3.10.0-dev-6eb5bc7c`)
+**Erigon · 3.10.0-dev · 06e6448f** (`3.10.0-dev-06e6448f`)
 
 - [H06](../../decisions/H06.md): Retain supporting reference evidence. Ledger reference; executable requirements are assessed by the linked topic cases.
 
-**Erigon · 3.8.3 · 0c8ba465** (`3.8.3-0c8ba465`)
+**Erigon · 3.9.0 · f18cfaa3** (`3.9.0-f18cfaa3`)
 
 - [H06](../../decisions/H06.md): Retain supporting reference evidence. Ledger reference; executable requirements are assessed by the linked topic cases.
 
-**Nethermind · 2.4.0-preview · 167b641f** (`2.4.0-preview+167b641f`)
+**Nethermind · 2.4.0-preview · e891d126** (`2.4.0-preview+e891d126`)
 
 - [H06](../../decisions/H06.md): Retain supporting reference evidence. Ledger reference; executable requirements are assessed by the linked topic cases.
 
@@ -52,7 +52,7 @@
 
 - [H06](../../decisions/H06.md): Retain supporting reference evidence. Ledger reference; executable requirements are assessed by the linked topic cases.
 
-**Reth · 2.12.1 · 94cda3c9** (`Reth Version: 2.12.1+94cda3c9`)
+**Reth · 2.12.1 · 9932dde7** (`Reth Version: 2.12.1+9932dde7`)
 
 - [H06](../../decisions/H06.md): Retain supporting reference evidence. Ledger reference; executable requirements are assessed by the linked topic cases.
 

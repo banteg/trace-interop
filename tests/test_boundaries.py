@@ -51,6 +51,36 @@ def failed(case, obs, peers, topics=None):
 
 
 class BoundaryTests(unittest.TestCase):
+    def test_reth_displaced_hash_repeats_keep_both_outcomes(self):
+        root = ROOT/'evidence/2026-12-23'
+        original = read(root/'eval/reorg-safe/manifest.json')
+        builds = ('reth_release', 'reth_development')
+        for number in range(1, 6):
+            run = root/'reth-h33'/str(number)/'reorg-safe'
+            verify_evidence(run)
+            manifest = read(run/'manifest.json')
+            self.assertEqual(manifest['clients'], {c: original['clients'][c] for c in builds})
+            self.assertEqual(manifest['selected_cases'], original['selected_cases'])
+            self.assertNotIn(str(run.relative_to(ROOT)), read(ROOT/'reports.lock.json')['runs'])
+            context, raw = run_context(ROOT, manifest), load_observations(run)
+            summary = read(run/'summary.json')
+            self.assertTrue(summary['complete'])
+            self.assertEqual(summary['exchange_count'], 130)
+            for client in builds:
+                with self.subTest(run=number, client=client):
+                    self.assertTrue(verify_setup(manifest, context, raw, client, summary['launches'])[0])
+                    call = raw['after/call-hash-a-canonical'][client]['response']
+                    if client == 'reth_release':
+                        self.assertIn('result', call)
+                    else:
+                        self.assertEqual(call['error']['code'], -32001)
+                    self.assertEqual(raw['after/many-hash-a-canonical'][client]['response']['error']['code'], -32001)
+                    response = raw['after/filter-hash-a'][client]['response']
+                    if client == 'reth_release' and number in (1, 2, 4):
+                        self.assertEqual(response['result'], [])
+                    else:
+                        self.assertEqual(response['error']['code'], -32001)
+
     def test_besu_range_benchmark(self):
         root = ROOT/'evidence/2026-12-22/besu-10953'
         # Recompute from individual requests, including the digest and range checks.

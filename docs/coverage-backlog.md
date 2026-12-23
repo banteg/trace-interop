@@ -14,8 +14,8 @@ The original unsigned probes still check both sides of activation. The signed pr
 use `trace_rawTransaction` at the Amsterdam head. A mined transaction above the cap
 would also let us compare block, transaction and replay paths for exactly that execution.
 
-Erigon development and Geth pass all seven signed cases. Check the next Erigon release
-for [#27346](https://github.com/erigontech/erigon/pull/27346). The other implementation
+Both Geth and Erigon builds pass all seven signed cases. Erigon v3.9.0 includes
+the [#27346 backport](https://github.com/erigontech/erigon/pull/27656). The other implementation
 threads include [Nethermind #16757](https://github.com/NethermindEth/nethermind/pull/16757),
 [Nimbus #5297](https://github.com/status-im/nimbus-eth1/pull/5297) and
 [Reth #28966](https://github.com/paradigmxyz/reth/issues/28966).
@@ -36,13 +36,15 @@ both branches, including its location and execution. A concurrent trace must des
 complete branch. The HTTP timings show overlap at the simulator. To force a switch at a
 specific point inside a lookup would require client instrumentation.
 
-- Nimbus needs a successful canonical restoration before either reorg scenario can count.
-  In [reinclude](../evidence/2026-12-11/supplement/reinclude/summary.json), the public head
-  stayed on B after the Engine accepted A again. The [chain A recapture](../evidence/2026-12-11/recapture/README.md)
-  recovered 35 of 36 unanswered requests. One transport failure still prevents a verdict
-  on that request.
-- Both Nethermind builds still return incomplete JSON for [replay of a removed transaction](../reports/cases/reorg-safe/after/replay-tail.md).
-  H25 records the malformed response. H06 cannot judge the missing value.
+- Nimbus now restores the head on both branches. The [re-inclusion receipt](../evidence/2026-12-23/eval/reinclude/summary.json)
+  still identifies B after restoration to A, excluding that scenario. The [transaction removal](../reports/cases/reorg-safe/restored/transaction-tail.md)
+  scenario passes setup, but lookup by hash still returns null after restoration.
+- Nethermind development returns null for [replay of a removed transaction](../reports/cases/reorg-safe/after/replay-tail.md).
+  Version 2.3.0 still sends incomplete JSON. H25 records the malformed response.
+- The same Reth 2.12.1 image returned -32001 and then an empty array across matrices
+  for the [displaced block hash](../reports/cases/reorg-safe/after/filter-hash-a.md).
+  [Five follow-ups](../evidence/2026-12-23/reth-h33/README.md) reproduced both outcomes.
+  Check when the trace filter observes the canonical chain after a branch switch.
 - Anvil has no Engine API. Its missing fork transitions and stateful scenarios count as
   missing coverage.
 
@@ -73,6 +75,12 @@ each build's own independent header for the requested tag.
 
 ## Simulation fees
 
+Both Foundry builds include [#19166](https://github.com/foundry-rs/foundry/pull/19166).
+Anvil deliberately uses the base fee plus the tip to support callers that omit the cap.
+The draft defaults the cap to zero and rejects a positive tip. The difference covers all
+16 `defaults-tip-only-positive` fee-policy cases and eight corresponding fee-compat cases.
+Resolve the default in the draft discussion before proposing a client change.
+
 The [paired Reth builds](../evidence/2026-12-11/reth-fees/README.md) distinguish
 fee charging in [#27977](https://github.com/paradigmxyz/reth/pull/27977) from
 defaults and validation in [#28773](https://github.com/paradigmxyz/reth/pull/28773).
@@ -93,10 +101,11 @@ without gas, the bounded VM model can still determine fee accounting in the supp
 ## VM memory
 
 Both [Besu patches](../evidence/2026-12-11/besu-vm/README.md) clear their targeted
-cases independently. With both applied the local build passes all 23. A published
-build still needs to pick them up. The unrelated Reth CREATE step at PC 328 still
+cases independently. Besu development now passes all 23. Version 26.12.1 predates both.
+The unrelated Reth CREATE step at PC 328 still
 omits forwarded gas in [all three local fee builds](../evidence/2026-12-11/reth-fees/README.md),
-as on the matrix pins. See [evm2 #876](https://github.com/alloy-rs/evm2/pull/876).
+as on the matrix pins. [evm2 #876](https://github.com/alloy-rs/evm2/pull/876) merged.
+Recheck Reth and Anvil once their lockfiles include it.
 
 ## Verification of merged fixes
 
@@ -110,6 +119,5 @@ Every merged behavior change in the [fix tracker](client-fixes.md) now has a way
 | Erigon #24345 | Five pending selectors. Check -32602 for this patch only. The draft recommends it. |
 | Nethermind #14060 and Reth #29128 | Signed budgets one gas below, exactly at and one above 2,000,000 |
 
-The [Reth follow-up](../evidence/2026-12-11/reth-followup/README.md) verifies #29128
-on a later nightly. Its image differs from both matrix builds. The automatic verification
-stage waits for a matching build in the next matrix.
+The [Reth follow-up](../evidence/2026-12-11/reth-followup/README.md) first verified #29128.
+The matrix nightly now passes those three checks. Version 2.12.1 still executes above the cap.

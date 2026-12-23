@@ -6,6 +6,8 @@ Reproducible evidence for a proposed Ethereum `trace_*` specification, with per-
 
 Each bar is one client's development build across every decision in the ledger, regenerated with each capture. See [progress by client](reports/README.md#progress) for the counts, trend and definitions.
 
+**[December 23 release check](evidence/2026-12-23/eval/README.md)** · Geth v1.17.12 and Erigon v3.9.0 each agree on all 33 measured decisions and pass all 26 [upstream fixtures](reports/fixtures.md). Geth is the first stable reference build in the tracker. The [draft](https://github.com/ethereum/execution-apis/pull/895) remains under review.
+
 ## Why this exists
 
 Several Ethereum clients expose the Parity `trace_*` methods, but the same request can mean different things or return different shapes. Tracing tools carry client-specific workarounds, and maintainers have no shared contract to test against.
@@ -42,7 +44,7 @@ Join the [trace working group on Telegram](https://t.me/+2jfwc-YvwkliMzIy) to di
 ## How it works
 
 1. **Fixtures.** Frozen generated chains ([`fixtures/chains`](fixtures/chains)) and request corpora ([`fixtures/corpora`](fixtures/corpora)) define each case, its setup controls and its independent expectations.
-2. **Capture.** Hive runs the corpora against the latest release and development builds of Besu, Erigon, Nethermind and Reth, plus the masters of Geth and Nimbus, after a freshness preflight. Foundry's Anvil, which has no Engine API, is captured on the same chains by [replaying them block by block](docs/usage.md#replica-captures). [Stateful scenarios](docs/scenarios.md) cover reorg restoration and pruned history.
+2. **Capture.** After a freshness check, Hive runs the corpora against the latest release and development builds of Besu, Erigon, Geth, Nethermind and Reth, plus Nimbus master. Foundry's Anvil, which has no Engine API, is captured on the same chains by [replaying them block by block](docs/usage.md#replica-captures). [Stateful scenarios](docs/scenarios.md) cover reorg restoration and pruned history.
 3. **Evidence.** Each run keeps its requests, raw responses, client logs and build lock under [`evidence/`](evidence), checksummed and never rewritten.
 4. **Assessment.** Responses are checked against the pinned draft schemas and against independent models of execution, gas, fees and state. [Assertion models](docs/assertion-models.md) explain what each status means and what remains unassessed. [Consistency laws](reports/laws.md) compare each client with itself across methods that project one execution, and [decision tables](reports/spec-tables.md) enumerate the draft's clauses to find cases it leaves undecided or decides twice.
 5. **Reports.** [`scripts/build_reports.py`](scripts/build_reports.py) regenerates the client reports, decision pages and verdict matrix from the evidence selected by [`reports.lock.json`](reports.lock.json).
@@ -68,9 +70,9 @@ uv run python scripts/run_matrix.py --output runs/current-matrix
 
 All nine traditional methods are covered: `trace_call`, `trace_callMany`, `trace_rawTransaction`, `trace_replayTransaction`, `trace_replayBlockTransactions`, `trace_block`, `trace_transaction`, `trace_get` and `trace_filter`, with the call-trace, `stateDiff` and `vmTrace` output families.
 
-Geth merged the namespace in [#35791](https://github.com/ethereum/go-ethereum/pull/35791) and has not released it, so its `master` is built from source and reported as `go-ethereum_trace`. The implementation was written against the draft, so it is not an independent vote for the proposal. Matrices before 2026-12-05 measured the draft branch [`banteg/go-ethereum` `feat/trace`](https://github.com/banteg/go-ethereum/tree/feat/trace) instead.
+Geth shipped all nine methods in [v1.17.12](https://github.com/ethereum/go-ethereum/releases/tag/v1.17.12) after merging [#35791](https://github.com/ethereum/go-ethereum/pull/35791). The [Geth report](reports/clients/geth.md) compares the official stable image (`go-ethereum_release`) with a source build of master (`go-ethereum_trace`). Hive counts the release in its [fixture results](reports/fixtures.md). Geth follows the draft and stays outside the policy vote. Matrices before 2026-12-05 measured [the draft branch](https://github.com/banteg/go-ethereum/tree/feat/trace).
 
-Nimbus merged the namespace in [#4993](https://github.com/status-im/nimbus-eth1/pull/4993), behind `--rpc-api:trace`, and has not released it either. Its published `master` image is captured as `nimbus-el_development` since 2026-12-10 and reported beside Geth: the implementation follows the decisions here, so it stays outside the progress totals, harmonization and positions.
+Nimbus merged the namespace in [#4993](https://github.com/status-im/nimbus-eth1/pull/4993), behind `--rpc-api:trace`. Its latest stable release predates that merge. Since 2026-12-10 the tracker measures its published master image as `nimbus-el_development`. Both Nimbus and Geth appear [separately](reports/README.md#reference-implementations) from the progress totals, harmonization and positions.
 
 This is not a public testnet, performance benchmark, general EVM fuzzer or client ranking. Tests use disposable generated chains, and no mainnet synchronization is required.
 

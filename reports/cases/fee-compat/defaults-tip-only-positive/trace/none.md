@@ -2,22 +2,23 @@
 
 `trace_call` · fee-compat · [All reports](../../../../README.md)
 
-**What this checks:** The identical eth_call and trace_call request has the same observable execution output, identifiable execution halt or fee/funding rejection class. Reject the independently invalid call for its fee/funding violation; a defect invalid regardless of state takes precedence. The eth_simulateV1 code is recommended. Unrequested trace is an empty array. Unrequested vmTrace is null. Unrequested stateDiff is null. Output remains a byte string under every trace selection. Reject this independently invalid fee/funding request before execution.
+**What this checks:** Unrequested trace is an empty array. Unrequested vmTrace is null. Unrequested stateDiff is null. Output remains a byte string under every trace selection. The identical eth_call and trace_call request has the same observable execution output, identifiable execution halt or fee/funding rejection class. Reject this independently invalid fee/funding request before execution. Reject the independently invalid call for its fee/funding violation; a defect invalid regardless of state takes precedence. The eth_simulateV1 code is recommended.
 
 | Build | Returned | Compared with draft | Evidence |
 | --- | --- | --- | --- |
-| [Anvil · 1.10.1 · 7c15a1dd](../../../../clients/anvil_release.md) | RPC error `-32602` | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-10/eval/fee-compat/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-10/eval/fee-compat/manifest.json) |
-| [Anvil · 1.10.2-nightly · ebcdcce9](../../../../clients/anvil_development.md) | RPC error `-32602` | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-10/eval/fee-compat/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-10/eval/fee-compat/manifest.json) |
-| [Besu · 26.11.3 · 88978bb4](../../../../clients/besu_release.md) | RPC error `-32000` | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-10/eval/fee-compat/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-10/eval/fee-compat/manifest.json) |
-| [Besu · 26.12-develop · af034515](../../../../clients/besu_development.md) | RPC error `-32000` | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-10/eval/fee-compat/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-10/eval/fee-compat/manifest.json) |
-| [Erigon · 3.8.3 · 0c8ba465](../../../../clients/erigon_release.md) | RPC error `-32602` | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-10/eval/fee-compat/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-10/eval/fee-compat/manifest.json) |
-| [Erigon · 3.10.0-dev · 6eb5bc7c](../../../../clients/erigon_development.md) | RPC error `-32602` | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-10/eval/fee-compat/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-10/eval/fee-compat/manifest.json) |
-| [Geth · 1.17.12-unstable · a136837b](../../../../clients/go-ethereum_trace.md) | RPC error `-32602` | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-10/eval/fee-compat/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-10/eval/fee-compat/manifest.json) |
-| [Nethermind · 2.3.0 · 8b187c8c](../../../../clients/nethermind_release.md) | RPC error `-32000` | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-10/eval/fee-compat/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-10/eval/fee-compat/manifest.json) |
-| [Nethermind · 2.4.0-preview · 167b641f](../../../../clients/nethermind_development.md) | RPC error `-32000` | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-10/eval/fee-compat/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-10/eval/fee-compat/manifest.json) |
-| [Nimbus · 0.4.5 · e2f4acfe](../../../../clients/nimbus-el_development.md) | RPC error `-32602` | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-10/eval/fee-compat/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-10/eval/fee-compat/manifest.json) |
-| [Reth · 2.12.1 · 749867fe](../../../../clients/reth_release.md) | 0 call frames; nonempty output | ⚠️ Differs | [Response](../../../../../evidence/2026-12-10/eval/fee-compat/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-10/eval/fee-compat/manifest.json) |
-| [Reth · 2.12.1 · 94cda3c9](../../../../clients/reth_development.md) | 0 call frames; nonempty output | ⚠️ Differs | [Response](../../../../../evidence/2026-12-10/eval/fee-compat/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-10/eval/fee-compat/manifest.json) |
+| [Anvil · 1.11.0 · a8548715](../../../../clients/anvil_release.md) | 0 call frames; nonempty output | ⚠️ Differs | [Response](../../../../../evidence/2026-12-23/eval/fee-compat/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-23/eval/fee-compat/manifest.json) |
+| [Anvil · 1.11.0-nightly · e0d6316a](../../../../clients/anvil_development.md) | 0 call frames; nonempty output | ⚠️ Differs | [Response](../../../../../evidence/2026-12-23/eval/fee-compat/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-23/eval/fee-compat/manifest.json) |
+| [Besu · 26.12.1 · fd5c6b04](../../../../clients/besu_release.md) | RPC error `-32000` | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-23/eval/fee-compat/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-23/eval/fee-compat/manifest.json) |
+| [Besu · 26.12-develop · 7c0b3058](../../../../clients/besu_development.md) | RPC error `-32000` | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-23/eval/fee-compat/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-23/eval/fee-compat/manifest.json) |
+| [Erigon · 3.9.0 · f18cfaa3](../../../../clients/erigon_release.md) | RPC error `-32602` | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-23/eval/fee-compat/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-23/eval/fee-compat/manifest.json) |
+| [Erigon · 3.10.0-dev · 06e6448f](../../../../clients/erigon_development.md) | RPC error `-32602` | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-23/eval/fee-compat/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-23/eval/fee-compat/manifest.json) |
+| [Geth · 1.17.12-stable · d3ba1c85](../../../../clients/go-ethereum_release.md) | RPC error `-32602` | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-23/eval/fee-compat/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-23/eval/fee-compat/manifest.json) |
+| [Geth · 1.17.13-unstable · 9c1288ed](../../../../clients/go-ethereum_trace.md) | RPC error `-32602` | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-23/eval/fee-compat/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-23/eval/fee-compat/manifest.json) |
+| [Nethermind · 2.3.0 · 8b187c8c](../../../../clients/nethermind_release.md) | RPC error `-32000` | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-23/eval/fee-compat/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-23/eval/fee-compat/manifest.json) |
+| [Nethermind · 2.4.0-preview · e891d126](../../../../clients/nethermind_development.md) | RPC error `-32000` | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-23/eval/fee-compat/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-23/eval/fee-compat/manifest.json) |
+| [Nimbus · 0.4.5 · 0ccd0218](../../../../clients/nimbus-el_development.md) | RPC error `-32602` | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-23/eval/fee-compat/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-23/eval/fee-compat/manifest.json) |
+| [Reth · 2.12.1 · 749867fe](../../../../clients/reth_release.md) | 0 call frames; nonempty output | ⚠️ Differs | [Response](../../../../../evidence/2026-12-23/eval/fee-compat/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-23/eval/fee-compat/manifest.json) |
+| [Reth · 2.12.1 · 9932dde7](../../../../clients/reth_development.md) | 0 call frames; nonempty output | ⚠️ Differs | [Response](../../../../../evidence/2026-12-23/eval/fee-compat/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-23/eval/fee-compat/manifest.json) |
 
 <details><summary>Request and assertion details</summary>
 
@@ -40,7 +41,15 @@
 }
 ```
 
-**Reth · 2.12.1 · 94cda3c9** (`Reth Version: 2.12.1+94cda3c9`)
+**Anvil · 1.11.0-nightly · e0d6316a** (`anvil Version: 1.11.0-nightly+e0d6316a`)
+
+- [H15](../../../../decisions/H15.md): Reject this independently invalid fee/funding request before execution. The omitted fee cap defaults to zero, below the supplied priority fee.
+
+**Anvil · 1.11.0 · a8548715** (`anvil Version: 1.11.0+a8548715`)
+
+- [H15](../../../../decisions/H15.md): Reject this independently invalid fee/funding request before execution. The omitted fee cap defaults to zero, below the supplied priority fee.
+
+**Reth · 2.12.1 · 9932dde7** (`Reth Version: 2.12.1+9932dde7`)
 
 - [H15](../../../../decisions/H15.md): Reject this independently invalid fee/funding request before execution. The omitted fee cap defaults to zero, below the supplied priority fee.
 

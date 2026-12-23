@@ -6,18 +6,19 @@
 
 | Build | Returned | Compared with draft | Evidence |
 | --- | --- | --- | --- |
-| [Anvil · 1.10.1 · 7c15a1dd](../../../../clients/anvil_release.md) | 2 records | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-10/eval/fee-policy/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-10/eval/fee-policy/manifest.json) |
-| [Anvil · 1.10.2-nightly · ebcdcce9](../../../../clients/anvil_development.md) | 2 records | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-10/eval/fee-policy/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-10/eval/fee-policy/manifest.json) |
-| [Besu · 26.11.3 · 88978bb4](../../../../clients/besu_release.md) | 2 records | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-10/eval/fee-policy/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-10/eval/fee-policy/manifest.json) |
-| [Besu · 26.12-develop · af034515](../../../../clients/besu_development.md) | 2 records | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-10/eval/fee-policy/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-10/eval/fee-policy/manifest.json) |
-| [Erigon · 3.8.3 · 0c8ba465](../../../../clients/erigon_release.md) | 2 records | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-10/eval/fee-policy/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-10/eval/fee-policy/manifest.json) |
-| [Erigon · 3.10.0-dev · 6eb5bc7c](../../../../clients/erigon_development.md) | 2 records | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-10/eval/fee-policy/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-10/eval/fee-policy/manifest.json) |
-| [Geth · 1.17.12-unstable · a136837b](../../../../clients/go-ethereum_trace.md) | 2 records | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-10/eval/fee-policy/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-10/eval/fee-policy/manifest.json) |
-| [Nethermind · 2.3.0 · 8b187c8c](../../../../clients/nethermind_release.md) | 2 records | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-10/eval/fee-policy/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-10/eval/fee-policy/manifest.json) |
-| [Nethermind · 2.4.0-preview · 167b641f](../../../../clients/nethermind_development.md) | 2 records | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-10/eval/fee-policy/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-10/eval/fee-policy/manifest.json) |
-| [Nimbus · 0.4.5 · e2f4acfe](../../../../clients/nimbus-el_development.md) | 2 records | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-10/eval/fee-policy/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-10/eval/fee-policy/manifest.json) |
-| [Reth · 2.12.1 · 749867fe](../../../../clients/reth_release.md) | 2 records | ⚠️ Differs | [Response](../../../../../evidence/2026-12-10/eval/fee-policy/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-10/eval/fee-policy/manifest.json) |
-| [Reth · 2.12.1 · 94cda3c9](../../../../clients/reth_development.md) | 2 records | ⚠️ Differs | [Response](../../../../../evidence/2026-12-10/eval/fee-policy/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-10/eval/fee-policy/manifest.json) |
+| [Anvil · 1.11.0 · a8548715](../../../../clients/anvil_release.md) | 2 records | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-23/eval/fee-policy/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-23/eval/fee-policy/manifest.json) |
+| [Anvil · 1.11.0-nightly · e0d6316a](../../../../clients/anvil_development.md) | 2 records | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-23/eval/fee-policy/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-23/eval/fee-policy/manifest.json) |
+| [Besu · 26.12.1 · fd5c6b04](../../../../clients/besu_release.md) | 2 records | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-23/eval/fee-policy/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-23/eval/fee-policy/manifest.json) |
+| [Besu · 26.12-develop · 7c0b3058](../../../../clients/besu_development.md) | 2 records | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-23/eval/fee-policy/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-23/eval/fee-policy/manifest.json) |
+| [Erigon · 3.9.0 · f18cfaa3](../../../../clients/erigon_release.md) | 2 records | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-23/eval/fee-policy/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-23/eval/fee-policy/manifest.json) |
+| [Erigon · 3.10.0-dev · 06e6448f](../../../../clients/erigon_development.md) | 2 records | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-23/eval/fee-policy/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-23/eval/fee-policy/manifest.json) |
+| [Geth · 1.17.12-stable · d3ba1c85](../../../../clients/go-ethereum_release.md) | 2 records | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-23/eval/fee-policy/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-23/eval/fee-policy/manifest.json) |
+| [Geth · 1.17.13-unstable · 9c1288ed](../../../../clients/go-ethereum_trace.md) | 2 records | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-23/eval/fee-policy/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-23/eval/fee-policy/manifest.json) |
+| [Nethermind · 2.3.0 · 8b187c8c](../../../../clients/nethermind_release.md) | 2 records | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-23/eval/fee-policy/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-23/eval/fee-policy/manifest.json) |
+| [Nethermind · 2.4.0-preview · e891d126](../../../../clients/nethermind_development.md) | 2 records | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-23/eval/fee-policy/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-23/eval/fee-policy/manifest.json) |
+| [Nimbus · 0.4.5 · 0ccd0218](../../../../clients/nimbus-el_development.md) | 2 records | ✅ Checked cases agree | [Response](../../../../../evidence/2026-12-23/eval/fee-policy/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-23/eval/fee-policy/manifest.json) |
+| [Reth · 2.12.1 · 749867fe](../../../../clients/reth_release.md) | 2 records | ⚠️ Differs | [Response](../../../../../evidence/2026-12-23/eval/fee-policy/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-23/eval/fee-policy/manifest.json) |
+| [Reth · 2.12.1 · 9932dde7](../../../../clients/reth_development.md) | 2 records | ⚠️ Differs | [Response](../../../../../evidence/2026-12-23/eval/fee-policy/observations.json.gz) · [Build/run](../../../../../evidence/2026-12-23/eval/fee-policy/manifest.json) |
 
 <details><summary>Request and assertion details</summary>
 
@@ -56,7 +57,7 @@
 }
 ```
 
-**Reth · 2.12.1 · 94cda3c9** (`Reth Version: 2.12.1+94cda3c9`)
+**Reth · 2.12.1 · 9932dde7** (`Reth Version: 2.12.1+9932dde7`)
 
 - [H15](../../../../decisions/H15.md): Call 1: use BASEFEE zero for zero fees and the selected base fee for priced calls; preserve other block fields and expose upfront payment and prior settlement through BALANCE. Expected output 0x000000000000000000000000000000000000000000000000000000002da282a9000000000000000000000000000000000000000000000000000000002da282a8000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000140000000000000000000000000000000000000000000000000000000005f5e1000000000000000000000000000000000000000000000000000de0016ec2a2f412000000000000000000000000000000000000000000000000000000000000eba0; independently charged gas 98623.
 

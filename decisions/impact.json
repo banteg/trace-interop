@@ -2,31 +2,31 @@
   "clients": {
     "besu": {
       "name": "Besu",
-      "summary": "The measured development build fixes repeated calls and root precompile output. A later build (eff17528) passes the MCOPY and CALL memory cases. It still loses the withdrawal in a range filter and misses SELFDESTRUCT address matches. Other differences include PoS rewards, failed frames and Amsterdam gas."
+      "summary": "Version 26.12.1 catches up with development on override handling and one-hop delegation. The development build also passes all 23 targeted MCOPY and CALL memory checks. Other VM costs and block-start system operations still differ."
     },
     "erigon": {
       "name": "Erigon",
-      "summary": "The development build agrees on every measured decision, including the signed Amsterdam transactions. The stable build still differs on noncanonical selectors, an invalid override member and the state gas reservoir on call frames. Keep these cases in the release check."
+      "summary": "Version 3.9.0 joins development at 33 of 33 measured decisions. The release closes the gaps on noncanonical selectors, override validation and the Amsterdam state gas reservoir."
     },
     "nethermind": {
       "name": "Nethermind",
-      "summary": "Both measured builds enforce the signed gas cap and differ on the BLS failure label, removed transactions and Amsterdam gas. A separate December 20 preview reports Built-in failed for invalid BLS input and returns null for removed transactions."
+      "summary": "Development fixes invalid BLS input, removed transactions and the corresponding malformed replay response. It agrees on 29 decisions. Conflicting data and input fields and Amsterdam frame and VM gas accounting still differ."
     },
     "reth": {
       "name": "Reth",
-      "summary": "The pinned builds pair a pending header with the latest balance, reject all four permitted filter tags and execute one gas above the configured cap. A separate December 11 nightly with #29128 enforces the cap. Alloy #4669 and evm2 #1259 propose Amsterdam state gas support. The CREATE cost fix in evm2 #876 is separate."
+      "summary": "The nightly enforces the signed transaction gas cap. Both builds still pair a pending header with the latest balance and reject the four permitted filter tags. The unchanged 2.12.1 release gave different responses across captures for a displaced block hash."
     },
     "geth": {
       "name": "Geth",
-      "summary": "Upstream master agrees on all measured decisions, including the 160-block pruning scenario, and passes the upstream fixtures. This is development evidence. The earlier draft branch and release builds do not contribute to this result."
+      "summary": "Version 1.17.12 is the first stable release with the nine trace methods. Stable and master agree on all 33 measured decisions, including the 160-block history scenario. Both are reference builds."
     },
     "nimbus": {
       "name": "Nimbus",
-      "summary": "The December 10 build lost one trace_filter reply and failed to restore the head in both reorg scenarios. A December 14 build returned -32602 for a negative count and restored both heads, but receipt lookups by hash still disagreed. A December 21 build fixes truncated PUSH values. Two later development images passed 22 of 26 trace fixtures with the proposed Hive adapter."
+      "summary": "Master restores the head on both reorgs, but transaction lookup after restoration still fails. A displaced receipt excludes the re-inclusion run. Negative counts now return -32602 and truncated PUSH instructions pad on the right."
     },
     "anvil": {
       "name": "Anvil",
-      "summary": "Foundry\u2019s development node replays eligible fixtures outside Hive. The measured builds still differ on CREATE gas and block tags. Missing fork transitions, pruning and reorgs limit coverage. The evm2 work is shared with Reth."
+      "summary": "Both builds execute tip-only simulations that the draft rejects. CREATE step costs and filter tags still differ. Anvil replays compatible chains outside Hive, leaving fork transitions, pruning and reorgs unmeasured."
     }
   },
   "topics": {
@@ -83,8 +83,8 @@
         "change": "No change."
       },
       "erigon": {
-        "observed": "Main 1ee57924 omits transactionHash and transactionPosition from reward records instead of setting them to null, which the pinned draft requires.",
-        "change": "Emit transactionHash and transactionPosition as null on reward records."
+        "observed": "Version 3.9.0 and development include #25030. Reward records carry null transactionHash and transactionPosition.",
+        "change": "No change on the measured cases."
       },
       "nimbus": {
         "observed": "A reward appears in the genesis trace.",
@@ -97,19 +97,19 @@
         "change": "Return `null` for an unknown transaction, so callers can distinguish absence from a transaction with no call records. Filter bounds beyond the head already return `-32602` as proposed."
       },
       "erigon": {
-        "observed": "The stable build returns -32603 for a noncanonical block hash with requireCanonical. The development build agrees.",
-        "change": "Reject a known noncanonical hash with requireCanonical using -32000 or -32001. An unknown block requires -32001."
+        "observed": "Version 3.9.0 includes the #26090 backport. Both builds return -32001 for a known noncanonical hash with requireCanonical and 4444 for an unavailable noncanonical simulation without that flag.",
+        "change": "No change on the measured cases."
       },
       "nethermind": {
-        "observed": "Both measured builds return [] for a replaced transaction. Their -32000 for a known noncanonical hash agrees with the draft. Preview 47f39a2c returns null for the removed transaction.",
+        "observed": "Version 2.3.0 returns [] for a transaction removed from the canonical chain. The development build returns null. Both return -32000 for a known noncanonical hash with requireCanonical, which the draft accepts.",
         "change": "Ship the removed-transaction fix in #16870."
       },
       "reth": {
-        "observed": "The release reports -32603 for pruned state inside block execution. The nightly contains #27378.",
-        "change": "Preserve the history-unavailable error through block execution. The recommended code is 4444."
+        "observed": "Version 2.12.1 executes trace_call on the displaced branch with requireCanonical set to true. The matching trace_callMany request and both methods on the nightly return -32001. All five follow-ups reproduced this difference.",
+        "change": "Reject a displaced block hash when requireCanonical is true. Use -32001 for an unknown hash."
       },
       "geth": {
-        "observed": "The fork follows the draft on every checked H06 case, including -32602 for a filter bound beyond the head.",
+        "observed": "Upstream Geth follows the draft on every checked H06 case, including -32602 for a filter bound beyond the head.",
         "change": "No change."
       },
       "anvil": {
@@ -127,7 +127,7 @@
         "change": "Preserve the revert output and gas used. Emit an explicit null result for exceptional halts and keep the error on the failing frame."
       },
       "nethermind": {
-        "observed": "Both measured builds label the failed BLS12_G1ADD call with one byte of input \u201cOut of gas\u201d. Preview 47f39a2c reports \u201cBuilt-in failed\u201d and a null result.",
+        "observed": "For one byte of invalid BLS12_G1ADD input, version 2.3.0 reports \u201cOut of gas\u201d. The development build reports \u201cBuilt-in failed\u201d with a null result.",
         "change": "Ship the precompile error fix in #16991."
       },
       "erigon": {
@@ -139,7 +139,7 @@
         "change": "Ship revm-inspectors 0.44.1 (#27668) in a release."
       },
       "geth": {
-        "observed": "The fork uses the draft labels, including \u201cOut of gas\u201d for code above the EIP-170 limit or a failed code deposit and \u201cInvalid code\u201d for an EIP-3541 0xEF prefix (since e26833e3), and emits no `revertReason`.",
+        "observed": "Upstream Geth uses the draft labels, including \u201cOut of gas\u201d for code above the EIP-170 limit or a failed code deposit and \u201cInvalid code\u201d for an EIP-3541 0xEF prefix, and emits no `revertReason`.",
         "change": "No change."
       },
       "nimbus": {
@@ -153,8 +153,8 @@
         "change": "Report the entry gas and reservoir and both result gas amounts. Preserve negative stateGasUsed on a net refill."
       },
       "erigon": {
-        "observed": "The stable build omits action.stateGasReservoir on Amsterdam call frames, including the nested call that refunds state gas. The development build includes #27346 and agrees.",
-        "change": "Include the reservoir on every Amsterdam call and creation frame, including zero at entry."
+        "observed": "Version 3.9.0 includes the #27346 backport. Both builds report action.stateGasReservoir on Amsterdam call frames, including the nested call that refunds state gas.",
+        "change": "No change on the measured cases."
       },
       "nethermind": {
         "observed": "Amsterdam frames do not expose the expected execution and state gas separately. The signed cases include a child that refunds more state gas than it charges.",
@@ -197,14 +197,14 @@
         "change": "Apply selected-state execution validity before running signed transactions. Distinguish validation rejection from execution failure, and reject each invalid transaction for its own violation; the eth_sendRawTransaction error-group codes (1, 2, 800, 804, 806, 809), falling back to -32003, are recommended."
       },
       "reth": {
-        "observed": "The pinned builds execute a signed 2,000,001 gas transaction with a 2,000,000 gas cap. A separate nightly with #29128 rejects it as \u201cintrinsic gas too high\u201d.",
+        "observed": "Version 2.12.1 executes a signed 2,000,001 gas transaction with a 2,000,000 gas cap. The nightly with #29128 rejects it as \u201cintrinsic gas too high\u201d.",
         "change": "Ship #29128 and identify the server cap in the error. The draft recommends -38026. Preserve the signed gas budget at and below the limit."
       }
     },
     "H15": {
       "besu": {
-        "observed": "The release ignores trailing override arguments and runs against unmodified state. The measured development build rejects unsupported overrides.",
-        "change": "Apply positional overrides or reject unsupported arguments explicitly."
+        "observed": "Both builds reject unsupported positional overrides.",
+        "change": "No change on the measured cases."
       },
       "erigon": {
         "observed": "3.7.0 \u00b7 bdc78cc4: eth_call uses BASEFEE 0 for explicit zero fees and debits priced gas upfront. trace_call rejects legacy zero, reprices typed zero and omitted fees to B, changes GASLIMIT and skips the sender gas debit; its stateDiff still credits tips. Both methods reject positive legacy/typed caps below B. 3.8.0-dev \u00b7 a2a19253 includes #24330 and #24343: trace_call and trace_callMany price gas like eth_call, run zero and defaulted blob fees with BLOBBASEFEE 0, charge priced calls, keep the block GASLIMIT and report fee and funding rejections with the eth_simulateV1 codes (-38012 for a fee cap below the base fee). 3.7.0 runs omitted and zero blob caps at the head\u2019s BLOBBASEFEE. Refund-bound accounting remains unassessed. 3.8.2 \u00b7 8a3f3b2c and 3.9.0-dev \u00b7 e91aca7f decode a positional state override map into an empty configuration, so trace_call and trace_callMany run on unmodified state without an error; #26785 applies the map. They reject positional block overrides as extra arguments, which the draft allows. 3.8.3 \u00b7 0c8ba465, through the backport #26957, and 3.10.0-dev \u00b7 b7164237 apply the map.",
@@ -220,12 +220,12 @@
       },
       "append_checked_requirements": false,
       "geth": {
-        "observed": "The fork follows eth_call: a zero effective price, explicit or defaulted, runs with BASEFEE 0 and no fee effects, priced calls are validated and charged, and an omitted or zero `maxFeePerBlobGas` on a blob call runs with BLOBBASEFEE 0. It is not an upstream consensus vote.",
+        "observed": "Upstream Geth follows eth_call: a zero effective price, explicit or defaulted, runs with BASEFEE 0 and no fee effects, priced calls are validated and charged, and an omitted or zero `maxFeePerBlobGas` on a blob call runs with BLOBBASEFEE 0. It is not an upstream consensus vote.",
         "change": "No change."
       },
       "anvil": {
-        "observed": "1.8.5 \u00b7 51a52c59 runs fee-free calls at BASEFEE 0 and blob calls without a cap at BLOBBASEFEE 0, accepting an explicit zero cap (#17310), charges cap-only calls at the base fee (#17311) and caps omitted gas by the sender\u2019s allowance (#17312). It still executes a positive gas price or fee cap below the base fee instead of rejecting it. The nightly 32624734 carries these fixes and #17419, which rejects such a call; 1.9.0 \u00b7 6056c584 ships #17419 too.",
-        "change": "Ship #17419 in a release."
+        "observed": "Both builds deliberately price a positive tip without maxFeePerGas at the base fee plus the tip ([Foundry #19166](https://github.com/foundry-rs/foundry/pull/19166)). All 16 fee-policy and eight fee-compat variants of defaults-tip-only-positive differ from the draft.",
+        "change": "Review the compatibility trade-off with the working group. The draft defaults an omitted cap to zero, which requires rejecting a positive tip."
       },
       "nimbus": {
         "observed": "The bundle runs with a positive gas price below the selected block\u2019s base fee.",
@@ -234,7 +234,7 @@
     },
     "H20": {
       "besu": {
-        "observed": "On the two measured builds, MCOPY omits the memory write and CALL-family memory can include the caller\u2019s final RETURN. Development build eff17528 passes the nine copy and 14 call-memory cases after #11286 and #11350. In the matrix, value CALL cost includes the stipend and precompile CALL cost includes execution. Failed prechecks report net cost and a subtrace. Halted steps retain an ex object.",
+        "observed": "Besu 26.12.1 omits the MCOPY write and can attribute the caller\u2019s final RETURN to a CALL. Development passes the nine copy and 14 call-memory cases after #11286 and #11350. Value CALL cost still includes the stipend and precompile CALL cost includes execution. Failed prechecks report net cost and a subtrace. Halted steps retain an ex object.",
         "change": "Ship both memory fixes. Exclude the stipend from value-CALL `cost`, include forwarded gas in precompile-call and failed-precheck `cost`, give a failed-precheck operation `sub: null`, and report a halted operation with `ex: null`."
       },
       "erigon": {
@@ -246,19 +246,19 @@
         "change": "Keep execution and state gas charges separate and report both post-step balances where required."
       },
       "geth": {
-        "observed": "The fork follows the step rules on every checked case; a static-context SSTORE that halts reports cost 0, which the implementation-defined halted-operation cost allows.",
+        "observed": "Upstream Geth follows the step rules on every checked case; a static-context SSTORE that halts reports cost 0, which the implementation-defined halted-operation cost allows.",
         "change": "No change."
       },
       "reth": {
         "observed": "The evm2 trace omits the gas forwarded by CREATE from the opcode cost. Amsterdam state charges are also missing as distinct step costs.",
-        "change": "Include the gas forwarded by CREATE and CREATE2 in cost, including failed prechecks (evm2 #876). Report state gas separately on Amsterdam."
+        "change": "Adopt an evm2-inspectors build containing #876 for CREATE and CREATE2 forwarded gas, including failed prechecks. Report state gas separately on Amsterdam."
       },
       "anvil": {
         "observed": "The evm2 trace omits the gas forwarded by CREATE from the opcode cost.",
-        "change": "Include the gas forwarded by CREATE and CREATE2 in cost, including failed prechecks (evm2 #876)."
+        "change": "Adopt an evm2-inspectors build containing #876 for CREATE and CREATE2 forwarded gas, including failed prechecks."
       },
       "nimbus": {
-        "observed": "The copy probe records the four setup and copy operations but lacks the terminating STOP. The signed storage probe also ends a step early. With one byte missing, PUSH2 and PUSH32 omit the trailing zero byte in the pushed word. A separate December 21 build pads both correctly.",
+        "observed": "The copy probe records the four setup and copy operations but lacks the terminating STOP. The signed storage probe also ends a step early. Truncated PUSH2 and PUSH32 now pad the missing byte on the right (#5364).",
         "change": "Emit the executed STOP, preserve repeated calls, and account for both gas dimensions on Amsterdam."
       }
     },
@@ -312,7 +312,7 @@
         "change": "Ship #13957 in a release."
       },
       "geth": {
-        "observed": "The fork emits a failed frame with its action and error label, no result and no subtraces for a CALL or CREATE that fails its precheck, as the revised rule requires.",
+        "observed": "Upstream Geth emits a failed frame with its action and error label, no result and no subtraces for a CALL or CREATE that fails its precheck, as the revised rule requires.",
         "change": "No change."
       },
       "anvil": {
@@ -325,6 +325,10 @@
       }
     },
     "H02": {
+      "nimbus": {
+        "observed": "After restoring branch A, trace_get and trace_transaction still return null for its restored transaction.",
+        "change": "Restore transaction lookup by hash when the transaction returns to the canonical chain."
+      },
       "erigon": {
         "observed": "Root and nested `trace_get` requests fail or select the wrong record.",
         "change": "Interpret the selector as one `traceAddress` path: `[]` selects the root, `[0]` its first child."
@@ -358,8 +362,8 @@
     },
     "H14": {
       "erigon": {
-        "observed": "The stable build accepts an unknown override member. The development build rejects it.",
-        "change": "Reject an unknown override member as invalid parameters."
+        "observed": "Both measured builds reject an unknown override member.",
+        "change": "No change on the measured cases."
       },
       "nethermind": {
         "observed": "Both builds select input when trace_call receives conflicting data and input. Nethermind deliberately changed the simulation rule from #14089 in #15744.",
@@ -378,7 +382,7 @@
         "change": "Ship #17308 in a release."
       },
       "geth": {
-        "observed": "The fork reports a state-dependent rejection without a listed code, such as a blob fee cap below the blob base fee or a transaction type not active at the fork, as -32003 (since e26833e3), and keeps -32602 for call objects that are invalid regardless of state.",
+        "observed": "Upstream Geth reports a state-dependent rejection without a listed code, such as a blob fee cap below the blob base fee or a transaction type not active at the fork, as -32003, and keeps -32602 for call objects that are invalid regardless of state.",
         "change": "No change."
       },
       "nimbus": {
@@ -424,7 +428,7 @@
     },
     "H25": {
       "nethermind": {
-        "observed": "Both measured builds return malformed JSON for a transaction removed by a reorg. Development build 4b000b1e returns a complete response with result null.",
+        "observed": "Version 2.3.0 returns malformed JSON for a transaction removed by a reorg. The development build returns a complete response with result null.",
         "change": "Ship #16870 and verify the release on both branch switches."
       },
       "besu": {
@@ -472,8 +476,8 @@
         "change": "No change."
       },
       "besu": {
-        "observed": "On the stable build, a one-hop delegation to a second designator reports empty VM code. The development build returns the second designator itself.",
-        "change": "Expose the bytes at the first delegation target as executing code. Stop after one hop."
+        "observed": "Both builds return the second designator itself after one hop.",
+        "change": "No change on the measured cases."
       }
     },
     "H30": {
@@ -487,8 +491,8 @@
         "change": "No change; explicit historical bounds and resource-limit errors are preserved."
       },
       "geth": {
-        "observed": "The fork defaults omitted bounds to latest and returns -32602 when toBlock precedes the implicit start.",
-        "change": "No change. This is draft-fork work, not a finding about upstream Geth trace support."
+        "observed": "Upstream Geth defaults omitted bounds to latest and returns -32602 when toBlock precedes the implicit start.",
+        "change": "No change on the measured cases."
       },
       "nethermind": {
         "observed": "Both builds already default omitted bounds to latest. For an explicit toBlock before the implicit latest start, 2.0.0 \u00b7 bec830cd returns -32000 and 2.2.0-preview \u00b7 287f54f0 returns -32602 (#13935).",
@@ -529,8 +533,8 @@
         "change": "Accept earliest, latest, safe and finalized in both filter bounds. Resolve each against the same view used for the trace. Use the pending block\u2019s post-state with its header (#27593)."
       },
       "erigon": {
-        "observed": "The stable release answers a noncanonical hash with -32603. The development build includes #26090.",
-        "change": "Carry the noncanonical selector handling of #26090 into a release."
+        "observed": "Version 3.9.0 includes the #26090 backport. Both builds return -32001 for a known noncanonical hash with requireCanonical and 4444 for an unavailable noncanonical simulation without that flag.",
+        "change": "No change on the measured cases."
       },
       "anvil": {
         "observed": "Both builds expose headers for all four tags but reject those tags in filter bounds. On the replica safe is block 16 and finalized is genesis.",
@@ -552,8 +556,8 @@
         "change": "No change; [revm-inspectors #526](https://github.com/paradigmxyz/revm-inspectors/pull/526) ships in 2.7.0 with revm-inspectors 0.44.0. The [H17 audit](../../docs/h17-assessment-audit.md) retains the Fedora regression results."
       },
       "geth": {
-        "observed": "Zero-to-value and value-to-zero slots on an account that exists at both endpoints are reported with `+` and `-`.",
-        "change": "Use `*` with 32-byte from/to words for every slot change on a surviving account; reserve `+` and `-` for account birth and deletion."
+        "observed": "Geth reports slot changes on surviving accounts with paired 32-byte values.",
+        "change": "No change on the measured cases."
       },
       "anvil": {
         "observed": "1.8.3 marked a contract created in trace_call with `+` but reported a first transfer to an absent account as a balance change from zero; revm-inspectors 0.44.0 lost the creation markers too. 1.8.4 and the nightly 328811cb ship revm-inspectors 0.44.1 with #17106, which makes absent accounts read as absent for the state-diff builder: every field of an account absent before the call is marked `+`, for transfers and creations alike, and the nightly 32624734, which replays mined-probes through #17305, agrees there too. 1.9.0 \u00b7 6056c584 includes #17305 and replays mined-probes too.",
@@ -585,16 +589,16 @@
         "change": "Select exactly the hashed block, rejecting side-chain blocks as `SearchForBlocksOnMainChain` already does, and resolve and trace it in one chain view. Reject a hash with non-null bounds and a malformed hash (-32602 recommended) and an unknown, noncanonical, unexecuted or unavailable hash (-32001 recommended; 4444 for pruned history), before any `count: 0` shortcut; treat a null member as omitted."
       },
       "reth": {
-        "observed": "Builds before the Alloy 2.6.0 pin reject every non-null `blockHash` with -32602 (Alloy\u2019s `TraceFilter` denies unknown fields), so they pass the error cases, including the reorg phases where the hash is unknown or noncanonical, and differ wherever block 2\u2019s records are expected. A null `blockHash` beside numeric bounds is rejected too. The nightly 7f5e740c pins Alloy 2.6.0 (#4274) and selects exactly the hashed block; 2.11.0 \u00b7 b9abbcc1 does not. 2.12.1 \u00b7 749867fe pins it too and agrees.",
-        "change": "Ship the Alloy 2.6 pin in a release."
+        "observed": "After switching branches, the same Reth 2.12.1 image returned -32001 in the previous matrix and [] in this one for the displaced block hash. Five extra runs returned [] three times and -32001 twice on stable. The nightly returned -32001 throughout.",
+        "change": "Reject a noncanonical blockHash even when the trace set would be empty. Check canonicality against the selected branch."
       },
       "anvil": {
         "observed": "Both builds reject every non-null `blockHash` with -32602 through Alloy\u2019s `TraceFilter`, so they pass the error cases and differ wherever block 2\u2019s records are expected. A null `blockHash` beside numeric bounds is rejected too. The reorg scenario does not run on the replica. 1.10.0 \u00b7 083e2299 and the nightly 50d75f19 take Alloy 2.6.1, which parses the member, but ignore it: the hashed filter answers the head block\u2019s records. 1.10.1 \u00b7 7c15a1dd and the nightly ff1ee578 include #17360: the hashed filter selects its block, an unknown hash is -32001 and the member beside a range is rejected; the reorg cases stay uncaptured.",
         "change": "Take the Alloy `TraceFilter` member and select exactly the hashed canonical block; treat a null member as omitted."
       },
       "geth": {
-        "observed": "Since ec1cec0b the fork selects exactly the hashed canonical, executed block: every hash case answers with block 2\u2019s records (the genesis hash and a page past the end with `[]`), a hash with non-null bounds and a malformed hash are rejected with -32602, and an unknown hash with -32001, also with `count: 0`. In the reorg scenario, A\u2019s hash after the switch and B\u2019s after the restore return -32001 (\u201cis not canonical\u201d). A null `blockHash` is treated as omitted.",
-        "change": "No change. This is draft-fork work, not upstream Geth adoption."
+        "observed": "Upstream Geth selects exactly the hashed canonical, executed block: every hash case answers with block 2\u2019s records (the genesis hash and a page past the end with `[]`), a hash with non-null bounds and a malformed hash are rejected with -32602, and an unknown hash with -32001, also with `count: 0`. In the reorg scenario, A\u2019s hash after the switch and B\u2019s after the restore return -32001 (\u201cis not canonical\u201d). A null `blockHash` is treated as omitted.",
+        "change": "No change on the measured cases."
       },
       "nimbus": {
         "observed": "The filter accepts blockHash with a range.",

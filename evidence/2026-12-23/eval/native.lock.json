@@ -1,0 +1,289 @@
+{
+  "clients": {
+    "anvil_development": {
+      "architecture": "amd64",
+      "channel": "development",
+      "client": "anvil",
+      "created": "2026-12-23T07:06:05.012749055Z",
+      "digest": "ghcr.io/foundry-rs/foundry@sha256:1ee4131c5fbf47c15ab5867d7a9aeb7f2ee21d5f7c481e83351d51d6a855c051",
+      "image_id": "sha256:4acd95ee60e7ac976c7dca8134e76866adec0b5b680365c6d5c1325acb800113",
+      "labels": {
+        "org.label-schema.build-date": "",
+        "org.label-schema.description": "Foundry",
+        "org.label-schema.name": "Foundry",
+        "org.label-schema.schema-version": "1.0",
+        "org.label-schema.url": "https://getfoundry.sh",
+        "org.label-schema.vcs-ref": "",
+        "org.label-schema.vcs-url": "https://github.com/foundry-rs/foundry.git",
+        "org.label-schema.vendor": "Foundry-rs",
+        "org.label-schema.version": "",
+        "org.opencontainers.image.created": "2026-12-23T06:48:58.860Z",
+        "org.opencontainers.image.description": "Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.",
+        "org.opencontainers.image.licenses": "Apache-2.0",
+        "org.opencontainers.image.revision": "e0d6316aac2da0abe0b29af502138629b30172f9",
+        "org.opencontainers.image.source": "https://github.com/foundry-rs/foundry",
+        "org.opencontainers.image.title": "foundry",
+        "org.opencontainers.image.url": "https://github.com/foundry-rs/foundry",
+        "org.opencontainers.image.version": "nightly"
+      },
+      "repository": "https://github.com/foundry-rs/foundry",
+      "requested": "ghcr.io/foundry-rs/foundry:nightly"
+    },
+    "anvil_release": {
+      "architecture": "amd64",
+      "channel": "release",
+      "client": "anvil",
+      "created": "2026-12-17T15:44:02.377101483Z",
+      "digest": "ghcr.io/foundry-rs/foundry@sha256:73cea6c040a2389ba81024b192450226be495638e390d3aa1a943c69b4d94610",
+      "image_id": "sha256:aec5e75b1979ed1fc5867e3d6b485c73d587333901bef21665fb55a4ea72033e",
+      "labels": {
+        "org.label-schema.build-date": "",
+        "org.label-schema.description": "Foundry",
+        "org.label-schema.name": "Foundry",
+        "org.label-schema.schema-version": "1.0",
+        "org.label-schema.url": "https://getfoundry.sh",
+        "org.label-schema.vcs-ref": "",
+        "org.label-schema.vcs-url": "https://github.com/foundry-rs/foundry.git",
+        "org.label-schema.vendor": "Foundry-rs",
+        "org.label-schema.version": "",
+        "org.opencontainers.image.created": "2026-12-17T15:27:40.608Z",
+        "org.opencontainers.image.description": "Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.",
+        "org.opencontainers.image.licenses": "Apache-2.0",
+        "org.opencontainers.image.revision": "a85487150c92bfc121bd8e574288c60373253c0c",
+        "org.opencontainers.image.source": "https://github.com/foundry-rs/foundry",
+        "org.opencontainers.image.title": "foundry",
+        "org.opencontainers.image.url": "https://github.com/foundry-rs/foundry",
+        "org.opencontainers.image.version": "v1.11.0"
+      },
+      "release": {
+        "published_at": "2026-12-17T16:51:27Z",
+        "tag": "v1.11.0",
+        "url": "https://github.com/foundry-rs/foundry/releases/tag/v1.11.0"
+      },
+      "repository": "https://github.com/foundry-rs/foundry",
+      "requested": "ghcr.io/foundry-rs/foundry:v1.11.0"
+    },
+    "besu_development": {
+      "architecture": "amd64",
+      "channel": "development",
+      "client": "besu",
+      "created": "2026-12-23T00:45:43.985570846Z",
+      "digest": "hyperledger/besu@sha256:b641ca99cd41090f3392e7253d696df5211ff5e1c670b16343a9cf7ed225a316",
+      "image_id": "sha256:6103d189628793adf5277839dcd63f6e721e45c205b5fb76e0cdb2b03f02b114",
+      "labels": {
+        "org.opencontainers.image.created": "",
+        "org.opencontainers.image.description": "Enterprise Ethereum client",
+        "org.opencontainers.image.licenses": "Apache 2.0",
+        "org.opencontainers.image.revision": "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4",
+        "org.opencontainers.image.source": "https://github.com/besu-eth/besu.git",
+        "org.opencontainers.image.title": "Besu",
+        "org.opencontainers.image.url": "https://besu.hyperledger.org/",
+        "org.opencontainers.image.vendor": "Hyperledger",
+        "org.opencontainers.image.version": "develop"
+      },
+      "repository": "https://github.com/besu-eth/besu",
+      "requested": "hyperledger/besu:develop"
+    },
+    "besu_release": {
+      "architecture": "amd64",
+      "channel": "release",
+      "client": "besu",
+      "created": "2026-12-21T09:31:43.712103422Z",
+      "digest": "hyperledger/besu@sha256:48f37aeb4881bb69394928ae383b3255d0a5026158a83af37469ba32ad6350e3",
+      "image_id": "sha256:232a2b985f79da014a9222c383436668a3ffa327c297a24d91735c5648d987a3",
+      "labels": {
+        "org.opencontainers.image.created": "",
+        "org.opencontainers.image.description": "Enterprise Ethereum client",
+        "org.opencontainers.image.licenses": "Apache 2.0",
+        "org.opencontainers.image.revision": "fd5c6b04693880e79d4331ec2adc9e338b3d41fb",
+        "org.opencontainers.image.source": "https://github.com/besu-eth/besu.git",
+        "org.opencontainers.image.title": "Besu",
+        "org.opencontainers.image.url": "https://besu.hyperledger.org/",
+        "org.opencontainers.image.vendor": "Hyperledger",
+        "org.opencontainers.image.version": "26.12.1"
+      },
+      "release": {
+        "published_at": "2026-12-21T09:33:14Z",
+        "tag": "26.12.1",
+        "url": "https://github.com/besu-eth/besu/releases/tag/26.12.1"
+      },
+      "repository": "https://github.com/besu-eth/besu",
+      "requested": "hyperledger/besu:26.12.1"
+    },
+    "erigon_development": {
+      "architecture": "amd64",
+      "channel": "development",
+      "client": "erigon",
+      "created": "2026-12-23T13:58:37.966957192Z",
+      "digest": "erigontech/erigon@sha256:b2f65028d6fb79adeef9bcbbfad7b1f378748e7082ddae67454b38d61caa9d88",
+      "image_id": "sha256:ff755dfa7563ad36f986ed099f3662df613b102ed7e4739389f9d1ad7514c42a",
+      "labels": {
+        "org.opencontainers.image.authors": "https://github.com/erigontech/erigon/graphs/contributors",
+        "org.opencontainers.image.base.name": "debian:13-slim",
+        "org.opencontainers.image.created": "2026-12-23T13:56:58Z",
+        "org.opencontainers.image.description": "[docker image built on the last commit id from the main branch] Erigon is an implementation of Ethereum (execution layer with embeddable consensus layer), on the efficiency frontier. Archive Node by default.",
+        "org.opencontainers.image.documentation": "https://docs.erigon.tech/",
+        "org.opencontainers.image.revision": "06e6448f24f3aa898f85eec2988dad53c73fa5ac",
+        "org.opencontainers.image.source": "https://github.com/erigontech/erigon",
+        "org.opencontainers.image.url": "https://github.com/erigontech/erigon/blob/refs/heads/main/Dockerfile",
+        "org.opencontainers.image.vcs-ref-short": "06e6448",
+        "org.opencontainers.image.vendor": "erigontech",
+        "org.opencontainers.image.version": "06e6448f24f3aa898f85eec2988dad53c73fa5ac"
+      },
+      "repository": "https://github.com/erigontech/erigon",
+      "requested": "erigontech/erigon:main-latest"
+    },
+    "erigon_release": {
+      "architecture": "amd64",
+      "channel": "release",
+      "client": "erigon",
+      "created": "2026-12-23T07:30:14.923817984Z",
+      "digest": "erigontech/erigon@sha256:0a2719963b3a9f6e05f00789caeb09dc88590816572544f68bc6eae5c5eed91c",
+      "image_id": "sha256:53f0ae874961e9ca30e94cf3b6ef9a110a16a392ebaa1aba0210c38404c80bb4",
+      "labels": {
+        "org.opencontainers.image.authors": "https://github.com/erigontech/erigon/graphs/contributors",
+        "org.opencontainers.image.base.name": "debian:12-slim",
+        "org.opencontainers.image.created": "2026-12-23T07:27:56Z",
+        "org.opencontainers.image.description": "Erigon is an implementation of Ethereum (execution layer with embeddable consensus layer), on the efficiency frontier. Archive Node by default.",
+        "org.opencontainers.image.documentation": "https://docs.erigon.tech/",
+        "org.opencontainers.image.revision": "",
+        "org.opencontainers.image.source": "https://github.com/erigontech/erigon",
+        "org.opencontainers.image.url": "https://github.com/erigontech/erigon/tree/release/3.9",
+        "org.opencontainers.image.vcs-ref-short": "",
+        "org.opencontainers.image.vendor": "erigontech",
+        "org.opencontainers.image.version": "v3.9.0"
+      },
+      "release": {
+        "published_at": "2026-12-23T11:23:23Z",
+        "tag": "v3.9.0",
+        "url": "https://github.com/erigontech/erigon/releases/tag/v3.9.0"
+      },
+      "repository": "https://github.com/erigontech/erigon",
+      "requested": "erigontech/erigon:v3.9.0"
+    },
+    "go-ethereum_release": {
+      "architecture": "amd64",
+      "channel": "release",
+      "client": "go-ethereum",
+      "created": "2026-12-23T02:18:10.096119967Z",
+      "digest": "ethereum/client-go@sha256:0574f31f1fa9b8327b59eea5ec347c4d3e9ea9ec63e958c8ed0c7a2c9d0a31e2",
+      "image_id": "sha256:6fdc6925cef3ec90b84e7f5b9bbdf53ac62de458ba05c5c121a411ea4614e3df",
+      "labels": {
+        "buildnum": "16386",
+        "commit": "d3ba1c855165511672968a391c4b51dbfc8db3a0",
+        "version": "1.17.12-stable"
+      },
+      "release": {
+        "published_at": "2026-12-23T01:18:27Z",
+        "tag": "v1.17.12",
+        "url": "https://github.com/ethereum/go-ethereum/releases/tag/v1.17.12"
+      },
+      "repository": "https://github.com/ethereum/go-ethereum",
+      "requested": "ethereum/client-go:v1.17.12"
+    },
+    "nethermind_development": {
+      "architecture": "amd64",
+      "channel": "development",
+      "client": "nethermind",
+      "created": "2026-12-23T13:32:04Z",
+      "digest": "nethermindeth/nethermind@sha256:12e81251b9dcd3679101474e993bba9e3a2ad0a2c29719af87afaa4bdc6e039c",
+      "image_id": "sha256:effa7f49ed272d7fa8b0e91a4b0dacd76e67c3eddcd15a1f6d5a184b1477df2c",
+      "labels": {
+        "org.opencontainers.image.created": "2026-12-23T13:32:04Z",
+        "org.opencontainers.image.description": "A robust execution client for Ethereum node operators.",
+        "org.opencontainers.image.documentation": "https://docs.nethermind.io",
+        "org.opencontainers.image.licenses": "LGPL-3.0-only",
+        "org.opencontainers.image.revision": "e891d126e684668df222d3873bac92aa2c85d198",
+        "org.opencontainers.image.source": "https://github.com/NethermindEth/nethermind",
+        "org.opencontainers.image.title": "Nethermind",
+        "org.opencontainers.image.url": "https://nethermind.io/nethermind-client",
+        "org.opencontainers.image.vendor": "Demerzel Solutions Limited",
+        "org.opencontainers.image.version": "2.4.0-preview"
+      },
+      "repository": "https://github.com/NethermindEth/nethermind",
+      "requested": "nethermindeth/nethermind:master"
+    },
+    "nethermind_release": {
+      "architecture": "amd64",
+      "channel": "release",
+      "client": "nethermind",
+      "created": "2026-12-01T01:49:21Z",
+      "digest": "nethermind/nethermind@sha256:659265e18d98c0d0acd3876d54d2c5177f5a57b0ab18c8ede66c19a8292bbd6f",
+      "image_id": "sha256:5f6dd5d051292ee23a6d427e9a9a5a2af707a2e67549241269141bd1b3ce3377",
+      "labels": {
+        "org.opencontainers.image.created": "2026-12-01T01:49:21Z",
+        "org.opencontainers.image.description": "A robust execution client for Ethereum node operators.",
+        "org.opencontainers.image.documentation": "https://docs.nethermind.io",
+        "org.opencontainers.image.licenses": "LGPL-3.0-only",
+        "org.opencontainers.image.revision": "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e",
+        "org.opencontainers.image.source": "https://github.com/NethermindEth/nethermind",
+        "org.opencontainers.image.title": "Nethermind",
+        "org.opencontainers.image.url": "https://nethermind.io/nethermind-client",
+        "org.opencontainers.image.vendor": "Demerzel Solutions Limited",
+        "org.opencontainers.image.version": "2.3.0"
+      },
+      "release": {
+        "published_at": "2026-12-02T15:21:33Z",
+        "tag": "2.3.0",
+        "url": "https://github.com/NethermindEth/nethermind/releases/tag/2.3.0"
+      },
+      "repository": "https://github.com/NethermindEth/nethermind",
+      "requested": "nethermind/nethermind:2.3.0"
+    },
+    "nimbus-el_development": {
+      "architecture": "amd64",
+      "channel": "development",
+      "client": "nimbus-el",
+      "created": "2026-12-23T10:45:01.009567131Z",
+      "digest": "statusim/nimbus-eth1@sha256:d9f109216fdd975d6656fde7971aa99e0e1555fe4b2bd5c584445c6699fbd05c",
+      "image_id": "sha256:2f4e0659b063dd03bf9a502007d03b04e99e7fab559675d54e7195d84a8924bd",
+      "labels": {
+        "org.opencontainers.image.created": "2026-12-23T10:11:25.980Z",
+        "org.opencontainers.image.description": "Nimbus: an Ethereum Execution Client for Resource-Restricted Devices",
+        "org.opencontainers.image.licenses": "Apache-2.0",
+        "org.opencontainers.image.revision": "0ccd02188885d94329db3469631ce79ac66600d8",
+        "org.opencontainers.image.source": "https://github.com/status-im/nimbus-eth1",
+        "org.opencontainers.image.title": "nimbus-eth1",
+        "org.opencontainers.image.url": "https://github.com/status-im/nimbus-eth1",
+        "org.opencontainers.image.version": "master"
+      },
+      "repository": "https://github.com/status-im/nimbus-eth1",
+      "requested": "statusim/nimbus-eth1:master"
+    },
+    "reth_development": {
+      "architecture": "amd64",
+      "channel": "development",
+      "client": "reth",
+      "created": "2026-12-23T01:17:11.591595851Z",
+      "digest": "ghcr.io/paradigmxyz/reth@sha256:55570e3f427bd51616bb0ed89c481106bfe1cd15d0c6d56eddf7de7ea3b39c38",
+      "image_id": "sha256:a372255999b4289108c75501f8f87078f0465ad73c3307e921894b8077b2efb9",
+      "labels": {
+        "org.opencontainers.image.version": "24.04"
+      },
+      "repository": "https://github.com/paradigmxyz/reth",
+      "requested": "ghcr.io/paradigmxyz/reth:nightly"
+    },
+    "reth_release": {
+      "architecture": "amd64",
+      "channel": "release",
+      "client": "reth",
+      "created": "2026-12-08T09:59:52.764558108Z",
+      "digest": "ghcr.io/paradigmxyz/reth@sha256:196fb068635d1364c58b8a0982ddcb975c6f04a0d74e0c6b47797e1b0e28586c",
+      "image_id": "sha256:1c6d4ab3b1922afbdaabdb19333ed78bad9aef17ee1b03b19b33be667dceb60f",
+      "labels": {
+        "org.opencontainers.image.version": "24.04"
+      },
+      "release": {
+        "published_at": "2026-12-08T11:43:51Z",
+        "tag": "v2.12.1",
+        "url": "https://github.com/paradigmxyz/reth/releases/tag/v2.12.1"
+      },
+      "repository": "https://github.com/paradigmxyz/reth",
+      "requested": "ghcr.io/paradigmxyz/reth:v2.12.1"
+    }
+  },
+  "hive_commit": "43ea47bef5761351e3da7b726050ea80ab362c52",
+  "resolution": "latest-published",
+  "resolution_started_at": "2026-12-23T14:41:48.735620+00:00",
+  "resolved_at": "2026-12-23T14:46:00.204545+00:00"
+}

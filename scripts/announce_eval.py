@@ -38,11 +38,17 @@ def caption(root, url):
     if (root/'reports/changes.md').exists():
         links.append(('Changes', 'reports/changes.md'))
     links.append(('Eval notes', (matrix/'README.md').as_posix()))
+    references = []
+    for client in progress.get('separate', []):
+        if release := client['builds'].get('release'):
+            version = ', '.join(build.split(' · ')[0] for build in release['build'])
+            references.append(f'Reference (outside totals): {escape(client["name"])} {escape(version)} {score(**release)}')
     text = '\n'.join([
         f'<b>Eval {escape(matrix.parent.name)}</b> · {total["agree"]} of {len(clients) * progress["decisions"]} agree' + (f' ({change})' if change else ''),
         '',
         f'Dev: {channel(progress["clients"], "development")}',
         f'Stable: {channel(progress["clients"], "release")}',
+        *references,
         '',
         f'Scores count decisions that agree with the draft, of {progress["decisions"]}.',
         ' · '.join(f'<a href="{escape(f"{url}/{path}")}">{name}</a>' for name, path in links),

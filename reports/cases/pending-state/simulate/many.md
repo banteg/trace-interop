@@ -6,16 +6,17 @@
 
 | Build | Returned | Compared with draft | Evidence |
 | --- | --- | --- | --- |
-| [Besu · 26.11.3 · 88978bb4](../../../clients/besu_release.md) | RPC error `-32602` | ✅ Checked cases agree | [Response](../../../../evidence/2026-12-11/supplement/pending-state/observations.json.gz) · [Build/run](../../../../evidence/2026-12-11/supplement/pending-state/manifest.json) |
-| [Besu · 26.12-develop · af034515](../../../clients/besu_development.md) | RPC error `-32602` | ✅ Checked cases agree | [Response](../../../../evidence/2026-12-11/supplement/pending-state/observations.json.gz) · [Build/run](../../../../evidence/2026-12-11/supplement/pending-state/manifest.json) |
-| [Erigon · 3.8.3 · 0c8ba465](../../../clients/erigon_release.md) | RPC error `-32602` | ✅ Checked cases agree | [Response](../../../../evidence/2026-12-11/supplement/pending-state/observations.json.gz) · [Build/run](../../../../evidence/2026-12-11/supplement/pending-state/manifest.json) |
-| [Erigon · 3.10.0-dev · 6eb5bc7c](../../../clients/erigon_development.md) | RPC error `-32602` | ✅ Checked cases agree | [Response](../../../../evidence/2026-12-11/supplement/pending-state/observations.json.gz) · [Build/run](../../../../evidence/2026-12-11/supplement/pending-state/manifest.json) |
-| [Geth · 1.17.12-unstable · a136837b](../../../clients/go-ethereum_trace.md) | 1 records | ✅ Checked cases agree | [Response](../../../../evidence/2026-12-11/supplement/pending-state/observations.json.gz) · [Build/run](../../../../evidence/2026-12-11/supplement/pending-state/manifest.json) |
-| [Nethermind · 2.3.0 · 8b187c8c](../../../clients/nethermind_release.md) | RPC error `-32602` | ✅ Checked cases agree | [Response](../../../../evidence/2026-12-11/supplement/pending-state/observations.json.gz) · [Build/run](../../../../evidence/2026-12-11/supplement/pending-state/manifest.json) |
-| [Nethermind · 2.4.0-preview · 167b641f](../../../clients/nethermind_development.md) | RPC error `-32602` | ✅ Checked cases agree | [Response](../../../../evidence/2026-12-11/supplement/pending-state/observations.json.gz) · [Build/run](../../../../evidence/2026-12-11/supplement/pending-state/manifest.json) |
-| [Nimbus · 0.4.5 · e2f4acfe](../../../clients/nimbus-el_development.md) | 1 records | ⚠️ Differs | [Response](../../../../evidence/2026-12-11/supplement/pending-state/observations.json.gz) · [Build/run](../../../../evidence/2026-12-11/supplement/pending-state/manifest.json) |
-| [Reth · 2.12.1 · 749867fe](../../../clients/reth_release.md) | 1 records | ⚠️ Differs | [Response](../../../../evidence/2026-12-11/supplement/pending-state/observations.json.gz) · [Build/run](../../../../evidence/2026-12-11/supplement/pending-state/manifest.json) |
-| [Reth · 2.12.1 · 94cda3c9](../../../clients/reth_development.md) | 1 records | ⚠️ Differs | [Response](../../../../evidence/2026-12-11/supplement/pending-state/observations.json.gz) · [Build/run](../../../../evidence/2026-12-11/supplement/pending-state/manifest.json) |
+| [Besu · 26.12.1 · fd5c6b04](../../../clients/besu_release.md) | RPC error `-32602` | ✅ Checked cases agree | [Response](../../../../evidence/2026-12-23/eval/pending-state/observations.json.gz) · [Build/run](../../../../evidence/2026-12-23/eval/pending-state/manifest.json) |
+| [Besu · 26.12-develop · 7c0b3058](../../../clients/besu_development.md) | RPC error `-32602` | ✅ Checked cases agree | [Response](../../../../evidence/2026-12-23/eval/pending-state/observations.json.gz) · [Build/run](../../../../evidence/2026-12-23/eval/pending-state/manifest.json) |
+| [Erigon · 3.9.0 · f18cfaa3](../../../clients/erigon_release.md) | RPC error `-32602` | ✅ Checked cases agree | [Response](../../../../evidence/2026-12-23/eval/pending-state/observations.json.gz) · [Build/run](../../../../evidence/2026-12-23/eval/pending-state/manifest.json) |
+| [Erigon · 3.10.0-dev · 06e6448f](../../../clients/erigon_development.md) | RPC error `-32602` | ✅ Checked cases agree | [Response](../../../../evidence/2026-12-23/eval/pending-state/observations.json.gz) · [Build/run](../../../../evidence/2026-12-23/eval/pending-state/manifest.json) |
+| [Geth · 1.17.12-stable · d3ba1c85](../../../clients/go-ethereum_release.md) | 1 records | ✅ Checked cases agree | [Response](../../../../evidence/2026-12-23/eval/pending-state/observations.json.gz) · [Build/run](../../../../evidence/2026-12-23/eval/pending-state/manifest.json) |
+| [Geth · 1.17.13-unstable · 9c1288ed](../../../clients/go-ethereum_trace.md) | 1 records | ✅ Checked cases agree | [Response](../../../../evidence/2026-12-23/eval/pending-state/observations.json.gz) · [Build/run](../../../../evidence/2026-12-23/eval/pending-state/manifest.json) |
+| [Nethermind · 2.3.0 · 8b187c8c](../../../clients/nethermind_release.md) | RPC error `-32602` | ✅ Checked cases agree | [Response](../../../../evidence/2026-12-23/eval/pending-state/observations.json.gz) · [Build/run](../../../../evidence/2026-12-23/eval/pending-state/manifest.json) |
+| [Nethermind · 2.4.0-preview · e891d126](../../../clients/nethermind_development.md) | RPC error `-32602` | ✅ Checked cases agree | [Response](../../../../evidence/2026-12-23/eval/pending-state/observations.json.gz) · [Build/run](../../../../evidence/2026-12-23/eval/pending-state/manifest.json) |
+| [Nimbus · 0.4.5 · 0ccd0218](../../../clients/nimbus-el_development.md) | 1 records | ⚠️ Differs | [Response](../../../../evidence/2026-12-23/eval/pending-state/observations.json.gz) · [Build/run](../../../../evidence/2026-12-23/eval/pending-state/manifest.json) |
+| [Reth · 2.12.1 · 749867fe](../../../clients/reth_release.md) | 1 records | ⚠️ Differs | [Response](../../../../evidence/2026-12-23/eval/pending-state/observations.json.gz) · [Build/run](../../../../evidence/2026-12-23/eval/pending-state/manifest.json) |
+| [Reth · 2.12.1 · 9932dde7](../../../clients/reth_development.md) | 1 records | ⚠️ Differs | [Response](../../../../evidence/2026-12-23/eval/pending-state/observations.json.gz) · [Build/run](../../../../evidence/2026-12-23/eval/pending-state/manifest.json) |
 
 <details><summary>Request and assertion details</summary>
 
@@ -43,11 +44,11 @@
 }
 ```
 
-**Nimbus · 0.4.5 · e2f4acfe** (`Nimbus/v0.4.5-e2f4acfe/linux-amd64/Nim-2.2.14`)
+**Nimbus · 0.4.5 · 0ccd0218** (`Nimbus/v0.4.5-0ccd0218/linux-amd64/Nim-2.4.4`)
 
 - [H32](../../../decisions/H32.md): A pending simulation executes at head + 1 on the post-state of the pooled transfer, or rejects pending when it is unavailable. Expected NUMBER 49 and balance 1 wei. Observed 0x00000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000000.
 
-**Reth · 2.12.1 · 94cda3c9** (`Reth Version: 2.12.1+94cda3c9`)
+**Reth · 2.12.1 · 9932dde7** (`Reth Version: 2.12.1+9932dde7`)
 
 - [H32](../../../decisions/H32.md): A pending simulation executes at head + 1 on the post-state of the pooled transfer, or rejects pending when it is unavailable. NUMBER 49 but balance zero. Both pending headers contain the transfer.
 

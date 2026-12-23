@@ -5,18 +5,18 @@
         "development": {
           "agree": 20,
           "build": [
-            "26.12-develop \u00b7 af034515"
+            "26.12-develop \u00b7 7c0b3058"
           ],
           "gained": 0,
           "lost": 0
         },
         "release": {
-          "agree": 17,
+          "agree": 20,
           "build": [
-            "26.11.3 \u00b7 88978bb4"
+            "26.12.1 \u00b7 fd5c6b04"
           ],
-          "gained": 0,
-          "lost": 1
+          "gained": 3,
+          "lost": 0
         }
       },
       "client": "besu",
@@ -28,12 +28,11 @@
         "review": 0,
         "unmeasured": 0
       },
-      "dev_only": 3,
+      "dev_only": 0,
       "name": "Besu",
       "partial": [
         "H10",
         "H16",
-        "H20",
         "H23"
       ],
       "prs": {
@@ -46,17 +45,17 @@
         "development": {
           "agree": 33,
           "build": [
-            "3.10.0-dev \u00b7 6eb5bc7c"
+            "3.10.0-dev \u00b7 06e6448f"
           ],
-          "gained": 1,
+          "gained": 0,
           "lost": 0
         },
         "release": {
-          "agree": 29,
+          "agree": 33,
           "build": [
-            "3.8.3 \u00b7 0c8ba465"
+            "3.9.0 \u00b7 f18cfaa3"
           ],
-          "gained": 0,
+          "gained": 4,
           "lost": 0
         }
       },
@@ -69,7 +68,7 @@
         "review": 0,
         "unmeasured": 0
       },
-      "dev_only": 4,
+      "dev_only": 0,
       "name": "Erigon",
       "partial": [],
       "prs": {
@@ -80,12 +79,12 @@
     {
       "builds": {
         "development": {
-          "agree": 26,
+          "agree": 29,
           "build": [
-            "2.4.0-preview \u00b7 167b641f"
+            "2.4.0-preview \u00b7 e891d126"
           ],
-          "gained": 1,
-          "lost": 1
+          "gained": 3,
+          "lost": 0
         },
         "release": {
           "agree": 25,
@@ -93,19 +92,19 @@
             "2.3.0 \u00b7 8b187c8c"
           ],
           "gained": 0,
-          "lost": 1
+          "lost": 0
         }
       },
       "client": "nethermind",
       "counts": {
-        "agree": 26,
+        "agree": 29,
         "converged": 4,
-        "fix": 3,
+        "fix": 0,
         "policy": 0,
         "review": 0,
         "unmeasured": 0
       },
-      "dev_only": 1,
+      "dev_only": 4,
       "name": "Nethermind",
       "partial": [
         "H10",
@@ -120,36 +119,35 @@
     {
       "builds": {
         "development": {
-          "agree": 26,
+          "agree": 27,
           "build": [
-            "2.12.1 \u00b7 94cda3c9"
+            "2.12.1 \u00b7 9932dde7"
           ],
-          "gained": 0,
-          "lost": 1
+          "gained": 1,
+          "lost": 0
         },
         "release": {
-          "agree": 25,
+          "agree": 24,
           "build": [
             "2.12.1 \u00b7 749867fe"
           ],
-          "gained": 3,
+          "gained": 0,
           "lost": 1
         }
       },
       "client": "reth",
       "counts": {
-        "agree": 26,
-        "converged": 7,
+        "agree": 27,
+        "converged": 6,
         "fix": 0,
         "policy": 0,
         "review": 0,
         "unmeasured": 0
       },
-      "dev_only": 1,
+      "dev_only": 3,
       "name": "Reth",
       "partial": [
         "H10",
-        "H13",
         "H14",
         "H15",
         "H20",
@@ -157,24 +155,24 @@
         "H32"
       ],
       "prs": {
-        "merged": 29,
-        "open": 11
+        "merged": 30,
+        "open": 10
       }
     },
     {
       "builds": {
         "development": {
-          "agree": 17,
+          "agree": 16,
           "build": [
-            "1.10.2-nightly \u00b7 ebcdcce9"
+            "1.11.0-nightly \u00b7 e0d6316a"
           ],
           "gained": 0,
           "lost": 1
         },
         "release": {
-          "agree": 17,
+          "agree": 16,
           "build": [
-            "1.10.1 \u00b7 7c15a1dd"
+            "1.11.0 \u00b7 a8548715"
           ],
           "gained": 0,
           "lost": 1
@@ -182,8 +180,8 @@
       },
       "client": "anvil",
       "counts": {
-        "agree": 17,
-        "converged": 1,
+        "agree": 16,
+        "converged": 2,
         "fix": 1,
         "policy": 0,
         "review": 0,
@@ -195,8 +193,8 @@
         "H32"
       ],
       "prs": {
-        "merged": 19,
-        "open": 6
+        "merged": 20,
+        "open": 5
       }
     }
   ],
@@ -211,10 +209,16 @@
         "development": {
           "agree": 33,
           "build": [
-            "1.17.12-unstable \u00b7 a136837b"
+            "1.17.13-unstable \u00b7 9c1288ed"
           ],
           "gained": 0,
           "lost": 0
+        },
+        "release": {
+          "agree": 33,
+          "build": [
+            "1.17.12-stable \u00b7 d3ba1c85"
+          ]
         }
       },
       "client": "geth",
@@ -226,7 +230,7 @@
         "review": 0,
         "unmeasured": 0
       },
-      "dev_only": null,
+      "dev_only": 0,
       "name": "Geth",
       "partial": [],
       "prs": {
@@ -237,16 +241,18 @@
     {
       "builds": {
         "development": {
-          "agree": 19,
+          "agree": 18,
           "build": [
-            "0.4.5 \u00b7 e2f4acfe"
-          ]
+            "0.4.5 \u00b7 0ccd0218"
+          ],
+          "gained": 0,
+          "lost": 1
         }
       },
       "client": "nimbus",
       "counts": {
-        "agree": 19,
-        "converged": 14,
+        "agree": 18,
+        "converged": 15,
         "fix": 0,
         "policy": 0,
         "review": 0,
@@ -256,8 +262,6 @@
       "name": "Nimbus",
       "partial": [
         "H10",
-        "H14",
-        "H15",
         "H20",
         "H21"
       ],

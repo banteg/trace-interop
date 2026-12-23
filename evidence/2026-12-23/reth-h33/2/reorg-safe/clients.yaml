@@ -1,0 +1,18 @@
+[
+  {
+    "build_args": {
+      "baseimage": "trace-interop/reth",
+      "tag": "1c6d4ab3b1922afbdaabdb19333ed78bad9aef17ee1b03b19b33be667dceb60f"
+    },
+    "client": "reth",
+    "nametag": "release"
+  },
+  {
+    "build_args": {
+      "baseimage": "trace-interop/reth",
+      "tag": "a372255999b4289108c75501f8f87078f0465ad73c3307e921894b8077b2efb9"
+    },
+    "client": "reth",
+    "nametag": "development"
+  }
+]

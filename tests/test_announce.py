@@ -18,6 +18,9 @@ class AnnounceTests(unittest.TestCase):
         self.assertTrue(text.startswith(f'<b>Eval {Path(matrix).parent.name}</b>'))
         dev = text.split('\nDev: ', 1)[1].split('\n', 1)[0]
         self.assertEqual([part.split()[0] for part in dev.split(' · ')], [c['name'] for c in progress['clients']])
+        reference = next(c for c in progress['separate'] if c['client'] == 'geth')['builds']['release']
+        self.assertIn(f'Reference (outside totals): Geth {reference["build"][0].split(" · ")[0]} {announce.score(**reference)}', text)
+        self.assertNotIn('Geth', text.split('\nStable: ', 1)[1].split('\n', 1)[0])
         self.assertIn(f'href="https://example.test/blob/abc/{matrix}/README.md"', text)
 
     def test_scores_show_gains_and_losses(self):

@@ -65,8 +65,8 @@ class DecisionStatusTests(unittest.TestCase):
         self.assertEqual(self.label(records), '🤝 Converged')
 
     def test_separately_reported_builds_have_their_own_families(self):
-        self.assertEqual([family(c) for c in ['go-ethereum_trace', 'nimbus-el_development', 'reth_development', 'besu_release']],
-                         ['geth', 'nimbus', 'reth', 'besu'])
+        self.assertEqual([family(c) for c in ['go-ethereum_trace', 'go-ethereum_release', 'nimbus-el_development', 'reth_development', 'besu_release']],
+                         ['geth', 'geth', 'nimbus', 'reth', 'besu'])
 
     def test_policy_conclusions_require_provenance(self):
         for position in [{'policy': 'converged'}, {'policy': 'diverging'}, {'policy': 'typo'}]:

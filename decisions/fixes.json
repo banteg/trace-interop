@@ -18,7 +18,7 @@
       }
     ]
   },
-  "checked_at": "2026-12-22",
+  "checked_at": "2026-12-23",
   "repositories": {
     "alloy-rs/alloy": "Alloy",
     "alloy-rs/evm": "Alloy EVM",
@@ -143,8 +143,8 @@
       "uptake": {
         "merge_commit": "eee0fb72eea7f8e71c76509a0c0b584d3d9553f4",
         "builds": {
-          "af034515666c69744ad34bdfff7d0adf643ee8b5": false,
-          "88978bb4849f97fc0413636d243bbbe0b90c47f1": false
+          "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4": true,
+          "fd5c6b04693880e79d4331ec2adc9e338b3d41fb": false
         }
       }
     },
@@ -161,8 +161,8 @@
       "uptake": {
         "merge_commit": "8319b70214146a2eac0bcd79d164f377a41ec53e",
         "builds": {
-          "af034515666c69744ad34bdfff7d0adf643ee8b5": true,
-          "88978bb4849f97fc0413636d243bbbe0b90c47f1": true
+          "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4": true,
+          "fd5c6b04693880e79d4331ec2adc9e338b3d41fb": true
         }
       }
     },
@@ -179,8 +179,8 @@
       "uptake": {
         "merge_commit": "65933a7c12fc5510ec492e27580652985bb34d7b",
         "builds": {
-          "af034515666c69744ad34bdfff7d0adf643ee8b5": true,
-          "88978bb4849f97fc0413636d243bbbe0b90c47f1": true
+          "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4": true,
+          "fd5c6b04693880e79d4331ec2adc9e338b3d41fb": true
         }
       }
     },
@@ -203,8 +203,8 @@
       "uptake": {
         "merge_commit": "9001cd292ff00c81c2b76b569e9efa1e6dd54057",
         "builds": {
-          "af034515666c69744ad34bdfff7d0adf643ee8b5": true,
-          "88978bb4849f97fc0413636d243bbbe0b90c47f1": false
+          "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4": true,
+          "fd5c6b04693880e79d4331ec2adc9e338b3d41fb": true
         }
       }
     },
@@ -241,8 +241,8 @@
       "uptake": {
         "merge_commit": "0fd4a05d5311d80d0e68e08e167a6d130716ba69",
         "builds": {
-          "af034515666c69744ad34bdfff7d0adf643ee8b5": false,
-          "88978bb4849f97fc0413636d243bbbe0b90c47f1": false
+          "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4": true,
+          "fd5c6b04693880e79d4331ec2adc9e338b3d41fb": false
         }
       }
     },
@@ -260,17 +260,17 @@
       "draft": false,
       "merged_at": "2026-11-27T01:50:10Z",
       "note": "Both loops enter the same CALL twice. The second failed child must retain its code, empty operation list, gas charge and parent continuation",
-      "uptake": {
-        "merge_commit": "76abde9b7e47446512c5081fdf5ee6af27d56b36",
-        "builds": {
-          "af034515666c69744ad34bdfff7d0adf643ee8b5": true,
-          "88978bb4849f97fc0413636d243bbbe0b90c47f1": false
-        }
-      },
       "verified_cases": [
         "vm-edges/repeat-underflow",
         "vm-edges/repeat-invalid"
-      ]
+      ],
+      "uptake": {
+        "merge_commit": "76abde9b7e47446512c5081fdf5ee6af27d56b36",
+        "builds": {
+          "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4": true,
+          "fd5c6b04693880e79d4331ec2adc9e338b3d41fb": true
+        }
+      }
     },
     {
       "url": "https://github.com/besu-eth/besu/pull/11353",
@@ -292,8 +292,8 @@
       "uptake": {
         "merge_commit": "bc6a1efdc383dec79c25564145c3850a21f643a8",
         "builds": {
-          "af034515666c69744ad34bdfff7d0adf643ee8b5": true,
-          "88978bb4849f97fc0413636d243bbbe0b90c47f1": false
+          "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4": true,
+          "fd5c6b04693880e79d4331ec2adc9e338b3d41fb": true
         }
       }
     },
@@ -320,8 +320,8 @@
       "uptake": {
         "merge_commit": "a3931b070c914315e1f24559bf939f8b10033aee",
         "builds": {
-          "af034515666c69744ad34bdfff7d0adf643ee8b5": true,
-          "88978bb4849f97fc0413636d243bbbe0b90c47f1": true
+          "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4": true,
+          "fd5c6b04693880e79d4331ec2adc9e338b3d41fb": true
         }
       }
     },
@@ -342,8 +342,8 @@
       "uptake": {
         "merge_commit": "72d78f2d9986d1de6eaa96cbdeb49db653b3069f",
         "builds": {
-          "af034515666c69744ad34bdfff7d0adf643ee8b5": true,
-          "88978bb4849f97fc0413636d243bbbe0b90c47f1": true
+          "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4": true,
+          "fd5c6b04693880e79d4331ec2adc9e338b3d41fb": true
         }
       }
     },
@@ -367,8 +367,8 @@
       "uptake": {
         "merge_commit": "b28a9b9f5eff7a24d997cad5524583dd8f0d095f",
         "builds": {
-          "af034515666c69744ad34bdfff7d0adf643ee8b5": true,
-          "88978bb4849f97fc0413636d243bbbe0b90c47f1": true
+          "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4": true,
+          "fd5c6b04693880e79d4331ec2adc9e338b3d41fb": true
         }
       }
     },
@@ -392,8 +392,8 @@
       "uptake": {
         "merge_commit": "f7ea1a6872de6aa69529fe2ae313578fde66432e",
         "builds": {
-          "af034515666c69744ad34bdfff7d0adf643ee8b5": true,
-          "88978bb4849f97fc0413636d243bbbe0b90c47f1": true
+          "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4": true,
+          "fd5c6b04693880e79d4331ec2adc9e338b3d41fb": true
         }
       }
     },
@@ -414,8 +414,8 @@
       "uptake": {
         "merge_commit": "2ee94b8b77ce809e52834e3d9b1d1429df1e111c",
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": true
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
         }
       }
     },
@@ -439,8 +439,8 @@
       "uptake": {
         "merge_commit": "4d16cd8b42dda591fb1ac93ed19a454f09e0734e",
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": true
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
         }
       }
     },
@@ -467,8 +467,8 @@
       "uptake": {
         "merge_commit": "8ad6a94a29a154e1552bb034427049669af2d268",
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": true
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
         }
       }
     },
@@ -485,8 +485,8 @@
       "uptake": {
         "merge_commit": "3a4cf7a0bb085bdf437e4b9c4529b6a390ce8415",
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": true
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
         }
       }
     },
@@ -510,8 +510,8 @@
       "uptake": {
         "merge_commit": "5bd37443d20cbaa0f2f6f3e31ffd86504aec4a27",
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": true
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
         }
       }
     },
@@ -528,8 +528,8 @@
       "uptake": {
         "merge_commit": "98f02c35565ba0aa7c9f07ec46f286c1812a07a5",
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": true
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
         }
       }
     },
@@ -553,8 +553,8 @@
       "uptake": {
         "merge_commit": "524ed8cfac7d5a5ea55727988373e23d4887ae54",
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": true
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
         }
       }
     },
@@ -580,8 +580,8 @@
       "uptake": {
         "merge_commit": "558586f0d4613e8a23e9d5c01c0e499322b7070b",
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": true
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
         }
       }
     },
@@ -606,13 +606,25 @@
       "state": "merged",
       "draft": false,
       "merged_at": "2026-12-03T13:15:26Z",
-      "note": "implements the nine Parity trace methods and all three output families: internal/traceapi on top of tracers.Backend, with the capture registered as the parityTracer in eth/tracers/parity; approved by lightclient on 2026-10-27 for the 1.17.11 milestone, then reworked on 2026-10-28 for rjl493456442's review (refactors split into #36035 and #36036, which merged together on 2026-11-01 and were rebased out of this PR, --rpc.evmtimeout for calls, stateDiff without a state copy); EIP-8037 two-dimensional gas waits for #35970; the 22 execution-apis#895 fixtures regenerate byte-identical; merged on 2026-12-03 as 2348149a, and execution-apis#895 now pins geth master",
+      "note": "Geth first shipped all nine Parity trace methods in [v1.17.12](https://github.com/ethereum/go-ethereum/releases/tag/v1.17.12) after merging 2348149a. The namespace uses tracers.Backend and the parityTracer capture for trace, stateDiff and vmTrace. Verification checks one successful request per method. The [fixture replay](../reports/fixtures.md) and [decision report](../reports/clients/geth.md) cover the wider contract. Geth supplies the reference implementation for execution-apis#895.",
       "uptake": {
         "merge_commit": "2348149a68f5ea60e5f6527f6c9e85e0d399a455",
         "builds": {
-          "a136837b399c6a120d2c36a6d486a33603493ead": true
+          "d3ba1c855165511672968a391c4b51dbfc8db3a0": true,
+          "9c1288ed3d5ef8ae622091d23e121b2de9d70295": true
         }
-      }
+      },
+      "verified_cases": [
+        "initial/block-tree",
+        "initial/call-tree-trace",
+        "initial/call-many",
+        "initial/filter-all",
+        "initial/get-root",
+        "initial/raw-valid-current-nonce",
+        "initial/replay-block-tree",
+        "initial/replay-tree-trace",
+        "initial/transaction-tree"
+      ]
     },
     {
       "url": "https://github.com/ethereum/go-ethereum/pull/36035",
@@ -639,7 +651,8 @@
       "uptake": {
         "merge_commit": "ca5554d19828dd324a686ff4d9b5fa4cc2d030bb",
         "builds": {
-          "a136837b399c6a120d2c36a6d486a33603493ead": true
+          "d3ba1c855165511672968a391c4b51dbfc8db3a0": true,
+          "9c1288ed3d5ef8ae622091d23e121b2de9d70295": true
         }
       }
     },
@@ -655,7 +668,8 @@
       "uptake": {
         "merge_commit": "af4f72f5bdfb2d17bb7a01b857cf5f6d140ac0ba",
         "builds": {
-          "a136837b399c6a120d2c36a6d486a33603493ead": true
+          "d3ba1c855165511672968a391c4b51dbfc8db3a0": true,
+          "9c1288ed3d5ef8ae622091d23e121b2de9d70295": true
         }
       }
     },
@@ -670,7 +684,7 @@
       "uptake": {
         "merge_commit": "74a0915b2c33a18adc86156c70c51491432c3cbe",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -686,7 +700,7 @@
       "uptake": {
         "merge_commit": "1f53e788ec24614c4fa7b544d5c322d6a6489541",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -708,7 +722,7 @@
       "uptake": {
         "merge_commit": "134586d403e1b4e5ecff00b51749ced2ffa7dbbc",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -732,7 +746,7 @@
       "uptake": {
         "merge_commit": "4a5226a267785f7c7c7bc9feddca4bef31a3a55c",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -750,7 +764,7 @@
       "uptake": {
         "merge_commit": "df86d9821b2ab52ecce7a5062eb3538bc15b1727",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -774,7 +788,7 @@
       "uptake": {
         "merge_commit": "fa26d1f5431666bf5eb20c504fdf821237cd2c39",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -800,7 +814,7 @@
       "uptake": {
         "merge_commit": "83bd7e7d9dcb78ca26a9dd0a81e11c1d60bf66a2",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -825,7 +839,7 @@
       "uptake": {
         "merge_commit": "54b760cd22ca56f960ddeb298dd639c169946ba0",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -851,7 +865,7 @@
       "uptake": {
         "merge_commit": "8761ee6ee3a161380841457aa1e72bb910f7f38f",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -876,7 +890,7 @@
       "uptake": {
         "merge_commit": "29b4dce93cf8f0ef82d49cb6ff099f88f1d250f3",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -899,7 +913,7 @@
       "uptake": {
         "merge_commit": "fb94d2cb7451c08081496a1d358aca8f98ab688b",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -918,7 +932,7 @@
       "uptake": {
         "merge_commit": "e35ea1ea4e2b1137f6d76777f0484fa0493e7fba",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -939,7 +953,7 @@
       "uptake": {
         "merge_commit": "6d117042f524f9893d147cb21d752a106d6d77d7",
         "builds": {
-          "94cda3c9c353696cee0f924874681818088a494b": true,
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": true,
           "749867fecaafa39bdc1b176976df0cee2c8f8f37": true
         }
       }
@@ -955,7 +969,7 @@
       "uptake": {
         "merge_commit": "118e1bdfe04557de527f8dffc4b4d7a71398515e",
         "builds": {
-          "94cda3c9c353696cee0f924874681818088a494b": true,
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": true,
           "749867fecaafa39bdc1b176976df0cee2c8f8f37": true
         }
       }
@@ -983,7 +997,7 @@
       "uptake": {
         "merge_commit": "cf9aaf3fd6398f349cb914d1c8a3a943b9b40574",
         "builds": {
-          "94cda3c9c353696cee0f924874681818088a494b": true,
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": true,
           "749867fecaafa39bdc1b176976df0cee2c8f8f37": true
         }
       }
@@ -1001,7 +1015,7 @@
       "uptake": {
         "merge_commit": "074bf32ef193987b41ee79a93f07e2251ff6fe81",
         "builds": {
-          "94cda3c9c353696cee0f924874681818088a494b": true,
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": true,
           "749867fecaafa39bdc1b176976df0cee2c8f8f37": true
         }
       }
@@ -1019,7 +1033,7 @@
       "uptake": {
         "merge_commit": "a63d346128473d64167926f7c167b5d9c6c1ac41",
         "builds": {
-          "94cda3c9c353696cee0f924874681818088a494b": true,
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": true,
           "749867fecaafa39bdc1b176976df0cee2c8f8f37": true
         }
       }
@@ -1055,7 +1069,7 @@
         ],
         "client": null,
         "builds": {
-          "94cda3c9c353696cee0f924874681818088a494b": false,
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": false,
           "749867fecaafa39bdc1b176976df0cee2c8f8f37": false
         }
       }
@@ -1091,7 +1105,7 @@
         ],
         "client": null,
         "builds": {
-          "94cda3c9c353696cee0f924874681818088a494b": false,
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": false,
           "749867fecaafa39bdc1b176976df0cee2c8f8f37": false
         }
       }
@@ -1145,7 +1159,7 @@
       "uptake": {
         "merge_commit": "a24c2f4e7ee07c073aa0bca63fc96007b055c0da",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -1169,7 +1183,7 @@
       "uptake": {
         "merge_commit": "9d6e8b8d4f8f1d3518cfbc852725d8ab35c8f027",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -1193,7 +1207,7 @@
       "uptake": {
         "merge_commit": "2a3b2531b4dcfaa58b21e4197c27cbab959a7f3e",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -1211,7 +1225,7 @@
       "uptake": {
         "merge_commit": "657bb6f65ca262b76f78119672791eeda4688672",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -1243,7 +1257,7 @@
           "date": "2026-09-23T10:28:23Z"
         },
         "builds": {
-          "94cda3c9c353696cee0f924874681818088a494b": true,
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": true,
           "749867fecaafa39bdc1b176976df0cee2c8f8f37": true
         }
       }
@@ -1275,7 +1289,7 @@
           "date": "2026-09-23T10:28:23Z"
         },
         "builds": {
-          "94cda3c9c353696cee0f924874681818088a494b": true,
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": true,
           "749867fecaafa39bdc1b176976df0cee2c8f8f37": true
         }
       }
@@ -1311,7 +1325,7 @@
           "date": "2026-11-18T14:22:15Z"
         },
         "builds": {
-          "94cda3c9c353696cee0f924874681818088a494b": true,
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": true,
           "749867fecaafa39bdc1b176976df0cee2c8f8f37": true
         }
       }
@@ -1344,8 +1358,8 @@
           "date": "2026-11-16T20:48:59Z"
         },
         "builds": {
-          "ebcdcce9ad70e8d9aa62ec99847d4d4d4cb2fd77": true,
-          "7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378": true
+          "e0d6316aac2da0abe0b29af502138629b30172f9": true,
+          "a85487150c92bfc121bd8e574288c60373253c0c": true
         }
       }
     },
@@ -1369,8 +1383,8 @@
       "uptake": {
         "merge_commit": "fa9c3c580d3769571584d766babee120eb5e49b6",
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": true
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
         }
       }
     },
@@ -1396,8 +1410,8 @@
       "uptake": {
         "merge_commit": "0c87dc310a866f3b9d3e86d969e5e0d56c977f19",
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": true
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
         }
       }
     },
@@ -1414,8 +1428,8 @@
       "uptake": {
         "merge_commit": "9ec5861189a455e78ab5810bdbfa1b470f495c30",
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": true
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
         }
       }
     },
@@ -1433,8 +1447,8 @@
       "uptake": {
         "merge_commit": "fbd309a4d416365618924f9c4a8d632c453143c6",
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": true
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
         }
       }
     },
@@ -1452,8 +1466,8 @@
       "uptake": {
         "merge_commit": "bbdba5f0d1504dc713fe454abbaa0c88cfd00572",
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": true
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
         }
       }
     },
@@ -1471,13 +1485,6 @@
         "H32"
       ],
       "note": "The five pending requests check this patch\u2019s exact -32602 diagnostic. Other valid rejection codes still meet the draft",
-      "uptake": {
-        "merge_commit": "c881f89ebabaa34debd37b6ebeaaf2537927b62d",
-        "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": true
-        }
-      },
       "verified_cases": [
         "h30/filter-pending",
         "h30/call-number-pending",
@@ -1485,7 +1492,14 @@
         "pending/trace/block",
         "pending/trace/replay"
       ],
-      "verified_error_code": -32602
+      "verified_error_code": -32602,
+      "uptake": {
+        "merge_commit": "c881f89ebabaa34debd37b6ebeaaf2537927b62d",
+        "builds": {
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
+        }
+      }
     },
     {
       "url": "https://github.com/erigontech/erigon/pull/24351",
@@ -1506,8 +1520,8 @@
       "uptake": {
         "merge_commit": "04dbf0f2fbe13498eaeed9b5ec2f9cb1ba08d7b1",
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": true
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
         }
       }
     },
@@ -1525,16 +1539,16 @@
       "draft": false,
       "merged_at": "2026-09-27T17:08:26Z",
       "note": "The signed creation returns the selected block gas limit independently of its own budget",
+      "verified_cases": [
+        "vm-edges/signed-gaslimit"
+      ],
       "uptake": {
         "merge_commit": "3904de4338492a6d1b3593138fac44b0bd427e6d",
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": true
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
         }
-      },
-      "verified_cases": [
-        "vm-edges/signed-gaslimit"
-      ]
+      }
     },
     {
       "url": "https://github.com/NethermindEth/nethermind/pull/13897",
@@ -1559,7 +1573,7 @@
       "uptake": {
         "merge_commit": "a37a6994332909785c2ed892743588e116473cd1",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -1577,7 +1591,7 @@
       "uptake": {
         "merge_commit": "0ff7e2d25455a4f62353cb005bb244625c10c1d5",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -1604,7 +1618,7 @@
       "uptake": {
         "merge_commit": "b5f43a529336f9e3161f0f4a983b5f9057b3bd54",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -1630,7 +1644,7 @@
       "uptake": {
         "merge_commit": "27695c0c5e2c06b9f1648864e72574fc57acc7f4",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -1648,7 +1662,7 @@
       "uptake": {
         "merge_commit": "4e3f217871c0cdf7ffb1de7fbb3aa5f90a564906",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -1676,7 +1690,7 @@
       "uptake": {
         "merge_commit": "e470937bfa4ee74b1b283f531e35ca386edb36ee",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -1702,8 +1716,8 @@
       "uptake": {
         "merge_commit": "94aae64c4fbe387fc8ec53bef590bb5f2fe1e168",
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": true
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
         }
       }
     },
@@ -1720,8 +1734,8 @@
       "uptake": {
         "merge_commit": "66571d043907723f190fbe1f882008c27008fa29",
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": true
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
         }
       }
     },
@@ -1740,7 +1754,7 @@
       "uptake": {
         "merge_commit": "7df26c3d48657a7f38f3cf56f9dff54401b30123",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -1764,7 +1778,7 @@
       "uptake": {
         "merge_commit": "e3d7f0952dc298ff94fc31ece9a59eb25ebcf340",
         "builds": {
-          "94cda3c9c353696cee0f924874681818088a494b": true,
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": true,
           "749867fecaafa39bdc1b176976df0cee2c8f8f37": true
         }
       }
@@ -1782,7 +1796,7 @@
       "uptake": {
         "merge_commit": "3dd806a43352cdcf975f26e3399aa21f09e6c784",
         "builds": {
-          "94cda3c9c353696cee0f924874681818088a494b": true,
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": true,
           "749867fecaafa39bdc1b176976df0cee2c8f8f37": true
         }
       }
@@ -1800,7 +1814,7 @@
       "uptake": {
         "merge_commit": "8760eb0008f8f99d345d62039552622ebc057dda",
         "builds": {
-          "94cda3c9c353696cee0f924874681818088a494b": true,
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": true,
           "749867fecaafa39bdc1b176976df0cee2c8f8f37": true
         }
       }
@@ -1828,7 +1842,7 @@
       "uptake": {
         "merge_commit": "534c60db9d4be32d349e5b31456416ecb4b4dbee",
         "builds": {
-          "94cda3c9c353696cee0f924874681818088a494b": true,
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": true,
           "749867fecaafa39bdc1b176976df0cee2c8f8f37": true
         }
       }
@@ -1866,7 +1880,7 @@
         ],
         "client": null,
         "builds": {
-          "94cda3c9c353696cee0f924874681818088a494b": false,
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": false,
           "749867fecaafa39bdc1b176976df0cee2c8f8f37": false
         }
       }
@@ -1895,7 +1909,7 @@
         ],
         "client": null,
         "builds": {
-          "94cda3c9c353696cee0f924874681818088a494b": false,
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": false,
           "749867fecaafa39bdc1b176976df0cee2c8f8f37": false
         }
       }
@@ -1933,7 +1947,7 @@
         ],
         "client": null,
         "builds": {
-          "94cda3c9c353696cee0f924874681818088a494b": false,
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": false,
           "749867fecaafa39bdc1b176976df0cee2c8f8f37": false
         }
       }
@@ -1962,7 +1976,7 @@
         ],
         "client": null,
         "builds": {
-          "94cda3c9c353696cee0f924874681818088a494b": false,
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": false,
           "749867fecaafa39bdc1b176976df0cee2c8f8f37": false
         }
       }
@@ -1991,7 +2005,7 @@
         ],
         "client": null,
         "builds": {
-          "94cda3c9c353696cee0f924874681818088a494b": false,
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": false,
           "749867fecaafa39bdc1b176976df0cee2c8f8f37": false
         }
       }
@@ -2020,7 +2034,7 @@
         ],
         "client": null,
         "builds": {
-          "94cda3c9c353696cee0f924874681818088a494b": false,
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": false,
           "749867fecaafa39bdc1b176976df0cee2c8f8f37": false
         }
       }
@@ -2069,8 +2083,8 @@
       "uptake": {
         "merge_commit": "c67d1a87fb9dd69e26624dbf0259d0c8472e22d4",
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": true
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
         }
       }
     },
@@ -2086,7 +2100,7 @@
       "uptake": {
         "merge_commit": "444e867155c2a7a4c028e479ca7201b0b6871579",
         "builds": {
-          "94cda3c9c353696cee0f924874681818088a494b": true,
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": true,
           "749867fecaafa39bdc1b176976df0cee2c8f8f37": true
         }
       }
@@ -2107,7 +2121,7 @@
         "merge_commit": "bbb1e6b37b224b9c36e0c7ede3e4f738d1195031",
         "via": "https://github.com/NethermindEth/nethermind/pull/13622",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -2128,7 +2142,7 @@
         "merge_commit": "c5a6579059cde8223ad8e165fb044a82195576cc",
         "via": "https://github.com/NethermindEth/nethermind/pull/13551",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -2175,17 +2189,17 @@
       "draft": false,
       "merged_at": "2026-09-25T18:32:20Z",
       "note": "A failed root precompile returns an empty VM object with no instructions. Both buffered error paths are exercised",
-      "uptake": {
-        "merge_commit": "f9412dd335f0975e1c459b579740742391a7674d",
-        "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
-          "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
-        }
-      },
       "verified_cases": [
         "vm-edges/root-bn254",
         "vm-edges/root-bls"
-      ]
+      ],
+      "uptake": {
+        "merge_commit": "f9412dd335f0975e1c459b579740742391a7674d",
+        "builds": {
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
+          "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
+        }
+      }
     },
     {
       "url": "https://github.com/NethermindEth/nethermind/pull/13956",
@@ -2206,7 +2220,7 @@
       "uptake": {
         "merge_commit": "ff29cfd732d20a0db9004d1a3f275d5cbf0402be",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -2227,7 +2241,7 @@
       "uptake": {
         "merge_commit": "82516987c7b0d3e04abfcf89773d0b2db01452ea",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -2254,7 +2268,7 @@
       "uptake": {
         "merge_commit": "f3b93df46329aa153626ecb235dc4b06327e9c8d",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -2279,8 +2293,8 @@
       "uptake": {
         "merge_commit": "84254d8a56a13aba9f2a11b88acdbc371c4d8f35",
         "builds": {
-          "ebcdcce9ad70e8d9aa62ec99847d4d4d4cb2fd77": true,
-          "7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378": true
+          "e0d6316aac2da0abe0b29af502138629b30172f9": true,
+          "a85487150c92bfc121bd8e574288c60373253c0c": true
         }
       }
     },
@@ -2301,8 +2315,8 @@
       "uptake": {
         "merge_commit": "38ebf979d850faa56aacf357c0b80676a258b16b",
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": true
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
         }
       }
     },
@@ -2323,8 +2337,8 @@
       "uptake": {
         "merge_commit": "16df794662d53934ff974f8ad26242d8bfeade16",
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": true
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
         }
       }
     },
@@ -2353,7 +2367,7 @@
         ],
         "client": null,
         "builds": {
-          "94cda3c9c353696cee0f924874681818088a494b": false,
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": false,
           "749867fecaafa39bdc1b176976df0cee2c8f8f37": false
         }
       }
@@ -2374,7 +2388,7 @@
       "uptake": {
         "merge_commit": "aab075e575aa3ecf0f43ed2aeadb438f6b13f88a",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -2400,8 +2414,8 @@
       "uptake": {
         "merge_commit": "0ed29ffb67b542ca1e997b4c33bdac6673caf285",
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": true
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
         }
       }
     },
@@ -2441,8 +2455,8 @@
       "uptake": {
         "merge_commit": "82e6fc4c091f71b3deec39fd3288c5c93acda210",
         "builds": {
-          "af034515666c69744ad34bdfff7d0adf643ee8b5": true,
-          "88978bb4849f97fc0413636d243bbbe0b90c47f1": true
+          "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4": true,
+          "fd5c6b04693880e79d4331ec2adc9e338b3d41fb": true
         }
       }
     },
@@ -2461,8 +2475,8 @@
       "uptake": {
         "merge_commit": "c7676f4a8e0376995bc0db428ae5c60e0c72779d",
         "builds": {
-          "ebcdcce9ad70e8d9aa62ec99847d4d4d4cb2fd77": true,
-          "7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378": true
+          "e0d6316aac2da0abe0b29af502138629b30172f9": true,
+          "a85487150c92bfc121bd8e574288c60373253c0c": true
         }
       }
     },
@@ -2486,7 +2500,7 @@
       "uptake": {
         "merge_commit": "ed2ea14ead3a5413cb54c0f12b6d6da2f1be91b9",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -2505,7 +2519,7 @@
       "uptake": {
         "merge_commit": "03e555b0931df8541138f08e99d5150360ffe4a3",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -2524,7 +2538,7 @@
       "uptake": {
         "merge_commit": "687b530b837bed30f30ad20d26b68233efc81fee",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -2552,7 +2566,7 @@
       "uptake": {
         "merge_commit": "d49fd0cda02a7fbace6c37c0d2f03238bee47ba9",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -2579,7 +2593,7 @@
       "uptake": {
         "merge_commit": "25b7ce3576748e9b55b1d89900036705b4f45076",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -2606,7 +2620,7 @@
       "uptake": {
         "merge_commit": "f69690c56fb88fdf39abe1bb3f0b86bd4962efe1",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -2632,7 +2646,7 @@
       "uptake": {
         "merge_commit": "568cf64ece3828f19c0288ef99b2d3e441eef3bc",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -2658,7 +2672,7 @@
       "uptake": {
         "merge_commit": "7103a1b0bbac38adb7b44a1e4d1c267861d693aa",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -2685,7 +2699,7 @@
       "uptake": {
         "merge_commit": "5b6863039392746e48e2bfb0160c5ca2a888daed",
         "builds": {
-          "94cda3c9c353696cee0f924874681818088a494b": true,
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": true,
           "749867fecaafa39bdc1b176976df0cee2c8f8f37": true
         }
       }
@@ -2743,18 +2757,18 @@
       "draft": false,
       "merged_at": "2026-09-30T00:02:08Z",
       "note": "Below and at the 2,000,000 RPC gas cap, the signed transaction executes with its full budget. One unit above it is rejected",
-      "uptake": {
-        "merge_commit": "ec3d1c6b1f51ef257a8db79e9a7e05c968ad1d2c",
-        "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
-          "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
-        }
-      },
       "verified_cases": [
         "rpc-limits/signed-below",
         "rpc-limits/signed-at",
         "rpc-limits/signed-above"
-      ]
+      ],
+      "uptake": {
+        "merge_commit": "ec3d1c6b1f51ef257a8db79e9a7e05c968ad1d2c",
+        "builds": {
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
+          "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
+        }
+      }
     },
     {
       "url": "https://github.com/besu-eth/besu/pull/11395",
@@ -2779,8 +2793,8 @@
       "uptake": {
         "merge_commit": "e746e04d4f700645a197061099ae13cc25f34e2d",
         "builds": {
-          "af034515666c69744ad34bdfff7d0adf643ee8b5": true,
-          "88978bb4849f97fc0413636d243bbbe0b90c47f1": true
+          "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4": true,
+          "fd5c6b04693880e79d4331ec2adc9e338b3d41fb": true
         }
       }
     },
@@ -2798,8 +2812,8 @@
       "uptake": {
         "merge_commit": "7545fa058d50e7ab4369f528b296023b4824e0d9",
         "builds": {
-          "af034515666c69744ad34bdfff7d0adf643ee8b5": true,
-          "88978bb4849f97fc0413636d243bbbe0b90c47f1": true
+          "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4": true,
+          "fd5c6b04693880e79d4331ec2adc9e338b3d41fb": true
         }
       }
     },
@@ -2827,8 +2841,8 @@
       "uptake": {
         "merge_commit": "711f8142eb12750a1777ef366e0e0eeeca69513d",
         "builds": {
-          "af034515666c69744ad34bdfff7d0adf643ee8b5": true,
-          "88978bb4849f97fc0413636d243bbbe0b90c47f1": true
+          "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4": true,
+          "fd5c6b04693880e79d4331ec2adc9e338b3d41fb": true
         }
       }
     },
@@ -2846,7 +2860,7 @@
       "uptake": {
         "merge_commit": "e3e97047eda4d447288412ca221639997e6ee757",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -2865,7 +2879,7 @@
       "uptake": {
         "merge_commit": "83d04d0d2cda13a15de9aae678fb04c00e46c1b2",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -2893,7 +2907,7 @@
       "uptake": {
         "merge_commit": "cedaf583d7e1ffa7929a0409e572b4680cedce2a",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -2910,7 +2924,7 @@
       "uptake": {
         "merge_commit": "e94cd57bec0e23a661afb5dbaf26bd8115ba47aa",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -2930,7 +2944,7 @@
       "uptake": {
         "merge_commit": "0ff1138e3a2dad1f4bae7d76637498bb1d4a9e3a",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -2947,7 +2961,7 @@
       "uptake": {
         "merge_commit": "d8f8808c6fbc3c822e806e54dc77e4153266efcf",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -2964,7 +2978,7 @@
       "uptake": {
         "merge_commit": "2b658dad7b91d0a730449fc9d5b57eda9f75b4db",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -2984,8 +2998,8 @@
       "uptake": {
         "merge_commit": "301ffbc21685c583f526335d0ac53666a2364624",
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": true
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
         }
       }
     },
@@ -3003,8 +3017,8 @@
       "uptake": {
         "merge_commit": "2190b6e9616aa30b6f1466847b4bf7f2b6745726",
         "builds": {
-          "af034515666c69744ad34bdfff7d0adf643ee8b5": true,
-          "88978bb4849f97fc0413636d243bbbe0b90c47f1": true
+          "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4": true,
+          "fd5c6b04693880e79d4331ec2adc9e338b3d41fb": true
         }
       }
     },
@@ -3045,7 +3059,7 @@
           "date": "2026-11-18T14:22:15Z"
         },
         "builds": {
-          "94cda3c9c353696cee0f924874681818088a494b": true,
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": true,
           "749867fecaafa39bdc1b176976df0cee2c8f8f37": true
         }
       }
@@ -3085,8 +3099,8 @@
           "date": "2026-11-16T20:48:59Z"
         },
         "builds": {
-          "ebcdcce9ad70e8d9aa62ec99847d4d4d4cb2fd77": true,
-          "7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378": true
+          "e0d6316aac2da0abe0b29af502138629b30172f9": true,
+          "a85487150c92bfc121bd8e574288c60373253c0c": true
         }
       }
     },
@@ -3104,8 +3118,8 @@
       "uptake": {
         "merge_commit": "d6af070e7aff681524ae679d2075786bc2887bff",
         "builds": {
-          "af034515666c69744ad34bdfff7d0adf643ee8b5": true,
-          "88978bb4849f97fc0413636d243bbbe0b90c47f1": true
+          "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4": true,
+          "fd5c6b04693880e79d4331ec2adc9e338b3d41fb": true
         }
       }
     },
@@ -3124,7 +3138,7 @@
       "uptake": {
         "merge_commit": "520b3e9f14075559f826b4aac98fe27a961fcae5",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -3154,8 +3168,8 @@
       "uptake": {
         "merge_commit": "1371e0bab855c05e12164e3587ab1f518b64f93d",
         "builds": {
-          "af034515666c69744ad34bdfff7d0adf643ee8b5": true,
-          "88978bb4849f97fc0413636d243bbbe0b90c47f1": true
+          "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4": true,
+          "fd5c6b04693880e79d4331ec2adc9e338b3d41fb": true
         }
       }
     },
@@ -3180,8 +3194,8 @@
       "uptake": {
         "merge_commit": "b6288afdd43579d63bab8e875e0398a0688e2ccc",
         "builds": {
-          "af034515666c69744ad34bdfff7d0adf643ee8b5": true,
-          "88978bb4849f97fc0413636d243bbbe0b90c47f1": true
+          "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4": true,
+          "fd5c6b04693880e79d4331ec2adc9e338b3d41fb": true
         }
       }
     },
@@ -3203,8 +3217,8 @@
       "uptake": {
         "merge_commit": "d23638735505bc5cb36d93c124ed26f7f2a18269",
         "builds": {
-          "af034515666c69744ad34bdfff7d0adf643ee8b5": true,
-          "88978bb4849f97fc0413636d243bbbe0b90c47f1": true
+          "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4": true,
+          "fd5c6b04693880e79d4331ec2adc9e338b3d41fb": true
         }
       }
     },
@@ -3231,7 +3245,7 @@
       "uptake": {
         "merge_commit": "d8bb65b3bfcd580490f9271ee4aaaa1c39c8ae7e",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -3250,7 +3264,7 @@
       "uptake": {
         "merge_commit": "d8b6a53b047041d939e8a4c5e5ff0ba234f8aeec",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -3284,7 +3298,7 @@
       "uptake": {
         "merge_commit": "ce5c26d2c064333cf27c142f67b6ec52d1ec7158",
         "builds": {
-          "94cda3c9c353696cee0f924874681818088a494b": true,
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": true,
           "749867fecaafa39bdc1b176976df0cee2c8f8f37": true
         }
       }
@@ -3303,8 +3317,8 @@
       "uptake": {
         "merge_commit": "78d546e27f7e2dbc3e24fc90523d48731b3b11e2",
         "builds": {
-          "ebcdcce9ad70e8d9aa62ec99847d4d4d4cb2fd77": true,
-          "7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378": true
+          "e0d6316aac2da0abe0b29af502138629b30172f9": true,
+          "a85487150c92bfc121bd8e574288c60373253c0c": true
         }
       }
     },
@@ -3322,8 +3336,8 @@
       "uptake": {
         "merge_commit": "4b414a30197b7f9dd42f0e21e88f8470068bffc1",
         "builds": {
-          "ebcdcce9ad70e8d9aa62ec99847d4d4d4cb2fd77": true,
-          "7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378": true
+          "e0d6316aac2da0abe0b29af502138629b30172f9": true,
+          "a85487150c92bfc121bd8e574288c60373253c0c": true
         }
       }
     },
@@ -3341,8 +3355,8 @@
       "uptake": {
         "merge_commit": "eb119eba86db5b9e6ea80c0d4f05d1b62628b359",
         "builds": {
-          "ebcdcce9ad70e8d9aa62ec99847d4d4d4cb2fd77": true,
-          "7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378": true
+          "e0d6316aac2da0abe0b29af502138629b30172f9": true,
+          "a85487150c92bfc121bd8e574288c60373253c0c": true
         }
       }
     },
@@ -3360,8 +3374,8 @@
       "uptake": {
         "merge_commit": "ad1e5465e76d0c6fcfaa992b626308ef60d813c8",
         "builds": {
-          "ebcdcce9ad70e8d9aa62ec99847d4d4d4cb2fd77": true,
-          "7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378": true
+          "e0d6316aac2da0abe0b29af502138629b30172f9": true,
+          "a85487150c92bfc121bd8e574288c60373253c0c": true
         }
       }
     },
@@ -3403,8 +3417,8 @@
       "uptake": {
         "merge_commit": "f5fb603f3aaacf736494783727f0d2ab2b97c3e3",
         "builds": {
-          "ebcdcce9ad70e8d9aa62ec99847d4d4d4cb2fd77": true,
-          "7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378": true
+          "e0d6316aac2da0abe0b29af502138629b30172f9": true,
+          "a85487150c92bfc121bd8e574288c60373253c0c": true
         }
       }
     },
@@ -3425,8 +3439,8 @@
       "uptake": {
         "merge_commit": "71e4a1c52942d3b85f57630f0cb6b37e9a35903f",
         "builds": {
-          "ebcdcce9ad70e8d9aa62ec99847d4d4d4cb2fd77": true,
-          "7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378": true
+          "e0d6316aac2da0abe0b29af502138629b30172f9": true,
+          "a85487150c92bfc121bd8e574288c60373253c0c": true
         }
       }
     },
@@ -3453,8 +3467,8 @@
       "uptake": {
         "merge_commit": "03c425ad757dcf11f889959ce6dffb7595ea6264",
         "builds": {
-          "ebcdcce9ad70e8d9aa62ec99847d4d4d4cb2fd77": true,
-          "7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378": true
+          "e0d6316aac2da0abe0b29af502138629b30172f9": true,
+          "a85487150c92bfc121bd8e574288c60373253c0c": true
         }
       }
     },
@@ -3478,8 +3492,8 @@
       "uptake": {
         "merge_commit": "b8853b1d89a4218d93ac1bc4c7c4dda91ba77a46",
         "builds": {
-          "ebcdcce9ad70e8d9aa62ec99847d4d4d4cb2fd77": true,
-          "7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378": true
+          "e0d6316aac2da0abe0b29af502138629b30172f9": true,
+          "a85487150c92bfc121bd8e574288c60373253c0c": true
         }
       }
     },
@@ -3504,8 +3518,8 @@
       "uptake": {
         "merge_commit": "c642191591077fbfa25160aaa08f3804d332e31e",
         "builds": {
-          "ebcdcce9ad70e8d9aa62ec99847d4d4d4cb2fd77": true,
-          "7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378": true
+          "e0d6316aac2da0abe0b29af502138629b30172f9": true,
+          "a85487150c92bfc121bd8e574288c60373253c0c": true
         }
       }
     },
@@ -3532,8 +3546,8 @@
       "uptake": {
         "merge_commit": "603d2125007e7a5f4665ace8ffd174d23378dffb",
         "builds": {
-          "ebcdcce9ad70e8d9aa62ec99847d4d4d4cb2fd77": true,
-          "7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378": true
+          "e0d6316aac2da0abe0b29af502138629b30172f9": true,
+          "a85487150c92bfc121bd8e574288c60373253c0c": true
         }
       }
     },
@@ -3559,8 +3573,8 @@
       "uptake": {
         "merge_commit": "1beaf0a2645f6c3b2228bc1628f68abadd99c04e",
         "builds": {
-          "ebcdcce9ad70e8d9aa62ec99847d4d4d4cb2fd77": true,
-          "7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378": true
+          "e0d6316aac2da0abe0b29af502138629b30172f9": true,
+          "a85487150c92bfc121bd8e574288c60373253c0c": true
         }
       }
     },
@@ -3587,8 +3601,8 @@
       "uptake": {
         "merge_commit": "b4f44795ce3c29612e992fdfe46f0e6be46728e2",
         "builds": {
-          "ebcdcce9ad70e8d9aa62ec99847d4d4d4cb2fd77": true,
-          "7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378": true
+          "e0d6316aac2da0abe0b29af502138629b30172f9": true,
+          "a85487150c92bfc121bd8e574288c60373253c0c": true
         }
       }
     },
@@ -3606,8 +3620,8 @@
       "uptake": {
         "merge_commit": "6aa63fb9623ae1794b82c290e61ab405e393d711",
         "builds": {
-          "ebcdcce9ad70e8d9aa62ec99847d4d4d4cb2fd77": true,
-          "7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378": true
+          "e0d6316aac2da0abe0b29af502138629b30172f9": true,
+          "a85487150c92bfc121bd8e574288c60373253c0c": true
         }
       }
     },
@@ -3632,8 +3646,8 @@
       "uptake": {
         "merge_commit": "480cbe5a2f2a10b8514d6c8248e0e9c073bb0ec4",
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": true
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
         }
       }
     },
@@ -3651,8 +3665,8 @@
       "uptake": {
         "merge_commit": "dbaf982a31e38c77ebdf630948037ab4402d8476",
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": false
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
         }
       }
     },
@@ -3710,8 +3724,8 @@
       "uptake": {
         "merge_commit": "f10d23c34013634b275a05a637317f68594f01cd",
         "builds": {
-          "af034515666c69744ad34bdfff7d0adf643ee8b5": true,
-          "88978bb4849f97fc0413636d243bbbe0b90c47f1": true
+          "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4": true,
+          "fd5c6b04693880e79d4331ec2adc9e338b3d41fb": true
         }
       }
     },
@@ -3729,8 +3743,8 @@
       "uptake": {
         "merge_commit": "5a8513d070c22bdac070f90c348866df3ad38e02",
         "builds": {
-          "af034515666c69744ad34bdfff7d0adf643ee8b5": true,
-          "88978bb4849f97fc0413636d243bbbe0b90c47f1": true
+          "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4": true,
+          "fd5c6b04693880e79d4331ec2adc9e338b3d41fb": true
         }
       }
     },
@@ -3757,8 +3771,8 @@
       "uptake": {
         "merge_commit": "02dc47aa287442906dadcc6ac7942ebde9932ba1",
         "builds": {
-          "af034515666c69744ad34bdfff7d0adf643ee8b5": true,
-          "88978bb4849f97fc0413636d243bbbe0b90c47f1": true
+          "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4": true,
+          "fd5c6b04693880e79d4331ec2adc9e338b3d41fb": true
         }
       }
     },
@@ -3779,7 +3793,7 @@
       "uptake": {
         "merge_commit": "79b2744a4be538c63ebc75cf29472e378a940393",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -3798,7 +3812,7 @@
       "uptake": {
         "merge_commit": "772915762b867652963c733f43214982189b8c83",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": true
         }
       }
@@ -3820,7 +3834,7 @@
       "uptake": {
         "merge_commit": "83557b2451d806ef6a39bbb1d9bb0c5f87e333af",
         "builds": {
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": true,
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
           "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": false
         }
       }
@@ -3837,12 +3851,12 @@
       "state": "merged",
       "draft": false,
       "merged_at": "2026-10-20T16:55:07Z",
-      "note": "forms pinned in execution-apis#895 (5e6717fe): null transactionHash and transactionPosition on reward records from the fast JSON writer; vmTrace operations drop idx; trace_call and trace_callMany return -32001 for an unknown block, and an unresolvable safe or finalized tag is -32001 in the trace methods. QA RPC integration fails until a release includes rpc-tests#631 and RPC_VERSION is bumped on this PR. Passes 22 of the 23 #895 trace fixtures in Hive; the last is the Amsterdam stateGasUsed member",
+      "note": "[Erigon v3.9.0](https://github.com/erigontech/erigon/releases/tag/v3.9.0) ships null transactionHash and transactionPosition on rewards, drops idx from vmTrace operations and returns -32001 for unknown blocks in trace_call and trace_callMany. Unresolvable safe and finalized tags also return -32001.",
       "uptake": {
         "merge_commit": "c6273bbeeb59d81f0151acde9069bb0f6c6b658e",
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": false
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
         }
       }
     },
@@ -3929,7 +3943,7 @@
       "uptake": {
         "merge_commit": "2394f730990c1632f79babed39ef4d4857e6a463",
         "builds": {
-          "94cda3c9c353696cee0f924874681818088a494b": true,
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": true,
           "749867fecaafa39bdc1b176976df0cee2c8f8f37": true
         }
       }
@@ -3948,8 +3962,8 @@
       "uptake": {
         "merge_commit": "b3d6942cc6e2b368e93a6899e7ca22c7aa5272cf",
         "builds": {
-          "ebcdcce9ad70e8d9aa62ec99847d4d4d4cb2fd77": true,
-          "7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378": true
+          "e0d6316aac2da0abe0b29af502138629b30172f9": true,
+          "a85487150c92bfc121bd8e574288c60373253c0c": true
         }
       }
     },
@@ -3973,7 +3987,7 @@
       "uptake": {
         "merge_commit": "4e1a5574eeb984118d7018fb48ccddfb31c1e36c",
         "builds": {
-          "94cda3c9c353696cee0f924874681818088a494b": true,
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": true,
           "749867fecaafa39bdc1b176976df0cee2c8f8f37": true
         }
       }
@@ -3985,10 +3999,10 @@
       "decisions": [
         "H20"
       ],
-      "state": "open",
+      "state": "merged",
       "draft": false,
-      "merged_at": null,
-      "note": "evm2#744 (mattsse, merged 2026-10-29) made the step cost follow geth: CALL costs include the forwarded gas, CREATE costs leave it out in both struct logs and vmTrace; reworked on 2026-11-01 so the parity builder adds the child gas limit to a CREATE/CREATE2 cost (also after a failed precheck) and pairs steps only with children of their kind; Reth 2.10.1's pinned evm2 does not include #744, so its root CALL still costs 9,396 instead of 71,624; the Reth nightly 5efe80f5 takes evm2 past #744 and reports 71,624, while its CREATE still costs 32,002 instead of 480,269; Anvil consumes the same evm2 inspectors through Foundry, so the fix reaches both; it does not add the Amsterdam state gas members, which fail ten of the nightly's fifteen H20 cases (paradigmxyz/reth#28966)",
+      "merged_at": "2026-12-23T13:30:48Z",
+      "note": "Merged as 535fd881. The Parity builder includes gas forwarded to CREATE and CREATE2, including failed prechecks. Both measured Reth builds still pin evm2-inspectors 1.0.0 (6ebb4344), which predates this change. Amsterdam state gas is a separate issue.",
       "partial": [
         "H20"
       ],
@@ -3998,7 +4012,16 @@
         "initial/replay-block-tree",
         "initial/replay-tree-vmTrace",
         "probes-prague/precheck-create-value"
-      ]
+      ],
+      "uptake": {
+        "merge_commit": "535fd881851d9a0d0663a7a9f83fa4e3780673dc",
+        "releases": [],
+        "client": null,
+        "builds": {
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": false,
+          "749867fecaafa39bdc1b176976df0cee2c8f8f37": false
+        }
+      }
     },
     {
       "url": "https://github.com/alloy-rs/evm2/pull/876",
@@ -4007,10 +4030,19 @@
       "decisions": [
         "H20"
       ],
-      "state": "open",
+      "state": "merged",
       "draft": false,
-      "merged_at": null,
-      "note": "Anvil runs the same evm2 Parity inspector as Reth and differs on the same five cases: its CREATE step costs leave out the forwarded gas"
+      "merged_at": "2026-12-23T13:30:48Z",
+      "note": "Merged as 535fd881. The Parity builder includes gas forwarded to CREATE and CREATE2, including failed prechecks. Both measured Anvil builds still pin evm2-inspectors 1.0.0 (6ebb4344), which predates this change. Amsterdam state gas is a separate issue.",
+      "uptake": {
+        "merge_commit": "535fd881851d9a0d0663a7a9f83fa4e3780673dc",
+        "releases": [],
+        "client": null,
+        "builds": {
+          "e0d6316aac2da0abe0b29af502138629b30172f9": false,
+          "a85487150c92bfc121bd8e574288c60373253c0c": false
+        }
+      }
     },
     {
       "url": "https://github.com/paradigmxyz/reth/pull/28227",
@@ -4067,8 +4099,8 @@
           "https://github.com/erigontech/erigon/pull/27759": "9fab65ea5245d88a340153337fea9fe529b7e2b9"
         },
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": false
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
         }
       }
     },
@@ -4101,8 +4133,8 @@
           "https://github.com/erigontech/erigon/pull/26957": "4aab147f182ee90e8664026e528b3dfec3062e1a"
         },
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": true
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
         }
       }
     },
@@ -4139,7 +4171,7 @@
       "uptake": {
         "merge_commit": "baea004a6e41c7a6c8feacf50e75743f07c4ba91",
         "builds": {
-          "94cda3c9c353696cee0f924874681818088a494b": true,
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": true,
           "749867fecaafa39bdc1b176976df0cee2c8f8f37": true
         }
       }
@@ -4168,17 +4200,17 @@
       "draft": false,
       "merged_at": "2026-12-07T23:09:54Z",
       "note": "by Xander-AJ: a root transaction that halts in an alt_bn128 or BLS precompile no longer reports the precompile error bytes as output or revertReason (besu#12036)",
-      "uptake": {
-        "merge_commit": "29ee80ac49dc97429a0b9f5e2c001bb2214b9b43",
-        "builds": {
-          "af034515666c69744ad34bdfff7d0adf643ee8b5": true,
-          "88978bb4849f97fc0413636d243bbbe0b90c47f1": false
-        }
-      },
       "verified_cases": [
         "vm-edges/root-bn254",
         "vm-edges/root-bls"
-      ]
+      ],
+      "uptake": {
+        "merge_commit": "29ee80ac49dc97429a0b9f5e2c001bb2214b9b43",
+        "builds": {
+          "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4": true,
+          "fd5c6b04693880e79d4331ec2adc9e338b3d41fb": true
+        }
+      }
     },
     {
       "url": "https://github.com/besu-eth/besu/pull/12082",
@@ -4192,8 +4224,8 @@
       "uptake": {
         "merge_commit": "31956c088688c81747737dccc3f781fd5112adf5",
         "builds": {
-          "af034515666c69744ad34bdfff7d0adf643ee8b5": true,
-          "88978bb4849f97fc0413636d243bbbe0b90c47f1": false
+          "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4": true,
+          "fd5c6b04693880e79d4331ec2adc9e338b3d41fb": true
         }
       }
     },
@@ -4310,8 +4342,8 @@
       "uptake": {
         "merge_commit": "88d66fd0fb699793c90083b6f5c96a8e5738534c",
         "builds": {
-          "ebcdcce9ad70e8d9aa62ec99847d4d4d4cb2fd77": true,
-          "7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378": true
+          "e0d6316aac2da0abe0b29af502138629b30172f9": true,
+          "a85487150c92bfc121bd8e574288c60373253c0c": true
         }
       }
     },
@@ -4325,10 +4357,17 @@
       "state": "merged",
       "draft": false,
       "merged_at": "2026-12-08T17:25:23Z",
-      "note": "by naman1402, fixes erigon#27285: call actions report `stateGasReservoir` from Amsterdam, as create actions already do; measured by `amsterdam/fork/transaction-call` since 2026-12-06",
+      "note": "Reports stateGasReservoir on Amsterdam call actions, including zero. Create actions already exposed it. [Backport #27656](https://github.com/erigontech/erigon/pull/27656) reached v3.9.0.",
       "backports": [
         "https://github.com/erigontech/erigon/pull/27655",
         "https://github.com/erigontech/erigon/pull/27656"
+      ],
+      "verified_cases": [
+        "amsterdam/fork/transaction-call",
+        "amsterdam-signed/delegate-refill",
+        "amsterdam-signed/delegate-spill",
+        "amsterdam-signed/value-call",
+        "amsterdam-signed/authorization"
       ],
       "uptake": {
         "merge_commit": "1f2af992b76e8286546eb742d32dddc147520523",
@@ -4337,17 +4376,10 @@
           "https://github.com/erigontech/erigon/pull/27656": "2a8a618a91dd0a7f5e16c10f6874908f3f0d3f0f"
         },
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": false
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
         }
-      },
-      "verified_cases": [
-        "amsterdam/fork/transaction-call",
-        "amsterdam-signed/delegate-refill",
-        "amsterdam-signed/delegate-spill",
-        "amsterdam-signed/value-call",
-        "amsterdam-signed/authorization"
-      ]
+      }
     },
     {
       "url": "https://github.com/erigontech/erigon/pull/27016",
@@ -4370,8 +4402,8 @@
       "uptake": {
         "merge_commit": "f3548add8038daf938bc4420c151c6913d0f6b02",
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": false
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": true
         }
       }
     },
@@ -4402,8 +4434,8 @@
           "https://github.com/erigontech/erigon/pull/27760": "022f6faf2c5a0690b782403cc838cc41cbefbe5e"
         },
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": true,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": false
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": false
         }
       }
     },
@@ -4419,7 +4451,7 @@
       "uptake": {
         "merge_commit": "bca93c83f49fdc46a51c17804f387481022724a7",
         "builds": {
-          "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44": true
+          "0ccd02188885d94329db3469631ce79ac66600d8": true
         }
       }
     },
@@ -4436,19 +4468,19 @@
       "state": "merged",
       "draft": false,
       "merged_at": "2026-12-10T11:03:15Z",
-      "note": "Both pins predate the change and execute the signed transaction above the cap. The [separate December 11 replay](../evidence/2026-12-11/reth-followup/README.md) at 5c8bdf2a rejects it",
-      "uptake": {
-        "merge_commit": "8252e1fd7f22bd111d8af1391350c4b127b75e06",
-        "builds": {
-          "94cda3c9c353696cee0f924874681818088a494b": false,
-          "749867fecaafa39bdc1b176976df0cee2c8f8f37": false
-        }
-      },
+      "note": "The development build includes the cap check. Reth v2.12.1 predates it. The [December 11 replay](../evidence/2026-12-11/reth-followup/README.md) at 5c8bdf2a first confirmed rejection one gas above the configured limit.",
       "verified_cases": [
         "rpc-limits/signed-below",
         "rpc-limits/signed-at",
         "rpc-limits/signed-above"
-      ]
+      ],
+      "uptake": {
+        "merge_commit": "8252e1fd7f22bd111d8af1391350c4b127b75e06",
+        "builds": {
+          "9932dde7fa99edac61055d81ce446c76cb5ef99a": true,
+          "749867fecaafa39bdc1b176976df0cee2c8f8f37": false
+        }
+      }
     },
     {
       "url": "https://github.com/NethermindEth/nethermind/pull/16757",
@@ -4601,7 +4633,7 @@
       "uptake": {
         "merge_commit": "db55c4d6975bcfb6455a91f62950225e3a48c18a",
         "builds": {
-          "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44": false
+          "0ccd02188885d94329db3469631ce79ac66600d8": true
         }
       }
     },
@@ -4626,8 +4658,8 @@
       "uptake": {
         "merge_commit": "c81e45b13821aba5a97f705f9d073d2c7fcfd75b",
         "builds": {
-          "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": false,
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": false
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
+          "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": false
         }
       }
     },
@@ -4648,7 +4680,7 @@
       "uptake": {
         "merge_commit": "0746a0feb24fe3a7d035921c227af056aa3aeb1f",
         "builds": {
-          "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44": false
+          "0ccd02188885d94329db3469631ce79ac66600d8": true
         }
       }
     },
@@ -4694,8 +4726,8 @@
       "uptake": {
         "merge_commit": "3a7f52ee84d8bc06695a64f611b74504dd304d4d",
         "builds": {
-          "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": false,
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": false
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
+          "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": false
         }
       }
     },
@@ -4726,7 +4758,7 @@
       "uptake": {
         "merge_commit": "a6ebd0b888fa22767126a3b283723f916e34c411",
         "builds": {
-          "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44": false
+          "0ccd02188885d94329db3469631ce79ac66600d8": true
         }
       }
     },
@@ -4906,8 +4938,8 @@
       "uptake": {
         "merge_commit": "07b33ae9cc3e3cc981e1ddd8a3e7b30e626a6013",
         "builds": {
-          "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": false,
-          "167b641fb469d55589d2830b1e15e1a94a9d7e75": false
+          "e891d126e684668df222d3873bac92aa2c85d198": true,
+          "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e": false
         }
       }
     },
@@ -4961,14 +4993,14 @@
       "state": "merged",
       "draft": false,
       "merged_at": "2026-12-18T04:45:50Z",
+      "note": "With block bodies 1 through 8 removed, the upstream test starts trace_filter at block 9 for earliest. An explicit 0x0 still names genesis. No captured case isolates this pruning boundary.",
       "uptake": {
         "merge_commit": "881d88cef2c5bfe66c72455463cbbb4410218ed3",
         "builds": {
-          "6eb5bc7c15794e0dc2230059f2b03ae5c0e8e8c8": false,
-          "0c8ba465bd6377e548dc7ab573adb43c1d6f0cd0": false
+          "06e6448f24f3aa898f85eec2988dad53c73fa5ac": true,
+          "f18cfaa3360c3709a333cbf5f29125732c40716c": false
         }
-      },
-      "note": "With block bodies 1 through 8 removed, the upstream test starts trace_filter at block 9 for earliest. An explicit 0x0 still names genesis. No captured case isolates this pruning boundary."
+      }
     },
     {
       "url": "https://github.com/status-im/nimbus-eth1/pull/5364",
@@ -4983,7 +5015,7 @@
       "state": "merged",
       "draft": false,
       "merged_at": "2026-12-21T02:55:25Z",
-      "note": "On the [December 21 development build](../evidence/2026-12-21/README.md), a final PUSH2 with one byte of input (0x12) pushes 0x1200. The measured build pushes 0x12. PUSH32 with 31 bytes shows the same difference.",
+      "note": "The [December 21 development check](../evidence/2026-12-21/README.md) confirmed that a final PUSH2 with one byte of input (0x12) pushes 0x1200. A PUSH32 with 31 bytes also pads the missing byte on the right.",
       "verified_cases": [
         "probes-prague/vm-push2-short",
         "probes-prague/vm-push32-short",
@@ -4992,7 +5024,7 @@
       "uptake": {
         "merge_commit": "06173bae50d5c1eb9aed6e735fb32e1c52e7ae72",
         "builds": {
-          "e2f4acfeb61cd8d995e7a907de9774ea1b5b8f44": false
+          "0ccd02188885d94329db3469631ce79ac66600d8": true
         }
       }
     },

@@ -43,7 +43,7 @@ When a push to `main` points `reports.lock.json` at a new matrix, the `Announce 
 posts the committed `reports/progress.svg`, rendered to PNG, to the working group's Telegram chat.
 The caption comes from `scripts/announce_eval.py`: the development and stable agreement scores
 per client from `reports/progress.json`, each with its gains and losses since the previous matrix,
-the headline total and links to the reports at that commit. Running the workflow by hand
+any stable reference score outside the total, and links to the reports at that commit. Running the workflow by hand
 reposts the current matrix. It needs a bot in the group and the repository secrets
 `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. Preview the caption with
 `uv run python scripts/announce_eval.py --url https://github.com/banteg/trace-interop/blob/main`.
@@ -101,13 +101,13 @@ uv run python scripts/run_matrix.py --output runs/current-matrix
 ```
 
 This is the default command for a new comparison. It discovers the latest published
-stable release of each native client and of Foundry (for Anvil) through GitHub, pulls the moving development
+stable releases of the native clients, Geth and Foundry (for Anvil) through GitHub, pulls the moving development
 images, Nimbus's `master` image among them, and builds the current head of upstream Geth's `master` in an isolated
 cache. Before any corpus starts, a live preflight checks release references, image
 digests and the Geth branch head again. Missing network/registry data and stale
 builds stop the suite. No old lock is used as a fallback.
 
-`clients.lock.json` freezes those eleven builds for the entire matrix; `preflight.json`
+`clients.lock.json` freezes all thirteen builds for the entire matrix. `preflight.json`
 records when they were checked. Tags are not refreshed between corpora. Thus results
 show the current published builds **as of the preflight**, not a promise that upstream
 has stayed unchanged since then. The Geth cache refuses dirty source.
@@ -164,8 +164,10 @@ uv run python scripts/replay_fixtures.py --lock runs/current-matrix/clients.lock
 The script checks out upstream Hive at the revision pinned in
 [`trace_interop/fixtures.py`](../trace_interop/fixtures.py), changes nothing in it, and passes the
 pinned draft commit to the simulator, which clones execution-apis there and builds its OpenRPC
-document itself. Every Hive-hosted build of the lock runs the `trace_*` fixtures; Anvil has no
-Engine API and is left out. The folder keeps Hive's result, its logs and `summary.json`. Naming the
+document itself. Both Geth builds run the `trace_*` fixtures alongside both builds of Besu,
+Erigon, Nethermind and Reth. Anvil has no Engine API. The pinned upstream adapter does
+not enable trace on Nimbus, so the replay excludes it until [Hive #1686](https://github.com/ethereum/hive/pull/1686)
+or equivalent support reaches the pin. The folder keeps Hive's result, its logs and `summary.json`. Naming the
 folder as `fixtures` in `reports.lock.json` publishes it as
 `reports/fixtures.md`.
 
@@ -411,10 +413,11 @@ the [decision index](../decisions/README.md) show the positions, with “no resp
 
 ## Evaluate Geth
 
-Geth has the namespace on `master` since
-[#35791](https://github.com/ethereum/go-ethereum/pull/35791) and in no release yet, so
-its head is built locally on Linux and evaluated with the same cases, schemas and
-assertions. Matrices before 2026-12-05 built the draft branch `banteg/go-ethereum`
+Geth shipped the namespace from [#35791](https://github.com/ethereum/go-ethereum/pull/35791)
+in [v1.17.12](https://github.com/ethereum/go-ethereum/releases/tag/v1.17.12).
+The matrix resolves the latest stable `ethereum/client-go` image by version and digest
+and builds master locally on Linux. The same cases, schemas and assertions apply to both.
+Matrices before 2026-12-05 built the draft branch `banteg/go-ethereum`
 `feat/trace` instead. The runner adds `trace` to the pinned Hive Geth adapter's
 HTTP/WebSocket API lists. It does not change any running node configuration.
 

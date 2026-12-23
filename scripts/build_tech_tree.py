@@ -17,6 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT/'site/tech-tree'
 PLACEHOLDER = '{{TREE_DATA}}'
 UNSETTLED = ('fix', 'converged', 'review', 'policy', 'unmeasured')
+# The site is built without the tracker package. Hive uses repository names.
+HIVE_NAMES = {'geth': 'go-ethereum', 'nimbus': 'nimbus-el'}
 
 
 def plural(count, word):
@@ -74,9 +76,11 @@ def pr_facts(spec, prs):
 def replay_facts(spec, fixtures, clients, required):
     """A missing release stays in the denominator even if its entire replay disappeared."""
     total, channel = len(fixtures['fixtures']), spec['replay']['build']
-    passed = {name.rsplit('_', 1)[0]: build['passed'] for name, build in fixtures['builds'].items() if name.endswith('_' + channel)}
+    ids = {HIVE_NAMES.get(client, client): client for client in clients}
+    ran = {ids[name.rsplit('_', 1)[0]]: build for name, build in fixtures['builds'].items() if name.endswith('_' + channel)}
+    passed = {name: build['passed'] for name, build in ran.items()}
     versions = {client: clients[client]['builds'][channel]['build'][0].split(' · ')[0] for client in passed}
-    passing = sum(type(count) is int and count == total > 0 and not fixtures['builds'][f'{name}_{channel}']['failed']
+    passing = sum(type(count) is int and count == total > 0 and not ran[name]['failed']
                   for name, count in passed.items())
     results = [f'{clients[client]["name"]} {versions[client]} passes {count}'
                for client, count in sorted(passed.items(), key=lambda item: -item[1])]
@@ -106,6 +110,11 @@ def build(tree, progress, fixes, status, captured, fixtures, draft=None, supplem
                 'summary': None, 'progress': None, 'prs': None, 'medal': None}
         if 'client' in spec:
             node |= client_facts(spec, clients[spec['client']], decisions)
+            if ready and spec['build'] == 'release':
+                name = HIVE_NAMES.get(spec['client'], spec['client'])
+                result = fixtures['builds'].get(name + '_release')
+                if result:
+                    node['summary'] += f' Hive passed {result["passed"]} of {len(names)} draft fixtures.'
         elif 'repos' in spec:
             node |= library_facts(spec, prs)
         elif 'pr' in spec:

@@ -10,18 +10,18 @@ Violations are reported here and are not decision verdicts: most repeat a differ
 
 | Law | Statement | Pairs checked | Builds with violations |
 | --- | --- | --- | --- |
-| **L01** Tree shape | Every frame list is a preorder tree: one root, unique dense paths, subtraces equal to the number of children, and no frame using more gas than it was given. | 10978 | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
-| **L02** Changed values | A stateDiff `*` entry changes its value: `from` differs from `to`. | 17149 | — |
-| **L03** Root output | A successful root call frame reports the envelope output. | 1866 | Besu 26.11.3 · 88978bb4 |
-| **L04** Selection is a projection | Requests that differ only in their trace types return the same output and the same value for every component both select. | 31247 | — |
-| **L05** trace_get selects from trace_transaction | A record trace_get returns is one of the trace_transaction records, unchanged; under the trace profile it is the requested traceAddress, or null for an absent path. | 96 | — |
-| **L06** trace_transaction is a slice of trace_block | trace_transaction(tx) equals the trace_block records carrying its hash, in order. | 170 | — |
-| **L07** Stored and replayed frames agree | The frames of trace_transaction and trace_block equal the replayed trace of the same transaction, apart from localization fields. | 930 | — |
-| **L08** Single and block replay agree | trace_replayTransaction(tx) equals the block replay envelope of that transaction for every shared selected component; under the trace profile that envelope must exist at its transaction index and carry its hash. | 276 | — |
-| **L09** A bundle item is a call | trace_callMany items equal the same items replayed as a shorter bundle, and a first item equals trace_call on the same block. | 5137 | — |
-| **L10** Filters select block records | trace_filter over an explicit range returns block records, unchanged and in block order; without addresses or paging it returns all of them. | 869 | Besu 26.12-develop · af034515, Besu 26.11.3 · 88978bb4 |
-| **L11** Paging slices the filter | trace_filter with after and count returns that slice of the same filter without them. | 120 | — |
-| **L12** Equivalent block and address spellings | The same request, or one that differs only in address letter case or in naming one block by number, hash or head tag, returns the same result. | 33 | — |
+| **L01** Tree shape | Every frame list is a preorder tree: one root, unique dense paths, subtraces equal to the number of children, and no frame using more gas than it was given. | 11967 | Besu 26.12-develop · 7c0b3058, Besu 26.12.1 · fd5c6b04 |
+| **L02** Changed values | A stateDiff `*` entry changes its value: `from` differs from `to`. | 18644 | — |
+| **L03** Root output | A successful root call frame reports the envelope output. | 2018 | — |
+| **L04** Selection is a projection | Requests that differ only in their trace types return the same output and the same value for every component both select. | 33799 | — |
+| **L05** trace_get selects from trace_transaction | A record trace_get returns is one of the trace_transaction records, unchanged; under the trace profile it is the requested traceAddress, or null for an absent path. | 104 | — |
+| **L06** trace_transaction is a slice of trace_block | trace_transaction(tx) equals the trace_block records carrying its hash, in order. | 182 | — |
+| **L07** Stored and replayed frames agree | The frames of trace_transaction and trace_block equal the replayed trace of the same transaction, apart from localization fields. | 1012 | — |
+| **L08** Single and block replay agree | trace_replayTransaction(tx) equals the block replay envelope of that transaction for every shared selected component; under the trace profile that envelope must exist at its transaction index and carry its hash. | 299 | — |
+| **L09** A bundle item is a call | trace_callMany items equal the same items replayed as a shorter bundle, and a first item equals trace_call on the same block. | 5558 | — |
+| **L10** Filters select block records | trace_filter over an explicit range returns block records, unchanged and in block order; without addresses or paging it returns all of them. | 946 | Besu 26.12-develop · 7c0b3058, Besu 26.12.1 · fd5c6b04 |
+| **L11** Paging slices the filter | trace_filter with after and count returns that slice of the same filter without them. | 130 | — |
+| **L12** Equivalent block and address spellings | The same request, or one that differs only in address letter case or in naming one block by number, hash or head tag, returns the same result. | 36 | — |
 
 ## Violations
 
@@ -29,18 +29,12 @@ Violations are reported here and are not decision verdicts: most repeat a differ
 
 | Build | Violations | Cause | Examples |
 | --- | --- | --- | --- |
-| Besu 26.12-develop · af034515 | 6 | Found by this law. At the call depth limit (`probes-forks/depth-limit`) the successful CREATE at depth 1 reports gasUsed 2^64 − 25357 and the phantom CREATE at depth 1025 reports 2^64 − 22239: negative gas wrapped to unsigned. H09 asserts the bound on these probes since 2026-12-05. | [before/call-create-precheck](cases/amsterdam/before/call-create-precheck.md): `[0] (create) reports gasUsed 18446744073709537321 of 900602 gas` · [before/many-create-precheck](cases/amsterdam/before/many-create-precheck.md): `[0] [0] (create) reports gasUsed 18446744073709537321 of 900602 gas` |
-| Besu 26.11.3 · 88978bb4 | 6 | The same wrapped gasUsed as the development build. | [before/call-create-precheck](cases/amsterdam/before/call-create-precheck.md): `[0] (create) reports gasUsed 18446744073709537321 of 900602 gas` · [before/many-create-precheck](cases/amsterdam/before/many-create-precheck.md): `[0] [0] (create) reports gasUsed 18446744073709537321 of 900602 gas` |
-
-### L03 Root output
-
-| Build | Violations | Cause | Examples |
-| --- | --- | --- | --- |
-| Besu 26.11.3 · 88978bb4 | 4 | H22: a root call to a precompile reports empty frame output while the envelope carries the precompile’s return bytes. | [root-failed](cases/precompiles/root-failed.md): `root output 0x vs envelope "0x6572726f72"` · [builtin-halt](cases/transition/builtin-halt.md): `root output 0x vs envelope "0x696e76616c696420696e70757420706172616d65746572732c20696e76616c696420696e70757` |
+| Besu 26.12-develop · 7c0b3058 | 6 | Found by this law. At the call depth limit (`probes-forks/depth-limit`) the successful CREATE at depth 1 reports gasUsed 2^64 − 25357 and the phantom CREATE at depth 1025 reports 2^64 − 22239: negative gas wrapped to unsigned. H09 asserts the bound on these probes since 2026-12-05. | [before/call-create-precheck](cases/amsterdam/before/call-create-precheck.md): `[0] (create) reports gasUsed 18446744073709537321 of 900602 gas` · [before/many-create-precheck](cases/amsterdam/before/many-create-precheck.md): `[0] [0] (create) reports gasUsed 18446744073709537321 of 900602 gas` |
+| Besu 26.12.1 · fd5c6b04 | 6 | The same wrapped gasUsed as the development build. | [before/call-create-precheck](cases/amsterdam/before/call-create-precheck.md): `[0] (create) reports gasUsed 18446744073709537321 of 900602 gas` · [before/many-create-precheck](cases/amsterdam/before/many-create-precheck.md): `[0] [0] (create) reports gasUsed 18446744073709537321 of 900602 gas` |
 
 ### L10 Filters select block records
 
 | Build | Violations | Cause | Examples |
 | --- | --- | --- | --- |
-| Besu 26.12-develop · af034515 | 6 | H27: range filters across a fork boundary (blocks 35–36, 55–56 and 59–60, and 2–5 across the Homestead transition at block 4) differ from the same blocks’ traces. | [filter-across-36](cases/forks/filter-across-36.md) vs [block-35](cases/forks/block-35.md) (1 more): `list has 8 vs 16 entries` · [filter-across-56](cases/forks/filter-across-56.md) vs [block-55](cases/forks/block-55.md) (1 more): `[3].action.gas present on one side only` |
-| Besu 26.11.3 · 88978bb4 | 6 | H27, as in the development build. | [filter-across-36](cases/forks/filter-across-36.md) vs [block-35](cases/forks/block-35.md) (1 more): `list has 8 vs 16 entries` · [filter-across-56](cases/forks/filter-across-56.md) vs [block-55](cases/forks/block-55.md) (1 more): `[3].action.gas present on one side only` |
+| Besu 26.12-develop · 7c0b3058 | 6 | H27: range filters across a fork boundary (blocks 35–36, 55–56 and 59–60, and 2–5 across the Homestead transition at block 4) differ from the same blocks’ traces. | [filter-across-36](cases/forks/filter-across-36.md) vs [block-35](cases/forks/block-35.md) (1 more): `list has 8 vs 16 entries` · [filter-across-56](cases/forks/filter-across-56.md) vs [block-55](cases/forks/block-55.md) (1 more): `[3].action.gas present on one side only` |
+| Besu 26.12.1 · fd5c6b04 | 6 | H27, as in the development build. | [filter-across-36](cases/forks/filter-across-36.md) vs [block-35](cases/forks/block-35.md) (1 more): `list has 8 vs 16 entries` · [filter-across-56](cases/forks/filter-across-56.md) vs [block-55](cases/forks/block-55.md) (1 more): `[3].action.gas present on one side only` |

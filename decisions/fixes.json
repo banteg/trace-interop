@@ -18,7 +18,7 @@
       }
     ]
   },
-  "checked_at": "2026-12-23",
+  "checked_at": "2026-12-24",
   "repositories": {
     "alloy-rs/alloy": "Alloy",
     "alloy-rs/evm": "Alloy EVM",
@@ -5037,6 +5037,36 @@
       "draft": false,
       "merged_at": null,
       "note": "In a [separate rpc-compat replay](../evidence/2026-12-22/nimbus-hive/README.md), Nimbus 102bfcd8 went from 26 method-not-found errors to 22 of 26 trace fixtures passing. The pinned fixture matrix still uses unmodified Hive."
+    },
+    {
+      "url": "https://github.com/status-im/nimbus-eth1/pull/5404",
+      "title": "rpc: look up transactions on the fork choice head",
+      "client": "nimbus",
+      "decisions": [
+        "H02",
+        "H06"
+      ],
+      "partial": [
+        "H06"
+      ],
+      "state": "open",
+      "draft": false,
+      "merged_at": null,
+      "note": "In the [paired Hive replay](../evidence/2026-12-24/nimbus/README.md), all three trace methods recover the original transaction after a switch from A to B and back, including when both branches contain it. Block selector errors remain.",
+      "verified_cases": [
+        "reorg-safe/after/get-tail",
+        "reorg-safe/after/transaction-tail",
+        "reorg-safe/after/replay-tail",
+        "reorg-safe/restored/get-tail",
+        "reorg-safe/restored/transaction-tail",
+        "reorg-safe/restored/replay-tail",
+        "reinclude/after/get",
+        "reinclude/after/transaction",
+        "reinclude/after/replay",
+        "reinclude/restored/get",
+        "reinclude/restored/transaction",
+        "reinclude/restored/replay"
+      ]
     }
   ]
 }

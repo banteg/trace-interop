@@ -86,7 +86,7 @@
     "../evidence/2026-12-10/eval/preflight.json": "c0a037f9cabe4dfbc3c3248519301b5baafcda5bbcb114a3a8de120b1139648a"
   },
   "sources": {
-    "decisions/fixes.json": "04a9f70c03bb2ad80f24022a9d23b9788219f2af0b781db00d4c4b8c983d444a",
+    "decisions/fixes.json": "da64040740788c722cb10fe12e1e9ff203638c07b4538200c214f45068f3af3c",
     "decisions/impact.json": "80dabe853ea3bbb3a89f0eba3f88ff5d9fb5ff5690eb7be3a7931b2979f7c027",
     "decisions/laws.json": "dc3ec05ea5ada2ba5d92d55dfece52e75912441a95b356712337c27029f35de6",
     "decisions/ledger.json": "fbcb617b9d556dbd05752e329317da9988b72b00c717366a11c5b2678cc28183",

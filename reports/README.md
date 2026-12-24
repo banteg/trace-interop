@@ -8,7 +8,7 @@ For verdicts that changed since the last capture, see [changes since the previou
 
 ## Progress
 
-Across the Besu, Erigon, Nethermind, Reth, Anvil, Geth and Nimbus development builds, **176 of 231** client decisions agree with the draft (+2 since the previous capture). Submitted fixes cover 3 more. Of the **38 differences without a complete fix**, 16 have partial fixes and 22 have no pending fix tracked. 7 agreements are in development builds but not yet in a stable release.
+Across the Besu, Erigon, Nethermind, Reth, Anvil, Geth and Nimbus development builds, **176 of 231** client decisions agree with the draft (+2 since the previous capture). Submitted fixes cover 4 more. Of the **37 differences without a complete fix**, 17 have partial fixes and 20 have no pending fix tracked. 7 agreements are in development builds but not yet in a stable release.
 
 ![Development outcomes and stable agreement by client](progress.svg)
 
@@ -20,7 +20,7 @@ Across the Besu, Erigon, Nethermind, Reth, Anvil, Geth and Nimbus development bu
 | [Reth](clients/reth.md) | 2.12.1 · 9932dde7 | 27 (+1) | 0 | 6 | 0 | 0 | 0 | 3 | 30 / 10 |
 | [Anvil](clients/anvil.md) | 1.11.0-nightly · e0d6316a | 16 (-1) | 1 | 2 | 0 | 0 | 14 | 0 | 20 / 5 |
 | [Geth](clients/geth.md) | 1.17.13-unstable · 9c1288ed | 33 | 0 | 0 | 0 | 0 | 0 | 0 | 3 / 0 |
-| [Nimbus](clients/nimbus.md) | 0.4.5 · 0ccd0218 | 18 (-1) | 0 | 15 | 0 | 0 | 0 | — | 5 / 3 |
+| [Nimbus](clients/nimbus.md) | 0.4.5 · 0ccd0218 | 18 (-1) | 1 | 14 | 0 | 0 | 0 | — | 5 / 4 |
 
 The chart splits development agreements into those shared with stable and those seen only in development. Differences include unavailable methods. Unmeasured covers the remaining decisions. A dash marks an absent release. Each score shows gains and losses since the previous capture of that channel. The table groups development results by fix status. “No fix” includes partial fixes. “Converged” and “under review” refer to the decision’s policy status. “In dev, not stable” counts agreements that the stable release does not share yet. Fix PRs include upstream changes in client libraries and exclude closed PRs. Anvil replays compatible fixture chains, so its fork-transition and reorg scenarios stay unmeasured. [Status key](technical.md#test-status-key) · [Policy status](../decisions/README.md#status-key)
 

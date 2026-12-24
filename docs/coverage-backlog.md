@@ -39,6 +39,9 @@ specific point inside a lookup would require client instrumentation.
 - Nimbus now restores the head on both branches. The [re-inclusion receipt](../evidence/2026-12-23/eval/reinclude/summary.json)
   still identifies B after restoration to A, excluding that scenario. The [transaction removal](../reports/cases/reorg-safe/restored/transaction-tail.md)
   scenario passes setup, but lookup by hash still returns null after restoration.
+  [Nimbus #5404](https://github.com/status-im/nimbus-eth1/pull/5404) restored the
+  receipt and all three trace lookups in both [paired replays](../evidence/2026-12-24/nimbus/README.md).
+  Recheck both scenarios on a development build that includes the fix.
 - Nethermind development returns null for [replay of a removed transaction](../reports/cases/reorg-safe/after/replay-tail.md).
   Version 2.3.0 still sends incomplete JSON. H25 records the malformed response.
 - The same Reth 2.12.1 image returned -32001 and then an empty array across matrices

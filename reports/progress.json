@@ -258,8 +258,8 @@
       "client": "nimbus",
       "counts": {
         "agree": 18,
-        "converged": 15,
-        "fix": 0,
+        "converged": 14,
+        "fix": 1,
         "policy": 0,
         "review": 0,
         "unmeasured": 0
@@ -267,13 +267,14 @@
       "dev_only": null,
       "name": "Nimbus",
       "partial": [
+        "H06",
         "H10",
         "H20",
         "H21"
       ],
       "prs": {
         "merged": 5,
-        "open": 3
+        "open": 4
       }
     }
   ],

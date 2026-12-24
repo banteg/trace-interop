@@ -1,0 +1,42 @@
+[
+  {
+    "build_args": {
+      "baseimage": "trace-interop-local/cap-erigon",
+      "tag": "ff755dfa7563ad36f986ed099f3662df613b102ed7e4739389f9d1ad7514c42a"
+    },
+    "client": "erigon",
+    "nametag": "capdevelopment"
+  },
+  {
+    "build_args": {
+      "baseimage": "trace-interop-local/cap-erigon",
+      "tag": "53f0ae874961e9ca30e94cf3b6ef9a110a16a392ebaa1aba0210c38404c80bb4"
+    },
+    "client": "erigon",
+    "nametag": "caprelease"
+  },
+  {
+    "build_args": {
+      "baseimage": "trace-interop-local/cap-go-ethereum",
+      "tag": "6fdc6925cef3ec90b84e7f5b9bbdf53ac62de458ba05c5c121a411ea4614e3df"
+    },
+    "client": "go-ethereum",
+    "nametag": "caprelease"
+  },
+  {
+    "build_args": {
+      "baseimage": "trace-interop-local/cap-go-ethereum",
+      "tag": "1bdec178ba838d9f3a4eb7d67345d4d13b986b804725798ea4244879b638b5b3"
+    },
+    "client": "go-ethereum",
+    "nametag": "captrace"
+  },
+  {
+    "client": "nethermind",
+    "nametag": "cap16757",
+    "build_args": {
+      "baseimage": "trace-interop-local/nethermind",
+      "tag": "cap-ecd5e658"
+    }
+  }
+]

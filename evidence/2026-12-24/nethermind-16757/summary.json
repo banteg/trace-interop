@@ -1,0 +1,171 @@
+{
+  "original": {
+    "gas": 30000000,
+    "runner_exit": 1,
+    "builds": {
+      "erigon_capdevelopment": {
+        "version": "3.10.0-dev-06e6448f",
+        "passed": 26,
+        "failed": [],
+        "testing_passed": 9,
+        "policy": "lifted",
+        "entry_execution": 29984984,
+        "entry_reservoir": 0,
+        "last_execution": 29861288,
+        "last_reservoir": 0
+      },
+      "erigon_caprelease": {
+        "version": "3.9.0-f18cfaa3",
+        "passed": 26,
+        "failed": [],
+        "testing_passed": 9,
+        "policy": "lifted",
+        "entry_execution": 29984984,
+        "entry_reservoir": 0,
+        "last_execution": 29861288,
+        "last_reservoir": 0
+      },
+      "go-ethereum_caprelease": {
+        "version": "Geth/v1.17.12-stable-d3ba1c85/linux-amd64/go1.27.5",
+        "passed": 26,
+        "failed": [],
+        "testing_passed": 9,
+        "policy": "lifted",
+        "entry_execution": 29984984,
+        "entry_reservoir": 0,
+        "last_execution": 29861288,
+        "last_reservoir": 0
+      },
+      "go-ethereum_captrace": {
+        "version": "Geth/v1.17.13-unstable-9c1288ed-2026-12-23/linux-amd64/go1.26.1",
+        "passed": 26,
+        "failed": [],
+        "testing_passed": 9,
+        "policy": "lifted",
+        "entry_execution": 29984984,
+        "entry_reservoir": 0,
+        "last_execution": 29861288,
+        "last_reservoir": 0
+      },
+      "nethermind_cap16757": {
+        "version": "2.4.0-preview+ecd5e658",
+        "passed": 25,
+        "failed": [
+          "trace_call/trace-call-amsterdam-state-gas"
+        ],
+        "testing_passed": 9,
+        "policy": "capped",
+        "entry_execution": 16762200,
+        "entry_reservoir": 13222784,
+        "last_execution": 16736424,
+        "last_reservoir": 13124864
+      }
+    }
+  },
+  "candidate": {
+    "gas": 1000000,
+    "runner_exit": 0,
+    "builds": {
+      "erigon_capdevelopment": {
+        "version": "3.10.0-dev-06e6448f",
+        "passed": 26,
+        "failed": [],
+        "testing_passed": 9,
+        "policy": "below cap",
+        "entry_execution": 984984,
+        "entry_reservoir": 0,
+        "last_execution": 861288,
+        "last_reservoir": 0
+      },
+      "erigon_caprelease": {
+        "version": "3.9.0-f18cfaa3",
+        "passed": 26,
+        "failed": [],
+        "testing_passed": 9,
+        "policy": "below cap",
+        "entry_execution": 984984,
+        "entry_reservoir": 0,
+        "last_execution": 861288,
+        "last_reservoir": 0
+      },
+      "go-ethereum_caprelease": {
+        "version": "Geth/v1.17.12-stable-d3ba1c85/linux-amd64/go1.27.5",
+        "passed": 26,
+        "failed": [],
+        "testing_passed": 9,
+        "policy": "below cap",
+        "entry_execution": 984984,
+        "entry_reservoir": 0,
+        "last_execution": 861288,
+        "last_reservoir": 0
+      },
+      "go-ethereum_captrace": {
+        "version": "Geth/v1.17.13-unstable-9c1288ed-2026-12-23/linux-amd64/go1.26.1",
+        "passed": 26,
+        "failed": [],
+        "testing_passed": 9,
+        "policy": "below cap",
+        "entry_execution": 984984,
+        "entry_reservoir": 0,
+        "last_execution": 861288,
+        "last_reservoir": 0
+      },
+      "nethermind_cap16757": {
+        "version": "2.4.0-preview+ecd5e658",
+        "passed": 26,
+        "failed": [],
+        "testing_passed": 9,
+        "policy": "below cap",
+        "entry_execution": 984984,
+        "entry_reservoir": 0,
+        "last_execution": 861288,
+        "last_reservoir": 0
+      }
+    }
+  },
+  "rejected": {
+    "runner_exit": 1,
+    "builds": {
+      "erigon_capdevelopment": {
+        "matches_generator": true,
+        "cost": 114300,
+        "stateGasCost": 183600,
+        "execution_after_call": 779329,
+        "root_stateGasUsed": "0x0",
+        "child_error": "Insufficient balance for transfer"
+      },
+      "erigon_caprelease": {
+        "matches_generator": true,
+        "cost": 114300,
+        "stateGasCost": 183600,
+        "execution_after_call": 779329,
+        "root_stateGasUsed": "0x0",
+        "child_error": "Insufficient balance for transfer"
+      },
+      "go-ethereum_caprelease": {
+        "matches_generator": true,
+        "cost": 114300,
+        "stateGasCost": 183600,
+        "execution_after_call": 779329,
+        "root_stateGasUsed": "0x0",
+        "child_error": "Insufficient balance for transfer"
+      },
+      "go-ethereum_captrace": {
+        "matches_generator": true,
+        "cost": 114300,
+        "stateGasCost": 183600,
+        "execution_after_call": 779329,
+        "root_stateGasUsed": "0x0",
+        "child_error": "Insufficient balance for transfer"
+      },
+      "nethermind_cap16757": {
+        "matches_generator": false,
+        "cost": 114300,
+        "stateGasCost": null,
+        "execution_after_call": 779329,
+        "root_stateGasUsed": "0x0",
+        "child_error": "Insufficient balance for transfer"
+      }
+    }
+  }
+}

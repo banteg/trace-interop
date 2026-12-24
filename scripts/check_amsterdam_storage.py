@@ -1,4 +1,9 @@
-"""Check an unsigned Amsterdam storage trace against the complete lifted or capped budget."""
+"""Check how a 30M unsigned Amsterdam storage call allocates gas.
+
+Read a JSON-RPC response on stdin. "capped" means the client reserved the gas
+above 2^24 for state changes. "lifted" means the full budget was available for
+execution. The frame and all VM steps must match the same allocation.
+"""
 import argparse
 import json
 import sys
@@ -36,17 +41,17 @@ def expected(limit, capped):
             op['ex']['stateUsed'] = gas.reservoir
         else:
             op['ex'].pop('stateUsed', None)
-    frame['result'].update(gasUsed=hex(gas.entry - gas.gas - gas.spilled), stateGasUsed=hex(gas.state))
+    frame['result'].update(gasUsed=hex(gas.used), stateGasUsed=hex(gas.state))
     return result
 
 
-def policy(result, limit=LIMIT):
-    """Select a policy once for the frame and all its steps, including omitted zero fields."""
+def execution_cap_mode(result, limit=LIMIT):
+    """Below the cap, the two allocations coincide and reveal no client preference."""
     if result == expected(limit, capped=False):
         return 'lifted' if limit > TX_MAX_GAS_LIMIT else 'below cap'
     if limit > TX_MAX_GAS_LIMIT and result == expected(limit, capped=True):
         return 'capped'
-    raise ValueError('storage trace matches neither complete gas budget')
+    raise ValueError('frame and VM steps must match one gas allocation throughout the call')
 
 
 if __name__ == '__main__':
@@ -60,6 +65,6 @@ if __name__ == '__main__':
             reply = json.load(sys.stdin)
             if not isinstance(reply, dict) or 'error' in reply or 'result' not in reply:
                 raise ValueError('expected a successful JSON-RPC response on stdin')
-            print(policy(reply['result']))
+            print(execution_cap_mode(reply['result']))
         except ValueError as exc:
             parser.error(str(exc))

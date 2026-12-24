@@ -10,9 +10,9 @@ from scripts.check_amsterdam_storage import (
     LIMIT,
     REFERENCE,
     REQUEST,
+    execution_cap_mode,
     expected,
     fixture,
-    policy,
 )
 from trace_interop.fixtures import summarize
 
@@ -22,15 +22,27 @@ def read(path):
 
 
 class AmsterdamStorageTests(unittest.TestCase):
+    def read_result(self, case, details, request):
+        span = case['summaryResult']['log']
+        lines = details[span['begin']:span['end']].splitlines()
+        self.assertEqual(json.loads(lines[0].removeprefix(b'>>')), request)
+        return json.loads(lines[1].removeprefix(b'<<'))['result']
+
     def test_original_call(self):
         self.assertEqual(LIMIT, 30_000_000)
-        self.assertEqual(policy(REFERENCE), 'lifted')
+        self.assertEqual(execution_cap_mode(REFERENCE), 'lifted')
         ops = REFERENCE['vmTrace']['ops']
         self.assertEqual(len(ops), 23)
         self.assertTrue(all(op['sub'] is None for op in ops))
         self.assertEqual([(op['op'], op['pc'], op['cost'], op['stateGasCost'])
                           for op in ops if 'stateGasCost' in op], [('SSTORE', 14, 12_100, 97_920)])
         self.assertEqual(sum(op['cost'] for op in ops), 25_776)
+
+    def test_below_cap_does_not_identify_a_client_preference(self):
+        _, revised = fixture(EVIDENCE/'candidate.io')
+        self.assertEqual(revised, expected(1_000_000, capped=True))
+        self.assertEqual(revised, expected(1_000_000, capped=False))
+        self.assertEqual(execution_cap_mode(revised, 1_000_000), 'below cap')
 
     def test_reject_mixed_budgets_and_wrong_charges(self):
         for capped in (True, False):
@@ -48,7 +60,7 @@ class AmsterdamStorageTests(unittest.TestCase):
                     else:
                         ops.pop()
                     with self.assertRaises(ValueError):
-                        policy(result)
+                        execution_cap_mode(result)
 
     def test_hive_storage_replays(self):
         builds = {row['client'] + '_' + row['nametag'] for row in read(EVIDENCE/'clients.yaml')}
@@ -85,11 +97,8 @@ class AmsterdamStorageTests(unittest.TestCase):
                     launch, = [c for c in cases if c['name'] == 'client launch'+suffix]
                     self.assertTrue(launch['summaryResult']['pass'])
                     case, = [c for c in cases if c['name'] == CASE+suffix]
-                    span = case['summaryResult']['log']
-                    lines = details[span['begin']:span['end']].splitlines()
-                    self.assertEqual(json.loads(lines[0].removeprefix(b'>>')), request)
-                    result = json.loads(lines[1].removeprefix(b'<<'))['result']
-                    choice = policy(result, limit)
+                    result = self.read_result(case, details, request)
+                    choice = execution_cap_mode(result, limit)
                     self.assertEqual(outcomes[client]['failed'], [CASE] if choice == 'capped' else [])
                     reported = summary[label]['builds'][client]
                     self.assertEqual(choice, reported['policy'])
@@ -112,10 +121,7 @@ class AmsterdamStorageTests(unittest.TestCase):
         for client, recorded in builds.items():
             with self.subTest(client=client):
                 case, = [c for c in suite['testCases'].values() if c['name'] == f'trace_call/{name} ({client})']
-                span = case['summaryResult']['log']
-                lines = details[span['begin']:span['end']].splitlines()
-                self.assertEqual(json.loads(lines[0].removeprefix(b'>>')), request)
-                result = json.loads(lines[1].removeprefix(b'<<'))['result']
+                result = self.read_result(case, details, request)
                 self.assertEqual(case['summaryResult']['pass'], recorded['matches_generator'])
                 self.assertEqual(result == reference, recorded['matches_generator'])
                 call, = [op for op in result['vmTrace']['ops'] if op['op'] == 'CALL']

@@ -1,0 +1,18 @@
+[
+  {
+    "build_args": {
+      "baseimage": "trace-interop/nimbus-el",
+      "tag": "6f53024123a149a7b272606a1088a3d322798dc9882bf92b3dec6d195f842195"
+    },
+    "client": "nimbus-el",
+    "nametag": "development"
+  },
+  {
+    "build_args": {
+      "baseimage": "trace-interop/nimbus-el",
+      "tag": "3b7fd0ecde750e2c605c16706b67da51b6c62acdcacde156da88fc4919bb23cf"
+    },
+    "client": "nimbus-el",
+    "nametag": "patched"
+  }
+]

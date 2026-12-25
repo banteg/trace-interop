@@ -22,7 +22,7 @@
     },
     "nimbus": {
       "name": "Nimbus",
-      "summary": "Master restores the head on both reorgs, but transaction lookup after restoration still fails. A displaced receipt excludes the re-inclusion run. Negative counts now return -32602 and truncated PUSH instructions pad on the right."
+      "summary": "The December 23 build loses transaction lookups on return to branch A. In separate checks, master 7816d42f restores both reorgs after #5404. PR #5415 also fixes the beacon root and parent hash reads and their replay fees."
     },
     "anvil": {
       "name": "Anvil",

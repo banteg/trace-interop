@@ -2,7 +2,7 @@
   "spec_review": {
     "url": "https://github.com/ethereum/execution-apis/pull/895",
     "consensus": null,
-    "head": "fafca6049da399233f45ffbc2aa77358394a28ce",
+    "head": "9325ebeff63df851861d93cb7f66f6ad481fee9a",
     "reviews": [
       {
         "author": "lightclient",
@@ -18,7 +18,7 @@
       }
     ]
   },
-  "checked_at": "2026-12-24",
+  "checked_at": "2026-12-25",
   "repositories": {
     "alloy-rs/alloy": "Alloy",
     "alloy-rs/evm": "Alloy EVM",
@@ -4499,7 +4499,7 @@
       "state": "open",
       "draft": false,
       "merged_at": null,
-      "note": "From Amsterdam, separates execution and state gas in call and create frames and reports nonzero state charges and remaining reservoirs in vmTrace. Builds on the debug tracer changes in Nethermind #16743",
+      "note": "From Amsterdam, separates execution and state gas in call and create frames and reports nonzero state charges and remaining reservoirs in vmTrace. Builds on the debug tracer changes in Nethermind #16743. [Hive passed 26/26 on the PR build](../evidence/2026-12-24/nethermind-16757/README.md) with the revised storage fixture.",
       "verified_cases": [
         "amsterdam/fork/call-sstore-new",
         "amsterdam/before/call-sstore-new",
@@ -5049,10 +5049,10 @@
       "partial": [
         "H06"
       ],
-      "state": "open",
+      "state": "merged",
       "draft": false,
-      "merged_at": null,
-      "note": "In the [paired Hive replay](../evidence/2026-12-24/nimbus/README.md), all three trace methods recover the original transaction after a switch from A to B and back, including when both branches contain it. Block selector errors remain.",
+      "merged_at": "2026-12-24T06:46:51Z",
+      "note": "The [December 25 master check](../evidence/2026-12-25/nimbus/README.md) confirms the [paired replay](../evidence/2026-12-24/nimbus/README.md). Both reorgs restore the receipt and all three transaction traces. Block selector errors remain.",
       "verified_cases": [
         "reorg-safe/after/get-tail",
         "reorg-safe/after/transaction-tail",
@@ -5066,6 +5066,33 @@
         "reinclude/restored/get",
         "reinclude/restored/transaction",
         "reinclude/restored/replay"
+      ],
+      "uptake": {
+        "merge_commit": "dde09df29515e5d379a0237cf63d324dfb5de268",
+        "builds": {
+          "0ccd02188885d94329db3469631ce79ac66600d8": false
+        }
+      }
+    },
+    {
+      "url": "https://github.com/status-im/nimbus-eth1/pull/5415",
+      "title": "trace: run the system calls of the block before a replay",
+      "client": "nimbus",
+      "decisions": [
+        "H16",
+        "H28"
+      ],
+      "state": "open",
+      "draft": false,
+      "merged_at": null,
+      "note": "In the [paired Hive replay](../evidence/2026-12-25/nimbus/README.md), the beacon root and parent hash reads return the values stored at block start. Replay fees match the receipts for both transactions.",
+      "verified_cases": [
+        "mined-probes/replay-beacon-root-read",
+        "mined-probes/transaction-beacon-root-read",
+        "mined-probes/replay-history-read",
+        "mined-probes/transaction-history-read",
+        "mined-probes/replay-block-2",
+        "mined-probes/block-2"
       ]
     }
   ]

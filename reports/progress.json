@@ -258,8 +258,8 @@
       "client": "nimbus",
       "counts": {
         "agree": 18,
-        "converged": 14,
-        "fix": 1,
+        "converged": 12,
+        "fix": 3,
         "policy": 0,
         "review": 0,
         "unmeasured": 0
@@ -273,7 +273,7 @@
         "H21"
       ],
       "prs": {
-        "merged": 5,
+        "merged": 6,
         "open": 4
       }
     }

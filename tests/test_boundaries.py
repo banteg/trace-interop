@@ -168,6 +168,47 @@ class BoundaryTests(unittest.TestCase):
                 steps = result(observations[name][client])['vmTrace']['ops']
                 self.assertEqual(steps[-1]['ex']['push'], [pair[column]])
 
+    def test_nimbus_master_restores_transaction_lookups_after_both_reorgs(self):
+        root = ROOT/'evidence/2026-12-25/nimbus'
+        fields = {'reorg-safe': ('tail-receipt', 'get-tail', 'transaction-tail', 'replay-tail'),
+                  'reinclude': ('receipt', 'get', 'transaction', 'replay')}
+        builds, checks = self.source_checks(root, fields)
+        client = 'nimbus-el_development'
+        self.assertEqual(builds[client]['labels']['org.opencontainers.image.revision'],
+                         '7816d42f9630e5636abb1cdff3ff489e437eb44f')
+        pr = next(p for p in read(ROOT/'decisions/fixes.json')['prs'] if p['url'].endswith('/5404'))
+        self.assertTrue(fix_verified(pr, checks[client]))
+        for corpus, keys in fields.items():
+            obs = load_observations(root/corpus)
+            for key in keys:
+                a, b, restored = (result(obs[f'{phase}/{key}'][client]) for phase in ('before', 'after', 'restored'))
+                self.assertTrue(a)
+                self.assertNotEqual(a, b)
+                self.assertEqual(b is None, corpus == 'reorg-safe')
+                self.assertEqual(restored, a)
+
+    def test_nimbus_replay_applies_block_system_calls(self):
+        root = ROOT/'evidence/2026-12-25/preamble'
+        base, patch = 'nimbus-el_development', 'nimbus-el_patched'
+        corpora = ('mined-probes', 'transition')
+        builds, checks = self.source_checks(root, corpora)
+        self.assertEqual(builds[base], read(root.parent/'nimbus/clients.lock.json')['clients'][base])
+        self.assertEqual(builds[patch]['source']['commit'], '7e878390a7af0805a0d2fe2cb798e5af35aa944f')
+        pr = next(p for p in read(ROOT/'decisions/fixes.json')['prs'] if p['url'].endswith('/5415'))
+        self.assertFalse(fix_verified(pr, checks[base]))
+        self.assertTrue(fix_verified(pr, checks[patch]))
+        changed = set()
+        for corpus in corpora:
+            for case, pair in load_observations(root/corpus).items():
+                if case != '_control/version' and pair[base]['response'] != pair[patch]['response']:
+                    changed.add(f'{corpus}/{case}')
+        self.assertEqual(changed, set(pr['verified_cases']))
+        obs = load_observations(root/'mined-probes')
+        for name, slot in (('beacon-root-read', 'beacon-buffer-root'), ('history-read', 'history-buffer-parent')):
+            expected = result(obs['_control/'+slot][base])
+            self.assertNotEqual(result(obs['replay-'+name][base])['output'], expected)
+            self.assertEqual(result(obs['replay-'+name][patch])['output'], expected)
+
     def test_nimbus_filter_error_code_and_forkchoice(self):
         root = ROOT/'evidence/2026-12-14/nimbus'
         client = 'nimbus-el_development'

@@ -1,0 +1,37 @@
+{
+  "complete": true,
+  "eligible": {
+    "nimbus-el_development": true,
+    "nimbus-el_patched": true
+  },
+  "exchange_count": 40,
+  "launches": [
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0x24a235f9a6ae3336ed9dbcfa4203469eca76a1150837c9b30a15585af3ace2f6 headBlockHash:0x69908bd6f2034f34408e33d2f3da3258debf31458bb1b9448131e8f4c4e30754 safeBlockHash:0x69908bd6f2034f34408e33d2f3da3258debf31458bb1b9448131e8f4c4e30754] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0x69908bd6f2034f34408e33d2f3da3258debf31458bb1b9448131e8f4c4e30754 status:VALID validationError:<nil>]]\n",
+      "name": "client launch (nimbus-el_development)",
+      "pass": true
+    },
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0x24a235f9a6ae3336ed9dbcfa4203469eca76a1150837c9b30a15585af3ace2f6 headBlockHash:0x69908bd6f2034f34408e33d2f3da3258debf31458bb1b9448131e8f4c4e30754 safeBlockHash:0x69908bd6f2034f34408e33d2f3da3258debf31458bb1b9448131e8f4c4e30754] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0x69908bd6f2034f34408e33d2f3da3258debf31458bb1b9448131e8f4c4e30754 status:VALID validationError:<nil>]]\n",
+      "name": "client launch (nimbus-el_patched)",
+      "pass": true
+    }
+  ],
+  "missing": [],
+  "note": "Hive placeholder failure counts are not conformance scores.",
+  "scenario": {
+    "nimbus-el_development": {
+      "detail": "ordinary imported-chain scenario",
+      "verified": true
+    },
+    "nimbus-el_patched": {
+      "detail": "ordinary imported-chain scenario",
+      "verified": true
+    }
+  },
+  "transport_errors": [],
+  "versions": {
+    "nimbus-el_development": "Nimbus/v0.4.5-7816d42f/linux-amd64/Nim-2.4.4",
+    "nimbus-el_patched": "Nimbus/v0.4.5-7e878390/linux-amd64/Nim-2.4.4"
+  }
+}

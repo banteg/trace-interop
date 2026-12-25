@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/banteg/execution-apis",
   "branch": "feat/trace",
-  "commit": "fafca6049da399233f45ffbc2aa77358394a28ce",
+  "commit": "9325ebeff63df851861d93cb7f66f6ad481fee9a",
   "generated_sha256": "87af1febfe24107328e6434a533e9fd88fd4f76ad05b7aace1379392b29a0e43",
   "notes_sha256": "09dedc7b2397e755806c5f6ff293ef8a995bfcabf2b5f57bacb6893af91af367",
   "fixtures": [

@@ -36,12 +36,12 @@ both branches, including its location and execution. A concurrent trace must des
 complete branch. The HTTP timings show overlap at the simulator. To force a switch at a
 specific point inside a lookup would require client instrumentation.
 
-- Nimbus now restores the head on both branches. The [re-inclusion receipt](../evidence/2026-12-23/eval/reinclude/summary.json)
-  still identifies B after restoration to A, excluding that scenario. The [transaction removal](../reports/cases/reorg-safe/restored/transaction-tail.md)
-  scenario passes setup, but lookup by hash still returns null after restoration.
-  [Nimbus #5404](https://github.com/status-im/nimbus-eth1/pull/5404) restored the
-  receipt and all three trace lookups in both [paired replays](../evidence/2026-12-24/nimbus/README.md).
-  Recheck both scenarios on a development build that includes the fix.
+- On the December 23 Nimbus build the [re-inclusion receipt](../evidence/2026-12-23/eval/reinclude/summary.json)
+  still identifies B after restoration to A, excluding that scenario. After [transaction removal](../reports/cases/reorg-safe/restored/transaction-tail.md)
+  lookup by hash still returns null on return to A. [Nimbus #5404](https://github.com/status-im/nimbus-eth1/pull/5404)
+  restored the receipt and all three trace lookups in both [paired replays](../evidence/2026-12-24/nimbus/README.md).
+  [Master 7816d42f](../evidence/2026-12-25/nimbus/README.md) confirms the fix. Six simulation
+  checks on unknown or noncanonical hashes and two displaced-block filters still differ.
 - Nethermind development returns null for [replay of a removed transaction](../reports/cases/reorg-safe/after/replay-tail.md).
   Version 2.3.0 still sends incomplete JSON. H25 records the malformed response.
 - The same Reth 2.12.1 image returned -32001 and then an empty array across matrices

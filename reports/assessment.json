@@ -86,8 +86,8 @@
     "../evidence/2026-12-10/eval/preflight.json": "c0a037f9cabe4dfbc3c3248519301b5baafcda5bbcb114a3a8de120b1139648a"
   },
   "sources": {
-    "decisions/fixes.json": "da64040740788c722cb10fe12e1e9ff203638c07b4538200c214f45068f3af3c",
-    "decisions/impact.json": "80dabe853ea3bbb3a89f0eba3f88ff5d9fb5ff5690eb7be3a7931b2979f7c027",
+    "decisions/fixes.json": "8e65f9aaf400617e7b5ceb2cdc15f70da2cd7cd74a27de007c0f1995d7cc7c68",
+    "decisions/impact.json": "4f1e6068ef818bd4feed78eaf577068194c375332ff481f697222194c4a34e84",
     "decisions/laws.json": "dc3ec05ea5ada2ba5d92d55dfece52e75912441a95b356712337c27029f35de6",
     "decisions/ledger.json": "fbcb617b9d556dbd05752e329317da9988b72b00c717366a11c5b2678cc28183",
     "decisions/sources.json": "86d39d569099f0764605b516e50fba76e4d97fab85e895d99735490dd488d211",
@@ -95,9 +95,9 @@
     "fixtures/checksums.json": "071bc14d1fcd80a02b0ea2454caaa558640842c213471d3bfab64c080584c26e",
     "locks/source-revisions.json": "9e56de3a90162c7c68385dbc9908ff842e93f112a56e208a7eaa42b25aa025fe",
     "pyproject.toml": "43fa1750f8f9920be91a4599e200b3d282c7b13f357c250cf40dd7c5624cb49b",
-    "reports.lock.json": "001a6f605a1d42d2410c6213b80b6399efdcb9164bb41ad357a17e9cce7ca452",
+    "reports.lock.json": "48b4b9cbc808f102f9e6087c28ce7468cf7c7a72f41ea49ea1ea43a1fa33b0bc",
     "scripts/run_matrix.py": "ea47bc626b1d44bbd87df0ac0d0a0d7805614d98418fbd1b9e755d1c337dfcbe",
-    "spec.lock.json": "2862a767934c91310567de74b1f80ff646916c1474783028399721fc6175f3e7",
+    "spec.lock.json": "3793c3fa4ec6df0116ee3668b8258528d416a3f32f72651f917bfbfeb37f34a0",
     "trace_interop/chain_model.py": "1a7e63616e5ab0d63269ecad668d1e279d2397485f84e0e85f22fc0a3d5cad08",
     "trace_interop/cli.py": "5e7259f84faf8aeadbf11fdafac9ce9d15edce938aa3308ecabd74aa637330bc",
     "trace_interop/coverage.py": "0a3df19e15fb3fa24dd9626cbc325de11ddd87f7a9c35e7e8103a5e24732e9a4",
@@ -124,5 +124,5 @@
     "trace_interop/vm_model.py": "b30f613cba7d5eb3d8801b50dab844448c730877413a46259d9284c90cce27a9",
     "uv.lock": "5a37a577fcd2c3cf5bb7f113fe4bf8b1ebce6703d152b31af21d5944e0f5e3af"
   },
-  "spec_commit": "fafca6049da399233f45ffbc2aa77358394a28ce"
+  "spec_commit": "9325ebeff63df851861d93cb7f66f6ad481fee9a"
 }

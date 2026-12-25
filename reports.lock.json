@@ -34,7 +34,7 @@
     "evidence/2026-12-11/supplement/pending-state",
     "evidence/2026-12-11/supplement/filter-tags"
   ],
-  "fixtures": "evidence/2026-12-23/fixtures",
+  "fixtures": "evidence/2026-12-25/fixtures",
   "runs": [
     "evidence/2026-12-23/eval/initial",
     "evidence/2026-12-23/eval/a",

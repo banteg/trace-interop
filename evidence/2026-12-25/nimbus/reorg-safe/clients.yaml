@@ -1,0 +1,10 @@
+[
+  {
+    "build_args": {
+      "baseimage": "trace-interop/nimbus-el",
+      "tag": "6f53024123a149a7b272606a1088a3d322798dc9882bf92b3dec6d195f842195"
+    },
+    "client": "nimbus-el",
+    "nametag": "development"
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "clients": {
+    "nimbus-el_development": {
+      "architecture": "amd64",
+      "channel": "development",
+      "client": "nimbus-el",
+      "created": "2026-12-25T01:56:39.653168206Z",
+      "digest": "statusim/nimbus-eth1@sha256:6bb9faf70e7e80bc984eb02fafd7faa1b845c5b04ea47638c58111dbd8c7f967",
+      "image_id": "sha256:6f53024123a149a7b272606a1088a3d322798dc9882bf92b3dec6d195f842195",
+      "labels": {
+        "org.opencontainers.image.created": "2026-12-25T01:16:48.254Z",
+        "org.opencontainers.image.description": "Nimbus: an Ethereum Execution Client for Resource-Restricted Devices",
+        "org.opencontainers.image.licenses": "Apache-2.0",
+        "org.opencontainers.image.revision": "7816d42f9630e5636abb1cdff3ff489e437eb44f",
+        "org.opencontainers.image.source": "https://github.com/status-im/nimbus-eth1",
+        "org.opencontainers.image.title": "nimbus-eth1",
+        "org.opencontainers.image.url": "https://github.com/status-im/nimbus-eth1",
+        "org.opencontainers.image.version": "master"
+      },
+      "repository": "https://github.com/status-im/nimbus-eth1",
+      "requested": "statusim/nimbus-eth1:master"
+    },
+    "nimbus-el_patched": {
+      "architecture": "amd64",
+      "channel": "patched",
+      "client": "nimbus-el",
+      "created": "2026-12-25T10:13:34.918018647+04:00",
+      "image_id": "sha256:3b7fd0ecde750e2c605c16706b67da51b6c62acdcacde156da88fc4919bb23cf",
+      "local_image": "trace-interop-local/nimbus-el:preamble-7e878390a7af",
+      "repository": "https://github.com/status-im/nimbus-eth1",
+      "source": {
+        "binary_sha256": "7178bd6d6fe7b36cd84822c2006660332b53d0ca9241e7b88eec883a3cf75b64",
+        "commit": "7e878390a7af0805a0d2fe2cb798e5af35aa944f",
+        "version": "Nimbus/v0.4.5-7e878390/linux-amd64/Nim-2.4.4"
+      }
+    }
+  },
+  "hive_commit": "43ea47bef5761351e3da7b726050ea80ab362c52"
+}

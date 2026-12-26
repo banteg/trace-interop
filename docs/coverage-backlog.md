@@ -20,6 +20,15 @@ threads include [Nethermind #16757](https://github.com/NethermindEth/nethermind/
 [Nimbus #5297](https://github.com/status-im/nimbus-eth1/pull/5297) and
 [Reth #28966](https://github.com/paradigmxyz/reth/issues/28966).
 
+## Re-creating a contract at the same address
+
+The draft fixture checks storage on deletion. A [separate Shanghai replay](../evidence/2026-12-26/erigon-recreation/README.md)
+also re-creates the account with `CREATE2` and writes its old value again. Erigon 3.8.3 and 3.9.0
+read the previous slot with `stateDiff` enabled. The December 23 development build reads zero.
+Follow [Erigon #28467](https://github.com/erigontech/erigon/pull/28467) on the 3.9 branch and
+check the next releases. Before scoring this case, run it across the client set with receipt
+controls and compare both writes in block replay, individual replay and `trace_callMany`.
+
 ## Pruned history
 
 [Long history](scenarios.md#unavailable-historical-state) now exercises block 2 at head 160

@@ -1,0 +1,34 @@
+[
+  {
+    "build_args": {
+      "baseimage": "trace-interop/erigon",
+      "tag": "ff755dfa7563ad36f986ed099f3662df613b102ed7e4739389f9d1ad7514c42a"
+    },
+    "client": "erigon",
+    "nametag": "development"
+  },
+  {
+    "build_args": {
+      "baseimage": "trace-interop/erigon",
+      "tag": "53f0ae874961e9ca30e94cf3b6ef9a110a16a392ebaa1aba0210c38404c80bb4"
+    },
+    "client": "erigon",
+    "nametag": "release"
+  },
+  {
+    "build_args": {
+      "baseimage": "trace-interop/go-ethereum",
+      "tag": "6fdc6925cef3ec90b84e7f5b9bbdf53ac62de458ba05c5c121a411ea4614e3df"
+    },
+    "client": "go-ethereum",
+    "nametag": "release"
+  },
+  {
+    "build_args": {
+      "baseimage": "trace-interop/erigon",
+      "tag": "30c4004b6a0d696273aeeaec64060f6ee21ff8a38b176fcecbcfcf8c3b99ece0"
+    },
+    "client": "erigon",
+    "nametag": "previous"
+  }
+]

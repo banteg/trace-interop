@@ -8,6 +8,8 @@ Each bar shows the decisions a development build agrees on with stable, those it
 
 **[December 23 release check](evidence/2026-12-23/eval/README.md)** · Geth v1.17.12 and Erigon v3.9.0 each agree on all 33 measured decisions and pass all 26 [upstream fixtures](reports/fixtures.md). Geth is the first stable reference build in the tracker. The [draft](https://github.com/ethereum/execution-apis/pull/895) remains under review.
 
+**[December 26 storage replay](evidence/2026-12-26/erigon-recreation/README.md)** · A separate pre-Cancun test found stale storage on Erigon 3.8.3 and 3.9.0 when a contract is destroyed and re-created at the same address. The measured development build passes. This case is outside the December 23 matrix.
+
 ## Why this exists
 
 Several Ethereum clients expose the Parity `trace_*` methods, but the same request can mean different things or return different shapes. Tracing tools carry client-specific workarounds, and maintainers have no shared contract to test against.

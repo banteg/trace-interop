@@ -358,7 +358,7 @@ requires = ["erigon"]
 client = "erigon"
 build = "release"
 url = "https://github.com/erigontech/erigon/releases"
-text = "Erigon 3.9.0 shipped the reward and VM changes, selector errors and Amsterdam gas reservoir. It caught up with development on the measured decisions."
+text = "Erigon 3.9.0 matches development on the measured decisions. In a separate pre-Cancun replay with stateDiff, it reads stale storage after a contract is re-created. Erigon #28467 targets this on the 3.9 branch."
 
 [[node]]
 id = "nethermind-st"

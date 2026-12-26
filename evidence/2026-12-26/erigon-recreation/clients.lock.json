@@ -1,0 +1,104 @@
+{
+  "hive_commit": "43ea47bef5761351e3da7b726050ea80ab362c52",
+  "clients": {
+    "erigon_development": {
+      "architecture": "amd64",
+      "channel": "development",
+      "client": "erigon",
+      "created": "2026-12-23T13:58:37.966957192Z",
+      "digest": "erigontech/erigon@sha256:b2f65028d6fb79adeef9bcbbfad7b1f378748e7082ddae67454b38d61caa9d88",
+      "image_id": "sha256:ff755dfa7563ad36f986ed099f3662df613b102ed7e4739389f9d1ad7514c42a",
+      "labels": {
+        "org.opencontainers.image.authors": "https://github.com/erigontech/erigon/graphs/contributors",
+        "org.opencontainers.image.base.name": "debian:13-slim",
+        "org.opencontainers.image.created": "2026-12-23T13:56:58Z",
+        "org.opencontainers.image.description": "[docker image built on the last commit id from the main branch] Erigon is an implementation of Ethereum (execution layer with embeddable consensus layer), on the efficiency frontier. Archive Node by default.",
+        "org.opencontainers.image.documentation": "https://docs.erigon.tech/",
+        "org.opencontainers.image.revision": "06e6448f24f3aa898f85eec2988dad53c73fa5ac",
+        "org.opencontainers.image.source": "https://github.com/erigontech/erigon",
+        "org.opencontainers.image.url": "https://github.com/erigontech/erigon/blob/refs/heads/main/Dockerfile",
+        "org.opencontainers.image.vcs-ref-short": "06e6448",
+        "org.opencontainers.image.vendor": "erigontech",
+        "org.opencontainers.image.version": "06e6448f24f3aa898f85eec2988dad53c73fa5ac"
+      },
+      "repository": "https://github.com/erigontech/erigon",
+      "requested": "erigontech/erigon:main-latest"
+    },
+    "erigon_release": {
+      "architecture": "amd64",
+      "channel": "release",
+      "client": "erigon",
+      "created": "2026-12-23T07:30:14.923817984Z",
+      "digest": "erigontech/erigon@sha256:0a2719963b3a9f6e05f00789caeb09dc88590816572544f68bc6eae5c5eed91c",
+      "image_id": "sha256:53f0ae874961e9ca30e94cf3b6ef9a110a16a392ebaa1aba0210c38404c80bb4",
+      "labels": {
+        "org.opencontainers.image.authors": "https://github.com/erigontech/erigon/graphs/contributors",
+        "org.opencontainers.image.base.name": "debian:12-slim",
+        "org.opencontainers.image.created": "2026-12-23T07:27:56Z",
+        "org.opencontainers.image.description": "Erigon is an implementation of Ethereum (execution layer with embeddable consensus layer), on the efficiency frontier. Archive Node by default.",
+        "org.opencontainers.image.documentation": "https://docs.erigon.tech/",
+        "org.opencontainers.image.revision": "",
+        "org.opencontainers.image.source": "https://github.com/erigontech/erigon",
+        "org.opencontainers.image.url": "https://github.com/erigontech/erigon/tree/release/3.9",
+        "org.opencontainers.image.vcs-ref-short": "",
+        "org.opencontainers.image.vendor": "erigontech",
+        "org.opencontainers.image.version": "v3.9.0"
+      },
+      "release": {
+        "published_at": "2026-12-23T11:23:23Z",
+        "tag": "v3.9.0",
+        "url": "https://github.com/erigontech/erigon/releases/tag/v3.9.0"
+      },
+      "repository": "https://github.com/erigontech/erigon",
+      "requested": "erigontech/erigon:v3.9.0"
+    },
+    "go-ethereum_release": {
+      "architecture": "amd64",
+      "channel": "release",
+      "client": "go-ethereum",
+      "created": "2026-12-23T02:18:10.096119967Z",
+      "digest": "ethereum/client-go@sha256:0574f31f1fa9b8327b59eea5ec347c4d3e9ea9ec63e958c8ed0c7a2c9d0a31e2",
+      "image_id": "sha256:6fdc6925cef3ec90b84e7f5b9bbdf53ac62de458ba05c5c121a411ea4614e3df",
+      "labels": {
+        "buildnum": "16386",
+        "commit": "d3ba1c855165511672968a391c4b51dbfc8db3a0",
+        "version": "1.17.12-stable"
+      },
+      "release": {
+        "published_at": "2026-12-23T01:18:27Z",
+        "tag": "v1.17.12",
+        "url": "https://github.com/ethereum/go-ethereum/releases/tag/v1.17.12"
+      },
+      "repository": "https://github.com/ethereum/go-ethereum",
+      "requested": "ethereum/client-go:v1.17.12"
+    },
+    "erigon_previous": {
+      "architecture": "amd64",
+      "channel": "release",
+      "client": "erigon",
+      "created": "2026-12-02T09:54:05.448558083Z",
+      "digest": "erigontech/erigon@sha256:5db97c21d55efbb0d0c6e76d97cd55d4224b5d66595f8731a3da6ecbb027d6e2",
+      "image_id": "sha256:30c4004b6a0d696273aeeaec64060f6ee21ff8a38b176fcecbcfcf8c3b99ece0",
+      "labels": {
+        "org.opencontainers.image.authors": "https://github.com/erigontech/erigon/graphs/contributors",
+        "org.opencontainers.image.base.name": "debian:12-slim",
+        "org.opencontainers.image.created": "2026-12-02T09:51:36Z",
+        "org.opencontainers.image.description": "Erigon is an implementation of Ethereum (execution layer with embeddable consensus layer), on the efficiency frontier. Archive Node by default.",
+        "org.opencontainers.image.documentation": "https://docs.erigon.tech/",
+        "org.opencontainers.image.revision": "",
+        "org.opencontainers.image.source": "https://github.com/erigontech/erigon",
+        "org.opencontainers.image.url": "https://github.com/erigontech/erigon/tree/release/3.8",
+        "org.opencontainers.image.vcs-ref-short": "",
+        "org.opencontainers.image.vendor": "erigontech",
+        "org.opencontainers.image.version": "v3.8.3"
+      },
+      "release": {
+        "published_at": "2026-12-02T14:32:42Z",
+        "tag": "v3.8.3",
+        "url": "https://github.com/erigontech/erigon/releases/tag/v3.8.3"
+      },
+      "repository": "https://github.com/erigontech/erigon",
+      "requested": "erigontech/erigon:v3.8.3"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "build_args": {
+      "baseimage": "trace-interop/erigon",
+      "tag": "d98bd5c16ee0743c8be75ca3fa8de66fc06cd6a28856aff60b5134d3ce649e05"
+    },
+    "client": "erigon",
+    "nametag": "baseline"
+  },
+  {
+    "build_args": {
+      "baseimage": "trace-interop/erigon",
+      "tag": "425632e28fa09d8464804e9d6faf2868767483480edac04b442ca56932281042"
+    },
+    "client": "erigon",
+    "nametag": "merged"
+  },
+  {
+    "build_args": {
+      "baseimage": "trace-interop/erigon",
+      "tag": "56ac80b4fbde9137a2b343d81c68447e4894f952bc3410b8270359b908c69c6c"
+    },
+    "client": "erigon",
+    "nametag": "patched"
+  }
+]

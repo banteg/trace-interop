@@ -7,43 +7,68 @@ from trace_interop.scenarios import verify_setup
 
 BASE = ROOT/'evidence/2026-12-26/erigon-recreation'
 CHAIN = BASE/'chain'
-RUN = BASE/'replay'
+BUILDS = BASE/'source-builds'
+RUNS = (BASE/'replay', BASE/'other-clients', BUILDS/'replay')
 ZERO = '0x'+'0'*64
 SEVEN = ZERO[:-1]+'7'
-RELEASES = {'erigon_previous', 'erigon_release'}
+STALE = {'erigon_previous', 'erigon_release', 'erigon_baseline'}
+COMMITS = {
+    'erigon_baseline': '8f5ef1759925d24fe6bbee31d08b962e67bde46a',
+    'erigon_patched': '9973f077af1db8cf55dc3048182ff661403bc1b6',
+    'erigon_merged': 'de420f329a3b98e811d01ee7247e825173ca3be6',
+}
 
 
 class RecreationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        verify_evidence(RUN)
-        cls.obs = load_observations(RUN)
+        cls.clients = {}
+        cls.obs = {}
+        for run in RUNS:
+            verify_evidence(run)
+            cls.clients.update(read(run/'manifest.json')['clients'])
+            for case, replies in load_observations(run).items():
+                cls.obs.setdefault(case, {}).update(replies)
         cls.setup = read(CHAIN/'setup.json')
         cls.block = load_chain(CHAIN/'chain.rlp')['0x2']
-        cls.clients = read(BASE/'clients.lock.json')['clients']
 
     def result(self, case, client):
         return self.obs[case][client]['response']['result']
 
     def test_frozen_inputs_and_import(self):
-        manifest = read(RUN/'manifest.json')
-        self.assertEqual(manifest['driver_sha256'], sha(BASE/'capture.py'))
-        for name, digest in manifest['inputs'].items():
+        original = read(RUNS[0]/'manifest.json')
+        self.assertEqual(original['clients'], read(BASE/'clients.lock.json')['clients'])
+        self.assertEqual(original['driver_sha256'], sha(BASE/'capture.py'))
+        for name, digest in original['inputs'].items():
             self.assertEqual(sha(CHAIN/name), digest)
-        self.assertFalse(manifest['source_dirty'])
-        self.assertEqual(manifest['clients'], self.clients)
         pins = read(ROOT/'evidence/2026-12-23/eval/clients.lock.json')['clients']
         older = read(ROOT/'evidence/2026-12-10/eval/clients.lock.json')['clients']
-        self.assertEqual(self.clients, {**{k: pins[k] for k in ('erigon_release','erigon_development','go-ethereum_release')},
-                                        'erigon_previous': older['erigon_release']})
-        self.assertNotIn(str(RUN.relative_to(ROOT)), read(ROOT/'reports.lock.json')['runs'])
+        expected = {name: pin for name, pin in pins.items() if pin['client'] != 'anvil'}
+        expected['erigon_previous'] = older['erigon_release']
+        builds = read(BUILDS/'clients.lock.json')['clients']
+        self.assertEqual({k: v['source']['commit'] for k, v in builds.items()}, COMMITS)
+        self.assertEqual(read(BUILDS/'replay/manifest.json')['clients'], builds)
+        self.assertEqual(self.clients, expected | builds)
         self.assertLess(self.block['timestamp'], read(CHAIN/'genesis.json')['config']['cancunTime'])
-        summary = read(RUN/'summary.json')
-        self.assertTrue(summary['complete'])
-        self.assertEqual(summary['exchange_count'], 104)
+        seen = set()
+        for run in RUNS:
+            manifest = read(run/'manifest.json')
+            self.assertTrue(seen.isdisjoint(manifest['clients']))
+            seen.update(manifest['clients'])
+            for key in ('inputs', 'selected_cases', 'head', 'driver_sha256', 'runner_sha256', 'hive_commit'):
+                self.assertEqual(manifest[key], original[key])
+            self.assertFalse(manifest['source_dirty'])
+            self.assertNotIn(str(run.relative_to(ROOT)), read(ROOT/'reports.lock.json')['runs'])
+            summary = read(run/'summary.json')
+            self.assertTrue(summary['complete'])
+            self.assertEqual(summary['eligible'], dict.fromkeys(manifest['clients'], True))
+            self.assertEqual(summary['exchange_count'], 26 * len(manifest['clients']))
+            for client in manifest['clients']:
+                ok, detail = verify_setup(manifest, {}, self.obs, client, summary['launches'])
+                self.assertTrue(ok, detail)
         for client in self.clients:
-            ok, detail = verify_setup(manifest, {}, self.obs, client, summary['launches'])
-            self.assertTrue(ok, detail)
+            if client in COMMITS:
+                self.assertIn(COMMITS[client][:8], self.result('_control/version', client))
             self.assertEqual(self.result('_control/block', client)['hash'], self.block['hash'])
             code = read(CHAIN/'genesis.json')['alloc'][self.setup['target'][2:]]['code']
             self.assertEqual(self.result('_control/code', client), code)
@@ -85,7 +110,7 @@ class RecreationTests(unittest.TestCase):
                 self.check_write(self.result(f'single/{i}', client), False, 'both', receipt)
                 for mode in ('trace', 'diff', 'both'):
                     with self.subTest(client=client, index=i, mode=mode):
-                        stale = client in RELEASES and mode != 'trace'
+                        stale = client in STALE and mode != 'trace'
                         block = self.result('block/'+mode, client)
                         bundle = self.result('many/'+mode, client)
                         for rows in (block, bundle):

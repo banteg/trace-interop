@@ -358,7 +358,7 @@ requires = ["erigon"]
 client = "erigon"
 build = "release"
 url = "https://github.com/erigontech/erigon/releases"
-text = "Erigon 3.9.0 matches development on the measured decisions. In a separate pre-Cancun replay with stateDiff, it reads stale storage after a contract is re-created. Erigon #28467 targets this on the 3.9 branch."
+text = "Erigon 3.9.0 matches development on the measured decisions. A separate pre-Cancun replay exposes stale storage after contract re-creation. The merged 3.9 fix (#28467) and proposed 3.8 backport (#28562) both pass that replay."
 
 [[node]]
 id = "nethermind-st"

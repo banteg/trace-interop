@@ -1,0 +1,763 @@
+{
+  "clients": {
+    "besu_development": {
+      "architecture": "amd64",
+      "channel": "development",
+      "client": "besu",
+      "created": "2026-12-23T00:45:43.985570846Z",
+      "digest": "hyperledger/besu@sha256:b641ca99cd41090f3392e7253d696df5211ff5e1c670b16343a9cf7ed225a316",
+      "image_id": "sha256:6103d189628793adf5277839dcd63f6e721e45c205b5fb76e0cdb2b03f02b114",
+      "labels": {
+        "org.opencontainers.image.created": "",
+        "org.opencontainers.image.description": "Enterprise Ethereum client",
+        "org.opencontainers.image.licenses": "Apache 2.0",
+        "org.opencontainers.image.revision": "7c0b30589ebefb88d68cac2e5cb55a3bb1d20ca4",
+        "org.opencontainers.image.source": "https://github.com/besu-eth/besu.git",
+        "org.opencontainers.image.title": "Besu",
+        "org.opencontainers.image.url": "https://besu.hyperledger.org/",
+        "org.opencontainers.image.vendor": "Hyperledger",
+        "org.opencontainers.image.version": "develop"
+      },
+      "repository": "https://github.com/besu-eth/besu",
+      "requested": "hyperledger/besu:develop"
+    },
+    "besu_release": {
+      "architecture": "amd64",
+      "channel": "release",
+      "client": "besu",
+      "created": "2026-12-21T09:31:43.712103422Z",
+      "digest": "hyperledger/besu@sha256:48f37aeb4881bb69394928ae383b3255d0a5026158a83af37469ba32ad6350e3",
+      "image_id": "sha256:232a2b985f79da014a9222c383436668a3ffa327c297a24d91735c5648d987a3",
+      "labels": {
+        "org.opencontainers.image.created": "",
+        "org.opencontainers.image.description": "Enterprise Ethereum client",
+        "org.opencontainers.image.licenses": "Apache 2.0",
+        "org.opencontainers.image.revision": "fd5c6b04693880e79d4331ec2adc9e338b3d41fb",
+        "org.opencontainers.image.source": "https://github.com/besu-eth/besu.git",
+        "org.opencontainers.image.title": "Besu",
+        "org.opencontainers.image.url": "https://besu.hyperledger.org/",
+        "org.opencontainers.image.vendor": "Hyperledger",
+        "org.opencontainers.image.version": "26.12.1"
+      },
+      "release": {
+        "published_at": "2026-12-21T09:33:14Z",
+        "tag": "26.12.1",
+        "url": "https://github.com/besu-eth/besu/releases/tag/26.12.1"
+      },
+      "repository": "https://github.com/besu-eth/besu",
+      "requested": "hyperledger/besu:26.12.1"
+    },
+    "go-ethereum_trace": {
+      "architecture": "amd64",
+      "build": {
+        "base_image": "alpine@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2",
+        "binary_sha256": "e3b3abb3ac1cc84424105479975db8c4e437f8b9552931d8fc3bbf3806d95779",
+        "cgo": false,
+        "dockerfile": "FROM alpine@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2\nCOPY geth /usr/local/bin/geth\nENTRYPOINT [\"/usr/local/bin/geth\"]\n",
+        "script_sha256": "aa2e5992d7c7d7d73ac610a103fe915ba20f05c8e84196e1089ed74dbf23c0c4",
+        "toolchain": "go1.26.1"
+      },
+      "client": "go-ethereum",
+      "image_id": "sha256:1bdec178ba838d9f3a4eb7d67345d4d13b986b804725798ea4244879b638b5b3",
+      "local_image": "trace-interop/geth-source:e3b3abb3ac1cc84424105479975db8c4e437f8b9552931d8fc3bbf3806d95779",
+      "requested": "ethereum/go-ethereum:master",
+      "source": {
+        "commit": "9c1288ed3d5ef8ae622091d23e121b2de9d70295",
+        "dirty": false,
+        "ref": "refs/heads/master",
+        "repository": "https://github.com/ethereum/go-ethereum",
+        "tree_sha256": "c002b58de750fcb75a5624623364fa7ed3b1a61ee7b6034f11ce60a2db2bb860"
+      }
+    },
+    "nethermind_development": {
+      "architecture": "amd64",
+      "channel": "development",
+      "client": "nethermind",
+      "created": "2026-12-23T13:32:04Z",
+      "digest": "nethermindeth/nethermind@sha256:12e81251b9dcd3679101474e993bba9e3a2ad0a2c29719af87afaa4bdc6e039c",
+      "image_id": "sha256:effa7f49ed272d7fa8b0e91a4b0dacd76e67c3eddcd15a1f6d5a184b1477df2c",
+      "labels": {
+        "org.opencontainers.image.created": "2026-12-23T13:32:04Z",
+        "org.opencontainers.image.description": "A robust execution client for Ethereum node operators.",
+        "org.opencontainers.image.documentation": "https://docs.nethermind.io",
+        "org.opencontainers.image.licenses": "LGPL-3.0-only",
+        "org.opencontainers.image.revision": "e891d126e684668df222d3873bac92aa2c85d198",
+        "org.opencontainers.image.source": "https://github.com/NethermindEth/nethermind",
+        "org.opencontainers.image.title": "Nethermind",
+        "org.opencontainers.image.url": "https://nethermind.io/nethermind-client",
+        "org.opencontainers.image.vendor": "Demerzel Solutions Limited",
+        "org.opencontainers.image.version": "2.4.0-preview"
+      },
+      "repository": "https://github.com/NethermindEth/nethermind",
+      "requested": "nethermindeth/nethermind:master"
+    },
+    "nethermind_release": {
+      "architecture": "amd64",
+      "channel": "release",
+      "client": "nethermind",
+      "created": "2026-12-01T01:49:21Z",
+      "digest": "nethermind/nethermind@sha256:659265e18d98c0d0acd3876d54d2c5177f5a57b0ab18c8ede66c19a8292bbd6f",
+      "image_id": "sha256:5f6dd5d051292ee23a6d427e9a9a5a2af707a2e67549241269141bd1b3ce3377",
+      "labels": {
+        "org.opencontainers.image.created": "2026-12-01T01:49:21Z",
+        "org.opencontainers.image.description": "A robust execution client for Ethereum node operators.",
+        "org.opencontainers.image.documentation": "https://docs.nethermind.io",
+        "org.opencontainers.image.licenses": "LGPL-3.0-only",
+        "org.opencontainers.image.revision": "8b187c8ce01590ea60cfae0aa6cc0665bb70c74e",
+        "org.opencontainers.image.source": "https://github.com/NethermindEth/nethermind",
+        "org.opencontainers.image.title": "Nethermind",
+        "org.opencontainers.image.url": "https://nethermind.io/nethermind-client",
+        "org.opencontainers.image.vendor": "Demerzel Solutions Limited",
+        "org.opencontainers.image.version": "2.3.0"
+      },
+      "release": {
+        "published_at": "2026-12-02T15:21:33Z",
+        "tag": "2.3.0",
+        "url": "https://github.com/NethermindEth/nethermind/releases/tag/2.3.0"
+      },
+      "repository": "https://github.com/NethermindEth/nethermind",
+      "requested": "nethermind/nethermind:2.3.0"
+    },
+    "nimbus-el_development": {
+      "architecture": "amd64",
+      "channel": "development",
+      "client": "nimbus-el",
+      "created": "2026-12-23T10:45:01.009567131Z",
+      "digest": "statusim/nimbus-eth1@sha256:d9f109216fdd975d6656fde7971aa99e0e1555fe4b2bd5c584445c6699fbd05c",
+      "image_id": "sha256:2f4e0659b063dd03bf9a502007d03b04e99e7fab559675d54e7195d84a8924bd",
+      "labels": {
+        "org.opencontainers.image.created": "2026-12-23T10:11:25.980Z",
+        "org.opencontainers.image.description": "Nimbus: an Ethereum Execution Client for Resource-Restricted Devices",
+        "org.opencontainers.image.licenses": "Apache-2.0",
+        "org.opencontainers.image.revision": "0ccd02188885d94329db3469631ce79ac66600d8",
+        "org.opencontainers.image.source": "https://github.com/status-im/nimbus-eth1",
+        "org.opencontainers.image.title": "nimbus-eth1",
+        "org.opencontainers.image.url": "https://github.com/status-im/nimbus-eth1",
+        "org.opencontainers.image.version": "master"
+      },
+      "repository": "https://github.com/status-im/nimbus-eth1",
+      "requested": "statusim/nimbus-eth1:master"
+    },
+    "reth_development": {
+      "architecture": "amd64",
+      "channel": "development",
+      "client": "reth",
+      "created": "2026-12-23T01:17:11.591595851Z",
+      "digest": "ghcr.io/paradigmxyz/reth@sha256:55570e3f427bd51616bb0ed89c481106bfe1cd15d0c6d56eddf7de7ea3b39c38",
+      "image_id": "sha256:a372255999b4289108c75501f8f87078f0465ad73c3307e921894b8077b2efb9",
+      "labels": {
+        "org.opencontainers.image.version": "24.04"
+      },
+      "repository": "https://github.com/paradigmxyz/reth",
+      "requested": "ghcr.io/paradigmxyz/reth:nightly"
+    },
+    "reth_release": {
+      "architecture": "amd64",
+      "channel": "release",
+      "client": "reth",
+      "created": "2026-12-08T09:59:52.764558108Z",
+      "digest": "ghcr.io/paradigmxyz/reth@sha256:196fb068635d1364c58b8a0982ddcb975c6f04a0d74e0c6b47797e1b0e28586c",
+      "image_id": "sha256:1c6d4ab3b1922afbdaabdb19333ed78bad9aef17ee1b03b19b33be667dceb60f",
+      "labels": {
+        "org.opencontainers.image.version": "24.04"
+      },
+      "release": {
+        "published_at": "2026-12-08T11:43:51Z",
+        "tag": "v2.12.1",
+        "url": "https://github.com/paradigmxyz/reth/releases/tag/v2.12.1"
+      },
+      "repository": "https://github.com/paradigmxyz/reth",
+      "requested": "ghcr.io/paradigmxyz/reth:v2.12.1"
+    }
+  },
+  "corpus": null,
+  "driver_sha256": "5aa3875e4ea1ab6aa0a7189cb8c5a6591d1c7d1a0b388d5ccdea03e5829a18e6",
+  "finished_at": "2026-12-26T06:37:10.101898+00:00",
+  "format": 1,
+  "head": {
+    "baseFeePerGas": "0x1ac50994",
+    "blobGasUsed": "0x0",
+    "blockAccessListHash": null,
+    "difficulty": "0x0",
+    "excessBlobGas": "0x0",
+    "extraData": "0x",
+    "gasLimit": "0x5f5e100",
+    "gasUsed": "0x0",
+    "hash": "0x66ec651e3f8c12e3f1fc2a7dd9268933f6e36b454d0dc2579cf8ca7b3923470c",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "miner": "0x0000000000000000000000000000000000000000",
+    "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "nonce": "0x0000000000000000",
+    "number": "0x6",
+    "parentBeaconBlockRoot": "0x0000000000000000000000000000000000000000000000000000000000000006",
+    "parentHash": "0x5a7bfbd4438680796c73818c1a61c133696cc15e013caedb59b6f0b471129a17",
+    "receiptsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+    "requestsHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+    "slotNumber": null,
+    "stateRoot": "0x5c4858bac48ff816b4afbbc4ca661330a0d5ff2d91a93b736c78ac4daa6fc4fb",
+    "timestamp": "0x3c",
+    "transactionsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+    "withdrawalsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421"
+  },
+  "hive_binary_sha256": "fa5b27457fad13a85ea0e38182a2036aac5fa07c14959a02fd0dfdc9df091fda",
+  "hive_commit": "43ea47bef5761351e3da7b726050ea80ab362c52",
+  "inputs": {
+    "base.json": "3cedc7c2827c3d905f375b73d4d575a4f6a980cbff3f3f2aa34db852d5427931",
+    "block.json": "9fc80b6aee29bb5b5c2fd261fe8804e3abb50909c91047698221db1734870248",
+    "chain.rlp": "bcca5d1c9e944ffc6fe0f9bd0adb1188d46ce89ae4c43c2ff07215bc08004a58",
+    "forkenv.json": "2200c94c49143cb647a0d8f030bf2158bba7dbbac17c833e4ed1d712df28e4e0",
+    "generate.go": "8d7312c47c7ed5c592fdcef6c5791d5d7919d9817c5d60cd15d88358a7dc01d5",
+    "genesis.json": "635151d3887c8f149478018d1bf1b2781635dba59eebe9e5e0f81bb00518bbdd",
+    "headblock.json": "b4163e57539d2a23010eeb197eda33bce7a20eccf070c972294fb91892aa962d",
+    "headfcu.json": "3514af71f8f897c789015ce15b881e664173a77aae6bd1a169ce44ce0a6a03aa",
+    "setup.json": "45d7deff92de5af69b1fce5d71221bc523b8caee7e638e519bc26b4c1b0850fe"
+  },
+  "probe": "storage-recreation",
+  "runner_exit_code": 1,
+  "runner_sha256": "5e7259f84faf8aeadbf11fdafac9ce9d15edce938aa3308ecabd74aa637330bc",
+  "selected_cases": [
+    {
+      "name": "_control/head",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x6",
+          false
+        ]
+      }
+    },
+    {
+      "name": "_control/latest",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "latest",
+          false
+        ]
+      }
+    },
+    {
+      "name": "_control/version",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "web3_clientVersion",
+        "params": []
+      }
+    },
+    {
+      "name": "_control/block",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x2",
+          false
+        ]
+      }
+    },
+    {
+      "expected_control": "0x0000000000000000000000000000000000000000000000000000000000000007",
+      "name": "_control/slot-1",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getStorageAt",
+        "params": [
+          "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b",
+          "0x0",
+          "0x1"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x0000000000000000000000000000000000000000000000000000000000000007",
+      "name": "_control/slot-2",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getStorageAt",
+        "params": [
+          "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b",
+          "0x0",
+          "0x2"
+        ]
+      }
+    },
+    {
+      "name": "_control/code",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b",
+          "0x1"
+        ]
+      }
+    },
+    {
+      "name": "_control/receipt/0",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x5aa589d1bff251e61d1fe7234ec307abd4056b3c370d82f51603bdea8f9a79f5"
+        ]
+      }
+    },
+    {
+      "name": "single/0",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayTransaction",
+        "params": [
+          "0x5aa589d1bff251e61d1fe7234ec307abd4056b3c370d82f51603bdea8f9a79f5",
+          [
+            "trace",
+            "stateDiff"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "_control/receipt/1",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x9e57961bf7e32cd01e878f198de622bc6f8bed589291af9d30d276608094be4f"
+        ]
+      }
+    },
+    {
+      "name": "single/1",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayTransaction",
+        "params": [
+          "0x9e57961bf7e32cd01e878f198de622bc6f8bed589291af9d30d276608094be4f",
+          [
+            "trace",
+            "stateDiff"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "_control/receipt/2",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x0dee8be9cb91a5d780a9676de94230498267de4b4e6cecbe1a5b123130389a12"
+        ]
+      }
+    },
+    {
+      "name": "single/2",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayTransaction",
+        "params": [
+          "0x0dee8be9cb91a5d780a9676de94230498267de4b4e6cecbe1a5b123130389a12",
+          [
+            "trace",
+            "stateDiff"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "_control/receipt/3",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x78daa7ee24c11ba74c62fa65268b0b4035cca0b402e354be84f9ff2ae85c35b9"
+        ]
+      }
+    },
+    {
+      "name": "single/3",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayTransaction",
+        "params": [
+          "0x78daa7ee24c11ba74c62fa65268b0b4035cca0b402e354be84f9ff2ae85c35b9",
+          [
+            "trace",
+            "stateDiff"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "_control/receipt/4",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x23378002c092c1960e0c3ebd8429ec5a94a997d1612f10e505422edbca89f90f"
+        ]
+      }
+    },
+    {
+      "name": "single/4",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayTransaction",
+        "params": [
+          "0x23378002c092c1960e0c3ebd8429ec5a94a997d1612f10e505422edbca89f90f",
+          [
+            "trace",
+            "stateDiff"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "_control/receipt/5",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x059ca2bc4e8f3e7d0f67823ea1ca54f8242ce421663ee76aa49e8d6cd1342a05"
+        ]
+      }
+    },
+    {
+      "name": "single/5",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayTransaction",
+        "params": [
+          "0x059ca2bc4e8f3e7d0f67823ea1ca54f8242ce421663ee76aa49e8d6cd1342a05",
+          [
+            "trace",
+            "stateDiff"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "block/trace",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayBlockTransactions",
+        "params": [
+          "0x2",
+          [
+            "trace"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "many/trace",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "trace"
+              ]
+            ],
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x000000000000000000000000000000000000fac7"
+              },
+              [
+                "trace"
+              ]
+            ],
+            [
+              {
+                "data": "0x01",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "trace"
+              ]
+            ],
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "trace"
+              ]
+            ],
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x000000000000000000000000000000000000fac7"
+              },
+              [
+                "trace"
+              ]
+            ],
+            [
+              {
+                "data": "0x01",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          "0x1"
+        ]
+      }
+    },
+    {
+      "name": "block/both",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayBlockTransactions",
+        "params": [
+          "0x2",
+          [
+            "trace",
+            "stateDiff"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "many/both",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "trace",
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x000000000000000000000000000000000000fac7"
+              },
+              [
+                "trace",
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "data": "0x01",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "trace",
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "trace",
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x000000000000000000000000000000000000fac7"
+              },
+              [
+                "trace",
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "data": "0x01",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "trace",
+                "stateDiff"
+              ]
+            ]
+          ],
+          "0x1"
+        ]
+      }
+    },
+    {
+      "name": "block/diff",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayBlockTransactions",
+        "params": [
+          "0x2",
+          [
+            "stateDiff"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "many/diff",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x000000000000000000000000000000000000fac7"
+              },
+              [
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "data": "0x01",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x000000000000000000000000000000000000fac7"
+              },
+              [
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "data": "0x01",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "stateDiff"
+              ]
+            ]
+          ],
+          "0x1"
+        ]
+      }
+    },
+    {
+      "name": "control/read-before",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x01",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "stateDiff"
+              ]
+            ]
+          ],
+          "0x1"
+        ]
+      }
+    }
+  ],
+  "source_commit": "84b32db500014ef429abe54126079e4cfbe58727",
+  "source_dirty": false,
+  "started_at": "2026-12-26T06:33:18.879425+00:00"
+}

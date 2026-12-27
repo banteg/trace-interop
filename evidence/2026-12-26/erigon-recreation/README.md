@@ -2,7 +2,7 @@
 
 Erigon 3.8.3 and 3.9.0 read an old storage value when replaying a pre-Cancun block with `stateDiff`. **The last transaction's receipt records 43,156 gas. Its replayed balance changes account for 23,256 gas.** The missing 19,900 gas affects both the sender debit and the fee recipient credit. The receipt and the imported block are correct.
 
-This is a six-transaction reproduction of [Erigon #28263](https://github.com/erigontech/erigon/issues/28263) on a synthetic chain. [Erigon #28467](https://github.com/erigontech/erigon/pull/28467) targets the 3.9 branch. The test compares published images, including the earlier 3.8 release. It does not test the PR or either release branch tip.
+This is a six-transaction reproduction of [Erigon #28263](https://github.com/erigontech/erigon/issues/28263) on a synthetic chain. **December 27 update.** [Erigon #28467](https://github.com/erigontech/erigon/pull/28467) merged into `release/3.9`. The merge commit and the [proposed 3.8 backport](https://github.com/erigontech/erigon/pull/28562) both pass. The published versions in the table predate those fixes.
 
 ## What each build returned
 
@@ -14,8 +14,13 @@ The pairs show the old value of slot zero returned by transactions 3 and 6, numb
 | Erigon 3.9.0 · `f18cfaa3` | 0, 7 | 7, 7 | 23,256 |
 | Erigon development · `06e6448f` | 0, 0 | 0, 0 | 43,156 |
 | Geth 1.17.12 · `d3ba1c85` | 0, 0 | 0, 0 | 43,156 |
+| [3.8 branch](source-builds/clients.lock.json) · `8f5ef175` | 0, 7 | 7, 7 | 23,256 |
+| [3.8 backport](https://github.com/banteg/erigon/commit/9973f077af1db8cf55dc3048182ff661403bc1b6) · `9973f077` | 0, 0 | 0, 0 | 43,156 |
+| [3.9 merge](https://github.com/erigontech/erigon/commit/de420f329a3b98e811d01ee7247e825173ca3be6) · `de420f32` | 0, 0 | 0, 0 | 43,156 |
 
-All four builds return 0, 0 with `["trace"]` alone in both `trace_replayBlockTransactions` and `trace_callMany`. Individual `trace_replayTransaction` calls with trace and state diff also return zero, report both storage changes and match the receipts. Both Hive runs produced the same 104 parsed replies. The [retained run](replay/summary.json) passed setup on all four builds. This check is separate from the [December 23 matrix](../../../reports/README.md).
+The [other eight December 23 Hive builds](other-clients/summary.json) also returned 0, 0 and matched the receipts. These were both Besu, Nethermind and Reth builds, Geth development and Nimbus master. Anvil uses a separate replica harness and was not tested here.
+
+All 15 builds returned 0, 0 with `["trace"]` alone in both `trace_replayBlockTransactions` and `trace_callMany`. Individual `trace_replayTransaction` calls with trace and state diff also returned zero, reported both storage changes and matched the receipts. The [original four images](replay/summary.json), eight additional builds and [three source builds](source-builds/replay/summary.json) passed setup and produced 390 replies across the three retained runs. This check is separate from the [December 23 matrix](../../../reports/README.md).
 
 ## Why the two writes matter
 
@@ -36,6 +41,8 @@ On Linux amd64 with Docker, Go and uv, use a clean [tracker checkout](https://gi
 ```sh
 uv run --locked python "$PROBE/capture.py" "$PROBE/new-run"
 ```
+
+For the additional runs, replace the scratch copy's `clients.lock.json` with the `clients` and `hive_commit` fields from the [other clients manifest](other-clients/manifest.json) or use the [source build lock](source-builds/clients.lock.json). The latter records local Docker images. To rebuild them, check out each recorded commit, run `make erigon` on Linux amd64 with Go 1.27.5 and copy `build/bin/erigon` to `/usr/local/bin/erigon` in the recorded Debian base image. Tag each image with its `local_image` name. Check the version and binary hash and record the new image IDs in the scratch lock before capture. Image IDs depend on build metadata.
 
 The frozen [chain](chain/chain.rlp) is sufficient for replay. To regenerate it, use Go 1.27.5 and the [Hive module](https://github.com/ethereum/hive/tree/43ea47bef5761351e3da7b726050ea80ab362c52) at the recorded revision. From the scratch copy, set `HIVE` to that checkout and run
 

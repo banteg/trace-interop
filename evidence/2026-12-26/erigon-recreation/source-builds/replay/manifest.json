@@ -1,0 +1,639 @@
+{
+  "clients": {
+    "erigon_baseline": {
+      "architecture": "amd64",
+      "channel": "baseline",
+      "client": "erigon",
+      "created": "2026-12-27T10:00:43.503838198+04:00",
+      "image_id": "sha256:d98bd5c16ee0743c8be75ca3fa8de66fc06cd6a28856aff60b5134d3ce649e05",
+      "local_image": "trace-interop-local/erigon:recreate-8f5ef1759925",
+      "repository": "https://github.com/erigontech/erigon",
+      "source": {
+        "base_image": "debian@sha256:501494a9e260de3e9e8989acab51064bbf4235f10cca22957df12d89f3023e12",
+        "binary_sha256": "79d63ed95ac9b07ea11643c630d4f2eaea7c44020e1c647e4b08a2bb9e35e459",
+        "commit": "8f5ef1759925d24fe6bbee31d08b962e67bde46a",
+        "version": "erigon version 3.8.3-8f5ef175"
+      }
+    },
+    "erigon_merged": {
+      "architecture": "amd64",
+      "channel": "merged",
+      "client": "erigon",
+      "created": "2026-12-27T10:07:36.788688476+04:00",
+      "image_id": "sha256:425632e28fa09d8464804e9d6faf2868767483480edac04b442ca56932281042",
+      "local_image": "trace-interop-local/erigon:recreate-de420f329a3b",
+      "repository": "https://github.com/erigontech/erigon",
+      "source": {
+        "base_image": "debian@sha256:501494a9e260de3e9e8989acab51064bbf4235f10cca22957df12d89f3023e12",
+        "binary_sha256": "0b3a740890640da3a18ab0352f513b7bb93090c31519df011d05bbb13f6edeaa",
+        "commit": "de420f329a3b98e811d01ee7247e825173ca3be6",
+        "version": "erigon version 3.9.0-de420f32"
+      }
+    },
+    "erigon_patched": {
+      "architecture": "amd64",
+      "channel": "patched",
+      "client": "erigon",
+      "created": "2026-12-27T10:07:30.562574454+04:00",
+      "image_id": "sha256:56ac80b4fbde9137a2b343d81c68447e4894f952bc3410b8270359b908c69c6c",
+      "local_image": "trace-interop-local/erigon:recreate-9973f077af1d",
+      "repository": "https://github.com/erigontech/erigon",
+      "source": {
+        "base_image": "debian@sha256:501494a9e260de3e9e8989acab51064bbf4235f10cca22957df12d89f3023e12",
+        "binary_sha256": "49c428569b3076ceec117265c3d0a69565e721f09db43c5b7a5456a54b636d2e",
+        "commit": "9973f077af1db8cf55dc3048182ff661403bc1b6",
+        "version": "erigon version 3.8.3-9973f077"
+      }
+    }
+  },
+  "corpus": null,
+  "driver_sha256": "5aa3875e4ea1ab6aa0a7189cb8c5a6591d1c7d1a0b388d5ccdea03e5829a18e6",
+  "finished_at": "2026-12-27T06:10:24.875781+00:00",
+  "format": 1,
+  "head": {
+    "baseFeePerGas": "0x1ac50994",
+    "blobGasUsed": "0x0",
+    "blockAccessListHash": null,
+    "difficulty": "0x0",
+    "excessBlobGas": "0x0",
+    "extraData": "0x",
+    "gasLimit": "0x5f5e100",
+    "gasUsed": "0x0",
+    "hash": "0x66ec651e3f8c12e3f1fc2a7dd9268933f6e36b454d0dc2579cf8ca7b3923470c",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "miner": "0x0000000000000000000000000000000000000000",
+    "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "nonce": "0x0000000000000000",
+    "number": "0x6",
+    "parentBeaconBlockRoot": "0x0000000000000000000000000000000000000000000000000000000000000006",
+    "parentHash": "0x5a7bfbd4438680796c73818c1a61c133696cc15e013caedb59b6f0b471129a17",
+    "receiptsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+    "requestsHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+    "slotNumber": null,
+    "stateRoot": "0x5c4858bac48ff816b4afbbc4ca661330a0d5ff2d91a93b736c78ac4daa6fc4fb",
+    "timestamp": "0x3c",
+    "transactionsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+    "withdrawalsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421"
+  },
+  "hive_binary_sha256": "fa5b27457fad13a85ea0e38182a2036aac5fa07c14959a02fd0dfdc9df091fda",
+  "hive_commit": "43ea47bef5761351e3da7b726050ea80ab362c52",
+  "inputs": {
+    "base.json": "3cedc7c2827c3d905f375b73d4d575a4f6a980cbff3f3f2aa34db852d5427931",
+    "block.json": "9fc80b6aee29bb5b5c2fd261fe8804e3abb50909c91047698221db1734870248",
+    "chain.rlp": "bcca5d1c9e944ffc6fe0f9bd0adb1188d46ce89ae4c43c2ff07215bc08004a58",
+    "forkenv.json": "2200c94c49143cb647a0d8f030bf2158bba7dbbac17c833e4ed1d712df28e4e0",
+    "generate.go": "8d7312c47c7ed5c592fdcef6c5791d5d7919d9817c5d60cd15d88358a7dc01d5",
+    "genesis.json": "635151d3887c8f149478018d1bf1b2781635dba59eebe9e5e0f81bb00518bbdd",
+    "headblock.json": "b4163e57539d2a23010eeb197eda33bce7a20eccf070c972294fb91892aa962d",
+    "headfcu.json": "3514af71f8f897c789015ce15b881e664173a77aae6bd1a169ce44ce0a6a03aa",
+    "setup.json": "45d7deff92de5af69b1fce5d71221bc523b8caee7e638e519bc26b4c1b0850fe"
+  },
+  "probe": "storage-recreation",
+  "runner_exit_code": 1,
+  "runner_sha256": "5e7259f84faf8aeadbf11fdafac9ce9d15edce938aa3308ecabd74aa637330bc",
+  "selected_cases": [
+    {
+      "name": "_control/head",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x6",
+          false
+        ]
+      }
+    },
+    {
+      "name": "_control/latest",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "latest",
+          false
+        ]
+      }
+    },
+    {
+      "name": "_control/version",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "web3_clientVersion",
+        "params": []
+      }
+    },
+    {
+      "name": "_control/block",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x2",
+          false
+        ]
+      }
+    },
+    {
+      "expected_control": "0x0000000000000000000000000000000000000000000000000000000000000007",
+      "name": "_control/slot-1",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getStorageAt",
+        "params": [
+          "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b",
+          "0x0",
+          "0x1"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x0000000000000000000000000000000000000000000000000000000000000007",
+      "name": "_control/slot-2",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getStorageAt",
+        "params": [
+          "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b",
+          "0x0",
+          "0x2"
+        ]
+      }
+    },
+    {
+      "name": "_control/code",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b",
+          "0x1"
+        ]
+      }
+    },
+    {
+      "name": "_control/receipt/0",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x5aa589d1bff251e61d1fe7234ec307abd4056b3c370d82f51603bdea8f9a79f5"
+        ]
+      }
+    },
+    {
+      "name": "single/0",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayTransaction",
+        "params": [
+          "0x5aa589d1bff251e61d1fe7234ec307abd4056b3c370d82f51603bdea8f9a79f5",
+          [
+            "trace",
+            "stateDiff"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "_control/receipt/1",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x9e57961bf7e32cd01e878f198de622bc6f8bed589291af9d30d276608094be4f"
+        ]
+      }
+    },
+    {
+      "name": "single/1",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayTransaction",
+        "params": [
+          "0x9e57961bf7e32cd01e878f198de622bc6f8bed589291af9d30d276608094be4f",
+          [
+            "trace",
+            "stateDiff"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "_control/receipt/2",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x0dee8be9cb91a5d780a9676de94230498267de4b4e6cecbe1a5b123130389a12"
+        ]
+      }
+    },
+    {
+      "name": "single/2",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayTransaction",
+        "params": [
+          "0x0dee8be9cb91a5d780a9676de94230498267de4b4e6cecbe1a5b123130389a12",
+          [
+            "trace",
+            "stateDiff"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "_control/receipt/3",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x78daa7ee24c11ba74c62fa65268b0b4035cca0b402e354be84f9ff2ae85c35b9"
+        ]
+      }
+    },
+    {
+      "name": "single/3",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayTransaction",
+        "params": [
+          "0x78daa7ee24c11ba74c62fa65268b0b4035cca0b402e354be84f9ff2ae85c35b9",
+          [
+            "trace",
+            "stateDiff"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "_control/receipt/4",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x23378002c092c1960e0c3ebd8429ec5a94a997d1612f10e505422edbca89f90f"
+        ]
+      }
+    },
+    {
+      "name": "single/4",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayTransaction",
+        "params": [
+          "0x23378002c092c1960e0c3ebd8429ec5a94a997d1612f10e505422edbca89f90f",
+          [
+            "trace",
+            "stateDiff"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "_control/receipt/5",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x059ca2bc4e8f3e7d0f67823ea1ca54f8242ce421663ee76aa49e8d6cd1342a05"
+        ]
+      }
+    },
+    {
+      "name": "single/5",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayTransaction",
+        "params": [
+          "0x059ca2bc4e8f3e7d0f67823ea1ca54f8242ce421663ee76aa49e8d6cd1342a05",
+          [
+            "trace",
+            "stateDiff"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "block/trace",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayBlockTransactions",
+        "params": [
+          "0x2",
+          [
+            "trace"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "many/trace",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "trace"
+              ]
+            ],
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x000000000000000000000000000000000000fac7"
+              },
+              [
+                "trace"
+              ]
+            ],
+            [
+              {
+                "data": "0x01",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "trace"
+              ]
+            ],
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "trace"
+              ]
+            ],
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x000000000000000000000000000000000000fac7"
+              },
+              [
+                "trace"
+              ]
+            ],
+            [
+              {
+                "data": "0x01",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          "0x1"
+        ]
+      }
+    },
+    {
+      "name": "block/both",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayBlockTransactions",
+        "params": [
+          "0x2",
+          [
+            "trace",
+            "stateDiff"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "many/both",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "trace",
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x000000000000000000000000000000000000fac7"
+              },
+              [
+                "trace",
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "data": "0x01",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "trace",
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "trace",
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x000000000000000000000000000000000000fac7"
+              },
+              [
+                "trace",
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "data": "0x01",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "trace",
+                "stateDiff"
+              ]
+            ]
+          ],
+          "0x1"
+        ]
+      }
+    },
+    {
+      "name": "block/diff",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayBlockTransactions",
+        "params": [
+          "0x2",
+          [
+            "stateDiff"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "many/diff",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x000000000000000000000000000000000000fac7"
+              },
+              [
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "data": "0x01",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x000000000000000000000000000000000000fac7"
+              },
+              [
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "data": "0x01",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "stateDiff"
+              ]
+            ]
+          ],
+          "0x1"
+        ]
+      }
+    },
+    {
+      "name": "control/read-before",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x01",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "stateDiff"
+              ]
+            ]
+          ],
+          "0x1"
+        ]
+      }
+    }
+  ],
+  "source_commit": "84b32db500014ef429abe54126079e4cfbe58727",
+  "source_dirty": false,
+  "started_at": "2026-12-27T06:07:39.168697+00:00"
+}

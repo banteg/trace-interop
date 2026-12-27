@@ -1,0 +1,50 @@
+{
+  "clients": {
+    "erigon_baseline": {
+      "architecture": "amd64",
+      "channel": "baseline",
+      "client": "erigon",
+      "created": "2026-12-27T10:00:43.503838198+04:00",
+      "image_id": "sha256:d98bd5c16ee0743c8be75ca3fa8de66fc06cd6a28856aff60b5134d3ce649e05",
+      "local_image": "trace-interop-local/erigon:recreate-8f5ef1759925",
+      "repository": "https://github.com/erigontech/erigon",
+      "source": {
+        "base_image": "debian@sha256:501494a9e260de3e9e8989acab51064bbf4235f10cca22957df12d89f3023e12",
+        "binary_sha256": "79d63ed95ac9b07ea11643c630d4f2eaea7c44020e1c647e4b08a2bb9e35e459",
+        "commit": "8f5ef1759925d24fe6bbee31d08b962e67bde46a",
+        "version": "erigon version 3.8.3-8f5ef175"
+      }
+    },
+    "erigon_merged": {
+      "architecture": "amd64",
+      "channel": "merged",
+      "client": "erigon",
+      "created": "2026-12-27T10:07:36.788688476+04:00",
+      "image_id": "sha256:425632e28fa09d8464804e9d6faf2868767483480edac04b442ca56932281042",
+      "local_image": "trace-interop-local/erigon:recreate-de420f329a3b",
+      "repository": "https://github.com/erigontech/erigon",
+      "source": {
+        "base_image": "debian@sha256:501494a9e260de3e9e8989acab51064bbf4235f10cca22957df12d89f3023e12",
+        "binary_sha256": "0b3a740890640da3a18ab0352f513b7bb93090c31519df011d05bbb13f6edeaa",
+        "commit": "de420f329a3b98e811d01ee7247e825173ca3be6",
+        "version": "erigon version 3.9.0-de420f32"
+      }
+    },
+    "erigon_patched": {
+      "architecture": "amd64",
+      "channel": "patched",
+      "client": "erigon",
+      "created": "2026-12-27T10:07:30.562574454+04:00",
+      "image_id": "sha256:56ac80b4fbde9137a2b343d81c68447e4894f952bc3410b8270359b908c69c6c",
+      "local_image": "trace-interop-local/erigon:recreate-9973f077af1d",
+      "repository": "https://github.com/erigontech/erigon",
+      "source": {
+        "base_image": "debian@sha256:501494a9e260de3e9e8989acab51064bbf4235f10cca22957df12d89f3023e12",
+        "binary_sha256": "49c428569b3076ceec117265c3d0a69565e721f09db43c5b7a5456a54b636d2e",
+        "commit": "9973f077af1db8cf55dc3048182ff661403bc1b6",
+        "version": "erigon version 3.8.3-9973f077"
+      }
+    }
+  },
+  "hive_commit": "43ea47bef5761351e3da7b726050ea80ab362c52"
+}

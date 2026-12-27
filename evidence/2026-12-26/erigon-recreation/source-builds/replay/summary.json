@@ -1,0 +1,48 @@
+{
+  "complete": true,
+  "eligible": {
+    "erigon_baseline": true,
+    "erigon_merged": true,
+    "erigon_patched": true
+  },
+  "exchange_count": 78,
+  "launches": [
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0x66ec651e3f8c12e3f1fc2a7dd9268933f6e36b454d0dc2579cf8ca7b3923470c headBlockHash:0x66ec651e3f8c12e3f1fc2a7dd9268933f6e36b454d0dc2579cf8ca7b3923470c safeBlockHash:0x66ec651e3f8c12e3f1fc2a7dd9268933f6e36b454d0dc2579cf8ca7b3923470c] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0x66ec651e3f8c12e3f1fc2a7dd9268933f6e36b454d0dc2579cf8ca7b3923470c status:VALID validationError:<nil>]]\n",
+      "name": "client launch (erigon_baseline)",
+      "pass": true
+    },
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0x66ec651e3f8c12e3f1fc2a7dd9268933f6e36b454d0dc2579cf8ca7b3923470c headBlockHash:0x66ec651e3f8c12e3f1fc2a7dd9268933f6e36b454d0dc2579cf8ca7b3923470c safeBlockHash:0x66ec651e3f8c12e3f1fc2a7dd9268933f6e36b454d0dc2579cf8ca7b3923470c] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0x66ec651e3f8c12e3f1fc2a7dd9268933f6e36b454d0dc2579cf8ca7b3923470c status:VALID validationError:<nil>]]\n",
+      "name": "client launch (erigon_merged)",
+      "pass": true
+    },
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0x66ec651e3f8c12e3f1fc2a7dd9268933f6e36b454d0dc2579cf8ca7b3923470c headBlockHash:0x66ec651e3f8c12e3f1fc2a7dd9268933f6e36b454d0dc2579cf8ca7b3923470c safeBlockHash:0x66ec651e3f8c12e3f1fc2a7dd9268933f6e36b454d0dc2579cf8ca7b3923470c] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0x66ec651e3f8c12e3f1fc2a7dd9268933f6e36b454d0dc2579cf8ca7b3923470c status:VALID validationError:<nil>]]\n",
+      "name": "client launch (erigon_patched)",
+      "pass": true
+    }
+  ],
+  "missing": [],
+  "note": "Hive placeholder failure counts are not conformance scores.",
+  "scenario": {
+    "erigon_baseline": {
+      "detail": "ordinary imported-chain scenario",
+      "verified": true
+    },
+    "erigon_merged": {
+      "detail": "ordinary imported-chain scenario",
+      "verified": true
+    },
+    "erigon_patched": {
+      "detail": "ordinary imported-chain scenario",
+      "verified": true
+    }
+  },
+  "transport_errors": [],
+  "versions": {
+    "erigon_baseline": "3.8.3-8f5ef175",
+    "erigon_merged": "3.9.0-de420f32",
+    "erigon_patched": "3.8.3-9973f077"
+  }
+}

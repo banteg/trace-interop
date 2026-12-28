@@ -1,0 +1,26 @@
+{
+  "complete": true,
+  "eligible": {
+    "anvil_development": true,
+    "anvil_release": true
+  },
+  "exchange_count": 52,
+  "launches": [],
+  "missing": [],
+  "note": "Hive placeholder failure counts are not conformance scores.",
+  "scenario": {
+    "anvil_development": {
+      "detail": "ordinary imported-chain scenario",
+      "verified": true
+    },
+    "anvil_release": {
+      "detail": "ordinary imported-chain scenario",
+      "verified": true
+    }
+  },
+  "transport_errors": [],
+  "versions": {
+    "anvil_development": "anvil Version: 1.11.0-nightly+e0d6316a",
+    "anvil_release": "anvil Version: 1.11.0+a8548715"
+  }
+}

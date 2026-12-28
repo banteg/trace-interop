@@ -1,0 +1,760 @@
+{
+  "clients": {
+    "anvil_development": {
+      "architecture": "amd64",
+      "channel": "development",
+      "client": "anvil",
+      "created": "2026-12-23T07:06:05.012749055Z",
+      "digest": "ghcr.io/foundry-rs/foundry@sha256:1ee4131c5fbf47c15ab5867d7a9aeb7f2ee21d5f7c481e83351d51d6a855c051",
+      "image_id": "sha256:4acd95ee60e7ac976c7dca8134e76866adec0b5b680365c6d5c1325acb800113",
+      "labels": {
+        "org.label-schema.build-date": "",
+        "org.label-schema.description": "Foundry",
+        "org.label-schema.name": "Foundry",
+        "org.label-schema.schema-version": "1.0",
+        "org.label-schema.url": "https://getfoundry.sh",
+        "org.label-schema.vcs-ref": "",
+        "org.label-schema.vcs-url": "https://github.com/foundry-rs/foundry.git",
+        "org.label-schema.vendor": "Foundry-rs",
+        "org.label-schema.version": "",
+        "org.opencontainers.image.created": "2026-12-23T06:48:58.860Z",
+        "org.opencontainers.image.description": "Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.",
+        "org.opencontainers.image.licenses": "Apache-2.0",
+        "org.opencontainers.image.revision": "e0d6316aac2da0abe0b29af502138629b30172f9",
+        "org.opencontainers.image.source": "https://github.com/foundry-rs/foundry",
+        "org.opencontainers.image.title": "foundry",
+        "org.opencontainers.image.url": "https://github.com/foundry-rs/foundry",
+        "org.opencontainers.image.version": "nightly"
+      },
+      "repository": "https://github.com/foundry-rs/foundry",
+      "requested": "ghcr.io/foundry-rs/foundry:nightly"
+    },
+    "anvil_release": {
+      "architecture": "amd64",
+      "channel": "release",
+      "client": "anvil",
+      "created": "2026-12-17T15:44:02.377101483Z",
+      "digest": "ghcr.io/foundry-rs/foundry@sha256:73cea6c040a2389ba81024b192450226be495638e390d3aa1a943c69b4d94610",
+      "image_id": "sha256:aec5e75b1979ed1fc5867e3d6b485c73d587333901bef21665fb55a4ea72033e",
+      "labels": {
+        "org.label-schema.build-date": "",
+        "org.label-schema.description": "Foundry",
+        "org.label-schema.name": "Foundry",
+        "org.label-schema.schema-version": "1.0",
+        "org.label-schema.url": "https://getfoundry.sh",
+        "org.label-schema.vcs-ref": "",
+        "org.label-schema.vcs-url": "https://github.com/foundry-rs/foundry.git",
+        "org.label-schema.vendor": "Foundry-rs",
+        "org.label-schema.version": "",
+        "org.opencontainers.image.created": "2026-12-17T15:27:40.608Z",
+        "org.opencontainers.image.description": "Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.",
+        "org.opencontainers.image.licenses": "Apache-2.0",
+        "org.opencontainers.image.revision": "a85487150c92bfc121bd8e574288c60373253c0c",
+        "org.opencontainers.image.source": "https://github.com/foundry-rs/foundry",
+        "org.opencontainers.image.title": "foundry",
+        "org.opencontainers.image.url": "https://github.com/foundry-rs/foundry",
+        "org.opencontainers.image.version": "v1.11.0"
+      },
+      "release": {
+        "published_at": "2026-12-17T16:51:27Z",
+        "tag": "v1.11.0",
+        "url": "https://github.com/foundry-rs/foundry/releases/tag/v1.11.0"
+      },
+      "repository": "https://github.com/foundry-rs/foundry",
+      "requested": "ghcr.io/foundry-rs/foundry:v1.11.0"
+    }
+  },
+  "corpus": null,
+  "driver_sha256": "cfd3da89bebadd4c35d41171e866a836063ae8b59f18bfbf394fdba1fe274f34",
+  "finished_at": "2026-12-28T05:59:25.899016+00:00",
+  "format": 1,
+  "head": {
+    "baseFeePerGas": "0x22f6e7f0",
+    "gasLimit": "0x5f5e100",
+    "gasUsed": "0x0",
+    "hash": "0x3d5b7fa64cb88613c69981f74ea7036bc7a7435ee50193d2051e170369710e6c",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "miner": "0x0000000000000000000000000000000000000000",
+    "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "number": "0x4",
+    "receiptsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+    "stateRoot": "0xce050d8efb1e576ee05a862dbd5cf8d9aa393552bcf6f5a7838b68b7b4426d71",
+    "timestamp": "0x28",
+    "transactions": [],
+    "transactionsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421"
+  },
+  "inputs": {
+    "base.json": "3cedc7c2827c3d905f375b73d4d575a4f6a980cbff3f3f2aa34db852d5427931",
+    "block.json": "9fc80b6aee29bb5b5c2fd261fe8804e3abb50909c91047698221db1734870248",
+    "chain.rlp": "bcca5d1c9e944ffc6fe0f9bd0adb1188d46ce89ae4c43c2ff07215bc08004a58",
+    "forkenv.json": "2200c94c49143cb647a0d8f030bf2158bba7dbbac17c833e4ed1d712df28e4e0",
+    "generate.go": "8d7312c47c7ed5c592fdcef6c5791d5d7919d9817c5d60cd15d88358a7dc01d5",
+    "genesis.json": "635151d3887c8f149478018d1bf1b2781635dba59eebe9e5e0f81bb00518bbdd",
+    "headblock.json": "b4163e57539d2a23010eeb197eda33bce7a20eccf070c972294fb91892aa962d",
+    "headfcu.json": "3514af71f8f897c789015ce15b881e664173a77aae6bd1a169ce44ce0a6a03aa",
+    "setup.json": "45d7deff92de5af69b1fce5d71221bc523b8caee7e638e519bc26b4c1b0850fe"
+  },
+  "probe": "storage-recreation",
+  "replica": {
+    "anvil_development": {
+      "blocks": [
+        {
+          "differs": [],
+          "hash": "0x0a531c512a68e3265679f4c98f23d1e9afc09a61743f903f4bf74918b964171c",
+          "number": "0x1",
+          "same_hash": true
+        },
+        {
+          "differs": [],
+          "hash": "0x0b77d107e7b1499a591af9f43c0ca29d167b66a8eda366c41bfcbee346f54ce4",
+          "number": "0x2",
+          "same_hash": true
+        },
+        {
+          "differs": [],
+          "hash": "0xa5775f7215724adb030fe935dd218e4ce341c9c3f2992aa2996a35d54fa029e8",
+          "number": "0x3",
+          "same_hash": true
+        },
+        {
+          "differs": [],
+          "hash": "0x3d5b7fa64cb88613c69981f74ea7036bc7a7435ee50193d2051e170369710e6c",
+          "number": "0x4",
+          "same_hash": true
+        }
+      ],
+      "command": [
+        "anvil",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8545",
+        "--init",
+        "/chain/genesis.json",
+        "--accounts",
+        "0",
+        "--hardfork",
+        "shanghai",
+        "--chain-id",
+        "3503995874084926",
+        "--gas-limit",
+        "100000000",
+        "--order",
+        "fifo",
+        "--no-mining"
+      ],
+      "hashes": {
+        "0x0a531c512a68e3265679f4c98f23d1e9afc09a61743f903f4bf74918b964171c": "0x0a531c512a68e3265679f4c98f23d1e9afc09a61743f903f4bf74918b964171c",
+        "0x0b77d107e7b1499a591af9f43c0ca29d167b66a8eda366c41bfcbee346f54ce4": "0x0b77d107e7b1499a591af9f43c0ca29d167b66a8eda366c41bfcbee346f54ce4",
+        "0x3d5b7fa64cb88613c69981f74ea7036bc7a7435ee50193d2051e170369710e6c": "0x3d5b7fa64cb88613c69981f74ea7036bc7a7435ee50193d2051e170369710e6c",
+        "0xa5775f7215724adb030fe935dd218e4ce341c9c3f2992aa2996a35d54fa029e8": "0xa5775f7215724adb030fe935dd218e4ce341c9c3f2992aa2996a35d54fa029e8",
+        "0xe2c40c337b0daedec91273660ab2058c6d473d5bb607406daaa29c8e7d9b03be": "0xe2c40c337b0daedec91273660ab2058c6d473d5bb607406daaa29c8e7d9b03be"
+      },
+      "parent_beacon_roots": null,
+      "version": "anvil Version: 1.11.0-nightly+e0d6316a"
+    },
+    "anvil_release": {
+      "blocks": [
+        {
+          "differs": [],
+          "hash": "0x0a531c512a68e3265679f4c98f23d1e9afc09a61743f903f4bf74918b964171c",
+          "number": "0x1",
+          "same_hash": true
+        },
+        {
+          "differs": [],
+          "hash": "0x0b77d107e7b1499a591af9f43c0ca29d167b66a8eda366c41bfcbee346f54ce4",
+          "number": "0x2",
+          "same_hash": true
+        },
+        {
+          "differs": [],
+          "hash": "0xa5775f7215724adb030fe935dd218e4ce341c9c3f2992aa2996a35d54fa029e8",
+          "number": "0x3",
+          "same_hash": true
+        },
+        {
+          "differs": [],
+          "hash": "0x3d5b7fa64cb88613c69981f74ea7036bc7a7435ee50193d2051e170369710e6c",
+          "number": "0x4",
+          "same_hash": true
+        }
+      ],
+      "command": [
+        "anvil",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8545",
+        "--init",
+        "/chain/genesis.json",
+        "--accounts",
+        "0",
+        "--hardfork",
+        "shanghai",
+        "--chain-id",
+        "3503995874084926",
+        "--gas-limit",
+        "100000000",
+        "--order",
+        "fifo",
+        "--no-mining"
+      ],
+      "hashes": {
+        "0x0a531c512a68e3265679f4c98f23d1e9afc09a61743f903f4bf74918b964171c": "0x0a531c512a68e3265679f4c98f23d1e9afc09a61743f903f4bf74918b964171c",
+        "0x0b77d107e7b1499a591af9f43c0ca29d167b66a8eda366c41bfcbee346f54ce4": "0x0b77d107e7b1499a591af9f43c0ca29d167b66a8eda366c41bfcbee346f54ce4",
+        "0x3d5b7fa64cb88613c69981f74ea7036bc7a7435ee50193d2051e170369710e6c": "0x3d5b7fa64cb88613c69981f74ea7036bc7a7435ee50193d2051e170369710e6c",
+        "0xa5775f7215724adb030fe935dd218e4ce341c9c3f2992aa2996a35d54fa029e8": "0xa5775f7215724adb030fe935dd218e4ce341c9c3f2992aa2996a35d54fa029e8",
+        "0xe2c40c337b0daedec91273660ab2058c6d473d5bb607406daaa29c8e7d9b03be": "0xe2c40c337b0daedec91273660ab2058c6d473d5bb607406daaa29c8e7d9b03be"
+      },
+      "parent_beacon_roots": null,
+      "version": "anvil Version: 1.11.0+a8548715"
+    }
+  },
+  "replica_sha256": "2bee51bb825cf7cac318e4fa25afbf3000af43b5f5c027bb11e62bb4912d4e96",
+  "runner_sha256": "5e7259f84faf8aeadbf11fdafac9ce9d15edce938aa3308ecabd74aa637330bc",
+  "selected_cases": [
+    {
+      "name": "_control/head",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x4",
+          false
+        ]
+      }
+    },
+    {
+      "name": "_control/latest",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "latest",
+          false
+        ]
+      }
+    },
+    {
+      "name": "_control/version",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "web3_clientVersion",
+        "params": []
+      }
+    },
+    {
+      "name": "_control/block",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x2",
+          false
+        ]
+      }
+    },
+    {
+      "expected_control": "0x0000000000000000000000000000000000000000000000000000000000000007",
+      "name": "_control/slot-1",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getStorageAt",
+        "params": [
+          "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b",
+          "0x0",
+          "0x1"
+        ]
+      }
+    },
+    {
+      "expected_control": "0x0000000000000000000000000000000000000000000000000000000000000007",
+      "name": "_control/slot-2",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getStorageAt",
+        "params": [
+          "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b",
+          "0x0",
+          "0x2"
+        ]
+      }
+    },
+    {
+      "name": "_control/code",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getCode",
+        "params": [
+          "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b",
+          "0x1"
+        ]
+      }
+    },
+    {
+      "name": "_control/receipt/0",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x5aa589d1bff251e61d1fe7234ec307abd4056b3c370d82f51603bdea8f9a79f5"
+        ]
+      }
+    },
+    {
+      "name": "single/0",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayTransaction",
+        "params": [
+          "0x5aa589d1bff251e61d1fe7234ec307abd4056b3c370d82f51603bdea8f9a79f5",
+          [
+            "trace",
+            "stateDiff"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "_control/receipt/1",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x9e57961bf7e32cd01e878f198de622bc6f8bed589291af9d30d276608094be4f"
+        ]
+      }
+    },
+    {
+      "name": "single/1",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayTransaction",
+        "params": [
+          "0x9e57961bf7e32cd01e878f198de622bc6f8bed589291af9d30d276608094be4f",
+          [
+            "trace",
+            "stateDiff"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "_control/receipt/2",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x0dee8be9cb91a5d780a9676de94230498267de4b4e6cecbe1a5b123130389a12"
+        ]
+      }
+    },
+    {
+      "name": "single/2",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayTransaction",
+        "params": [
+          "0x0dee8be9cb91a5d780a9676de94230498267de4b4e6cecbe1a5b123130389a12",
+          [
+            "trace",
+            "stateDiff"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "_control/receipt/3",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x78daa7ee24c11ba74c62fa65268b0b4035cca0b402e354be84f9ff2ae85c35b9"
+        ]
+      }
+    },
+    {
+      "name": "single/3",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayTransaction",
+        "params": [
+          "0x78daa7ee24c11ba74c62fa65268b0b4035cca0b402e354be84f9ff2ae85c35b9",
+          [
+            "trace",
+            "stateDiff"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "_control/receipt/4",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x23378002c092c1960e0c3ebd8429ec5a94a997d1612f10e505422edbca89f90f"
+        ]
+      }
+    },
+    {
+      "name": "single/4",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayTransaction",
+        "params": [
+          "0x23378002c092c1960e0c3ebd8429ec5a94a997d1612f10e505422edbca89f90f",
+          [
+            "trace",
+            "stateDiff"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "_control/receipt/5",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x059ca2bc4e8f3e7d0f67823ea1ca54f8242ce421663ee76aa49e8d6cd1342a05"
+        ]
+      }
+    },
+    {
+      "name": "single/5",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayTransaction",
+        "params": [
+          "0x059ca2bc4e8f3e7d0f67823ea1ca54f8242ce421663ee76aa49e8d6cd1342a05",
+          [
+            "trace",
+            "stateDiff"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "block/trace",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayBlockTransactions",
+        "params": [
+          "0x2",
+          [
+            "trace"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "many/trace",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "trace"
+              ]
+            ],
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x000000000000000000000000000000000000fac7"
+              },
+              [
+                "trace"
+              ]
+            ],
+            [
+              {
+                "data": "0x01",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "trace"
+              ]
+            ],
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "trace"
+              ]
+            ],
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x000000000000000000000000000000000000fac7"
+              },
+              [
+                "trace"
+              ]
+            ],
+            [
+              {
+                "data": "0x01",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "trace"
+              ]
+            ]
+          ],
+          "0x1"
+        ]
+      }
+    },
+    {
+      "name": "block/both",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayBlockTransactions",
+        "params": [
+          "0x2",
+          [
+            "trace",
+            "stateDiff"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "many/both",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "trace",
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x000000000000000000000000000000000000fac7"
+              },
+              [
+                "trace",
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "data": "0x01",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "trace",
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "trace",
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x000000000000000000000000000000000000fac7"
+              },
+              [
+                "trace",
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "data": "0x01",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "trace",
+                "stateDiff"
+              ]
+            ]
+          ],
+          "0x1"
+        ]
+      }
+    },
+    {
+      "name": "block/diff",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayBlockTransactions",
+        "params": [
+          "0x2",
+          [
+            "stateDiff"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "many/diff",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x000000000000000000000000000000000000fac7"
+              },
+              [
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "data": "0x01",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x000000000000000000000000000000000000fac7"
+              },
+              [
+                "stateDiff"
+              ]
+            ],
+            [
+              {
+                "data": "0x01",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "stateDiff"
+              ]
+            ]
+          ],
+          "0x1"
+        ]
+      }
+    },
+    {
+      "name": "control/read-before",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_callMany",
+        "params": [
+          [
+            [
+              {
+                "data": "0x01",
+                "from": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+                "gas": "0x30d40",
+                "to": "0x93d7e7d297dbcce4bd80b7c82b870144cf241a0b"
+              },
+              [
+                "stateDiff"
+              ]
+            ]
+          ],
+          "0x1"
+        ]
+      }
+    }
+  ],
+  "source_commit": "84b32db500014ef429abe54126079e4cfbe58727",
+  "source_dirty": false,
+  "started_at": "2026-12-28T05:59:21.455125+00:00"
+}

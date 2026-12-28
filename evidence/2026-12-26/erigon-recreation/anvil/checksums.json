@@ -1,0 +1,11 @@
+{
+  "chain/chain.rlp": "75dbb14a2eaacc1c25f2cb5f908355de06601bab0be5ffba3610163ada3ef0b1",
+  "chain/genesis.json": "82aa235533ca371adf92cb361c0c38061d2b640cf5041d118d653f971a607705",
+  "manifest.json": "9e35e9160965192923d4c1948479833d45d18b674be0a301d19b8202a03f09af",
+  "observations.json.gz": "bf5e3dc8605d7b7f0f6439c99c0bf61f12cf32b8bf32e87e03f69a13fe6497a9",
+  "replica/anvil_development.exchanges.log.gz": "cdc7d9a51db867985bc476da3c08f91e11fda8e7205dbfeb5328113d3092a682",
+  "replica/anvil_development.log.gz": "75bfd87176141973ad46feaf3fdc231be07197c96b9daec671d9d93a33c26508",
+  "replica/anvil_release.exchanges.log.gz": "cdc7d9a51db867985bc476da3c08f91e11fda8e7205dbfeb5328113d3092a682",
+  "replica/anvil_release.log.gz": "fc9d249ac8237014f469ebe0bc6969e85b05a539cd594e93499da5a4a633f037",
+  "summary.json": "747f1f5748f6228235a75a3a005582665bc83c8c471a0a0482a2727a8417a786"
+}

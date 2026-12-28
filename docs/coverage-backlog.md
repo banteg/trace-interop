@@ -25,10 +25,11 @@ threads include [Nethermind #16757](https://github.com/NethermindEth/nethermind/
 The draft fixture checks storage on deletion. A [separate Shanghai replay](../evidence/2026-12-26/erigon-recreation/README.md)
 also re-creates the account with `CREATE2` and writes its old value again. Erigon 3.8.3 and 3.9.0
 read the previous slot with `stateDiff` enabled. The December 23 development build reads zero.
-All other December 23 Hive builds pass both writes in block replay, individual replay and
-`trace_callMany`. The [merged 3.9 fix](https://github.com/erigontech/erigon/pull/28467)
-and [proposed 3.8 backport](https://github.com/erigontech/erigon/pull/28562) match the receipts.
-Recheck published releases and cover the Anvil replicas before considering this for scoring.
+The other 12 December 23 builds, including [both Anvil replicas](../evidence/2026-12-26/erigon-recreation/anvil/summary.json),
+pass both writes in block replay, individual replay and `trace_callMany`.
+The fixes merged into [3.9](https://github.com/erigontech/erigon/pull/28467) and
+[3.8](https://github.com/erigontech/erigon/pull/28562). Verify the next published releases.
+The replay remains a separate regression check.
 
 ## Pruned history
 

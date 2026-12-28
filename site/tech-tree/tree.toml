@@ -147,7 +147,7 @@ requires = ["harness"]
 actor = "paolo"
 repos = ["erigontech/rpc-tests"]
 url = "https://github.com/erigontech/rpc-tests"
-text = "Erigon’s RPC fixture suite. Erigon CI pins an rpc-tests release, so fixture updates ship here first, then Erigon bumps RPC_VERSION."
+text = "Erigon CI pins an rpc-tests release. With Geth 1.17.12 as the reference, Erigon enabled eight trace comparisons in its latest-block workflow (#28595). All eight passed twice."
 
 # ---------- dev builds ----------
 
@@ -358,7 +358,7 @@ requires = ["erigon"]
 client = "erigon"
 build = "release"
 url = "https://github.com/erigontech/erigon/releases"
-text = "Erigon 3.9.0 matches development on the measured decisions. A separate pre-Cancun replay exposes stale storage after contract re-creation. The merged 3.9 fix (#28467) and proposed 3.8 backport (#28562) both pass that replay."
+text = "Erigon 3.9.0 matches development on the measured decisions. A separate pre-Cancun replay exposed stale storage after contract re-creation. Both fixes passed and merged into the 3.9 (#28467) and 3.8 (#28562) branches after 3.9.0 and 3.8.3 shipped."
 
 [[node]]
 id = "nethermind-st"

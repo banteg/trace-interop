@@ -8,7 +8,9 @@ Each bar shows the decisions a development build agrees on with stable, those it
 
 **[December 23 release check](evidence/2026-12-23/eval/README.md)** · Geth v1.17.12 and Erigon v3.9.0 each agree on all 33 measured decisions and pass all 26 [upstream fixtures](reports/fixtures.md). Geth is the first stable reference build in the tracker. The [draft](https://github.com/ethereum/execution-apis/pull/895) remains under review.
 
-**[December 27 storage replay](evidence/2026-12-26/erigon-recreation/README.md)** · Erigon 3.8.3 and 3.9.0 read stale storage after a contract is destroyed and re-created before Cancun. The [merged 3.9 fix](https://github.com/erigontech/erigon/pull/28467) and [proposed 3.8 backport](https://github.com/erigontech/erigon/pull/28562) both pass the replay. This check is outside the December 23 matrix.
+**[December 27 upstream CI](https://github.com/erigontech/erigon/pull/28595)** · Erigon enabled eight trace comparisons against Geth 1.17.12 at the latest block. All eight passed in [the first run](https://github.com/erigontech/erigon/actions/runs/52104395929) and [the repeat](https://github.com/erigontech/erigon/actions/runs/52105071964).
+
+**[December 28 storage replay](evidence/2026-12-26/erigon-recreation/README.md)** · Erigon 3.8.3 and 3.9.0 read stale storage after a contract is destroyed and re-created before Cancun. Both fixes passed and merged into [3.8](https://github.com/erigontech/erigon/pull/28562) and [3.9](https://github.com/erigontech/erigon/pull/28467). This check is outside the scored matrix.
 
 ## Why this exists
 

@@ -22,7 +22,7 @@
     },
     "nimbus": {
       "name": "Nimbus",
-      "summary": "The December 23 build loses transaction lookups on return to branch A. In separate checks, master 7816d42f restores both reorgs after #5404. PR #5415 also fixes the beacon root and parent hash reads and their replay fees."
+      "summary": "The December 23 build loses transaction lookups on return to branch A. In separate checks, master 848248e0 restores the lookups after both reorgs and replays the beacon root and parent hash reads with the correct fees. It still reports a 5 ETH genesis reward."
     },
     "anvil": {
       "name": "Anvil",

@@ -51,7 +51,7 @@ specific point inside a lookup would require client instrumentation.
   still identifies B after restoration to A, excluding that scenario. After [transaction removal](../reports/cases/reorg-safe/restored/transaction-tail.md)
   lookup by hash still returns null on return to A. [Nimbus #5404](https://github.com/status-im/nimbus-eth1/pull/5404)
   restored the receipt and all three trace lookups in both [paired replays](../evidence/2026-12-24/nimbus/README.md).
-  [Master 7816d42f](../evidence/2026-12-25/nimbus/README.md) confirms the fix. Six simulation
+  [Master 848248e0](../evidence/2026-12-29/nimbus/README.md) confirms the fix. Six simulation
   checks on unknown or noncanonical hashes and two displaced-block filters still differ.
 - Nethermind development returns null for [replay of a removed transaction](../reports/cases/reorg-safe/after/replay-tail.md).
   Version 2.3.0 still sends incomplete JSON. H25 records the malformed response.
@@ -77,7 +77,9 @@ response fails. See the [streaming examples](nethermind-streamed-errors.md).
 ## Pending state and filter tags
 
 [Reth #27593 against its parent](../evidence/2026-12-11/reth-pending/README.md)
-now verifies the pending transfer in both trace simulations and `eth_call`.
+verifies the pending transfer in both trace simulations and `eth_call`.
+The [December 29 replay](../evidence/2026-12-29/reth-pending/README.md) also checks that
+`eth_createAccessList` finds a storage key on retry using the pending header and state.
 The matrix still measures the old balance on both Reth builds. Nimbus uses the
 latest head. The [paired probes](../reports/cases/pending-state/simulate/call.md)
 check the header and the state together.
@@ -119,7 +121,9 @@ cases independently. Besu development now passes all 23. Version 26.12.1 predate
 The unrelated Reth CREATE step at PC 328 still
 omits forwarded gas in [all three local fee builds](../evidence/2026-12-11/reth-fees/README.md),
 as on the matrix pins. [evm2 #876](https://github.com/alloy-rs/evm2/pull/876) merged.
-Recheck Reth and Anvil once their lockfiles include it.
+Foundry [pinned a Git revision](https://github.com/foundry-rs/foundry/blob/098c7bb60c3a5503b8d9b5fb050c3433b5d896e0/Cargo.toml)
+based on 1.0.0. Its [Parity builder](https://github.com/alloy-rs/evm2/blob/5f08be94f9d4a922a697d3bf2d69e029b3538531/crates/inspectors/src/tracing/builder/parity.rs)
+still uses `step.gas_cost`. Recheck Reth and Anvil once their lockfiles include #876.
 
 ## Verification of merged fixes
 

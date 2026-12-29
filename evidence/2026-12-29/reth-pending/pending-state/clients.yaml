@@ -1,0 +1,10 @@
+[
+  {
+    "build_args": {
+      "baseimage": "trace-interop/reth",
+      "tag": "b3c226630f6026784ec9e96407534b43d2aa19e8c04c35eb6629c8055d874109"
+    },
+    "client": "reth",
+    "nametag": "patched"
+  }
+]

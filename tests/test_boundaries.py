@@ -209,6 +209,51 @@ class BoundaryTests(unittest.TestCase):
             self.assertNotEqual(result(obs['replay-'+name][base])['output'], expected)
             self.assertEqual(result(obs['replay-'+name][patch])['output'], expected)
 
+    def test_nimbus_master_includes_both_replay_fixes(self):
+        root = ROOT/'evidence/2026-12-29/nimbus'
+        client = 'nimbus-el_development'
+        corpora = ('reorg-safe', 'reinclude', 'mined-probes', 'transition', 'probes-forks', 'h30')
+        builds, checks = self.source_checks(root, corpora)
+        self.assertEqual(builds[client]['labels']['org.opencontainers.image.revision'],
+                         '848248e091876c2f9dd2e1534473bb69ecd3a7d8')
+        fixes = read(ROOT/'decisions/fixes.json')['prs']
+        for number, expected in [(5404, True), (5415, True), (5437, False)]:
+            pr = next(p for p in fixes if p['url'].endswith(f'/{number}'))
+            self.assertEqual(fix_verified(pr, checks[client]), expected)
+        for corpus in corpora:
+            verify_evidence(root/corpus)
+        for corpus in ('mined-probes', 'transition'):
+            old = load_observations(ROOT/'evidence/2026-12-25/preamble'/corpus)
+            current = load_observations(root/corpus)
+            self.assertEqual(current.keys(), old.keys())
+            for case in current.keys() - {'_control/version'}:
+                self.assertEqual(current[case][client]['response'], old[case]['nimbus-el_patched']['response'], case)
+
+    def test_nimbus_genesis_reward(self):
+        root = ROOT/'evidence/2026-12-29/genesis'
+        base, patch = 'nimbus-el_baseline', 'nimbus-el_patched'
+        corpora = ('probes-forks', 'h30')
+        builds, checks = self.source_checks(root, corpora)
+        self.assertEqual(builds[base]['source']['commit'], 'd74de292607200512f5adc7edc712615fc197aee')
+        self.assertEqual(builds[patch]['source']['commit'], 'abd740203ca1f59ee299351d4634f1a797bc7b56')
+        pr = next(p for p in read(ROOT/'decisions/fixes.json')['prs'] if p['url'].endswith('/5437'))
+        self.assertFalse(fix_verified(pr, checks[base]))
+        self.assertTrue(fix_verified(pr, checks[patch]))
+        changed = set()
+        for corpus in corpora:
+            verify_evidence(root/corpus)
+            for case, pair in load_observations(root/corpus).items():
+                if case != '_control/version' and pair[base]['response'] != pair[patch]['response']:
+                    changed.add(f'{corpus}/{case}')
+        self.assertEqual(changed, set(pr['verified_cases']))
+        obs = load_observations(root/'probes-forks')
+        for case in ('genesis-block', 'genesis-filter', 'genesis-range-rewards'):
+            first, *rest = result(obs[case][base])
+            self.assertEqual(first['blockNumber'], 0)
+            self.assertEqual(int(first['action']['value'], 16), 5 * 10**18)
+            self.assertEqual([item['blockNumber'] for item in rest], [1, 2] if case == 'genesis-range-rewards' else [])
+            self.assertEqual(result(obs[case][patch]), rest)
+
     def test_nimbus_filter_error_code_and_forkchoice(self):
         root = ROOT/'evidence/2026-12-14/nimbus'
         client = 'nimbus-el_development'
@@ -437,6 +482,35 @@ class BoundaryTests(unittest.TestCase):
         pr = next(p for p in read(ROOT/'decisions/fixes.json')['prs'] if p['url'].endswith('/27593'))
         self.assertTrue(fix_verified(pr, checks['reth_patched']))
         self.check_pending_transfer(root/'pending-state', {'reth_patched': 1})
+
+    def test_reth_pending_access_list_retries(self):
+        root = ROOT/'evidence/2026-12-29/reth-pending'
+        client = 'reth_patched'
+        builds, checks = self.source_checks(root, ['pending-state'])
+        self.assertEqual(builds[client]['source']['commit'], '850126a16375e1f06541e68ed7150f463262e0e5')
+        pr = next(p for p in read(ROOT/'decisions/fixes.json')['prs'] if p['url'].endswith('/27593'))
+        self.assertTrue(fix_verified(pr, checks[client]))
+        for name in ('pending-state', 'access', 'previous'):
+            self.check_pending_transfer(root/name, {client: 1})
+        manifest = read(root/'access/manifest.json')
+        self.assertEqual(manifest['clients'], builds)
+        self.assertTrue(read(root/'access/summary.json')['complete'])
+        self.assertEqual(manifest['selected_cases'][:-4], read(root/'pending-state/manifest.json')['selected_cases'])
+        previous = read(root/'previous/manifest.json')
+        self.assertTrue(read(root/'previous/summary.json')['complete'])
+        self.assertEqual(previous['clients'], read(ROOT/'evidence/2026-12-22/reth-pending/clients.lock.json')['clients'])
+        for field in ('selected_cases', 'fixture_manifest_sha256', 'source_commit'):
+            self.assertEqual(previous[field], manifest[field])
+        old = load_observations(root/'previous')
+        obs = load_observations(root/'access')
+        recipient = {'address': f'0x{0x931:040x}', 'storageKeys': []}
+        contract = {'address': '0x'+'aa'*20, 'storageKeys': [f'0x{1:064x}']}
+        self.assertEqual(result(old['simulate/settle-pending'][client]),
+                         {'accessList': [recipient], 'gasUsed': hex(25662)})
+        self.assertEqual(result(obs['simulate/settle-latest'][client]),
+                         {'accessList': [recipient], 'gasUsed': hex(23537), 'error': 'execution reverted'})
+        self.assertEqual(result(obs['simulate/settle-pending'][client]),
+                         {'accessList': [recipient, contract], 'gasUsed': hex(27858)})
 
     def check_pending_transfer(self, run, balances):
         verify_evidence(run)

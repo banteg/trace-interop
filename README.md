@@ -12,6 +12,8 @@ Each bar shows the decisions a development build agrees on with stable, those it
 
 **[December 28 storage replay](evidence/2026-12-26/erigon-recreation/README.md)** · Erigon 3.8.3 and 3.9.0 read stale storage after a contract is destroyed and re-created before Cancun. Both fixes passed and merged into [3.8](https://github.com/erigontech/erigon/pull/28562) and [3.9](https://github.com/erigontech/erigon/pull/28467). This check is outside the scored matrix.
 
+**December 29 follow-ups** · [Nimbus master](evidence/2026-12-29/nimbus/README.md) now replays the beacon root and parent hash reads correctly. The [Reth pending-state PR](evidence/2026-12-29/reth-pending/README.md) also finds a storage key on an access list retry. Both checks use newer builds than the chart.
+
 ## Why this exists
 
 Several Ethereum clients expose the Parity `trace_*` methods, but the same request can mean different things or return different shapes. Tracing tools carry client-specific workarounds, and maintainers have no shared contract to test against.

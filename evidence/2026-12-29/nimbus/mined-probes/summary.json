@@ -1,0 +1,26 @@
+{
+  "complete": true,
+  "eligible": {
+    "nimbus-el_development": true
+  },
+  "exchange_count": 89,
+  "launches": [
+    {
+      "log": "sending engine_forkchoiceUpdatedV3: [map[finalizedBlockHash:0x8a65fd4fecd564114cfe55ba80f9b5a8af7d233339970ea17cc0180cd501d4ca headBlockHash:0x8a65fd4fecd564114cfe55ba80f9b5a8af7d233339970ea17cc0180cd501d4ca safeBlockHash:0x8a65fd4fecd564114cfe55ba80f9b5a8af7d233339970ea17cc0180cd501d4ca] <nil>]\nresponse: map[payloadId:<nil> payloadStatus:map[latestValidHash:0x8a65fd4fecd564114cfe55ba80f9b5a8af7d233339970ea17cc0180cd501d4ca status:VALID validationError:<nil>]]\n",
+      "name": "client launch (nimbus-el_development)",
+      "pass": true
+    }
+  ],
+  "missing": [],
+  "note": "Hive placeholder failure counts are not conformance scores.",
+  "scenario": {
+    "nimbus-el_development": {
+      "detail": "ordinary imported-chain scenario",
+      "verified": true
+    }
+  },
+  "transport_errors": [],
+  "versions": {
+    "nimbus-el_development": "Nimbus/v26.12.0-848248e0/linux-amd64/Nim-2.4.4"
+  }
+}

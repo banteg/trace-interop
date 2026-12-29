@@ -1,0 +1,33 @@
+{
+  "clients": {
+    "nimbus-el_baseline": {
+      "architecture": "amd64",
+      "channel": "baseline",
+      "client": "nimbus-el",
+      "created": "2026-12-29T10:29:38.600053867+04:00",
+      "image_id": "sha256:e093751971246cf7b3df3a4e2149f19700d05a036e26b24867f6813aa54883b2",
+      "local_image": "trace-interop-local/nimbus-el:genesis-d74de2926072",
+      "repository": "https://github.com/status-im/nimbus-eth1",
+      "source": {
+        "binary_sha256": "9f4ea9b699d6445f4b52643981985e53f8b695fc1893c2545e86d7d291d95eae",
+        "commit": "d74de292607200512f5adc7edc712615fc197aee",
+        "version": "Nimbus/v26.12.0-d74de292/linux-amd64/Nim-2.4.4"
+      }
+    },
+    "nimbus-el_patched": {
+      "architecture": "amd64",
+      "channel": "patched",
+      "client": "nimbus-el",
+      "created": "2026-12-29T10:29:44.890261763+04:00",
+      "image_id": "sha256:d0936a642bb28e4836a65577c5d3307420984ccc1df2de9acfff36dd95641656",
+      "local_image": "trace-interop-local/nimbus-el:genesis-abd740203ca1",
+      "repository": "https://github.com/status-im/nimbus-eth1",
+      "source": {
+        "binary_sha256": "3f02adfeb0d72d45151871f397dc798de9087fdc7b2157cc20170db7eb851105",
+        "commit": "abd740203ca1f59ee299351d4634f1a797bc7b56",
+        "version": "Nimbus/v26.12.0-abd74020/linux-amd64/Nim-2.4.4"
+      }
+    }
+  },
+  "hive_commit": "43ea47bef5761351e3da7b726050ea80ab362c52"
+}

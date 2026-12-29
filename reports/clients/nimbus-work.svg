@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="546" viewBox="0 0 760 546" role="img" aria-labelledby="title">
-<title id="title">Nimbus decisions and fix PRs: 18 agree, 3 fix submitted, 12 no fix · converged</title>
+<title id="title">Nimbus decisions and fix PRs: 18 agree, 4 fix submitted, 11 no fix · converged</title>
 <style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:12px}.head{font-weight:600}.partial{stroke-dasharray:3 2}.label{fill:#1f2328}.muted{fill:#59636e}.pr{fill:none;stroke:#11756f}.edge{stroke:#11756f}.b-agree{fill:#11756f}.n-agree{fill:#ffffff}.b-fix{fill:#79c7bd}.n-fix{fill:#1f2328}.b-converged{fill:#c8641a}.n-converged{fill:#ffffff}.b-review{fill:#f2b36b}.n-review{fill:#1f2328}.b-policy{fill:#8172c4}.n-policy{fill:#ffffff}.b-unmeasured{fill:#dde1e6}.n-unmeasured{fill:#1f2328}@media (prefers-color-scheme:dark){.label{fill:#e6edf3}.muted{fill:#9198a1}.pr{fill:none;stroke:#3aa59a}.edge{stroke:#3aa59a}.b-agree{fill:#3aa59a}.n-agree{fill:#0d1117}.b-fix{fill:#1a6b62}.n-fix{fill:#ffffff}.b-converged{fill:#e5843a}.n-converged{fill:#0d1117}.b-review{fill:#8f5420}.n-review{fill:#ffffff}.b-policy{fill:#9b8fe0}.n-policy{fill:#0d1117}.b-unmeasured{fill:#2d333b}.n-unmeasured{fill:#e6edf3}}</style>
 <text class="label head" x="16" y="25">Agree (18)</text>
 <rect class="b-agree" x="16" y="36" width="44" height="18" rx="4"/>
@@ -38,27 +38,28 @@
 <text class="n-agree" x="138" y="73" text-anchor="middle">H27</text>
 <rect class="b-agree" x="166" y="60" width="44" height="18" rx="4"/>
 <text class="n-agree" x="188" y="73" text-anchor="middle">H31</text>
-<text class="label head" x="16" y="105">Fix submitted (3)</text>
+<text class="label head" x="16" y="105">Fix submitted (4)</text>
 <rect class="b-fix" x="16" y="116" width="44" height="18" rx="4"/>
 <text class="n-fix" x="38" y="129" text-anchor="middle">H02</text>
 <text class="label" x="70" y="129">trace_get selector and return shape</text>
 <rect class="b-fix" x="400" y="116" width="48" height="18" rx="4"/>
 <text class="n-fix" x="424" y="129" text-anchor="middle">#5404</text>
 <rect class="b-fix" x="16" y="140" width="44" height="18" rx="4"/>
-<text class="n-fix" x="38" y="153" text-anchor="middle">H16</text>
-<text class="label" x="70" y="153">Fee accounting and sequential state diffs</text>
+<text class="n-fix" x="38" y="153" text-anchor="middle">H05</text>
+<text class="label" x="70" y="153">Post-merge reward records</text>
 <rect class="pr" x="400" y="140" width="48" height="18" rx="4"/>
-<text class="label" x="424" y="153" text-anchor="middle">#5415</text>
+<text class="label" x="424" y="153" text-anchor="middle">#5437</text>
 <rect class="b-fix" x="16" y="164" width="44" height="18" rx="4"/>
-<text class="n-fix" x="38" y="177" text-anchor="middle">H28</text>
-<text class="label" x="70" y="177">Historical state at system-operation boundari…</text>
-<rect class="pr" x="400" y="164" width="48" height="18" rx="4"/>
-<text class="label" x="424" y="177" text-anchor="middle">#5415</text>
-<text class="label head" x="16" y="209">No fix · converged (12)</text>
-<rect class="b-converged" x="16" y="220" width="44" height="18" rx="4"/>
-<text class="n-converged" x="38" y="233" text-anchor="middle">H05</text>
-<text class="label" x="70" y="233">Post-merge reward records</text>
-<text class="muted" x="400" y="233">no fix PR</text>
+<text class="n-fix" x="38" y="177" text-anchor="middle">H16</text>
+<text class="label" x="70" y="177">Fee accounting and sequential state diffs</text>
+<rect class="b-fix" x="400" y="164" width="48" height="18" rx="4"/>
+<text class="n-fix" x="424" y="177" text-anchor="middle">#5415</text>
+<rect class="b-fix" x="16" y="188" width="44" height="18" rx="4"/>
+<text class="n-fix" x="38" y="201" text-anchor="middle">H28</text>
+<text class="label" x="70" y="201">Historical state at system-operation boundari…</text>
+<rect class="b-fix" x="400" y="188" width="48" height="18" rx="4"/>
+<text class="n-fix" x="424" y="201" text-anchor="middle">#5415</text>
+<text class="label head" x="16" y="233">No fix · converged (11)</text>
 <rect class="b-converged" x="16" y="244" width="44" height="18" rx="4"/>
 <text class="n-converged" x="38" y="257" text-anchor="middle">H06</text>
 <text class="label" x="70" y="257">Missing transactions and paths</text>

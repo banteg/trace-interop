@@ -18,7 +18,7 @@
       }
     ]
   },
-  "checked_at": "2026-12-25",
+  "checked_at": "2026-12-29",
   "repositories": {
     "alloy-rs/alloy": "Alloy",
     "alloy-rs/evm": "Alloy EVM",
@@ -2714,7 +2714,7 @@
       "state": "open",
       "draft": false,
       "merged_at": null,
-      "note": "Pairs the pending header with its post-state. The pinned builds see the next block but return the old zero balance for its one-wei recipient. On [824543a8](../evidence/2026-12-22/reth-pending/README.md), trace_call, trace_callMany and eth_call return block 49 and a balance of 1 wei. A separate eth_createAccessList probe observes the same pending state.",
+      "note": "Pairs the pending header with its post-state. At [850126a1](../evidence/2026-12-29/reth-pending/README.md), trace_call, trace_callMany and eth_call return block 49 and the new balance of 1 wei. The access list retry also finds the storage key. The matrix still measures the old balance.",
       "partial": [
         "H32"
       ],
@@ -5082,10 +5082,10 @@
         "H16",
         "H28"
       ],
-      "state": "open",
+      "state": "merged",
       "draft": false,
-      "merged_at": null,
-      "note": "In the [paired Hive replay](../evidence/2026-12-25/nimbus/README.md), the beacon root and parent hash reads return the values stored at block start. Replay fees match the receipts for both transactions.",
+      "merged_at": "2026-12-28T09:42:32Z",
+      "note": "The [master replay](../evidence/2026-12-29/nimbus/README.md) confirms the [PR comparison](../evidence/2026-12-25/nimbus/README.md). The beacon root and parent hash reads see the values stored at block start. Replay fees match both receipts.",
       "verified_cases": [
         "mined-probes/replay-beacon-root-read",
         "mined-probes/transaction-beacon-root-read",
@@ -5093,6 +5093,29 @@
         "mined-probes/transaction-history-read",
         "mined-probes/replay-block-2",
         "mined-probes/block-2"
+      ],
+      "uptake": {
+        "merge_commit": "f497ffd1ba2570f7b86dd9f4e64794fa9e8939a7",
+        "builds": {
+          "0ccd02188885d94329db3469631ce79ac66600d8": false
+        }
+      }
+    },
+    {
+      "url": "https://github.com/status-im/nimbus-eth1/pull/5437",
+      "title": "trace: no reward for the genesis block",
+      "client": "nimbus",
+      "decisions": [
+        "H05"
+      ],
+      "state": "open",
+      "draft": false,
+      "merged_at": null,
+      "note": "Skips the unearned genesis reward in trace_block and trace_filter. The [genesis checks](../evidence/2026-12-29/nimbus/README.md#genesis) cover block zero alone and a range with two mined blocks. Master 848248e0 still includes 5 ETH for block zero.",
+      "verified_cases": [
+        "probes-forks/genesis-block",
+        "probes-forks/genesis-filter",
+        "probes-forks/genesis-range-rewards"
       ]
     }
   ]

@@ -4,7 +4,7 @@
 
 The target is a useful, precise contract. Historical implementations explain compatibility costs, but do not decide the recommendation. Intentional departures need a concrete benefit and an explicit migration cost; observed agreement alone does not establish correctness.
 
-Across the Besu, Erigon, Nethermind, Reth, Anvil, Geth and Nimbus development builds, **176 of 231** client decisions agree with the draft (+2 since the previous capture). Submitted fixes cover 6 more. Of the **35 differences without a complete fix**, 17 have partial fixes and 18 have no pending fix tracked. 7 agreements are in development builds but not yet in a stable release. [Progress by client](../reports/README.md#progress).
+Across the Besu, Erigon, Nethermind, Reth, Anvil, Geth and Nimbus development builds, **176 of 231** client decisions agree with the draft (+2 since the previous capture). Submitted fixes cover 7 more. Of the **34 differences without a complete fix**, 17 have partial fixes and 17 have no pending fix tracked. 7 agreements are in development builds but not yet in a stable release. [Progress by client](../reports/README.md#progress).
 
 | Decision | Status | Positions | Question | Stable | Dev |
 | --- | --- | --- | --- | --- | --- |
@@ -12,7 +12,7 @@ Across the Besu, Erigon, Nethermind, Reth, Anvil, Geth and Nimbus development bu
 | [H02](../reports/decisions/H02.md) | 🤝 Converged | ··🔧🔧 | **trace_get selector and return shape**<br>What does trace_get's path argument select, and does it return one trace or a list? | ✅✅✅✅✅—✅ | ✅✅✅✅✅🛠️✅ |
 | [H03](../reports/decisions/H03.md) | 🤝 Converged | 🔧👍🔧🔧 | **Filter composition and mode**<br>How do fromAddress and toAddress combine in trace_filter, and what does `mode` change? | ✅✅✅✅✅—🟡 | ✅✅✅✅✅✅🟡 |
 | [H04](../reports/decisions/H04.md) | 🤝 Converged | ·🔧🔧🔧 | **Empty address lists**<br>Does an empty address list in trace_filter match every record or none? | ✅✅✅✅✅—✅ | ✅✅✅✅✅✅✅ |
-| [H05](../reports/decisions/H05.md) | 🤝 Converged | ·🔧🔧🔧 | **Post-merge reward records**<br>Which reward records does a block produce after the Merge and at genesis, and do system operations or withdrawals produce any? | ⚠️✅✅✅✅—🟡 | ⚠️✅✅✅✅⚠️🟡 |
+| [H05](../reports/decisions/H05.md) | 🤝 Converged | ·🔧🔧🔧 | **Post-merge reward records**<br>Which reward records does a block produce after the Merge and at genesis, and do system operations or withdrawals produce any? | ⚠️✅✅✅✅—🟡 | ⚠️✅✅✅✅🛠️🟡 |
 | [H06](../reports/decisions/H06.md) | 🤝 Converged | ·👍👍👍 | **Missing transactions and paths**<br>When a transaction, block or trace path does not exist, does a method return null, [] or an error? | ⚠️✅🛠️⚠️✅—🟡 | ⚠️✅✅✅✅⚠️🟡 |
 | [H07](../reports/decisions/H07.md) | 🤝 Converged | ···🔧 | **Replay transactionHash field**<br>Which replay results carry `transactionHash`? | ✅✅✅✅✅—✅ | ✅✅✅✅✅✅✅ |
 | [H08](../reports/decisions/H08.md) | 🤝 Converged | ···· | **Empty output and unrequested components**<br>What do `output`, `trace`, `stateDiff` and `vmTrace` hold when they are empty or not requested? | ✅✅✅✅✅—✅ | ✅✅✅✅✅✅✅ |

@@ -254,6 +254,40 @@ class BoundaryTests(unittest.TestCase):
             self.assertEqual([item['blockNumber'] for item in rest], [1, 2] if case == 'genesis-range-rewards' else [])
             self.assertEqual(result(obs[case][patch]), rest)
 
+    def test_nimbus_master_genesis_and_pruned_state(self):
+        root = ROOT/'evidence/2026-12-30'
+        client = 'nimbus-el_development'
+        corpora = ('reorg-safe', 'reinclude', 'mined-probes', 'transition', 'probes-forks', 'h30')
+        builds, checks = self.source_checks(root/'nimbus', (*corpora, 'pruned-long'))
+        old_builds, old_checks = self.source_checks(root/'previous', ['pruned-long'])
+        self.assertEqual(builds[client]['labels']['org.opencontainers.image.revision'],
+                         'b9afdb60a9de21777a30186ac3cde942f88afbc2')
+        earlier = ROOT/'evidence/2026-12-29'
+        self.assertEqual(old_builds, read(earlier/'nimbus/clients.lock.json')['clients'])
+        fixes = {int(p['url'].split('/')[-1]): p for p in read(ROOT/'decisions/fixes.json')['prs']
+                 if p['client'] == 'nimbus'}
+        for number in (5404, 5415, 5437, 5439):
+            self.assertTrue(fix_verified(fixes[number], checks[client]), number)
+        self.assertFalse(fix_verified(fixes[5439], old_checks[client]))
+        for corpus in (*corpora, 'pruned-long'):
+            current = root/'nimbus'/corpus
+            previous = root/'previous'/corpus if corpus == 'pruned-long' else earlier/'nimbus'/corpus
+            verify_evidence(current)
+            verify_evidence(previous)
+            self.assertEqual(read(current/'manifest.json')['selected_cases'],
+                             read(previous/'manifest.json')['selected_cases'])
+            before, after = load_observations(previous), load_observations(current)
+            self.assertEqual(before.keys(), after.keys())
+            changed = {f'{corpus}/{case}' for case in before.keys() - {'_control/version'}
+                       if before[case][client]['response'] != after[case][client]['response']}
+            expected = {case for number in (5437, 5439) for case in fixes[number]['verified_cases']
+                        if case.startswith(corpus+'/')}
+            self.assertEqual(changed, expected)
+            if corpus in ('probes-forks', 'h30'):
+                pr = load_observations(earlier/'genesis'/corpus)
+                for case in after.keys() - {'_control/version'}:
+                    self.assertEqual(after[case][client]['response'], pr[case]['nimbus-el_patched']['response'], case)
+
     def test_nimbus_filter_error_code_and_forkchoice(self):
         root = ROOT/'evidence/2026-12-14/nimbus'
         client = 'nimbus-el_development'

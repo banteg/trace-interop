@@ -14,6 +14,8 @@ Each bar shows the decisions a development build agrees on with stable, those it
 
 **December 29 follow-ups** · [Nimbus master](evidence/2026-12-29/nimbus/README.md) now replays the beacon root and parent hash reads correctly. The [Reth pending-state PR](evidence/2026-12-29/reth-pending/README.md) also finds a storage key on an access list retry. Both checks use newer builds than the chart.
 
+**[December 30 Nimbus checks](evidence/2026-12-30/nimbus/README.md)** · Master now skips the genesis reward and returns error `4444` on all four traces that need pruned state. The chart still measures December 23.
+
 ## Why this exists
 
 Several Ethereum clients expose the Parity `trace_*` methods, but the same request can mean different things or return different shapes. Tracing tools carry client-specific workarounds, and maintainers have no shared contract to test against.

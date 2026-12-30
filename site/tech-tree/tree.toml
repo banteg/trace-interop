@@ -236,7 +236,7 @@ requires = ["harness"]
 client = "nimbus"
 build = "development"
 url = "https://github.com/banteg/trace-interop/blob/main/reports/clients/nimbus.md"
-text = "Nimbus master now replays the beacon root and parent hash correctly after #5415. The chart still measures December 23. The v26.12.0 tag predates this fix, and the latest published release predates tracing."
+text = "Nimbus master passes the replay, genesis reward and pruned state checks after #5415, #5437 and #5439. The chart measures December 23. The v26.12.0 tag predates these fixes."
 
 # ---------- critical path ----------
 

@@ -47,8 +47,8 @@
 <rect class="b-fix" x="16" y="140" width="44" height="18" rx="4"/>
 <text class="n-fix" x="38" y="153" text-anchor="middle">H05</text>
 <text class="label" x="70" y="153">Post-merge reward records</text>
-<rect class="pr" x="400" y="140" width="48" height="18" rx="4"/>
-<text class="label" x="424" y="153" text-anchor="middle">#5437</text>
+<rect class="b-fix" x="400" y="140" width="48" height="18" rx="4"/>
+<text class="n-fix" x="424" y="153" text-anchor="middle">#5437</text>
 <rect class="b-fix" x="16" y="164" width="44" height="18" rx="4"/>
 <text class="n-fix" x="38" y="177" text-anchor="middle">H16</text>
 <text class="label" x="70" y="177">Fee accounting and sequential state diffs</text>
@@ -65,6 +65,8 @@
 <text class="label" x="70" y="257">Missing transactions and paths</text>
 <rect class="b-fix edge partial" x="400" y="244" width="48" height="18" rx="4"/>
 <text class="n-fix" x="424" y="257" text-anchor="middle">#5404</text>
+<rect class="b-fix edge partial" x="454" y="244" width="48" height="18" rx="4"/>
+<text class="n-fix" x="478" y="257" text-anchor="middle">#5439</text>
 <rect class="b-converged" x="16" y="268" width="44" height="18" rx="4"/>
 <text class="n-converged" x="38" y="281" text-anchor="middle">H09</text>
 <text class="label" x="70" y="281">Failed frame results and error labels</text>

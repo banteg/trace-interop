@@ -22,7 +22,7 @@
     },
     "nimbus": {
       "name": "Nimbus",
-      "summary": "The December 23 build loses transaction lookups on return to branch A. In separate checks, master 848248e0 restores the lookups after both reorgs and replays the beacon root and parent hash reads with the correct fees. It still reports a 5 ETH genesis reward."
+      "summary": "The chart measures December 23. In separate checks, master b9afdb60 restores transaction lookups after both reorgs, replays the beacon root and parent hash reads correctly, omits the genesis reward and returns 4444 for unavailable historical state."
     },
     "anvil": {
       "name": "Anvil",

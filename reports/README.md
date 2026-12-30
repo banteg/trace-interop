@@ -20,7 +20,7 @@ Across the Besu, Erigon, Nethermind, Reth, Anvil, Geth and Nimbus development bu
 | [Reth](clients/reth.md) | 2.12.1 · 9932dde7 | 27 (+1) | 0 | 6 | 0 | 0 | 0 | 3 | 30 / 10 |
 | [Anvil](clients/anvil.md) | 1.11.0-nightly · e0d6316a | 16 (-1) | 1 | 2 | 0 | 0 | 14 | 0 | 20 / 5 |
 | [Geth](clients/geth.md) | 1.17.13-unstable · 9c1288ed | 33 | 0 | 0 | 0 | 0 | 0 | 0 | 3 / 0 |
-| [Nimbus](clients/nimbus.md) | 0.4.5 · 0ccd0218 | 18 (-1) | 4 | 11 | 0 | 0 | 0 | — | 7 / 4 |
+| [Nimbus](clients/nimbus.md) | 0.4.5 · 0ccd0218 | 18 (-1) | 4 | 11 | 0 | 0 | 0 | — | 9 / 3 |
 
 The chart splits development agreements into those shared with stable and those seen only in development. Differences include unavailable methods. Unmeasured covers the remaining decisions. A dash marks an absent release. Each score shows gains and losses since the previous capture of that channel. The table groups development results by fix status. “No fix” includes partial fixes. “Converged” and “under review” refer to the decision’s policy status. “In dev, not stable” counts agreements that the stable release does not share yet. Fix PRs include upstream changes in client libraries and exclude closed PRs. Anvil replays compatible fixture chains, so its fork-transition and reorg scenarios stay unmeasured. [Status key](technical.md#test-status-key) · [Policy status](../decisions/README.md#status-key)
 
@@ -47,7 +47,7 @@ The project has three finish lines, measured separately. The progress count abov
 | [Erigon](clients/erigon.md) | Version 3.9.0 joins development at 33 of 33 measured decisions. The release closes the gaps on noncanonical selectors, override validation and the Amsterdam state gas reservoir. |
 | [Geth](clients/geth.md) | Version 1.17.12 is the first stable release with the nine trace methods. Stable and master agree on all 33 measured decisions, including the 160-block history scenario. Both are reference builds. |
 | [Nethermind](clients/nethermind.md) | Development fixes invalid BLS input, removed transactions and the corresponding malformed replay response. It agrees on 29 decisions. Conflicting data and input fields and Amsterdam frame and VM gas accounting still differ. |
-| [Nimbus](clients/nimbus.md) | The December 23 build loses transaction lookups on return to branch A. In separate checks, master 848248e0 restores the lookups after both reorgs and replays the beacon root and parent hash reads with the correct fees. It still reports a 5 ETH genesis reward. |
+| [Nimbus](clients/nimbus.md) | The chart measures December 23. In separate checks, master b9afdb60 restores transaction lookups after both reorgs, replays the beacon root and parent hash reads correctly, omits the genesis reward and returns 4444 for unavailable historical state. |
 | [Reth](clients/reth.md) | The nightly enforces the signed transaction gas cap. Both builds still pair a pending header with the latest balance and reject the four permitted filter tags. The unchanged 2.12.1 release gave different responses across captures for a displaced block hash. |
 
 ## Decisions to review

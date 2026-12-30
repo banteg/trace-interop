@@ -34,11 +34,14 @@ The replay remains a separate regression check.
 ## Pruned history
 
 [Long history](scenarios.md#unavailable-historical-state) now exercises block 2 at head 160
-on Besu, Erigon, Geth, Nethermind and Reth. All four old trace methods on Geth return 4444.
+on Besu, Erigon, Geth, Nethermind, Nimbus and Reth. All four old trace methods on Geth return 4444.
 H06 requires the long cases. The 48-block results remain evidence wherever captured and can
 still reveal disagreements. A short history cannot establish that Geth has lost the state.
-Nimbus still needs an independently verified retention setting. Anvil replays the chain and
-has no pruning adapter.
+The [Nimbus comparison](../evidence/2026-12-30/nimbus/README.md#pruned-state) verifies
+unavailable state through the nonce and proof before assessing traces. After
+[#5439](https://github.com/status-im/nimbus-eth1/pull/5439), all four methods return 4444.
+The fixture retains block bodies and receipts. Missing bodies and uncles still need separate
+coverage. Anvil replays the chain and has no pruning adapter.
 
 ## Reorgs
 

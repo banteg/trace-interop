@@ -137,7 +137,7 @@ across root/nested execution, call modes, value and failure. See [scenario setup
 and pruning. A zero-match case selector is an error. A run directory cannot be overwritten.
 One runner owns a checkout's Hive build context at a time. Without `--clients`, a run
 selects every compatible locked build. [Pruning adapters](scenarios.md#unavailable-historical-state)
-include Geth on `pruned-long`. Anvil captures only [replayable chains](#replica-captures).
+include Geth and Nimbus on `pruned-long`. Anvil captures only [replayable chains](#replica-captures).
 
 The [ten boundary corpora](../evidence/2026-12-11/supplement/README.md) are in the default
 matrix. To reproduce the supplemental runs on the original builds, select each corpus with

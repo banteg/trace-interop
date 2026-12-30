@@ -276,6 +276,26 @@ class ScenarioTests(unittest.TestCase):
             self.assertFalse(verify_state('pruned', {}, refused, 'c', 'reth')[0])
             self.assertFalse(verify_state('pruned', {}, dict(wrong, **{'old-proof': response({'result': {'nonce': '0x8'}})}), 'c', 'besu')[0])
 
+    def test_nimbus_history_requires_both_independent_state_reads_to_fail(self):
+        def answer(**response):
+            return {'c': {'status': 'rpc_error' if 'error' in response else 'result', 'response': response}}
+
+        corpus = {'old_tx': 'tx', 'latest_output': 'output'}
+        controls = {
+            'old-header': answer(result={'number': '0x2', 'hash': 'block'}),
+            'old-receipt': answer(result={'blockNumber': '0x2', 'transactionHash': 'tx', 'blockHash': 'block'}),
+            'latest-call': answer(result={'output': 'output'}),
+            'latest-nonce': answer(result='0xa0'),
+            'old-nonce': answer(error={'code': -32000, 'data': 'Historical data not available'}),
+            'old-proof': answer(error={'code': 4444, 'message': 'Pruned history unavailable'}),
+        }
+        self.assertTrue(verify_state('pruned-long', corpus, controls, 'c', 'nimbus-el')[0])
+        self.assertFalse(verify_state('pruned-long', corpus, controls, 'c', 'reth')[0])
+        for name in ('old-nonce', 'old-proof'):
+            for value in (answer(result='0x2'), answer(error={'code': -32000, 'data': 'Internal error'}), {}):
+                obs = {**controls, name: value}
+                self.assertFalse(verify_state('pruned-long', corpus, obs, 'c', 'nimbus-el')[0], name)
+
     def test_reorg_requires_restored_head_not_just_accepted_switch(self):
         corpus={'heads_a':[{'hash':'A'}],'heads_b':[{'hash':'B'}]}
         obs={phase+'/head':{'c':{'status':'result','response':{'result':{'hash':h}}}} for phase,h in [('before','A'),('after','B'),('restored','B')]}

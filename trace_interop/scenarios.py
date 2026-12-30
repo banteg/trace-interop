@@ -240,10 +240,14 @@ PRUNED = {'reth': ('clients/reth/reth.sh', '# Launch the main client.', PRUNE, '
           'erigon': ('clients/erigon/erigon.sh', '# Launch the main client.', PRUNE_ERIGON, 'old-nonce'),
           'nethermind': ('clients/nethermind/nethermind.sh', 'echo "test.json"', PRUNE_NETHERMIND, 'old-nonce')}
 
-# Configure history before importing, so the path database can actually
-# discard old layers. Only the long chain extends past Geth's live trie window.
-LONG_HISTORY = PRUNED | {'go-ethereum': ('clients/go-ethereum/geth.sh', '$geth $FLAGS import /chain.rlp',
-                                          'FLAGS="$FLAGS --gcmode=full --history.state=2"\n    ', 'old-nonce')}
+# Only the long chain extends past the 128 recent blocks kept by Geth and Nimbus.
+# Nimbus finalizes block 3 here. Its usual four-block batches leave the base at genesis.
+LONG_HISTORY = PRUNED | {
+    'go-ethereum': ('clients/go-ethereum/geth.sh', '$geth $FLAGS import /chain.rlp',
+                    'FLAGS="$FLAGS --gcmode=full --history.state=2"\n    ', 'old-nonce'),
+    'nimbus-el': ('clients/nimbus-el/nimbus.sh', '--debug-dynamic-batch-size:true',
+                  '--debug-dynamic-batch-size:false --debug-persist-batch-size:1', 'old-nonce'),
+}
 
 
 def prepare(hive, corpus, name, clients, head_hash):
@@ -333,7 +337,9 @@ def prepare(hive, corpus, name, clients, head_hash):
             script,needle,snippet,_=adapters[client]
             p=hive/script;text=p.read_text()
             if text.count(needle)!=1:raise ValueError(f'pinned {client} pruning insertion point changed')
-            p.write_text(text.replace(needle,snippet+needle))
+            # Nimbus already sets the batch flag. Replace it instead of passing it twice.
+            replacement = snippet if client == 'nimbus-el' else snippet + needle
+            p.write_text(text.replace(needle, replacement))
 
 
 def assessed_cases(captured, corpus):
@@ -387,8 +393,16 @@ def verify_state(corpus_name, corpus, observations, client, kind='reth'):
                      and receipt.get('blockHash') == header.get('hash') and result('latest-nonce') == '0xa0')
         state=observations.get(LONG_HISTORY[kind][3],{}).get(client,{})
         error = mapping(mapping(state.get('response')).get('error'))
-        valid=valid and state.get('status')=='rpc_error' and (unavailable_state(error) or
-              kind == 'go-ethereum' and 'state not available' in str(error.get('message', '')).lower())
+        refused = unavailable_state(error)
+        if kind == 'go-ethereum':
+            refused |= 'state not available' in str(error.get('message', '')).lower()
+        if kind == 'nimbus-el':
+            # Nimbus wraps the nonce diagnostic in error.data. Require a refused proof too.
+            refused |= error.get('code') == -32000 and error.get('data') == 'Historical data not available'
+            proof = observations.get('old-proof', {}).get(client, {})
+            proof_error = mapping(mapping(proof.get('response')).get('error'))
+            valid = valid and proof.get('status') == 'rpc_error' and unavailable_state(proof_error)
+        valid = valid and state.get('status') == 'rpc_error' and refused
         return bool(valid), 'requires retained old header/receipt, successful latest call, and independently unavailable old state'
     return True, 'ordinary imported-chain scenario'
 

@@ -80,17 +80,24 @@ which is the check a stock node applies to a block behind its own window: the re
 of a pruned node, while the data is still on disk and a restart with a wider window serves it again.
 
 Besu answers the old nonce with zero instead of an error, so its eligibility rests on the refused
-account proof at the same block, which an unpruned Besu serves. No other client is judged by the
-proof. Reth refuses one for any block outside its proof window.
+account proof at the same block, which an unpruned Besu serves. Reth refuses a proof for any
+block outside its proof window, so the harness uses the nonce alone for Reth.
 
 The long scenario imports 160 blocks with one state change per block. It reuses the
 four adapters above and sets `--gcmode=full --history.state=2` **before import** on Geth.
 Block 2 is now more than 128 layers behind the head. The nonce read there must fail.
 The old transaction hash and receipt must match the retained header, the latest sender
 nonce must be 160 and the latest call must return 160. Only then can the four old
-traces be judged. Geth remains excluded from the short scenario, where its recent
+traces be judged. Geth and Nimbus remain excluded from the short scenario, where their recent
 states can still serve the request. Both runs contribute evidence on clients that
 support them. Only the long run is required for H06.
+
+Nimbus keeps at least 128 recent blocks of state. The long chain finalizes block 3.
+The default four-block batch would leave the state at block 2 readable. For this run
+Hive uses `--debug-dynamic-batch-size:false --debug-persist-batch-size:1` to let Nimbus
+advance the persisted base to block 3. The harness requires both a refused nonce and
+a refused proof at block 2. For the nonce it recognizes Nimbus's specific
+`-32000` diagnostic with `error.data` equal to `Historical data not available`.
 
 ## Tested matrix
 

@@ -76,6 +76,8 @@ class Replayability(unittest.TestCase):
         self.assertTrue(compatible('pruned', reth))
         self.assertTrue(compatible('pruned', besu))
         self.assertFalse(compatible('pruned', geth))
+        self.assertFalse(compatible('pruned', {'client': 'nimbus-el'}))
+        self.assertTrue(compatible('pruned-long', {'client': 'nimbus-el'}))
         self.assertTrue(compatible('forks', besu))
 
 

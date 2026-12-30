@@ -20,7 +20,7 @@ def report_runs(root):
         preflight = json.loads((matrix/'preflight.json').read_text())
         builds = {n:v['image_id'] for n,v in pinned['clients'].items()}
         from .versions import NAMES
-        from .cli import compatible
+        from .cli import compatible, sha
         if set(builds) != set(NAMES)|{'go-ethereum_trace'}:
             raise ValueError('current report matrix requires every native build and Geth')
         if preflight.get('status') != 'current' or preflight.get('clients') != builds or not preflight.get('checked_at'):
@@ -41,6 +41,11 @@ def report_runs(root):
                     raise ValueError(f'a focused recapture must resend every request of the matrix run it replaces: {chosen}')
         for path, manifest in manifests.items():
             expected = {n for n in builds if compatible(manifest['corpus'], pinned['clients'][n])}
+            # The December 23 matrix predates the Nimbus history adapter. Only that
+            # frozen manifest may omit Nimbus. A recapture must include every build.
+            if (path == root.resolve()/'evidence/2026-12-23/eval/pruned-long' and
+                    sha(path/'manifest.json') == '153f2bce3088a363dd83e7384d95c107b3cc0fe6e435e137b2a7666a188887f0'):
+                expected.remove('nimbus-el_development')
             if set(manifest['clients']) != expected or any(
                 info != pinned['clients'].get(name) for name,info in manifest['clients'].items()
             ):

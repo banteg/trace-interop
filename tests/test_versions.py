@@ -164,6 +164,13 @@ class MatrixInventoryTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'entire current matrix'): report_runs(root)
             # A focused capture of a new corpus joins the matrix only with the matrix's own builds.
             focused = root/'evidence/focused'
+            write(root/'reports.lock.json', dict(selection, runs=selection['runs']+['evidence/focused/pruned-long']))
+            write(focused/'pruned-long/manifest.json', dict(corpus='pruned-long', clients=hosted))
+            self.assertEqual(len(report_runs(root)), 4)
+            without_nimbus = {k: v for k, v in hosted.items() if v['client'] != 'nimbus-el'}
+            write(focused/'pruned-long/manifest.json', dict(corpus='pruned-long', clients=without_nimbus))
+            with self.assertRaisesRegex(ValueError, 'mixed or missing'):
+                report_runs(root)
             write(focused/'raw-selector/manifest.json', dict(corpus='raw-selector', clients=copy.deepcopy(clients)))
             write(root/'reports.lock.json',dict(selection,runs=selection['runs']+['evidence/focused/raw-selector']))
             self.assertEqual(len(report_runs(root)),4)

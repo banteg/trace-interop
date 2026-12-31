@@ -16,6 +16,8 @@ Each bar shows the decisions a development build agrees on with stable, those it
 
 **[December 30 Nimbus checks](evidence/2026-12-30/nimbus/README.md)** · Master now skips the genesis reward and returns error `4444` on all four traces that need pruned state. The chart still measures December 23.
 
+**December 31 follow-ups** · [Nimbus master](evidence/2026-12-31/nimbus/README.md) now returns `-32001` for seven unknown block requests. Four calls still accept a known noncanonical hash when the caller requires a canonical block. The [Reth pending-state PR](evidence/2026-12-31/reth-pending/README.md) now preserves a successful access list across a failed retry.
+
 ## Why this exists
 
 Several Ethereum clients expose the Parity `trace_*` methods, but the same request can mean different things or return different shapes. Tracing tools carry client-specific workarounds, and maintainers have no shared contract to test against.

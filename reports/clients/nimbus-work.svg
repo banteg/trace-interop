@@ -67,6 +67,8 @@
 <text class="n-fix" x="424" y="257" text-anchor="middle">#5404</text>
 <rect class="b-fix edge partial" x="454" y="244" width="48" height="18" rx="4"/>
 <text class="n-fix" x="478" y="257" text-anchor="middle">#5439</text>
+<rect class="b-fix edge partial" x="508" y="244" width="48" height="18" rx="4"/>
+<text class="n-fix" x="532" y="257" text-anchor="middle">#5449</text>
 <rect class="b-converged" x="16" y="268" width="44" height="18" rx="4"/>
 <text class="n-converged" x="38" y="281" text-anchor="middle">H09</text>
 <text class="label" x="70" y="281">Failed frame results and error labels</text>

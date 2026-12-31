@@ -18,7 +18,7 @@
       }
     ]
   },
-  "checked_at": "2026-12-30",
+  "checked_at": "2026-12-31",
   "repositories": {
     "alloy-rs/alloy": "Alloy",
     "alloy-rs/evm": "Alloy EVM",
@@ -2714,7 +2714,7 @@
       "state": "open",
       "draft": false,
       "merged_at": null,
-      "note": "Pairs the pending header with its post-state. At [850126a1](../evidence/2026-12-29/reth-pending/README.md), trace_call, trace_callMany and eth_call return block 49 and the new balance of 1 wei. The access list retry also finds the storage key. The matrix still measures the old balance.",
+      "note": "Pairs the pending header with its post-state. At [77c32df3](../evidence/2026-12-31/reth-pending/README.md), trace_call, trace_callMany and eth_call return block 49 and the new balance of 1 wei. A failed access list retry preserves the last successful list and gas. The matrix still measures the old balance.",
       "partial": [
         "H32"
       ],
@@ -5151,6 +5151,37 @@
         "pruned-long/old-transaction"
       ],
       "verified_error_code": 4444
+    },
+    {
+      "url": "https://github.com/status-im/nimbus-eth1/pull/5449",
+      "title": "trace: return -32001 for an unknown block in trace_call and trace_callMany",
+      "client": "nimbus",
+      "decisions": [
+        "H06"
+      ],
+      "partial": [
+        "H06"
+      ],
+      "state": "merged",
+      "draft": false,
+      "merged_at": "2026-12-31T03:46:06Z",
+      "note": "[Master 3c5b9161](../evidence/2026-12-31/nimbus/README.md) returns -32001 for seven unknown block selectors in trace_call and trace_callMany. Four requests with a known noncanonical hash and requireCanonical still succeed.",
+      "verified_cases": [
+        "a/missing-block-call",
+        "raw-selector/call-state-unknown-hash",
+        "raw-selector/call-state-unknown-hash-object",
+        "raw-selector/many-state-unknown-hash",
+        "raw-selector/many-state-unknown-hash-object",
+        "reorg-safe/before/call-hash-b",
+        "reorg-safe/before/many-hash-b"
+      ],
+      "verified_error_code": -32001,
+      "uptake": {
+        "merge_commit": "3c5b91617f216bcf304e371e3318b2d1174e5996",
+        "builds": {
+          "0ccd02188885d94329db3469631ce79ac66600d8": false
+        }
+      }
     }
   ]
 }

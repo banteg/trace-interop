@@ -1,0 +1,22 @@
+{
+  "clients": {
+    "reth_patched": {
+      "architecture": "amd64",
+      "channel": "patched",
+      "client": "reth",
+      "created": "2026-12-31T10:05:57.611371892+04:00",
+      "image_id": "sha256:99acb7753b608fc98237064de82403028cd051643a4eaadfd83ce1d20de7872e",
+      "local_image": "trace-interop-local/reth:pending-77c32df3ff57",
+      "repository": "https://github.com/paradigmxyz/reth",
+      "source": {
+        "base_image": "ghcr.io/paradigmxyz/reth@sha256:11d1f115de8010863b2ec42326655189c6c22fd06ff56c9d3f817e49094f20aa",
+        "binary_sha256": "9f549531985d2cb47e8217f95e927b1d13f002c6f51459272ba606a63455a1da",
+        "cargo_lock_sha256": "428affb6a8fb0316f62795cb73e70f1e37c04faf16a7968c07af731e09a14e58",
+        "commit": "77c32df3ff57c8b53c5aa71a085894f41da4f021",
+        "version": "Reth Version: 2.12.1-dev\nCommit SHA: 77c32df3ff57c8b53c5aa71a085894f41da4f021\nBuild Timestamp: VERGEN_IDEMPOTENT_OUTPUT\nBuild Features: asm_keccak,jemalloc,keccak_cache_global,min_trace_logs,portable\nBuild Profile: build"
+      }
+    }
+  },
+  "hive_commit": "43ea47bef5761351e3da7b726050ea80ab362c52",
+  "resolution": "local-source-comparison"
+}

@@ -22,7 +22,7 @@
     },
     "nimbus": {
       "name": "Nimbus",
-      "summary": "The chart measures December 23. In separate checks, master b9afdb60 restores transaction lookups after both reorgs, replays the beacon root and parent hash reads correctly, omits the genesis reward and returns 4444 for unavailable historical state."
+      "summary": "The chart measures December 23. Later master builds restore transaction lookups after both reorgs, replay the beacon root and parent hash reads correctly, omit the genesis reward and return 4444 for pruned state. Build 3c5b9161 also reports unknown blocks as -32001."
     },
     "anvil": {
       "name": "Anvil",
@@ -117,8 +117,8 @@
         "change": "No change."
       },
       "nimbus": {
-        "observed": "An unknown block hash in a simulation selector returns -32602.",
-        "change": "Report a missing block as -32001."
+        "observed": "The December 23 build returns -32602 for unknown block hashes. Master 3c5b9161 fixes this but still accepts a displaced hash when requireCanonical is true.",
+        "change": "Reject known noncanonical hashes when the caller requires a canonical block."
       }
     },
     "H09": {

@@ -18,6 +18,8 @@ Each bar shows the decisions a development build agrees on with stable, those it
 
 **December 31 follow-ups** · [Nimbus master](evidence/2026-12-31/nimbus/README.md) now returns `-32001` for seven unknown block requests. Four calls still accept a known noncanonical hash when the caller requires a canonical block. The [Reth pending-state PR](evidence/2026-12-31/reth-pending/README.md) now preserves a successful access list across a failed retry.
 
+**[January 1 Nethermind comparison](evidence/2027-01-01/nethermind/README.md)** · PR #16757 passed 27/27 tracked Amsterdam gas cases, up from 9/27 on its merge base. Both child storage refunds match the model. The chart still measures December 23.
+
 ## Why this exists
 
 Several Ethereum clients expose the Parity `trace_*` methods, but the same request can mean different things or return different shapes. Tracing tools carry client-specific workarounds, and maintainers have no shared contract to test against.

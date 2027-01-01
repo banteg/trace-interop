@@ -1,6 +1,6 @@
 # Nethermind: changes to review
 
-Development fixes invalid BLS input, removed transactions and the corresponding malformed replay response. It agrees on 29 decisions. Conflicting data and input fields and Amsterdam frame and VM gas accounting still differ.
+Development fixes invalid BLS input, removed transactions and the corresponding malformed replay response. The December 23 build agrees on 29 decisions. Conflicting data and input fields and Amsterdam frame and VM gas accounting still differ. In a separate run, PR #16757 passed all 27 tracked Amsterdam gas cases.
 
 [All clients](../README.md) · [Client fixes](../../docs/client-fixes.md) · [Source guide](../sources.md)
 

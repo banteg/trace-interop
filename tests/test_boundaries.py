@@ -473,6 +473,32 @@ class BoundaryTests(unittest.TestCase):
                          {k: summary[k] for k in ('fixtures', 'builds')})
         self.assertEqual(summary['builds'][client]['passed'], 23)
 
+    def test_nethermind_amsterdam_gas_on_pr(self):
+        root = ROOT/'evidence/2027-01-01/nethermind'
+        corpora = ('amsterdam', 'amsterdam-signed')
+        builds, checks = self.source_checks(root, corpora)
+        base, patch = 'nethermind_baseline', 'nethermind_patched'
+        self.assertEqual(builds[base]['source']['commit'], 'c53abeaf17c18e16d3fcb19d8d1a3ebc3d5fa878')
+        self.assertEqual(builds[patch]['source']['commit'], 'caafffa464b201faf7d65237db01e72f59594f83')
+        for corpus in corpora:
+            verify_evidence(root/corpus)
+            self.assertEqual(read(root/corpus/'manifest.json')['selected_cases'],
+                             read(ROOT/'evidence/2026-12-23/eval'/corpus/'manifest.json')['selected_cases'])
+        pr = next(p for p in read(ROOT/'decisions/fixes.json')['prs'] if p['url'].endswith('/16757'))
+        cases = set(pr['verified_cases'])
+        self.assertEqual(len(cases), 27)
+        self.assertEqual(sum(case.startswith('amsterdam-signed/') for case in cases), 7)
+        before = {case for case in cases if case.startswith('amsterdam/before/')}
+        self.assertEqual(len(before), 9)
+        self.assertEqual({case for case in cases if fix_verified(dict(pr, verified_cases=[case]), checks[base])},
+                         before)
+        self.assertTrue(fix_verified(pr, checks[patch]))
+        signed = load_observations(root/'amsterdam-signed')
+        for case in ('delegate-refill', 'delegate-spill'):
+            frames = result(signed[case][patch])['trace']
+            child, = (frame for frame in frames if frame['traceAddress'] == [1])
+            self.assertEqual(int(child['result']['stateGasUsed'], 16), -state_gas.STORAGE_SET)
+
     def test_nethermind_development_after_precompile_merge(self):
         root = ROOT/'evidence/2026-12-20/nethermind'
         previous = ROOT/'evidence/2026-12-16/nethermind'

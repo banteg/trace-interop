@@ -209,7 +209,7 @@ client = "nethermind"
 build = "development"
 agreed_on = "2026-10-17"
 url = "https://github.com/NethermindEth/nethermind"
-text = "Nethermind’s development build, which takes trace PRs directly."
+text = "The December 23 development build agrees on 29 of 33 decisions. In a separate run, #16757 passed all 27 tracked Amsterdam gas cases, up from 9 on its merge base. It awaits #16743."
 
 [[node]]
 id = "besu"

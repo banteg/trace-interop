@@ -15,8 +15,11 @@ use `trace_rawTransaction` at the Amsterdam head. A mined transaction above the 
 would also let us compare block, transaction and replay paths for exactly that execution.
 
 Both Geth and Erigon builds pass all seven signed cases. Erigon v3.9.0 includes
-the [#27346 backport](https://github.com/erigontech/erigon/pull/27656). The other implementation
-threads include [Nethermind #16757](https://github.com/NethermindEth/nethermind/pull/16757),
+the [#27346 backport](https://github.com/erigontech/erigon/pull/27656).
+[Nethermind #16757](https://github.com/NethermindEth/nethermind/pull/16757) also passed
+[all seven signed cases](../evidence/2027-01-01/nethermind/README.md) on the PR build,
+including both ways a child can credit its parent for clearing a fresh slot.
+Other implementation threads include
 [Nimbus #5297](https://github.com/status-im/nimbus-eth1/pull/5297) and
 [Reth #28966](https://github.com/paradigmxyz/reth/issues/28966).
 

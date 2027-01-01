@@ -18,7 +18,7 @@
       }
     ]
   },
-  "checked_at": "2026-12-31",
+  "checked_at": "2027-01-01",
   "repositories": {
     "alloy-rs/alloy": "Alloy",
     "alloy-rs/evm": "Alloy EVM",
@@ -4499,7 +4499,7 @@
       "state": "open",
       "draft": false,
       "merged_at": null,
-      "note": "From Amsterdam, separates execution and state gas in call and create frames and reports nonzero state charges and remaining reservoirs in vmTrace. Builds on the debug tracer changes in Nethermind #16743. [Hive passed 26/26 on the PR build](../evidence/2026-12-24/nethermind-16757/README.md) with the revised storage fixture.",
+      "note": "Separates execution and state gas in Amsterdam call and create frames and reports charges and reservoirs in vmTrace. Awaits Nethermind #16743. [27/27 tracked Amsterdam cases on caafffa4](../evidence/2027-01-01/nethermind/README.md), up from 9/27 on the merge base. Earlier, [26/26 Hive fixtures on ecd5e658](../evidence/2026-12-24/nethermind-16757/README.md) passed with the revised storage fixture.",
       "verified_cases": [
         "amsterdam/fork/call-sstore-new",
         "amsterdam/before/call-sstore-new",

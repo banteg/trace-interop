@@ -1,0 +1,36 @@
+{
+  "clients": {
+    "nethermind_baseline": {
+      "architecture": "amd64",
+      "channel": "baseline",
+      "client": "nethermind",
+      "created": "2027-01-01T10:08:22.713365217+04:00",
+      "image_id": "sha256:b10168ed6c4e3c357d7a83a8d47ed48a6803796eff7a3c9f3054299f7d618024",
+      "local_image": "trace-interop-local/nethermind:amsterdam-c53abeaf17c1",
+      "repository": "https://github.com/NethermindEth/nethermind",
+      "source": {
+        "archive_sha256": "31db63c77e74dcc93a6fa50de59d7c6f0871dcde26df11cbc2a19e494e12a51b",
+        "commit": "c53abeaf17c18e16d3fcb19d8d1a3ebc3d5fa878",
+        "dockerfile_sha256": "f1ee44c71c50546feb4fbbe8c479dff43c7e182fbcc70ddecd18cea64fce13df",
+        "version": "Version:     2.4.0-preview+c53abeaf\nCommit:      c53abeaf17c18e16d3fcb19d8d1a3ebc3d5fa878\nSource date: 2027-01-01 06:04:58Z\nRuntime:     .NET 11.0.1\nPlatform:    Linux x64"
+      }
+    },
+    "nethermind_patched": {
+      "architecture": "amd64",
+      "channel": "patched",
+      "client": "nethermind",
+      "created": "2027-01-01T10:08:16.686184711+04:00",
+      "image_id": "sha256:be644290a6daafb5c1b5ec1a68307b9986197b1a3adb737c566a25a5eb10f269",
+      "local_image": "trace-interop-local/nethermind:amsterdam-caafffa464b2",
+      "repository": "https://github.com/NethermindEth/nethermind",
+      "source": {
+        "archive_sha256": "73c0c2d96aa638058b4a83c63ace6fe23e5aad27862c3b72ab18caca4f4b6dde",
+        "commit": "caafffa464b201faf7d65237db01e72f59594f83",
+        "dockerfile_sha256": "f1ee44c71c50546feb4fbbe8c479dff43c7e182fbcc70ddecd18cea64fce13df",
+        "version": "Version:     2.4.0-preview+caafffa4\nCommit:      caafffa464b201faf7d65237db01e72f59594f83\nSource date: 2027-01-01 06:04:53Z\nRuntime:     .NET 11.0.1\nPlatform:    Linux x64"
+      }
+    }
+  },
+  "hive_commit": "43ea47bef5761351e3da7b726050ea80ab362c52",
+  "resolution": "local-source-comparison"
+}

@@ -18,7 +18,7 @@
       }
     ]
   },
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "repositories": {
     "alloy-rs/alloy": "Alloy",
     "alloy-rs/evm": "Alloy EVM",
@@ -4447,7 +4447,7 @@
       "state": "merged",
       "draft": false,
       "merged_at": "2026-12-05T08:13:46Z",
-      "note": "by bomanaps: implements the nine Parity trace methods behind `--rpc-api:trace`, written to follow the decisions here; reported by its author as byte-identical with the other clients on the 60 comparable responses of the initial corpus. No release has it yet",
+      "note": "By bomanaps. [v0.4.6](https://github.com/status-im/nimbus-eth1/releases/tag/v0.4.6) is the first stable version with the nine Parity methods behind `--rpc-api:trace`. The [January 2 comparison](../evidence/2027-01-02/nimbus/README.md) measures it separately from the chart.",
       "uptake": {
         "merge_commit": "bca93c83f49fdc46a51c17804f387481022724a7",
         "builds": {
@@ -5178,6 +5178,62 @@
       "verified_error_code": -32001,
       "uptake": {
         "merge_commit": "3c5b91617f216bcf304e371e3318b2d1174e5996",
+        "builds": {
+          "0ccd02188885d94329db3469631ce79ac66600d8": false
+        }
+      }
+    },
+    {
+      "url": "https://github.com/status-im/nimbus-eth1/pull/5460",
+      "title": "rpc: reject calls that send more than the sender's balance",
+      "client": "nimbus",
+      "decisions": [
+        "H15"
+      ],
+      "partial": [
+        "H15"
+      ],
+      "state": "merged",
+      "draft": false,
+      "merged_at": "2027-01-02T00:52:34Z",
+      "note": "[Master 13dfe14f](../evidence/2027-01-02/nimbus/README.md) rejects all 32 zero-fee simulations that exceed the sender\u2019s balance by one wei with -38014. v0.4.6 executes them. Both builds accept all 32 exact-balance controls.",
+      "verified_cases": [
+        "fee-policy/funding-free-short/call/none",
+        "fee-policy/funding-free-short/call/stateDiff",
+        "fee-policy/funding-free-short/call/stateDiff-vmTrace",
+        "fee-policy/funding-free-short/call/trace",
+        "fee-policy/funding-free-short/call/trace-stateDiff",
+        "fee-policy/funding-free-short/call/trace-stateDiff-vmTrace",
+        "fee-policy/funding-free-short/call/trace-vmTrace",
+        "fee-policy/funding-free-short/call/vmTrace",
+        "fee-policy/funding-free-short/many/none",
+        "fee-policy/funding-free-short/many/stateDiff",
+        "fee-policy/funding-free-short/many/stateDiff-vmTrace",
+        "fee-policy/funding-free-short/many/trace",
+        "fee-policy/funding-free-short/many/trace-stateDiff",
+        "fee-policy/funding-free-short/many/trace-stateDiff-vmTrace",
+        "fee-policy/funding-free-short/many/trace-vmTrace",
+        "fee-policy/funding-free-short/many/vmTrace",
+        "fee-policy/funding-typed-free-short/call/none",
+        "fee-policy/funding-typed-free-short/call/stateDiff",
+        "fee-policy/funding-typed-free-short/call/stateDiff-vmTrace",
+        "fee-policy/funding-typed-free-short/call/trace",
+        "fee-policy/funding-typed-free-short/call/trace-stateDiff",
+        "fee-policy/funding-typed-free-short/call/trace-stateDiff-vmTrace",
+        "fee-policy/funding-typed-free-short/call/trace-vmTrace",
+        "fee-policy/funding-typed-free-short/call/vmTrace",
+        "fee-policy/funding-typed-free-short/many/none",
+        "fee-policy/funding-typed-free-short/many/stateDiff",
+        "fee-policy/funding-typed-free-short/many/stateDiff-vmTrace",
+        "fee-policy/funding-typed-free-short/many/trace",
+        "fee-policy/funding-typed-free-short/many/trace-stateDiff",
+        "fee-policy/funding-typed-free-short/many/trace-stateDiff-vmTrace",
+        "fee-policy/funding-typed-free-short/many/trace-vmTrace",
+        "fee-policy/funding-typed-free-short/many/vmTrace"
+      ],
+      "verified_error_code": -38014,
+      "uptake": {
+        "merge_commit": "13dfe14f5523b61dceb2f8f1cc537b8a2a5b24cd",
         "builds": {
           "0ccd02188885d94329db3469631ce79ac66600d8": false
         }

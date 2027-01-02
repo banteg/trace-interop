@@ -1,0 +1,300 @@
+{
+  "clients": {
+    "nimbus-el_development": {
+      "architecture": "amd64",
+      "channel": "development",
+      "client": "nimbus-el",
+      "created": "2027-01-02T01:32:30.858870738Z",
+      "digest": "statusim/nimbus-eth1@sha256:78768e554c17183e91629c7655dd0a4efe312eee940c15bb687da17ff390704c",
+      "image_id": "sha256:5accae8ad99f913d1442e7d6819f30d00c175e767a2eb1b162edbf5e59898aec",
+      "labels": {
+        "org.opencontainers.image.created": "2027-01-02T00:52:42.340Z",
+        "org.opencontainers.image.description": "Nimbus: an Ethereum Execution Client for Resource-Restricted Devices",
+        "org.opencontainers.image.licenses": "Apache-2.0",
+        "org.opencontainers.image.revision": "13dfe14f5523b61dceb2f8f1cc537b8a2a5b24cd",
+        "org.opencontainers.image.source": "https://github.com/status-im/nimbus-eth1",
+        "org.opencontainers.image.title": "nimbus-eth1",
+        "org.opencontainers.image.url": "https://github.com/status-im/nimbus-eth1",
+        "org.opencontainers.image.version": "master"
+      },
+      "repository": "https://github.com/status-im/nimbus-eth1",
+      "requested": "statusim/nimbus-eth1:master"
+    },
+    "nimbus-el_release": {
+      "architecture": "amd64",
+      "channel": "release",
+      "client": "nimbus-el",
+      "created": "2027-01-02T00:57:11.433887907Z",
+      "digest": "statusim/nimbus-eth1@sha256:24496fbb969ea876c23c6930ad07575b3609e92e668105a532dcc82b33896b8b",
+      "image_id": "sha256:b2bd5c605d7e6a36085262b4d2875c297f3977b8c691493aa4f5471e64dc2cef",
+      "labels": {},
+      "release": {
+        "published_at": "2027-01-02T01:46:01Z",
+        "tag": "v0.4.6",
+        "url": "https://github.com/status-im/nimbus-eth1/releases/tag/v0.4.6"
+      },
+      "repository": "https://github.com/status-im/nimbus-eth1",
+      "requested": "statusim/nimbus-eth1:v0.4.6"
+    }
+  },
+  "corpus": "pruned-long",
+  "finished_at": "2027-01-02T06:13:34.173224+00:00",
+  "fixture_manifest_sha256": "071bc14d1fcd80a02b0ea2454caaa558640842c213471d3bfab64c080584c26e",
+  "format": 1,
+  "head": {
+    "baseFeePerGas": "0x8",
+    "blobGasUsed": "0x0",
+    "blockAccessListHash": null,
+    "difficulty": "0x0",
+    "excessBlobGas": "0x0",
+    "extraData": "0x",
+    "gasLimit": "0x5f5e100",
+    "gasUsed": "0x5219",
+    "hash": "0x743c3d68db688f8e64e624d663acea663dff52d4145e7f117b47b2c48c5abe62",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "miner": "0x0000000000000000000000000000000000000000",
+    "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "nonce": "0x0000000000000000",
+    "number": "0xa0",
+    "parentBeaconBlockRoot": "0x9b72096b8b672ac6ff5362c56f5d06446d1693c5d2daa94a30755aa636320e78",
+    "parentHash": "0xb1faa49bd4fe712539b93d02e78a870e79fdce1288981292c611f2379998b924",
+    "receiptsRoot": "0x602c408e5a504332e4ea052bfe01372cfc2b6dba06414dac4260e2ba509edc8e",
+    "requestsHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+    "slotNumber": null,
+    "stateRoot": "0xc98bdc07c1d574a81fc52214c936e92a8aa2254b6221929f362bd5e3808650f3",
+    "timestamp": "0x640",
+    "transactionsRoot": "0x9a63de52d26bf16f9d6be80997bee54b41d37f957688ebbb8e51dceadfe8c886",
+    "withdrawalsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421"
+  },
+  "hive_binary_sha256": "fa5b27457fad13a85ea0e38182a2036aac5fa07c14959a02fd0dfdc9df091fda",
+  "hive_commit": "43ea47bef5761351e3da7b726050ea80ab362c52",
+  "runner_exit_code": 1,
+  "runner_sha256": "5e7259f84faf8aeadbf11fdafac9ce9d15edce938aa3308ecabd74aa637330bc",
+  "selected_cases": [
+    {
+      "name": "_control/head",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0xa0",
+          false
+        ]
+      }
+    },
+    {
+      "name": "_control/latest",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "latest",
+          false
+        ]
+      }
+    },
+    {
+      "name": "_control/version",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "web3_clientVersion",
+        "params": []
+      }
+    },
+    {
+      "name": "control-head",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0xa0",
+          false
+        ]
+      }
+    },
+    {
+      "name": "old-header",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x2",
+          false
+        ]
+      }
+    },
+    {
+      "name": "old-receipt",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xcd375ad516bbeeaea924b6e78e80f308a6e43b77bdf1ab96ad903a2f06f9437f"
+        ]
+      }
+    },
+    {
+      "name": "old-nonce",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionCount",
+        "params": [
+          "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+          "0x2"
+        ]
+      }
+    },
+    {
+      "name": "old-proof",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getProof",
+        "params": [
+          "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+          [],
+          "0x2"
+        ]
+      }
+    },
+    {
+      "name": "latest-nonce",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionCount",
+        "params": [
+          "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+          "0xa0"
+        ]
+      }
+    },
+    {
+      "name": "old-transaction",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_transaction",
+        "params": [
+          "0xcd375ad516bbeeaea924b6e78e80f308a6e43b77bdf1ab96ad903a2f06f9437f"
+        ]
+      }
+    },
+    {
+      "name": "old-replay",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_replayTransaction",
+        "params": [
+          "0xcd375ad516bbeeaea924b6e78e80f308a6e43b77bdf1ab96ad903a2f06f9437f",
+          [
+            "trace",
+            "stateDiff"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "old-block",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_block",
+        "params": [
+          "0x2"
+        ]
+      }
+    },
+    {
+      "name": "old-filter",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_filter",
+        "params": [
+          {
+            "fromBlock": "0x2",
+            "toBlock": "0x3"
+          }
+        ]
+      }
+    },
+    {
+      "name": "latest-call",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "trace_call",
+        "params": [
+          {
+            "from": "0x7435ed30a8b4aeb0877cef0c6e8cffe834eb865f",
+            "gas": "0x927c0",
+            "to": "0x0000000000000000000000000000000000001002"
+          },
+          [
+            "trace"
+          ],
+          "0xa0"
+        ]
+      }
+    },
+    {
+      "name": "_control/receipt/0xcd375ad516bbeeaea924b6e78e80f308a6e43b77bdf1ab96ad903a2f06f9437f",
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0xcd375ad516bbeeaea924b6e78e80f308a6e43b77bdf1ab96ad903a2f06f9437f"
+        ]
+      }
+    }
+  ],
+  "source_commit": "6296aeabdc409806b82869d5ed8918e9f27bd939",
+  "source_dirty": false,
+  "spec": {
+    "branch": "feat/trace",
+    "commit": "9325ebeff63df851861d93cb7f66f6ad481fee9a",
+    "fixtures": [
+      "trace_block/trace-block-call-tree",
+      "trace_block/trace-block-rewards",
+      "trace_block/trace-block-unknown",
+      "trace_call/trace-call-amsterdam-create-state-gas",
+      "trace_call/trace-call-amsterdam-state-gas",
+      "trace_call/trace-call-call-tree",
+      "trace_call/trace-call-create",
+      "trace_call/trace-call-create-vm-trace",
+      "trace_call/trace-call-state-diff",
+      "trace_callMany/trace-call-many-selfdestruct-storage",
+      "trace_callMany/trace-call-many-sequence",
+      "trace_filter/trace-filter-block-hash",
+      "trace_filter/trace-filter-page",
+      "trace_filter/trace-filter-range",
+      "trace_filter/trace-filter-to-address",
+      "trace_get/trace-get-child",
+      "trace_get/trace-get-missing-path",
+      "trace_get/trace-get-root",
+      "trace_rawTransaction/trace-raw-transfer",
+      "trace_replayBlockTransactions/trace-replay-block",
+      "trace_replayTransaction/trace-replay-call-tree",
+      "trace_replayTransaction/trace-replay-unknown",
+      "trace_replayTransaction/trace-replay-vm-trace",
+      "trace_transaction/trace-transaction-call-tree",
+      "trace_transaction/trace-transaction-revert",
+      "trace_transaction/trace-transaction-unknown"
+    ],
+    "generated_sha256": "87af1febfe24107328e6434a533e9fd88fd4f76ad05b7aace1379392b29a0e43",
+    "notes_sha256": "09dedc7b2397e755806c5f6ff293ef8a995bfcabf2b5f57bacb6893af91af367",
+    "repository": "https://github.com/banteg/execution-apis"
+  },
+  "started_at": "2027-01-02T06:13:15.442419+00:00"
+}

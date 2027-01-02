@@ -99,6 +99,12 @@ each build's own independent header for the requested tag.
 
 ## Simulation fees
 
+[Nimbus #5460](https://github.com/status-im/nimbus-eth1/pull/5460) landed after the
+v0.4.6 release commit. [The January 2 comparison](../evidence/2027-01-02/nimbus/README.md)
+shows master rejecting all 32 overdrawn zero-fee calls and accepting their exact-balance
+controls. H15 still differs on other checks, including a positive gas price below the
+block’s base fee in `trace_callMany`.
+
 Both Foundry builds include [#19166](https://github.com/foundry-rs/foundry/pull/19166).
 Anvil deliberately uses the base fee plus the tip to support callers that omit the cap.
 The draft defaults the cap to zero and rejects a positive tip. The difference covers all

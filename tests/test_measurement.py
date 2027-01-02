@@ -516,8 +516,8 @@ class PublishedAssessmentTests(unittest.TestCase):
 
     def test_current_reports_retain_full_controlled_coverage(self):
         records = json.loads((ROOT/'reports/checks.json').read_text())
-        from trace_interop.versions import NAMES
-        builds = len(NAMES) + 1  # every native build, Anvil and Nimbus included, and Geth capture these chains
+        matrix = json.loads((ROOT/'reports.lock.json').read_text())['matrix']
+        builds = len(json.loads((ROOT/matrix/'clients.lock.json').read_text())['clients'])
         for corpus, cases in [('precompile-values',8),('h30',37),('fee-policy',752),('fee-compat',256)]:
             rows = [r for r in records if r['corpus']==corpus and r['method'].startswith('trace_')
                     and not r['case'].startswith(('_control','_reference/'))]

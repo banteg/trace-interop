@@ -24,13 +24,13 @@ class VersionTests(unittest.TestCase):
         self.assertEqual(refs['erigon_development']['requested'], 'erigontech/erigon:main-latest')
         self.assertEqual(refs['nethermind_release']['release']['published_at'], '2026-09-22T00:00:00Z')
 
-    def test_a_client_without_a_release_image_has_a_development_build_only(self):
-        self.assertIn('nimbus-el_development', NAMES)
-        self.assertNotIn('nimbus-el_release', NAMES)
-        refs = current_references(['nimbus-el_development'], self.release)
+    def test_nimbus_resolves_the_release_tag_separately_from_master(self):
+        def latest(path):
+            self.assertEqual(path, 'repos/status-im/nimbus-eth1/releases/latest')
+            return dict(self.release(path), tag_name='v0.4.6')
+        refs = current_references(['nimbus-el_release', 'nimbus-el_development'], latest)
+        self.assertEqual(refs['nimbus-el_release']['requested'], 'statusim/nimbus-eth1:v0.4.6')
         self.assertEqual(refs['nimbus-el_development']['requested'], 'statusim/nimbus-eth1:master')
-        with self.assertRaises(ValueError):
-            current_references(['nimbus-el_release'], self.release)
 
     def test_discovery_fails_closed(self):
         for names in ([], ['unknown'], ['reth_release'] * 2):
@@ -126,6 +126,10 @@ class VersionTests(unittest.TestCase):
             second = Path(folder)/'reproduction.json'
             self.assertEqual(matrix_lock(second, first), lock)
             old = copy.deepcopy(lock)
+            del old['clients']['nimbus-el_release']
+            december = Path(folder)/'december.json'
+            december.write_text(json.dumps(old))
+            self.assertEqual(matrix_lock(Path(folder)/'december-copy.json', december), old)
             del old['clients']['go-ethereum_release']
             legacy = Path(folder)/'legacy.json'
             legacy.write_text(json.dumps(old))
@@ -156,7 +160,12 @@ class MatrixInventoryTests(unittest.TestCase):
             selection = dict(matrix='evidence/current',runs=['evidence/current/initial','evidence/current/a','evidence/current/forks'])
             write(root/'reports.lock.json',selection)
             self.assertEqual(len(report_runs(root)),3)
-            for corpus, selected in [('forks', clients), ('initial', hosted)]:
+            missing = {k: v for k, v in clients.items() if k != 'nimbus-el_release'}
+            write(matrix/'clients.lock.json', dict(clients=missing))
+            with self.assertRaisesRegex(ValueError, 'every native build'):
+                report_runs(root)
+            write(matrix/'clients.lock.json', dict(clients=clients))
+            for corpus, selected in [('forks', clients), ('initial', hosted), ('initial', missing)]:
                 write(matrix/corpus/'manifest.json',dict(corpus=corpus,clients=selected))
                 with self.assertRaisesRegex(ValueError, 'mixed or missing'): report_runs(root)
                 write(matrix/corpus/'manifest.json',manifests[corpus])

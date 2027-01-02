@@ -101,13 +101,13 @@ uv run python scripts/run_matrix.py --output runs/current-matrix
 ```
 
 This is the default command for a new comparison. It discovers the latest published
-stable releases of the native clients, Geth and Foundry (for Anvil) through GitHub, pulls the moving development
+stable releases of the native clients, Geth, Nimbus and Foundry (for Anvil) through GitHub, pulls the moving development
 images, Nimbus's `master` image among them, and builds the current head of upstream Geth's `master` in an isolated
 cache. Before any corpus starts, a live preflight checks release references, image
 digests and the Geth branch head again. Missing network/registry data and stale
 builds stop the suite. No old lock is used as a fallback.
 
-`clients.lock.json` freezes all thirteen builds for the entire matrix. `preflight.json`
+`clients.lock.json` freezes all fourteen builds for the entire matrix. `preflight.json`
 records when they were checked. Tags are not refreshed between corpora. Thus results
 show the current published builds **as of the preflight**, not a promise that upstream
 has stayed unchanged since then. The Geth cache refuses dirty source.

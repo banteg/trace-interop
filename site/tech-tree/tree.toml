@@ -235,8 +235,8 @@ category = "dev"
 requires = ["harness"]
 client = "nimbus"
 build = "development"
-url = "https://github.com/banteg/trace-interop/blob/main/reports/clients/nimbus.md"
-text = "Since the December 23 chart, Nimbus master has fixed replay, genesis rewards, pruned state and unknown block errors. Four simulations still accept a displaced hash with requireCanonical set. The v26.12.0 tag predates these fixes."
+url = "https://github.com/banteg/trace-interop/blob/main/evidence/2027-01-02/nimbus/README.md"
+text = "The December 23 chart measures master alone. In the January 2 comparison, Nimbus v0.4.6 and master each agree on 22 of 33 decisions. Only master rejects zero-fee transfers that exceed the sender’s balance."
 
 # ---------- critical path ----------
 

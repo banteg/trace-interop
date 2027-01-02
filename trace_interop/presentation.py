@@ -1037,7 +1037,7 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
                  '[Status key](technical.md#test-status-key) · [Policy status](../decisions/README.md#status-key)\n\n')
         text += ('### Reference implementations\n\n'
                  '[Geth](clients/geth.md) and [Nimbus](clients/nimbus.md) follow the draft. Both master builds count toward progress. '
-                 'Their agreement does not add independent policy votes. Nimbus has no trace-enabled stable release in this matrix.\n\n')
+                 'Their agreement does not add independent policy votes. Stable scores use only releases captured in this matrix.\n\n')
     else:
         (output/'progress.svg').unlink(missing_ok=True)
         (output/'progress.json').unlink(missing_ok=True)
@@ -1091,7 +1091,7 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
     text += freshness
     text += 'The human reports summarize selected assertions against a proposed specification. Agreement is not full conformance, and an RPC error can be the correct result for an invalid-input case. Setup failures are excluded from semantic assessment. Version and commit labels identify captured builds; channel identifiers in raw artifacts describe how updates are discovered.\n\n'
     text += ('Geth’s and Nimbus’s implementations were written against the draft, so their agreement is not an independent vote for the decisions. '
-             'The [long history scenario](../docs/scenarios.md#unavailable-historical-state) includes Geth. Nimbus has no verified retention adapter. Its master reports the version of its latest release, so its commit identifies the build.\n\n')
+             'The [long history scenario](../docs/scenarios.md#unavailable-historical-state) supports Geth and Nimbus. The December 23 matrix predates the Nimbus adapter. Nimbus master can report the same version as stable, so use its commit to identify the build.\n\n')
     text += ('Anvil has no Engine API, so it is captured by [replaying each chain](../docs/usage.md#replica-captures) rather than through Hive. '
              'Every replayed block is compared with the fixture header; chains whose forks activate after genesis, reorgs and pruning are not captured for it.\n\n')
     text += ('## Test status key\n\n'
@@ -1171,7 +1171,7 @@ def render(root, output, records, by_client, case_pages, run_rows, decisions, lo
              f'**{d["title"]}**<br>{d["question"]}', channel_symbols(t, 'release'), channel_symbols(t, 'development')]
             for t,d in decisions.items()])
         text += '## Status key\n\n### Client checks\n\n'
-        text += '**Client order:** ' + ' → '.join(f'[{editorial["clients"][f]["name"]}](../reports/clients/{f}.md)' for f in index_families) + '. Geth has separate stable and master captures. A dash marks a missing build, including Nimbus stable. Geth, Nimbus and Anvil stay outside harmonization and positions.\n\n'
+        text += '**Client order:** ' + ' → '.join(f'[{editorial["clients"][f]["name"]}](../reports/clients/{f}.md)' for f in index_families) + '. A dash marks a build absent from the selected matrix. Geth, Nimbus and Anvil stay outside harmonization and positions.\n\n'
         text += ('Stable/dev symbols describe captured checks: ✅ agree · ⚠️ differ · 🛠️ fix submitted · ⛔ unavailable · '
                  '🟡 partial · ⚪ unassessed · 🚧 blocked · ❔ policy open · 🔎 control/N/A. '
                  '🛠️ replaces ⚠️, ⛔ or 🟡 while [related PRs](../docs/client-fixes.md) for that client and decision cover the measured difference '

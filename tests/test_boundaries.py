@@ -13,7 +13,7 @@ from trace_interop.chain_model import decode_transaction
 from trace_interop.coverage import supplement
 from trace_interop.fixtures import summarize
 from trace_interop.probes import assess
-from trace_interop.presentation import fix_verified
+from trace_interop.presentation import fix_verified, verdict
 from trace_interop.report import assess_runs, result_validator, run_context
 from trace_interop.replica import exchanges
 from trace_interop.rules import evaluate
@@ -287,6 +287,76 @@ class BoundaryTests(unittest.TestCase):
                 pr = load_observations(earlier/'genesis'/corpus)
                 for case in after.keys() - {'_control/version'}:
                     self.assertEqual(after[case][client]['response'], pr[case]['nimbus-el_patched']['response'], case)
+
+    def test_nimbus_first_trace_release_and_master(self):
+        root = ROOT/'evidence/2027-01-02/nimbus'
+        stable, dev = 'nimbus-el_release', 'nimbus-el_development'
+        builds = read(root/'clients.lock.json')['clients']
+        self.assertEqual(builds[stable]['requested'], 'statusim/nimbus-eth1:v0.4.6')
+        self.assertEqual(builds[dev]['labels']['org.opencontainers.image.revision'],
+                         '13dfe14f5523b61dceb2f8f1cc537b8a2a5b24cd')
+        matrix = ROOT/'evidence/2026-12-23/eval'
+        runs = [root/r['corpus'] for r in read(matrix/'matrix.json') if r['corpus'] != 'pruned']
+        self.assertEqual(len(runs), 30)
+        for run in runs:
+            verify_evidence(run)
+            manifest = read(run/'manifest.json')
+            self.assertFalse(manifest['source_dirty'])
+            self.assertEqual(manifest['clients'], builds)
+            self.assertEqual(manifest['selected_cases'], read(matrix/run.name/'manifest.json')['selected_cases'])
+            summary = read(run/'summary.json')
+            self.assertTrue(summary['complete'])
+            self.assertEqual(summary['eligible'], {stable: True, dev: True})
+            self.assertIn('v0.4.6-ad21a1ef/', summary['versions'][stable])
+            self.assertIn('v0.4.6-13dfe14f/', summary['versions'][dev])
+
+        methods = {m['name']: m for m in read(ROOT/'spec/trace-openrpc.json')['methods']}
+        pinned = (read(ROOT/'spec.lock.json'), methods,
+                  {n: result_validator(m['result']['schema']) for n, m in methods.items()}, {})
+        decisions = {x['id']: x for x in read(ROOT/'decisions/ledger.json')['items']}
+        records, checks = assess_runs(ROOT, runs, ROOT/'reports', decisions, pinned)[:2]
+        self.assertTrue(all(r['eligible'] for r in records))
+        fixes = {int(p['url'].split('/')[-1]): p for p in read(ROOT/'decisions/fixes.json')['prs']
+                 if p['client'] == 'nimbus'}
+        for client in (stable, dev):
+            returned = {r['method'] for r in records if r['client'] == client and r['status'] == 'result'}
+            self.assertTrue(methods.keys() <= returned)
+            self.assertEqual(sum(r['client'] == client for r in records), 2168)
+            differs = {t for t in decisions if verdict(checks[client][t]) == 'Differs'}
+            self.assertEqual(differs, {'H06', 'H09', 'H10', 'H14', 'H15', 'H20', 'H21', 'H29', 'H30', 'H32', 'H33'})
+            self.assertEqual(sum(verdict(checks[client][t]) == 'Checked cases agree' for t in decisions), 22)
+            for number in (5304, 5364, 5404, 5415, 5437, 5439, 5449):
+                self.assertTrue(fix_verified(fixes[number], checks[client]), (client, number))
+            self.assertEqual(fix_verified(fixes[5460], checks[client]), client == dev)
+
+        # Keep the funding boundary separate from other H15 fee checks.
+        fees = load_observations(root/'fee-policy')
+        short = {name for name in fees if name.startswith(('funding-free-short/', 'funding-typed-free-short/'))}
+        self.assertEqual(len(short), 32)
+        self.assertEqual(set(fixes[5460]['verified_cases']), {'fee-policy/'+name for name in short})
+        for name in short:
+            self.assertIn('result', fees[name][stable]['response'])
+            self.assertEqual(fees[name][dev]['response']['error']['code'], -38014)
+            exact = fees[name.replace('-short/', '-exact/')]
+            self.assertIn('result', exact[stable]['response'])
+            self.assertEqual(exact[stable]['response'], exact[dev]['response'])
+        diff = result(fees['funding-free-short/call/stateDiff'][stable])['stateDiff']
+        self.assertIn({'*': {'from': hex(10**18), 'to': hex(2**256-1)}}, [a['balance'] for a in diff.values()])
+        # The compatibility corpus repeats trace_call alongside an eth_call control.
+        paired = load_observations(root/'fee-compat')
+        for family in ('funding-free', 'funding-typed-free'):
+            for amount in ('short', 'exact'):
+                prefix = f'{family}-{amount}'
+                control = paired[prefix+'/eth']
+                self.assertIn('result', control[stable]['response'])
+                if amount == 'short':
+                    self.assertEqual(control[dev]['response']['error']['code'], -32000)
+                else:
+                    self.assertEqual(control[stable]['response'], control[dev]['response'])
+                for name in (k for k in paired if k.startswith(prefix+'/trace/')):
+                    original = fees[name.replace('/trace/', '/call/', 1)]
+                    for client in (stable, dev):
+                        self.assertEqual(paired[name][client]['response'], original[client]['response'])
 
     def test_nimbus_unknown_block_errors(self):
         root = ROOT/'evidence/2026-12-31/nimbus'

@@ -20,6 +20,8 @@ Each bar shows the decisions a development build agrees on with stable, those it
 
 **[January 1 Nethermind comparison](evidence/2027-01-01/nethermind/README.md)** · PR #16757 passed 27/27 tracked Amsterdam gas cases, up from 9/27 on its merge base. Both child storage refunds match the model. The chart still measures December 23.
 
+**[January 2 Nimbus release check](evidence/2027-01-02/nimbus/README.md)** · v0.4.6 and master both agree on 22/33 decisions, up from 18/33 on December 23 master. Only the newer master rejects all 32 zero-fee simulations that exceed the sender’s balance by one wei.
+
 ## Why this exists
 
 Several Ethereum clients expose the Parity `trace_*` methods, but the same request can mean different things or return different shapes. Tracing tools carry client-specific workarounds, and maintainers have no shared contract to test against.
@@ -57,7 +59,7 @@ Join the [trace working group on Telegram](https://t.me/+2jfwc-YvwkliMzIy) to di
 ## How it works
 
 1. **Fixtures.** Frozen generated chains ([`fixtures/chains`](fixtures/chains)) and request corpora ([`fixtures/corpora`](fixtures/corpora)) define each case, its setup controls and its independent expectations.
-2. **Capture.** After a freshness check, Hive runs the corpora against the latest release and development builds of Besu, Erigon, Geth, Nethermind and Reth, plus Nimbus master. Foundry's Anvil, which has no Engine API, is captured on the same chains by [replaying them block by block](docs/usage.md#replica-captures). [Stateful scenarios](docs/scenarios.md) cover reorg restoration and pruned history.
+2. **Capture.** After a freshness check, Hive runs the corpora against the latest release and development builds of Besu, Erigon, Geth, Nethermind, Nimbus and Reth. Foundry's Anvil, which has no Engine API, is captured on the same chains by [replaying them block by block](docs/usage.md#replica-captures). [Stateful scenarios](docs/scenarios.md) cover reorg restoration and pruned history.
 3. **Evidence.** Each run keeps its requests, raw responses, client logs and build lock under [`evidence/`](evidence), checksummed and never rewritten.
 4. **Assessment.** Responses are checked against the pinned draft schemas and against independent models of execution, gas, fees and state. [Assertion models](docs/assertion-models.md) explain what each status means and what remains unassessed. [Consistency laws](reports/laws.md) compare each client with itself across methods that project one execution, and [decision tables](reports/spec-tables.md) enumerate the draft's clauses to find cases it leaves undecided or decides twice.
 5. **Reports.** [`scripts/build_reports.py`](scripts/build_reports.py) regenerates the client reports, decision pages and verdict matrix from the evidence selected by [`reports.lock.json`](reports.lock.json).
@@ -85,7 +87,7 @@ All nine traditional methods are covered: `trace_call`, `trace_callMany`, `trace
 
 Geth shipped all nine methods in [v1.17.12](https://github.com/ethereum/go-ethereum/releases/tag/v1.17.12) after merging [#35791](https://github.com/ethereum/go-ethereum/pull/35791). The [Geth report](reports/clients/geth.md) compares the official stable image (`go-ethereum_release`) with a source build of master (`go-ethereum_trace`). Hive counts the release in its [fixture results](reports/fixtures.md). Geth follows the draft and stays outside the policy vote. Matrices before 2026-12-05 measured [the draft branch](https://github.com/banteg/go-ethereum/tree/feat/trace).
 
-Nimbus merged the namespace in [#4993](https://github.com/status-im/nimbus-eth1/pull/4993), behind `--rpc-api:trace`. The chart includes [Nimbus master](reports/clients/nimbus.md) in development progress. Its stable column stays blank (—) until a measured release includes tracing. Both Nimbus and Geth follow the draft and stay outside the policy vote.
+Nimbus shipped the nine methods in [v0.4.6](https://github.com/status-im/nimbus-eth1/releases/tag/v0.4.6) behind `--rpc-api:trace`. The December 23 chart measures [master](reports/clients/nimbus.md) only. The [January 2 comparison](evidence/2027-01-02/nimbus/README.md) covers both images. Future matrices capture both channels. Both Nimbus and Geth follow the draft and stay outside the policy vote.
 
 This is not a public testnet, performance benchmark, general EVM fuzzer or client ranking. Tests use disposable generated chains, and no mainnet synchronization is required.
 

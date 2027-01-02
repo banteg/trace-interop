@@ -23,7 +23,8 @@ class AnnounceTests(unittest.TestCase):
         for line, channel in [(dev, 'development'), (stable, 'release')]:
             self.assertEqual(line.count('Geth '), 1)
             self.assertIn(f'Geth {announce.score_label(geth["builds"][channel])}', line.split(' · '))
-        self.assertIn('Nimbus —', stable.split(' · '))
+        nimbus, = [c for c in progress['clients'] if c['client'] == 'nimbus']
+        self.assertIn('Nimbus ' + announce.score_label(nimbus['builds'].get('release')), stable.split(' · '))
         self.assertNotIn('outside totals', text)
         total = sum(c['builds']['development']['agree'] for c in progress['clients'])
         self.assertIn(f'{total} of {7 * progress["decisions"]} agree', text)

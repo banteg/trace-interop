@@ -316,7 +316,10 @@ class ProgressTests(unittest.TestCase):
         progress = json.loads((root/'reports/progress.json').read_text())
         self.assertFalse(progress['separate'])
         chart = (root/'reports/progress.svg').read_text()
-        for name, channels in [('Geth', {'development', 'release'}), ('Nimbus', {'development'})]:
+        matrix = json.loads((root/'reports.lock.json').read_text())['matrix']
+        clients = json.loads((root/matrix/'clients.lock.json').read_text())['clients']
+        nimbus = {'development', 'release'} if 'nimbus-el_release' in clients else {'development'}
+        for name, channels in [('Geth', {'development', 'release'}), ('Nimbus', nimbus)]:
             row, = [c for c in progress['clients'] if c['name'] == name]
             self.assertEqual(set(row['builds']), channels)
             self.assertEqual(chart.count(f'>{name}</text>'), 1)

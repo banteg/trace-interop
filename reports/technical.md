@@ -6,7 +6,7 @@ Published builds checked at **2026-12-23T14:46:59.056295+00:00**. [Freshness pre
 
 The human reports summarize selected assertions against a proposed specification. Agreement is not full conformance, and an RPC error can be the correct result for an invalid-input case. Setup failures are excluded from semantic assessment. Version and commit labels identify captured builds; channel identifiers in raw artifacts describe how updates are discovered.
 
-Geth’s and Nimbus’s implementations were written against the draft, so their agreement is not an independent vote for the decisions. The [long history scenario](../docs/scenarios.md#unavailable-historical-state) includes Geth. Nimbus has no verified retention adapter. Its master reports the version of its latest release, so its commit identifies the build.
+Geth’s and Nimbus’s implementations were written against the draft, so their agreement is not an independent vote for the decisions. The [long history scenario](../docs/scenarios.md#unavailable-historical-state) supports Geth and Nimbus. The December 23 matrix predates the Nimbus adapter. Nimbus master can report the same version as stable, so use its commit to identify the build.
 
 Anvil has no Engine API, so it is captured by [replaying each chain](../docs/usage.md#replica-captures) rather than through Hive. Every replayed block is compared with the fixture header; chains whose forks activate after genesis, reorgs and pruning are not captured for it.
 

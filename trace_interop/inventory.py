@@ -21,7 +21,12 @@ def report_runs(root):
         builds = {n:v['image_id'] for n,v in pinned['clients'].items()}
         from .versions import NAMES
         from .cli import compatible, sha
-        if set(builds) != set(NAMES)|{'go-ethereum_trace'}:
+        required = set(NAMES) | {'go-ethereum_trace'}
+        # Only the frozen December 23 matrix predates the first Nimbus trace release.
+        if (matrix == root.resolve()/'evidence/2026-12-23/eval' and
+                sha(matrix/'clients.lock.json') == '015b7d8524cbd075899dc4a0cfe3546980c0dc548b6e9c432293bc57e34abc8d'):
+            required.remove('nimbus-el_release')
+        if set(builds) != required:
             raise ValueError('current report matrix requires every native build and Geth')
         if preflight.get('status') != 'current' or preflight.get('clients') != builds or not preflight.get('checked_at'):
             raise ValueError('current report matrix lacks a matching freshness preflight')

@@ -20,8 +20,9 @@ CLIENTS = {
     # Foundry's `stable` tag lags its releases, so the release channel uses the version tag.
     'anvil': dict(repository='foundry-rs/foundry', release_image='ghcr.io/foundry-rs/foundry',
                   development='ghcr.io/foundry-rs/foundry:nightly', prefix='v'),
-    # Named as Hive names it. No Nimbus release has the namespace yet, so it has a development build only.
-    'nimbus-el': dict(repository='status-im/nimbus-eth1', development='statusim/nimbus-eth1:master'),
+    # Nimbus first shipped the trace namespace in v0.4.6.
+    'nimbus-el': dict(repository='status-im/nimbus-eth1', release_image='statusim/nimbus-eth1',
+                      development='statusim/nimbus-eth1:master', prefix='v'),
 }
 NAMES = [f'{client}_{channel}' for client, config in CLIENTS.items() for channel in ['release','development']
          if ('release_image' if channel == 'release' else channel) in config]
@@ -112,8 +113,9 @@ def matrix_lock(output, reproduce=None):
     if reproduce:
         lock = read(reproduce)
         expected = set(NAMES) | {'go-ethereum_trace'}
-        # Historical locks before v1.17.12 only measured Geth master.
-        if set(lock['clients']) not in (expected, expected - {'go-ethereum_release'}):
+        # Stable Geth and Nimbus joined in that order. Preserve both historical layouts.
+        before_nimbus = expected - {'nimbus-el_release'}
+        if set(lock['clients']) not in (expected, before_nimbus, before_nimbus - {'go-ethereum_release'}):
             raise ValueError('reproduction requires a lock with every native build and Geth')
     else:
         lock = resolve_native(output.parent/'native.lock.json')

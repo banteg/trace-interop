@@ -4,7 +4,7 @@
 
 The target is a useful, precise contract. Historical implementations explain compatibility costs, but do not decide the recommendation. Intentional departures need a concrete benefit and an explicit migration cost; observed agreement alone does not establish correctness.
 
-Across the Besu, Erigon, Nethermind, Reth, Anvil, Geth and Nimbus development builds, **176 of 231** client decisions agree with the draft (+2 since the previous capture). Submitted fixes cover 7 more. Of the **34 differences without a complete fix**, 17 have partial fixes and 17 have no pending fix tracked. 7 agreements are in development builds but not yet in a stable release. [Progress by client](../reports/README.md#progress).
+Across the Besu, Erigon, Nethermind, Reth, Anvil, Geth and Nimbus development builds, **176 of 231** client decisions agree with the draft (+2 since the previous capture). Submitted fixes cover 7 more. Of the **34 differences without a complete fix**, 18 have partial fixes and 16 have no pending fix tracked. 7 agreements are in development builds but not yet in a stable release. [Progress by client](../reports/README.md#progress).
 
 | Decision | Status | Positions | Question | Stable | Dev |
 | --- | --- | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ Across the Besu, Erigon, Nethermind, Reth, Anvil, Geth and Nimbus development bu
 
 ### Client checks
 
-**Client order:** [Besu](../reports/clients/besu.md) → [Erigon](../reports/clients/erigon.md) → [Nethermind](../reports/clients/nethermind.md) → [Reth](../reports/clients/reth.md) → [Geth](../reports/clients/geth.md) → [Nimbus](../reports/clients/nimbus.md) → [Anvil](../reports/clients/anvil.md). Geth has separate stable and master captures. A dash marks a missing build, including Nimbus stable. Geth, Nimbus and Anvil stay outside harmonization and positions.
+**Client order:** [Besu](../reports/clients/besu.md) → [Erigon](../reports/clients/erigon.md) → [Nethermind](../reports/clients/nethermind.md) → [Reth](../reports/clients/reth.md) → [Geth](../reports/clients/geth.md) → [Nimbus](../reports/clients/nimbus.md) → [Anvil](../reports/clients/anvil.md). A dash marks a build absent from the selected matrix. Geth, Nimbus and Anvil stay outside harmonization and positions.
 
 Stable/dev symbols describe captured checks: ✅ agree · ⚠️ differ · 🛠️ fix submitted · ⛔ unavailable · 🟡 partial · ⚪ unassessed · 🚧 blocked · ❔ policy open · 🔎 control/N/A. 🛠️ replaces ⚠️, ⛔ or 🟡 while [related PRs](../docs/client-fixes.md) for that client and decision cover the measured difference and are not yet in the build; partial fixes leave ⚠️, ⛔ or 🟡 in place. The captured checks are unchanged. [Outcome details](../reports/technical.md#test-status-key).
 
@@ -58,7 +58,7 @@ Stable/dev symbols describe captured checks: ✅ agree · ⚠️ differ · 🛠�
 - 🧪 **Harmonized · dev:** converged and all declared cases pass on the captured development builds of Besu, Erigon, Nethermind and Reth.
 - ✅ **Harmonized · stable:** the same is also verified on their captured releases.
 
-Missing cases, ineligible runs, unsupported methods, unchecked assertions and invalid result schemas prevent harmonization. A declared case that another decision’s rule governs for that request is not applicable: it neither blocks nor counts as evidence. Each decision page lists what still blocks it. Each client/channel uses its most recently captured immutable build; evidence from different builds is never combined. These are milestones for the declared cases at the linked revisions, not full conformance or a claim about the latest builds. Geth stable and master, Nimbus master and Foundry’s Anvil are reported separately from the four policy participants.
+Missing cases, ineligible runs, unsupported methods, unchecked assertions and invalid result schemas prevent harmonization. A declared case that another decision’s rule governs for that request is not applicable: it neither blocks nor counts as evidence. Each decision page lists what still blocks it. Each client/channel uses its most recently captured immutable build; evidence from different builds is never combined. These are milestones for the declared cases at the linked revisions, not full conformance or a claim about the latest builds. Geth, Nimbus and Foundry’s Anvil are reported separately from the four policy participants.
 
 ### Client positions
 

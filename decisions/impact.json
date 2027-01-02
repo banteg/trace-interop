@@ -22,7 +22,7 @@
     },
     "nimbus": {
       "name": "Nimbus",
-      "summary": "The chart measures December 23. Later master builds restore transaction lookups after both reorgs, replay the beacon root and parent hash reads correctly, omit the genesis reward and return 4444 for pruned state. Build 3c5b9161 also reports unknown blocks as -32001."
+      "summary": "The chart measures December 23. Nimbus v0.4.6 ships all nine methods and the subsequent fixes for transaction lookups, replay, genesis rewards, pruned state and unknown blocks. Master 13dfe14f also rejects zero-fee calls that exceed the sender’s balance."
     },
     "anvil": {
       "name": "Anvil",

@@ -7,7 +7,7 @@ NATIVE_CLIENTS = ('besu', 'erigon', 'nethermind', 'reth')
 REPORTED_CLIENTS = ('anvil', 'geth', 'nimbus')
 # Reference implementations use Hive names that differ from the report family.
 REFERENCE_BUILDS = {'geth': 'go-ethereum_trace', 'nimbus': 'nimbus-el_development'}
-RELEASE_BUILDS = {'geth': 'go-ethereum_release'}
+RELEASE_BUILDS = {'geth': 'go-ethereum_release', 'nimbus': 'nimbus-el_release'}
 POLICY_LABELS = {'review': '⚪ Under review', 'diverging': '🔀 Diverging', 'converged': '🤝 Converged'}
 LEGEND = (
     '- ⚪ **Under review:** no recorded policy conclusion. '
@@ -18,7 +18,7 @@ LEGEND = (
     '\n\nMissing cases, ineligible runs, unsupported methods, unchecked assertions and invalid result schemas prevent harmonization. '
     'A declared case that another decision’s rule governs for that request is not applicable: it neither blocks nor counts as evidence. Each decision page lists what still blocks it. '
     'Each client/channel uses its most recently captured immutable build; evidence from different builds is never combined. These are milestones for the declared cases at the linked revisions, not full conformance or a claim about the latest builds. '
-    'Geth stable and master, Nimbus master and Foundry’s Anvil are reported separately from the four policy participants.'
+    'Geth, Nimbus and Foundry’s Anvil are reported separately from the four policy participants.'
 )
 
 
